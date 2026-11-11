@@ -14,6 +14,7 @@ import 'package:anx_reader/service/sync/sync_client_factory.dart';
 import 'package:anx_reader/service/sync/sync_client_base.dart';
 import 'package:anx_reader/service/sync/reading_agent_sync_service.dart';
 import 'package:anx_reader/service/sync/cloudbase_reading_sync_coordinator.dart';
+import 'package:anx_reader/service/sync/anx_cloud_account.dart';
 import 'package:anx_reader/service/sync/self_hosted_progress_sync_coordinator.dart';
 import 'package:anx_reader/service/sync/sync_request_gate.dart';
 import 'package:anx_reader/service/sync/reading_activity_coordinator.dart';
@@ -408,6 +409,16 @@ class Sync extends _$Sync {
         await const SelfHostedProgressSyncCoordinator().synchronize();
       });
 
+  Future<void> syncAnxCloud() => _syncGate.run(() async {
+        if (!Prefs().anxCloudSyncEnabled) return;
+        if (Prefs().onlySyncWhenWifi &&
+            !(await Connectivity().checkConnectivity())
+                .contains(ConnectivityResult.wifi)) {
+          throw StateError('wifi_required');
+        }
+        await AnxCloudAccount().synchronize();
+      });
+
   static SyncDirection _mergeDirections(
     SyncDirection? pending,
     SyncDirection requested,
@@ -466,6 +477,21 @@ class Sync extends _$Sync {
     }
 
     readingExperienceDiagnostics.recordSyncExecution();
+
+    if (Prefs().anxCloudSyncEnabled) {
+      try {
+        final wifiAllowed = !Prefs().onlySyncWhenWifi ||
+            (await Connectivity().checkConnectivity())
+                .contains(ConnectivityResult.wifi);
+        if (wifiAllowed) await AnxCloudAccount().synchronize();
+      } catch (error) {
+        readingExperienceDiagnostics.recordSyncFailure();
+        AnxLog.warning('Anx cloud sync failed (${error.runtimeType})');
+        if (trigger == SyncTrigger.manual && navigatorKey.currentContext != null) {
+          AnxToast.show(L10n.of(navigatorKey.currentContext!).anxCloudSyncFailed);
+        }
+      }
+    }
 
     if (Prefs().cloudBaseSyncEnabled) {
       try {

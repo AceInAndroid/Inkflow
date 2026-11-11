@@ -1,6 +1,6 @@
 # Anx Reader 功能地图（供 AI 开发前必读）
 
-> 状态：实现事实索引。更新日期：2026-08-31。
+> 状态：实现事实索引。更新日期：2026-11-10。
 > 目的：让后续开发先复用已有能力、数据模型和入口，避免重复造轮子或绕过权限/同步规则。  
 > 产品决策以仓库根目录 [`DESIGN.md`](../../DESIGN.md) 为准；本文是“代码在哪里、已经做到什么、哪些还没有”的导航，不替代源码和测试。
 
@@ -13,6 +13,36 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 框架叙述者与故事内人物第一人称叙述。`BookReadingProfile.defaultStoryTrack`
 按书籍特征选择案件线、家庭线、历史线、科幻世界观线或人物成长线；对应轨道尚无数据时，
 时间线安全回退为全部故事线。
+
+## AOC 8R1 设备桌面（2026-11-11，部分实机验收）
+
+- 入口：普通设置的设备桌面卡片，仅 AOC-8R1 显示；启用后为书架 / 应用 / 设置。
+  `lib/service/device_desktop/device_desktop_controller.dart` 以原生 capability 为
+  权威，`lib/page/device_desktop/` 渲染桌面；复用既有书架、阅读器与同步。
+- Android HOME alias 默认关闭；`DeviceDesktopBridge.kt` 负责 HOME、应用图标与
+  显式 Activity 启动、系统设置、状态与设备接口。桌面开关排除跨设备偏好备份。
+- `device_eink_page.dart` 提供 EINK 中心与亮度/色温两个设置页；
+  `AocEinkControls.kt` 复用原厂 SystemUI 的 Anx 应用配置、激活 provider、前光
+  预设和非线性等级表。前光私有参数及应用 DPI 仅显式操作时使用已有 root 边界；
+  `AocDpiCommand.java` 限定本机型号、root UID、Anx 包名与 DPI 范围。
+  读取/普通阅读不请求 root，失败提示与回退不以界面值冒充生效。
+- `lib/page/wallpaper/wallpaper_workshop_page.dart` 通过 `WallpaperDocument`、
+  `WallpaperRenderer`、`WallpaperStore` 实现离线工牌、毛笔字、开机海报、图片/
+  字体导入、本地草稿和 PNG 导出；不调用模型、不新增阅读同步类型。
+- 已实测保留数据升级、HOME、书架阅读进度、应用搜索/启动/详情、前光数值读写、
+  休眠设置及待机壁纸文件应用/恢复；其他状态的面板效果、全刷和续航仍需验收。开机画面只支持
+  制作与导出，RKEL 离线工具在 Aoc8R1 仓库，无设备分区写入器。
+- 首次屏保方向/裁切异常已修复：按本机 vendor 素材在原生暂存中将竖图逆时针旋转
+  90°为 1920×1440 面板坐标；用户确认 USB 充电中的书法图方向与内容正常，
+  其他电源/合盖场景待验收。
+- 工牌照片/本地字体导入、草稿重开及竖版 PNG 导出、开机海报横版 PNG 导出均已
+  实测；删除导入源文件后工牌仍可重新生成。修复照片导入重置裁剪时的 int/double
+  类型异常，并增加持久化回归。分享与工牌/海报待机实物效果尚未验收。
+- 墨水屏界面使用黑白状态筛选、实线封面边框与静态同步指示；阅读菜单不叠加整页
+  灰色遮罩，阅读状态文字不降低透明度。标准显示保留彩色同步动画，未增加自动全刷。
+- 设备事实与验收缺口见 [`../devices/aoc8r1.md`](../devices/aoc8r1.md)，产品决策
+  见 `DESIGN.md` 的 AOC 章节。回归入口：`test/service/device_desktop/`、
+  `test/widgets/device_desktop/`、`test/service/wallpaper/`、`test/widgets/wallpaper/`。
 
 ## 阅读选区交互更新（2026-11）
 
@@ -99,6 +129,7 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 | 阅读进度多设备同步 | 已实现 | 同步按钮/自动同步/最远进度提示 | `lib/service/sync/reading_agent_sync_service.dart`、`lib/service/sync/sync_request_gate.dart` | per-device package | 不自动覆盖本地位置/不自动跳转 |
 | CloudBase Sync | 已实现 | 设置 > CloudBase | `lib/service/sync/cloudbase_reading_sync_coordinator.dart`、`cloudbase_reading_sync_transport.dart` | 账号 session + 增量包 | 不把管理员 Key 放进 App |
 | 自托管进度同步 | 已实现 | 设置 > 自托管进度同步 | `lib/service/sync/self_hosted_progress_sync_coordinator.dart`、`self_hosted_progress_sync_transport.dart` | 独立 HTTPS JSON API，仅位置字段；`self_hosted/progress_sync/` 可 Docker 部署 | 不上传书籍/数据库/笔记/书签/AI；复用现有 merge、最远进度提示和 single-flight |
+| Anx 云账号与进度同步 | 已实现 | 设置 > 同步 > Anx 云服务 | `anx_cloud_account.dart`、`anx_cloud_session_store.dart`、既有 progress coordinator/transport | 平台安全存储会话；仅位置增量；云端按账号隔离，100 MB 存储及每 UTC 自然月 100 MB 同步 JSON 流量限额 | 不上传书籍/正文/笔记/AI；恢复码单次显示，改密/恢复撤销旧会话；CloudBase 独立 |
 | WebDAV 同步 | 已实现 | 设置/同步按钮 | `service/sync/` | 整库兼容 + Agent 包 | 入口必须走 single-flight gate |
 | E-INK/OLED 配置 | 已实现 | 设置 > 外观 | `device_display_profile.dart`、`shared_preference_provider.dart` | 设备本地，不备份 | 不把 E-INK 当普通主题 |
 | Token 用量 | 已实现 | 设置 > AI | `ai_token_usage_service.dart` | 本机诊断计数 | 不把估算值当服务端精确值 |
@@ -323,3 +354,16 @@ E-INK 有效覆盖：浅色高对比、无翻页动画、无背景图、无代�
 3. 复用 Artifact、AgentAction、同步包和 `visibleFromProgress`；未知 kind 必须可同步、可安全忽略。
 4. 阅读页、成果页、同步核心流程不增加该类型硬编码分支。
 5. 加入“注册假第四种书类后页面无需修改即可显示”的契约测试。
+
+## Anx 云服务（独立账号与同步目标）
+
+- 入口：设置 → 同步 → Anx 云服务。注册/登录、启停同步、手动同步、连接测试、
+  退出账号；CloudBase 与 NAS 自托管进度继续作为独立选项，不自动迁移账号或数据。
+- 客户端：`service/sync/anx_cloud_account.dart`、`http_reading_sync_transport.dart`、
+  `account_reading_sync_coordinator.dart`；复用既有 sync/reading-activity gate、
+  `ReadingAgentSyncService`、稳定设备标识、合并与剧透过滤，不调用 AI。
+- 服务端：`self_hosted/progress_sync` 的显式多账号模式，保留原 NAS 单账号进度模式；
+  已实现 scrypt、hash session、过期/撤销、账号隔离、限速与限额、未知资料类型透传。
+- 云账号地址、会话、到期时间和启用状态保持安装本地，不进入偏好备份/导入。
+- 未实现：找回密码、邮件验证、CloudBase 账号自动迁移、自动异地备份。
+  部署和回滚见 [`../deployment/anx-cloud.md`](../deployment/anx-cloud.md)。

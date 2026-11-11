@@ -349,3 +349,19 @@ guide、quiz、source、topic、card、复习排程/历史、来源关系及保�
 练习的 guide/quiz 与 reading-memory source/topic/card/review 表仍沿用既有本地存储范围；
 本轮统一动作与撤销不新增这些表的跨设备同步格式。来源锚点复用已有 Artifact 同步和
 tombstone；原有已同步实体的同步覆盖保持不变。
+
+### Anx Cloud account transport
+
+`AnxCloudAccount` owns registration, login, password/recovery-code changes,
+session revocation and usage queries. `AnxCloudSessionStore` keeps the bearer in
+the platform vault and hydrates only a memory cache before lifecycle sync.
+Anx Cloud uses the existing progress-only transport/coordinator and
+`ReadingAgentSyncService` progress-only capture/merge mode. Both client projection
+and hosted server reject non-progress data; no book files, notes or AI materials
+enter this destination. Lifecycle/manual entries still use `Sync` and
+`ReadingActivityCoordinator`. No evidence, mutation, spoiler or model pipeline is
+duplicated. CloudBase independently retains `HttpReadingSyncTransport` and
+`AccountReadingSyncCoordinator` for its package protocol, including unknown kinds.
+The hosted API extends `self_hosted/progress_sync` with account isolation,
+persistent auth throttling and atomic monthly transfer/storage quotas. See
+`docs/deployment/anx-cloud.md` for quota scope and deployment boundaries.

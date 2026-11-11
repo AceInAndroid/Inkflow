@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:anx_reader/page/settings_page/anx_cloud.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 
@@ -50,6 +51,24 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
     final isSyncing = ref.watch(syncProvider).isSyncing;
     return settingsSections(
       sections: [
+        SettingsSection(
+          title: Text(L10n.of(context).anxCloudService),
+          tiles: [
+            SettingsTile.navigation(
+              title: Text(L10n.of(context).anxCloudAccount),
+              description: Text(L10n.of(context).anxCloudScope),
+              leading: const Icon(Icons.account_circle_outlined),
+              value: Text(Prefs().anxCloudSyncUsername.isEmpty
+                  ? L10n.of(context).commonNotSet
+                  : Prefs().anxCloudSyncUsername),
+              onPressed: (_) async {
+                await Navigator.of(context).push(MaterialPageRoute<void>(
+                    builder: (_) => const AnxCloudPage()));
+                if (mounted) setState(() {});
+              },
+            ),
+          ],
+        ),
         SettingsSection(
           title: Text(L10n.of(context).settingsSyncWebdav),
           tiles: [
@@ -117,6 +136,7 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
                 leading: const Icon(Icons.sync),
                 initialValue: Prefs().autoSync,
                 enabled: Prefs().webdavStatus ||
+                    Prefs().anxCloudSyncEnabled ||
                     Prefs().cloudBaseSyncEnabled ||
                     Prefs().selfHostedProgressSyncEnabled,
                 onToggle: (bool value) {
@@ -443,6 +463,7 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: endpoint,
+                  enabled: Prefs().cloudBaseSyncAccountToken.isEmpty && !busy,
                   keyboardType: TextInputType.url,
                   decoration: InputDecoration(
                     border: const OutlineInputBorder(),
@@ -539,7 +560,7 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
                         setDialogState(() => busy = true);
                         try {
                           await CloudBaseReadingSyncTransport(
-                            endpoint: endpoint.text,
+                            endpoint: Prefs().cloudBaseSyncEndpoint,
                             accessToken: Prefs().cloudBaseSyncAccountToken,
                           ).logoutAccount();
                         } catch (_) {

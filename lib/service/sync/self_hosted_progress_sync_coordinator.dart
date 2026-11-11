@@ -25,27 +25,13 @@ class SelfHostedProgressSyncCoordinator {
       prefs.selfHostedProgressSyncEnabled = false;
       throw StateError('Self-hosted progress sync session has expired');
     }
-    final deviceId = await ReadingDeviceIdentity().getOrCreate();
-    final transport = SelfHostedProgressSyncTransport(
-      endpoint: endpoint,
-      accessToken: token,
-      deviceId: deviceId,
-    );
-    final service = ReadingAgentSyncService(deviceId: deviceId);
     try {
-      await transport.ping();
-      final changes = await transport.downloadChanges(
+      await synchronizeProgress(
+        endpoint: endpoint,
+        accessToken: token,
         cursor: prefs.selfHostedProgressSyncCursor,
+        saveCursor: (cursor) => prefs.selfHostedProgressSyncCursor = cursor,
       );
-      await service.synchronizeWithTransport(
-        _PreloadedProgressSyncTransport(
-          delegate: transport,
-          packages: changes.packages,
-        ),
-      );
-      // Advance only after both merge and upload complete. Replaying a page
-      // after a transient failure is safe because writes are idempotent.
-      prefs.selfHostedProgressSyncCursor = changes.nextCursor;
     } on DioException catch (error) {
       if (error.response?.statusCode == 401) {
         prefs.clearSelfHostedProgressSyncAccount();
@@ -54,6 +40,43 @@ class SelfHostedProgressSyncCoordinator {
       }
       rethrow;
     }
+  }
+
+  /// Shared progress-only pipeline used by NAS and the hosted cloud account.
+  /// The caller owns its account-specific cursor and single-flight gate.
+  static Future<void> synchronizeProgress({
+    required String endpoint,
+    required String accessToken,
+    required String cursor,
+    required void Function(String) saveCursor,
+    Dio? dio,
+    ReadingAgentSyncService? service,
+    String? deviceId,
+    bool Function()? isCurrentSession,
+  }) async {
+    final identity = deviceId ?? await ReadingDeviceIdentity().getOrCreate();
+    final transport = SelfHostedProgressSyncTransport(
+      endpoint: endpoint,
+      accessToken: accessToken,
+      deviceId: identity,
+      dio: dio,
+    );
+    final syncService = service ?? ReadingAgentSyncService(deviceId: identity);
+    final changes = await transport.downloadChanges(cursor: cursor);
+    if (isCurrentSession != null && !isCurrentSession()) {
+      throw StateError('session_changed');
+    }
+    await syncService.synchronizeWithTransport(
+      _PreloadedProgressSyncTransport(
+          delegate: transport, packages: changes.packages),
+      progressOnly: true,
+      isCurrentSession: isCurrentSession,
+    );
+    // Failed merge/upload must replay the same cursor, never lose a change.
+    if (isCurrentSession != null && !isCurrentSession()) {
+      throw StateError('session_changed');
+    }
+    saveCursor(changes.nextCursor);
   }
 }
 

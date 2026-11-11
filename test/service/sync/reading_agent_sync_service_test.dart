@@ -40,6 +40,72 @@ void main() {
 
   tearDown(() => db.close());
 
+  test('progress-only capture and merge never query unrelated reading tables',
+      () async {
+    final isolated = await databaseFactoryFfi.openDatabase(inMemoryDatabasePath,
+        options: OpenDatabaseOptions(singleInstance: false));
+    await isolated.execute(
+        'CREATE TABLE tb_books (id INTEGER PRIMARY KEY, file_md5 TEXT, is_deleted INTEGER DEFAULT 0)');
+    await isolated.execute(
+        'CREATE TABLE tb_book_device_positions (book_id INTEGER, device_id TEXT, cfi TEXT, progress REAL, updated_at INTEGER, chapter_href TEXT, chapter_title TEXT, PRIMARY KEY(book_id,device_id))');
+    await isolated.insert('tb_books', {'id': 1, 'file_md5': 'book-md5'});
+    final service = ReadingAgentSyncService(deviceId: 'device-a');
+    final captured =
+        await service.capture(database: isolated, progressOnly: true);
+    expect(captured.single.rows.keys, ['tb_book_device_positions']);
+    await service.merge([
+      const ReadingAgentBookDelta(
+          bookKey: 'book-md5',
+          deviceId: 'device-b',
+          generatedAt: 100,
+          rows: {
+            'tb_book_device_positions': [
+              {
+                'device_id': 'device-b',
+                'cfi': 'remote-cfi',
+                'progress': .6,
+                'updated_at': 100
+              }
+            ],
+            'tb_reading_artifacts': [
+              {'id': 'private-text', 'payload_json': 'must not be merged'}
+            ],
+            'tb_book_reading_coverage': [
+              {'safe_knowledge_boundary': 1}
+            ],
+          }),
+    ], database: isolated, progressOnly: true);
+    final position = (await isolated.query('tb_book_device_positions')).single;
+    expect(position['cfi'], 'remote-cfi');
+    await isolated.close();
+  });
+
+  test('account change rolls back a pending progress-only merge', () async {
+    var checks = 0;
+    await expectLater(
+        ReadingAgentSyncService(deviceId: 'device-a').merge([
+          const ReadingAgentBookDelta(
+              bookKey: 'book-md5',
+              deviceId: 'device-b',
+              generatedAt: 100,
+              rows: {
+                'tb_book_device_positions': [
+                  {
+                    'device_id': 'device-b',
+                    'cfi': 'remote-cfi',
+                    'progress': .6,
+                    'updated_at': 100
+                  }
+                ],
+              }),
+        ],
+            database: db,
+            progressOnly: true,
+            isCurrentSession: () => checks++ == 0),
+        throwsStateError);
+    expect(await db.query('tb_book_device_positions'), isEmpty);
+  });
+
   test('preserves local position while deriving global farthest and coverage',
       () async {
     final service = ReadingAgentSyncService(deviceId: 'device-a');

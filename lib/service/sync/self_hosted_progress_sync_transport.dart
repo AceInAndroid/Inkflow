@@ -44,7 +44,7 @@ class SelfHostedProgressSyncTransport implements ReadingAgentSyncTransport {
   final String deviceId;
   final Dio _dio;
 
-  Options get _options => Options(headers: {
+  Options get _options => Options(followRedirects: false, headers: {
         if (accessToken.trim().isNotEmpty)
           'Authorization': 'Bearer ${accessToken.trim()}',
         'Content-Type': 'application/json',
@@ -57,6 +57,7 @@ class SelfHostedProgressSyncTransport implements ReadingAgentSyncTransport {
     final response = await _dio.post<Map<String, dynamic>>(
       '$endpoint/v1/auth/login',
       data: {'username': username.trim(), 'password': password},
+      options: Options(followRedirects: false),
     );
     final data = response.data ?? const <String, dynamic>{};
     final token = data['accessToken']?.toString() ?? '';
@@ -82,7 +83,8 @@ class SelfHostedProgressSyncTransport implements ReadingAgentSyncTransport {
 
   @override
   Future<void> ping() async {
-    await _dio.get<void>('$endpoint/health');
+    await _dio.get<void>('$endpoint/health',
+        options: Options(followRedirects: false));
   }
 
   @override

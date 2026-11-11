@@ -80,6 +80,46 @@ void main() {
     ]);
   });
 
+  testWidgets('initial mode suggestion safely rebuilds the reading parent',
+      (tester) async {
+    final controller = AiWorkspaceController(bookId: 7);
+    final chat = _RecordingChat();
+    final chatKey = GlobalKey<AiChatStreamState>();
+    VoidCallback? listener;
+    var builds = 0;
+    await tester.pumpWidget(ProviderScope(
+      overrides: [aiChatProvider.overrideWith(() => chat)],
+      child: MaterialApp(
+        navigatorKey: navigatorKey,
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: StatefulBuilder(builder: (context, setParentState) {
+          builds++;
+          if (listener == null) {
+            listener = () => setParentState(() {});
+            controller.addListener(listener!);
+          }
+          return Scaffold(
+            body: AiReadingWorkspace(
+              controller: controller,
+              chatKey: chatKey,
+              quickPromptChips: const [],
+              bookTitle: '历史测试书',
+              bookAuthor: '作者',
+            ),
+          );
+        }),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(builds, greaterThan(1));
+    expect(tester.takeException(), isNull);
+    expect(chat.requests, isEmpty);
+    controller.removeListener(listener!);
+    await tester.pumpWidget(const SizedBox.shrink());
+    controller.dispose();
+  });
+
   testWidgets('reading workspace renders a registered fourth closure',
       (tester) async {
     final controller = AiWorkspaceController(bookId: 4);

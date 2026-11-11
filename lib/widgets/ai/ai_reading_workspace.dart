@@ -115,14 +115,16 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
     _analysisDepth = widget.controller.analysisDepth;
     _analysisOutput = widget.controller.outputTemplate;
     _analysisAutoRecommend = Prefs().readingAnalysisAutoRecommend;
-    if (!Prefs().hasReadingAiModeForBook(widget.controller.bookId)) {
-      widget.controller.suggestMode(
-        title: widget.bookTitle,
-        description: widget.bookDescription,
-      );
-    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _changed();
+      if (!mounted) return;
+      // The controller also notifies the parent reading page.
+      if (!Prefs().hasReadingAiModeForBook(widget.controller.bookId)) {
+        widget.controller.suggestMode(
+          title: widget.bookTitle,
+          description: widget.bookDescription,
+        );
+      }
+      _changed();
     });
   }
 

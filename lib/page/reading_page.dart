@@ -811,7 +811,8 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   Future<void> _offerRemoteProgressIfAvailable({bool manual = false}) async {
     if (!mounted || (!manual && widget.cfi != null)) return;
     if (_checkingRemoteProgress) return;
-    final syncEnabled = Prefs().cloudBaseSyncEnabled ||
+    final syncEnabled = Prefs().anxCloudSyncEnabled ||
+        Prefs().cloudBaseSyncEnabled ||
         Prefs().selfHostedProgressSyncEnabled ||
         Prefs().webdavStatus;
     if (!syncEnabled) {
@@ -3235,7 +3236,9 @@ class ReadingPageState extends ConsumerState<ReadingPage>
             nextAction: next,
             atlas: atlas,
             syncing: _syncingRemoteProgress,
-            syncEnabled: Prefs().cloudBaseSyncEnabled || Prefs().webdavStatus,
+            syncEnabled: Prefs().anxCloudSyncEnabled ||
+                Prefs().cloudBaseSyncEnabled ||
+                Prefs().webdavStatus,
             syncNeedsManualResolution: Sync().automaticConflictPending,
             onNextAction: () => _handleBookHubNextAction(next),
             onOpenOutcomes: _showReadingOutcomes,
@@ -3838,7 +3841,10 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                 behavior: HitTestBehavior.opaque,
                 onVerticalDragUpdate: (details) {},
                 onVerticalDragEnd: (details) {},
-                child: Container(color: Colors.black.withAlpha(30)),
+                child: Container(
+                    color: Prefs().isEInkMode
+                        ? Colors.transparent
+                        : Colors.black.withAlpha(30)),
               ),
             ),
             Column(

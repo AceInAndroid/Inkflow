@@ -1,4 +1,5 @@
 import 'package:anx_reader/l10n/generated/L10n.dart';
+import 'package:anx_reader/page/device_desktop/device_desktop_settings_page.dart';
 import 'package:anx_reader/page/iap_page.dart';
 import 'package:anx_reader/page/settings_page/more_settings_page.dart';
 import 'package:anx_reader/providers/iap.dart';
@@ -62,6 +63,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 child: webdavSwitch(context, setState, ref),
               ),
               const Divider(),
+              const DeviceDesktopEntryTile(),
               const MoreSettings(),
               if (EnvVar.enableInAppPurchase)
                 ListTile(

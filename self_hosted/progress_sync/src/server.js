@@ -8,12 +8,21 @@ const maxChanges = parseInteger(process.env.MAX_CHANGES ?? '100000', 'MAX_CHANGE
 const database = openDatabase(process.env.DATABASE_PATH ?? '/data/progress.sqlite', {
   retentionDays,
   maxChanges,
+  maxProgressBytes: parseInteger(process.env.MAX_ACCOUNT_STORAGE_BYTES ?? '100000000', 'MAX_ACCOUNT_STORAGE_BYTES', 1024, 100000000),
+  maxTransferBytes: parseInteger(process.env.MAX_MONTHLY_TRANSFER_BYTES ?? '100000000', 'MAX_MONTHLY_TRANSFER_BYTES', 1024, 100000000),
+  maxPositionsPerAccount: process.env.PROGRESS_ONLY === 'true' ? 1000 : 10000,
+  maxPositionsPerBook: process.env.PROGRESS_ONLY === 'true' ? 100 : 10000,
 });
 const server = createApp({
   database,
   username: process.env.SYNC_USERNAME,
   passwordHash: process.env.SYNC_PASSWORD_HASH,
   sessionTtlDays,
+  registrationEnabled: process.env.REGISTRATION_ENABLED === 'true',
+  enableReadingPackages: process.env.READING_PACKAGES_ENABLED === 'true',
+  progressOnly: process.env.PROGRESS_ONLY === 'true',
+  trustProxy: process.env.TRUST_PROXY === 'true',
+  version: process.env.SERVICE_VERSION ?? 'development',
 });
 
 server.listen(port, '0.0.0.0', () => {

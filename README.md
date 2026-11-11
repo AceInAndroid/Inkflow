@@ -1,3 +1,7 @@
+> AOC 8R1 private development snapshot — **unreleased**. See the
+> [development handoff](docs/development/private-aoc8r1.md) for scope, validation,
+> and remaining device checks. Store/download links below refer to upstream Anx Reader.
+
 **English** | [简体中文](README_zh.md) | [Türkçe](README_tr.md) | [Русский](README_RU.md)
 
 <br>

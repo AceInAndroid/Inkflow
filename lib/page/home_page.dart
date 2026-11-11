@@ -1,4 +1,10 @@
+import 'dart:async';
 import 'dart:ui';
+
+import 'package:anx_reader/page/device_desktop/device_desktop_shell.dart';
+import 'package:anx_reader/page/reading_page.dart' show epubPlayerKey;
+import 'package:anx_reader/service/device_desktop/device_desktop_controller.dart';
+import 'package:anx_reader/utils/log/common.dart';
 
 import 'package:anx_reader/dao/database.dart';
 import 'package:anx_reader/enums/sync_direction.dart';
@@ -17,7 +23,6 @@ import 'package:anx_reader/service/vibration_service.dart';
 import 'package:anx_reader/utils/check_update.dart';
 import 'package:anx_reader/utils/env_var.dart';
 import 'package:anx_reader/utils/load_default_font.dart';
-import 'package:anx_reader/utils/log/common.dart';
 import 'package:anx_reader/utils/platform_utils.dart';
 import 'package:anx_reader/providers/sync.dart';
 import 'package:anx_reader/providers/iap.dart';
@@ -47,12 +52,58 @@ class HomePage extends ConsumerStatefulWidget {
 class _HomePageState extends ConsumerState<HomePage> {
   String _currentTab = 'bookshelf';
 
+  final _desktop = DeviceDesktopController.instance;
+  StreamSubscription<void>? _homeRequests;
+  int _desktopHomeGeneration = 0;
+  bool _handlingHome = false;
+
   bool? _expanded;
 
   @override
   void initState() {
     super.initState();
+    _desktop.addListener(_desktopChanged);
+    _homeRequests =
+        _desktop.platform.homeRequests.listen((_) => _returnToBookshelf());
+    unawaited(_desktop.initialize().catchError((Object error) {
+      AnxLog.warning('Device desktop unavailable: $error');
+    }));
     WidgetsBinding.instance.addPostFrameCallback((_) => initAnx());
+  }
+
+  void _desktopChanged() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _returnToBookshelf() async {
+    if (!_desktop.enabled || _handlingHome) return;
+    _handlingHome = true;
+    try {
+      // Complete the reader's existing persistence operation before removing
+      // its WebView. Disposal retains ownership of reading/sync lifecycle.
+      await epubPlayerKey.currentState?.saveReadingProgress();
+      if (!mounted) return;
+      Navigator.of(context).popUntil((route) => route.isFirst);
+      setState(() => _desktopHomeGeneration++);
+    } catch (error) {
+      AnxLog.warning('Unable to save reading progress before HOME: $error');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(Localizations.localeOf(context).languageCode == 'zh'
+              ? '阅读进度未能保存，请重试返回桌面'
+              : 'Progress could not be saved. Please try Home again.'),
+        ));
+      }
+    } finally {
+      _handlingHome = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _desktop.removeListener(_desktopChanged);
+    unawaited(_homeRequests?.cancel());
+    super.dispose();
   }
 
   Future<void> _checkWindowsWebview() async {
@@ -107,7 +158,9 @@ class _HomePageState extends ConsumerState<HomePage> {
     AnxToast.init(context);
     checkUpdate(false);
     InitializationCheck.check();
-    if (Prefs().webdavStatus || Prefs().cloudBaseSyncEnabled) {
+    if (Prefs().webdavStatus ||
+        Prefs().anxCloudSyncEnabled ||
+        Prefs().cloudBaseSyncEnabled) {
       if (Prefs().webdavStatus) await Sync().init();
       await Sync().syncData(SyncDirection.both, ref, trigger: SyncTrigger.auto);
     }
@@ -128,6 +181,9 @@ class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_desktop.enabled) {
+      return DeviceDesktopShell(homeGeneration: _desktopHomeGeneration);
+    }
     List<Map<String, dynamic>> navBarItems = [
       {
         'icon': EvaIcons.book_open,

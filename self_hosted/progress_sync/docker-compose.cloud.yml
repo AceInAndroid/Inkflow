@@ -1,0 +1,64 @@
+name: anx-reader-cloud
+services:
+  api:
+    build:
+      context: .
+      args:
+        APK_MIRROR: ${APK_MIRROR:-}
+    image: anx-reader/cloud:${SERVICE_VERSION:?Set SERVICE_VERSION}
+    restart: unless-stopped
+    environment:
+      REGISTRATION_ENABLED: "true"
+      READING_PACKAGES_ENABLED: "false"
+      PROGRESS_ONLY: "true"
+      MAX_ACCOUNT_STORAGE_BYTES: "100000000"
+      MAX_MONTHLY_TRANSFER_BYTES: "100000000"
+      TRUST_PROXY: "true"
+      SERVICE_VERSION: ${SERVICE_VERSION}
+      NODE_OPTIONS: --max-old-space-size=256
+      SESSION_TTL_DAYS: "30"
+      PORT: "8080"
+    volumes:
+      - ${CLOUD_DATA_DIR:-/opt/anx-reader-cloud/data}:/data
+    expose:
+      - "8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    cpus: 1.25
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      CLOUD_DOMAIN: ${CLOUD_DOMAIN:?Set CLOUD_DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${CADDY_DATA_DIR:-/opt/anx-reader-cloud/caddy_data}:/data
+      - ${CADDY_CONFIG_DIR:-/opt/anx-reader-cloud/caddy_config}:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"

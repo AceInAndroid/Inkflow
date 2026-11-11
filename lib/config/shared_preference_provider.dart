@@ -58,6 +58,10 @@ const String _prefsBackupEntryValueKey = 'value';
 const String defaultCloudBaseSyncEndpoint =
     'https://mytripmap-d3gxxk1psd0b28d72-1257836777.ap-shanghai.app.tcloudbase.com/v1/anx-reading-sync';
 const String defaultSelfHostedProgressSyncEndpoint = '';
+const String defaultAnxCloudSyncEndpoint = String.fromEnvironment(
+  'ANX_CLOUD_ENDPOINT',
+  defaultValue: 'https://www.zhangbing.tech',
+);
 
 const Set<String> _prefsImportSkipKeys = {
   'iapPurchaseStatus',
@@ -68,6 +72,13 @@ const Set<String> _prefsImportSkipKeys = {
   // The bearer token grants access to a private CloudBase sync space. Users
   // authenticate each device directly, so a backup must never clone it.
   'cloudBaseSyncAccountToken',
+  // Cloud account sessions and endpoint choices belong to this installation.
+  'anxCloudSyncEnabled',
+  'anxCloudSyncEndpoint',
+  'anxCloudSyncUsername',
+  'anxCloudSyncToken',
+  'anxCloudSyncExpiresAt',
+  'anxCloudSyncCursor',
   // Self-hosted progress sync credentials are installation-local secrets.
   'selfHostedProgressSyncEndpoint',
   'selfHostedProgressSyncEnabled',
@@ -90,6 +101,7 @@ const Set<String> _prefsImportSkipKeys = {
   // WebDAV preferences restore must not turn an OLED phone into an E-ink
   // device or replace either device's local appearance.
   'deviceDisplayProfile',
+  'deviceDesktopEnabled',
   'themeMode',
   'themeColor',
   'trueDarkMode',
@@ -272,6 +284,14 @@ class Prefs extends ChangeNotifier {
 
   bool get reduceMotion => isEInkMode;
 
+  bool get deviceDesktopEnabled =>
+      prefs.getBool('deviceDesktopEnabled') ?? false;
+
+  Future<void> saveDeviceDesktopEnabled(bool enabled) async {
+    await prefs.setBool('deviceDesktopEnabled', enabled);
+    notifyListeners();
+  }
+
   Future<void> saveThemeModeToPrefs(String themeMode) async {
     final mode = AppThemeMode.fromCode(themeMode);
     if (mode == AppThemeMode.eInk) {
@@ -419,6 +439,64 @@ class Prefs extends ChangeNotifier {
   void clearCloudBaseSyncAccount() {
     prefs.remove('cloudBaseSyncAccountUsername');
     prefs.remove('cloudBaseSyncAccountToken');
+    notifyListeners();
+  }
+
+  bool get anxCloudSyncEnabled => prefs.getBool('anxCloudSyncEnabled') ?? false;
+  set anxCloudSyncEnabled(bool value) {
+    prefs.setBool('anxCloudSyncEnabled', value);
+    notifyListeners();
+  }
+
+  String get anxCloudSyncEndpoint =>
+      prefs.getString('anxCloudSyncEndpoint') ?? defaultAnxCloudSyncEndpoint;
+  set anxCloudSyncEndpoint(String value) {
+    prefs.setString('anxCloudSyncEndpoint', value.trim());
+    notifyListeners();
+  }
+
+  String get anxCloudSyncUsername => prefs.getString('anxCloudSyncUsername') ?? '';
+  String _anxCloudSessionToken = '';
+  SharedPreferences? _anxCloudTokenOwner;
+  // The persistent bearer lives in the platform credential vault. This cache
+  // is installation-local and is hydrated before lifecycle sync can run.
+  String get anxCloudSyncToken => identical(_anxCloudTokenOwner, prefs)
+      ? _anxCloudSessionToken
+      : '';
+  int get anxCloudSyncExpiresAt => prefs.getInt('anxCloudSyncExpiresAt') ?? 0;
+  String get anxCloudSyncCursor => prefs.getString('anxCloudSyncCursor') ?? '';
+  set anxCloudSyncCursor(String value) {
+    prefs.setString('anxCloudSyncCursor', value);
+  }
+
+  void cacheAnxCloudToken(String token) {
+    _anxCloudSessionToken = token;
+    _anxCloudTokenOwner = prefs;
+  }
+
+  void saveAnxCloudSession({
+    required String endpoint,
+    required String username,
+    required String token,
+    required DateTime expiresAt,
+  }) {
+    prefs.setString('anxCloudSyncEndpoint', endpoint.trim());
+    prefs.setString('anxCloudSyncUsername', username);
+    prefs.setInt('anxCloudSyncExpiresAt', expiresAt.millisecondsSinceEpoch);
+    cacheAnxCloudToken(token);
+    prefs.remove('anxCloudSyncToken');
+    prefs.remove('anxCloudSyncCursor');
+    prefs.setBool('anxCloudSyncEnabled', true);
+    notifyListeners();
+  }
+
+  void clearAnxCloudSession() {
+    cacheAnxCloudToken('');
+    prefs.setBool('anxCloudSyncEnabled', false);
+    prefs.remove('anxCloudSyncUsername');
+    prefs.remove('anxCloudSyncToken');
+    prefs.remove('anxCloudSyncExpiresAt');
+    prefs.remove('anxCloudSyncCursor');
     notifyListeners();
   }
 

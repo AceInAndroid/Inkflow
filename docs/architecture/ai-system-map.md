@@ -779,3 +779,15 @@ requestId -> taskId -> sessionId -> bookId -> actionId -> artifact/entry IDs
 - 普通阅读和页面加载是否仍然零模型调用？
 - Token、重试、失败、耗时和产物数量是否可观测？
 - 是否更新本文、功能地图、相关架构文档和契约测试？
+
+### Hosted account sync extension
+
+Settings → Anx Cloud → `AnxCloudAccount` (register/login/recover/password/revoke/
+usage) + `AnxCloudSessionStore` (platform vault). Explicit and deferred sync →
+existing `Sync` gate → progress coordinator/transport → `ReadingAgentSyncService`
+progress-only mode → account-isolated AgentWeb SQLite progress API. Only position
+fields cross this boundary; package/file routes are disabled in hosted mode.
+Persistent per-account storage and UTC monthly sync-payload counters enforce
+100 MB caps. CloudBase independently retains its HTTP/package coordinator and
+credentials. Neither route invokes AI; evidence/spoiler/unknown-kind handling for
+CloudBase stays in the existing local domain.

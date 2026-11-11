@@ -1,3 +1,6 @@
+> AOC 8R1 私有开发快照，**尚未发布**。功能范围、验证记录和后续事项见
+> [开发交接说明](docs/development/private-aoc8r1.md)。下文商店和下载链接属于上游 Anx Reader。
+
 [English](README.md) | **简体中文** | [Türkçe](README_tr.md)
 
 <p align="center">

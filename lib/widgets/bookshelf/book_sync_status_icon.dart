@@ -1,3 +1,4 @@
+import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/enums/book_sync_status.dart';
 import 'package:anx_reader/widgets/bookshelf/spining_sync_icon.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ class BookSyncStatusIcon extends StatelessWidget {
   final double iconSize;
 
   Color get color {
+    if (Prefs().isEInkMode) return Colors.black;
     switch (syncStatus) {
       case BookSyncStatusEnum.localOnly:
         return Colors.orangeAccent;
@@ -34,6 +36,11 @@ class BookSyncStatusIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final reduceMotion =
+        Prefs().reduceMotion || MediaQuery.disableAnimationsOf(context);
+    final syncing = reduceMotion
+        ? Icon(Icons.sync, size: iconSize, color: color)
+        : SpiningSyncIcon(size: iconSize, color: color);
     Widget child = switch (syncStatus) {
       BookSyncStatusEnum.localOnly => Stack(
           children: [
@@ -84,10 +91,7 @@ class BookSyncStatusIcon extends StatelessWidget {
       BookSyncStatusEnum.downloading => Stack(
           children: [
             Center(
-              child: SpiningSyncIcon(
-                size: iconSize,
-                color: color,
-              ),
+              child: syncing,
             ),
             Center(
               child: Icon(
@@ -101,10 +105,7 @@ class BookSyncStatusIcon extends StatelessWidget {
       BookSyncStatusEnum.uploading => Stack(
           children: [
             Center(
-              child: SpiningSyncIcon(
-                size: iconSize,
-                color: color,
-              ),
+              child: syncing,
             ),
             Center(
               child: Icon(
@@ -115,9 +116,9 @@ class BookSyncStatusIcon extends StatelessWidget {
             ),
           ],
         ),
-      BookSyncStatusEnum.checking => CircularProgressIndicator.adaptive(
-          strokeWidth: 2,
-        ),
+      BookSyncStatusEnum.checking => reduceMotion
+          ? Icon(Icons.sync, size: iconSize, color: color)
+          : const CircularProgressIndicator.adaptive(strokeWidth: 2),
     };
     return SizedBox(
       width: iconSize,

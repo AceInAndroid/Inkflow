@@ -57,7 +57,8 @@ class ReadingAgentSyncService {
     'wikiRevision': 'tb_book_wiki_revisions',
   };
 
-  Future<List<ReadingAgentBookDelta>> capture({Database? database}) async {
+  Future<List<ReadingAgentBookDelta>> capture(
+      {Database? database, bool progressOnly = false}) async {
     final db = database ?? await DBHelper().database;
     final books = await db.query(
       'tb_books',
@@ -69,7 +70,8 @@ class ReadingAgentSyncService {
     for (final book in books) {
       final bookId = _asInt(book['id']);
       final rows = <String, List<Map<String, dynamic>>>{};
-      for (final table in _bookTables) {
+      for (final table
+          in progressOnly ? const ['tb_book_device_positions'] : _bookTables) {
         rows[table] = await db.query(
           table,
           where: 'book_id = ?',
@@ -92,6 +94,8 @@ class ReadingAgentSyncService {
   Future<Map<int, BookDeviceReadingPosition>> merge(
     Iterable<ReadingAgentBookDelta> packages, {
     Database? database,
+    bool progressOnly = false,
+    bool Function()? isCurrentSession,
   }) async {
     final db = database ?? await DBHelper().database;
     final localBooks = await db.query('tb_books', columns: ['id', 'file_md5']);
@@ -104,13 +108,18 @@ class ReadingAgentSyncService {
 
     await db.transaction((txn) async {
       for (final package in packages) {
+        _checkSession(isCurrentSession);
         if (package.schemaVersion != 1 || package.bookKey.isEmpty) continue;
         final bookId = byKey[package.bookKey];
         if (bookId == null) continue;
-        await _mergePackage(txn, bookId, package);
+        await _mergePackage(
+            txn, bookId, progressOnly ? progressProjection(package) : package);
       }
-      await _resolveActiveGoals(txn);
-      await _advanceCoverageToGlobalFarthest(txn);
+      _checkSession(isCurrentSession);
+      if (!progressOnly) {
+        await _resolveActiveGoals(txn);
+        await _advanceCoverageToGlobalFarthest(txn);
+      }
     });
 
     final result = <int, BookDeviceReadingPosition>{};
@@ -473,17 +482,44 @@ class ReadingAgentSyncService {
   Future<void> synchronizeWithTransport(
     ReadingAgentSyncTransport transport, {
     List<ReadingAgentBookDelta>? localBeforeDatabaseSync,
+    bool progressOnly = false,
+    bool Function()? isCurrentSession,
   }) async {
-    final local = localBeforeDatabaseSync ?? await capture();
+    _checkSession(isCurrentSession);
+    final captured =
+        localBeforeDatabaseSync ?? await capture(progressOnly: progressOnly);
+    final local =
+        progressOnly ? captured.map(progressProjection).toList() : captured;
+    _checkSession(isCurrentSession);
     await transport.ping();
     final remote = await transport.downloadPackages(
       local.map((package) => package.bookKey),
     );
-    final localPositions = await merge([...local, ...remote]);
+    _checkSession(isCurrentSession);
+    final localPositions = await merge([...local, ...remote],
+        progressOnly: progressOnly, isCurrentSession: isCurrentSession);
+    _checkSession(isCurrentSession);
     await _restoreLocalBookPositions(localPositions);
-    final mergedPackages = await capture();
+    final mergedPackages = await capture(progressOnly: progressOnly);
+    _checkSession(isCurrentSession);
     await transport.uploadPackages(mergedPackages);
   }
+
+  /// A transport boundary must never receive unrelated reading material when
+  /// the destination only accepts positions. This also filters supplied captures
+  /// and remote payloads before they reach the merge logic.
+  static ReadingAgentBookDelta progressProjection(
+          ReadingAgentBookDelta package) =>
+      ReadingAgentBookDelta(
+        bookKey: package.bookKey,
+        deviceId: package.deviceId,
+        generatedAt: package.generatedAt,
+        schemaVersion: package.schemaVersion,
+        rows: {
+          'tb_book_device_positions':
+              package.rows['tb_book_device_positions'] ?? const []
+        },
+      );
 
   Future<void> _restoreLocalBookPositions(
       Map<int, BookDeviceReadingPosition> positions) async {
@@ -552,3 +588,9 @@ int _terminalStatusRank(Object? status) =>
     0;
 int _goalStatusRank(Object? status) =>
     const {'active': 0, 'abandoned': 1, 'completed': 2}[status] ?? 0;
+
+void _checkSession(bool Function()? isCurrentSession) {
+  if (isCurrentSession != null && !isCurrentSession()) {
+    throw StateError('session_changed');
+  }
+}

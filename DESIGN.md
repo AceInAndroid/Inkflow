@@ -756,6 +756,62 @@ merge rules; the server only isolates and returns packages.
   device profile. The stored color mode becomes light only when the legacy
   combined value has no independent color preference to recover.
 
+## AOC 8R1 device desktop and wallpaper workshop
+
+- This is an optional Android HOME surface inside Anx Reader, using the same
+  package, bookshelf, reader and synchronization. Only the native AOC-8R1
+  capability check can enable its initially disabled HOME alias. Device-local
+  desktop preferences are excluded from backup and restore.
+- Fixed navigation is Bookshelf / Apps / Settings. Bookshelf opens existing
+  books directly; HOME saves reading progress before returning to it. Visited
+  tabs retain their state. Apps display actual Android activity icons, support
+  local search, launch the selected activity, and expose app details on hold.
+- MainActivity uses `singleTask` to reuse existing entries where Android permits.
+  Firmware can still separate HOME from a normal task with a system settings
+  Activity above it. Bridge readiness therefore follows the cached AudioService
+  Dart engine across Activity replacement; a fresh Activity must not wait for a
+  handshake that the live engine already completed. External settings/details
+  open in their own tasks.
+- Desktop uses white surfaces, black text, visible separators, no blur, splash
+  or page transitions, and larger book labels. Portrait grids use four columns
+  and landscape six, constrained by readable minimum widths. Narrow status
+  bars wrap to two rows. The clock updates once per minute while foregrounded.
+- E-ink shelf filters use black text on white when idle and white text plus a
+  checkmark on black when selected. Cover outlines are solid black; generated
+  covers omit the faint decorative watermark. Sync status uses black shapes
+  and static indicators rather than repeating animations in reduced motion.
+  Reader controls preserve the white page instead of dimming it, and reading
+  status text uses full opacity. These are rendering choices, not a firmware
+  refresh mode or a claim about panel ghosting or battery life.
+- Device settings keep Wi-Fi/Bluetooth in Android settings and reading/sync in
+  the existing Anx settings. EINK center and Light & color temperature use
+  `AocEinkControls` through the existing bridge worker. EINK edits only Anx's
+  stock SystemUI profile, using the firmware activation provider, never another
+  app's profile. Four refresh choices preserve the stock mode/HD pairing.
+  Light presets share SystemUI's settings and non-linear 0–25 table. Cold/warm
+  labels follow this firmware's source, without inventing Kelvin calibration.
+  Private light keys require the existing explicit-operation root boundary;
+  DPI uses a root-only, model-checked helper restricted to Anx's package and
+  bounded numeric values. Reads/startup never request root. Writes happen only
+  on slider release or an explicit button; save/readback failures attempt
+  rollback and remain visible. Advanced controls retain expansion while saving.
+  Root navigator routes capture the desktop's black/white theme.
+- Wallpaper creation is deterministic and offline: badge, brush calligraphy,
+  and boot poster templates, imported image/font, local drafts/gallery, PNG
+  export. Bundled Ma Shan Zheng provides Chinese brush lettering with its OFL
+  license. This is not an AI generation pipeline and never invokes a model.
+- Portrait 1440×1920 standby application is a separate explicit operation,
+  backed by native backup/restore and preserved charge/low-power indicators.
+  This firmware's vendor standby images use 1920×1440 panel coordinates with
+  portrait content rotated 90° counterclockwise. The native staging adapter
+  applies that rotation after composing state labels; editor/export stay portrait.
+  Landscape remains export-only. The RKEL boot logo has offline tools only:
+  no device writer until entry mapping, nibble order, polarity and orientation
+  are verified on hardware.
+- Hardware facts, implementation boundaries and remaining acceptance checks
+  live in [`docs/devices/aoc8r1.md`](docs/devices/aoc8r1.md). No hardware behavior
+  is certified by widget tests or a successful APK build.
+
 ## Story Atlas 内容边界与长篇作用域
 
 - `ReadingStructureParser` 在模型调用前把章节标记为 narrative、front matter、
@@ -842,3 +898,47 @@ pipeline 版本。它只在用户确认生成/更新后创建，不是新的事�
 - The page remains usable on phone and desktop browsers, provides keyboard
   access to file selection and removal, honors reduced-motion preferences, and
   exposes status changes through an ARIA live region.
+
+## Anx Cloud accounts and independent CloudBase destination
+
+- Settings → Sync exposes Anx Cloud first, with explicit register/sign-in, sync
+  enable/disable, connection test and sign-out. CloudBase and the NAS progress
+  service remain independent options; existing accounts and data are not migrated
+  or repointed silently. Reading never requires an account.
+- Anx Cloud sync is **progress only**: book fingerprint, device ID, locator,
+  progress, chapter location and timestamp. No book file, book text, note, goal, Wiki,
+  AI material or database is uploaded. It reuses the existing progress transport,
+  change cursor and `ReadingAgentSyncService` progress-only capture/merge mode.
+  CloudBase retains its separate package protocol and account. Lifecycle work
+  still respects reading deferral and Wi-Fi policy. No account or sync event
+  invokes a model or broadens evidence/spoiler visibility.
+- Anx Cloud bearer sessions use the platform credential vault, with only a
+  memory cache in preferences. Legacy plaintext is migrated once and removed;
+  vault failure disables cloud sync without a plaintext fallback or blocking
+  reading. Endpoint/session metadata/cursor/enabled state are device-local and
+  excluded from preferences backup/import. Signing out clears local credentials even
+  offline; failed remote revocation is stated explicitly. Changing a logged-in
+  server requires sign-out. Public connection tests never forward an existing
+  session to a newly typed host.
+- Registration returns a single-use recovery code once; users must keep it
+  outside the app. Password recovery consumes it, rotates the code and revokes
+  all previous sessions. Password change requires the current password and also
+  revokes old sessions. Explicit recovery-code rotation and sign out of all
+  devices are account security controls. Passwords/codes are never persisted in
+  the client. The server stores only scrypt passwords and hashed codes/tokens.
+- Extend the existing self-hosted progress API with opt-in multi-account auth,
+  not a parallel server/provider. Hosted mode rejects package/file routes and
+  non-progress fields even from old clients; CloudBase data stays independent.
+  The server derives account identity from a hashed opaque session, isolates
+  every read/write by account and enforces persistent account/IP/global auth
+  throttles. Each account has a hard 100,000,000-byte logical sync-storage cap
+  and 100,000,000-byte combined sync JSON upload/download allowance per UTC
+  calendar month. Durable counters survive restart; quota errors do not advance
+  client cursors. Security controls remain separately rate limited when the
+  sync allowance is exhausted. These are application limits, not a guarantee
+  on provider-billed TLS, rejected or unauthenticated attack traffic. The account
+  page exposes explicit usage refresh. Legacy NAS mode remains progress-only.
+  Caddy supplies public HTTPS; the API has no public port mapping.
+- The owner-selected `www.zhangbing.tech` hostname, operational limits and the
+  absence of automatic CloudBase migration and off-host backup are documented in
+  `docs/deployment/anx-cloud.md`. Deployment is independent of client releases.

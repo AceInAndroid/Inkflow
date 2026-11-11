@@ -20,6 +20,7 @@ dependencies:
   sqflite: ^2.3.2
   path: ^1.9.0
   shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.2.4
   provider: ^6.1.2
   flutter_gen_runner: ^5.4.0
   intl: 0.20.2
@@ -175,6 +176,7 @@ flutter:
   uses-material-design: true
   generate: true
   assets:
+    - assets/fonts/MaShanZheng-OFL.txt
     - assets/fonts/SourceHanSerifSC-Regular.otf
     - pubspec.yaml
     - assets/foliate-js/index.html
@@ -194,6 +196,9 @@ flutter:
     - assets/CHANGELOG.md
 
   fonts:
+    - family: MaShanZheng
+      fonts:
+        - asset: assets/fonts/MaShanZheng-Regular.ttf
     - family: SourceHanSerif
       fonts:
         - asset: assets/fonts/SourceHanSerifSC-Regular.otf

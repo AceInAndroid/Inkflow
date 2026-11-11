@@ -54,9 +54,10 @@ class BookCover extends StatelessWidget {
           final iconSize = coverWidth * 0.8;
           final padding = coverWidth * 0.08;
 
-          final backgroundColor = Colors
-              .primaries[book.title.hashCode % Colors.primaries.length]
-              .shade200;
+          final backgroundColor = Prefs().isEInkMode
+              ? Colors.white
+              : Colors.primaries[book.title.hashCode % Colors.primaries.length]
+                  .shade200;
           final textColor = _getContrastColor(backgroundColor);
 
           final showTitle = Prefs().showBookTitleOnDefaultCover;
@@ -103,18 +104,19 @@ class BookCover extends StatelessWidget {
                     ),
                   ),
                 // Icon at bottom right corner with rotation
-                Positioned(
-                  right: -padding * 0.8,
-                  bottom: -padding * 0.5,
-                  child: Transform.rotate(
-                    angle: 15 * math.pi / 180, // 15 degrees in radians
-                    child: Icon(
-                      Icons.book,
-                      size: iconSize,
-                      color: textColor.withValues(alpha: 0.1),
+                if (!Prefs().isEInkMode)
+                  Positioned(
+                    right: -padding * 0.8,
+                    bottom: -padding * 0.5,
+                    child: Transform.rotate(
+                      angle: 15 * math.pi / 180, // 15 degrees in radians
+                      child: Icon(
+                        Icons.book,
+                        size: iconSize,
+                        color: textColor.withValues(alpha: 0.1),
+                      ),
                     ),
                   ),
-                ),
               ],
             ),
           );
@@ -124,9 +126,9 @@ class BookCover extends StatelessWidget {
 
     final RoundedSuperellipseBorder borderShape = RoundedSuperellipseBorder(
       borderRadius: borderRadius,
-      side: const BorderSide(
-        width: 0.3,
-        color: Colors.grey,
+      side: BorderSide(
+        width: Prefs().isEInkMode ? 1 : 0.3,
+        color: Prefs().isEInkMode ? Colors.black : Colors.grey,
       ),
     );
 

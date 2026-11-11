@@ -87,7 +87,9 @@ class BookItem extends ConsumerWidget {
           ),
           const SizedBox(height: 5),
           SizedBox(
-            height: 55,
+            height: Prefs().deviceDesktopEnabled
+                ? MediaQuery.textScalerOf(context).scale(76)
+                : 55,
             child: Column(
               children: [
                 Row(
@@ -98,9 +100,9 @@ class BookItem extends ConsumerWidget {
                         book.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          fontSize: 13,
+                          fontSize: Prefs().deviceDesktopEnabled ? 16 : 13,
                         ),
                       ),
                     ),
@@ -119,17 +121,21 @@ class BookItem extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         book.author,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w300,
-                            fontSize: 9,
+                        style: TextStyle(
+                            fontWeight: Prefs().deviceDesktopEnabled
+                                ? FontWeight.normal
+                                : FontWeight.w300,
+                            fontSize: Prefs().deviceDesktopEnabled ? 12 : 9,
                             overflow: TextOverflow.ellipsis),
                       ),
                     ),
                     Text(
                       '${(book.readingPercentage * 100).toStringAsFixed(0)}%',
-                      style: const TextStyle(
-                          fontWeight: FontWeight.w300,
-                          fontSize: 9,
+                      style: TextStyle(
+                          fontWeight: Prefs().deviceDesktopEnabled
+                              ? FontWeight.normal
+                              : FontWeight.w300,
+                          fontSize: Prefs().deviceDesktopEnabled ? 12 : 9,
                           overflow: TextOverflow.ellipsis),
                     ),
                   ],

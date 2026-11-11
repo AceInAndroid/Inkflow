@@ -36,8 +36,9 @@ import 'package:iconsx_plus/iconsx_plus.dart';
 import 'package:path/path.dart' as p;
 
 class BookshelfPage extends ConsumerStatefulWidget {
-  const BookshelfPage({super.key, this.controller});
+  const BookshelfPage({super.key, this.controller, this.desktopLayout = false});
   final ScrollController? controller;
+  final bool desktopLayout;
 
   @override
   ConsumerState<BookshelfPage> createState() => BookshelfPageState();
@@ -437,23 +438,34 @@ class BookshelfPageState extends ConsumerState<BookshelfPage>
                       return LayoutBuilder(builder: (context, constraints) {
                         return Column(
                           children: [
-                            HintBanner(
-                                icon: const Icon(Icons.copy),
-                                hintKey: HintKey.dragAndDropToCreateFolder,
-                                margin: EdgeInsets.fromLTRB(20, 0, 20, 5),
-                                child: Text(L10n.of(context)
-                                    .dragAndDropToCreateFolderHint)),
+                            if (!widget.desktopLayout)
+                              HintBanner(
+                                  icon: const Icon(Icons.copy),
+                                  hintKey: HintKey.dragAndDropToCreateFolder,
+                                  margin: EdgeInsets.fromLTRB(20, 0, 20, 5),
+                                  child: Text(L10n.of(context)
+                                      .dragAndDropToCreateFolderHint)),
                             Expanded(
                               child: GridView(
                                 key: _gridViewKey,
                                 controller: _scrollController,
-                                padding:
-                                    const EdgeInsets.fromLTRB(20, 12, 20, 80),
+                                padding: EdgeInsets.fromLTRB(
+                                    20, 12, 20, widget.desktopLayout ? 20 : 80),
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: constraints.maxWidth ~/
-                                      Prefs().bookCoverWidth,
-                                  childAspectRatio: 1 / 2.1,
+                                  crossAxisCount: widget.desktopLayout
+                                      ? min(
+                                          MediaQuery.orientationOf(context) ==
+                                                  Orientation.portrait
+                                              ? 4
+                                              : 6,
+                                          max(1, constraints.maxWidth ~/ 120))
+                                      : max(
+                                          1,
+                                          constraints.maxWidth ~/
+                                              Prefs().bookCoverWidth),
+                                  childAspectRatio:
+                                      widget.desktopLayout ? 1 / 1.85 : 1 / 2.1,
                                   mainAxisSpacing: 30,
                                   crossAxisSpacing: 20,
                                 ),
@@ -532,7 +544,8 @@ class BookshelfPageState extends ConsumerState<BookshelfPage>
     );
 
     PreferredSizeWidget appBar = AppBar(
-      forceMaterialTransparency: true,
+      forceMaterialTransparency: !widget.desktopLayout,
+      automaticallyImplyLeading: !widget.desktopLayout,
       title: Container(
           height: 34,
           constraints: const BoxConstraints(maxWidth: 400),
@@ -546,7 +559,9 @@ class BookshelfPageState extends ConsumerState<BookshelfPage>
             },
             child: FilledContainer(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              color: Theme.of(context).colorScheme.surface.withAlpha(80),
+              color: widget.desktopLayout
+                  ? Colors.white
+                  : Theme.of(context).colorScheme.surface.withAlpha(80),
               child: Row(
                 children: [
                   const Icon(Icons.search, color: Colors.grey),
@@ -664,6 +679,7 @@ class _StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final eink = Prefs().isEInkMode;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: FilterChip(
@@ -672,8 +688,16 @@ class _StatusChip extends StatelessWidget {
         label: Text(label),
         selected: selected,
         onSelected: (_) => onTap(),
-        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-        checkmarkColor: Theme.of(context).colorScheme.primary,
+        backgroundColor: eink
+            ? Colors.white
+            : Theme.of(context).colorScheme.secondaryContainer,
+        selectedColor: eink ? Colors.black : null,
+        labelStyle: eink
+            ? TextStyle(color: selected ? Colors.white : Colors.black)
+            : null,
+        side: eink ? const BorderSide(color: Colors.black) : null,
+        checkmarkColor:
+            eink ? Colors.white : Theme.of(context).colorScheme.primary,
       ),
     );
   }

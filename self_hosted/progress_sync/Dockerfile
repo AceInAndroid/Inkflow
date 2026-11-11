@@ -1,10 +1,14 @@
-FROM node:20-alpine AS dependencies
+FROM node:22-alpine AS dependencies
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN apk add --no-cache python3 make g++ \
+ARG APK_MIRROR
+RUN if [ -n "$APK_MIRROR" ]; then \
+      sed -i "s|https://dl-cdn.alpinelinux.org/alpine|$APK_MIRROR|g" /etc/apk/repositories; \
+    fi \
+  && apk add --no-cache python3 make g++ \
   && npm ci --omit=dev
 
-FROM node:20-alpine
+FROM node:22-alpine
 ENV NODE_ENV=production \
     PORT=8080 \
     DATABASE_PATH=/data/progress.sqlite

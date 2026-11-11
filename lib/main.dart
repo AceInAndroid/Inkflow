@@ -14,6 +14,7 @@ import 'package:anx_reader/page/migration_page.dart';
 import 'package:anx_reader/service/book_player/book_player_server.dart';
 import 'package:anx_reader/service/ai/reading_task_scheduler.dart';
 import 'package:anx_reader/service/sync/reading_activity_coordinator.dart';
+import 'package:anx_reader/service/sync/anx_cloud_session_store.dart';
 import 'package:anx_reader/service/network/http_proxy_overrides.dart';
 import 'package:anx_reader/service/tts/tts_handler.dart';
 import 'package:anx_reader/utils/get_path/macos_migration.dart';
@@ -43,6 +44,7 @@ MigrationCheckResult? _migrationCheckResult;
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Prefs().initPrefs();
+  await AnxCloudSessionStore().initialize();
   HttpOverrides.global = AnxHttpProxyOverrides();
 
   // Initialize desktop window with validated position
@@ -168,6 +170,7 @@ class _MyAppState extends ConsumerState<MyApp>
       ReadingActivityCoordinator.instance.enterBackground();
       await readingTaskScheduler.pauseAll(durableOnly: true);
       if (Prefs().webdavStatus ||
+          Prefs().anxCloudSyncEnabled ||
           Prefs().cloudBaseSyncEnabled ||
           Prefs().selfHostedProgressSyncEnabled) {
         ref
@@ -177,6 +180,7 @@ class _MyAppState extends ConsumerState<MyApp>
     } else if (state == AppLifecycleState.resumed) {
       ReadingActivityCoordinator.instance.enterForeground();
       if (Prefs().webdavStatus ||
+          Prefs().anxCloudSyncEnabled ||
           Prefs().cloudBaseSyncEnabled ||
           Prefs().selfHostedProgressSyncEnabled) {
         // Flush one retained offline/background intent when the app returns

@@ -1906,7 +1906,8 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     _bookResource?.revoke();
     _bookResource = null;
     _animationController?.dispose();
-    saveReadingProgress();
+    // Preference listeners must run after Flutter unlocks the unmounting tree.
+    unawaited(Future<void>.microtask(saveReadingProgress));
     removeOverlay();
     super.dispose();
   }
@@ -2187,7 +2188,8 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       return const SizedBox();
     }
 
-    final readingInfoColor = Color(int.parse('0x$textColor')).withAlpha(150);
+    final readingInfoColor = Color(int.parse('0x$textColor'))
+        .withAlpha(Prefs().isEInkMode ? 255 : 150);
     final iconColor = Color(int.parse('0x$textColor'));
 
     Widget getWidget(ReadingInfoEnum readingInfoEnum, TextStyle textStyle) {

@@ -6,17 +6,22 @@ import android.os.Build
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import com.anxcye.anx_reader.device_desktop.DeviceDesktopBridge
 
 class MainActivity : AudioServiceActivity() {
+    private var deviceDesktopBridge: DeviceDesktopBridge? = null
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         // Ensure the latest intent is stored so plugins relying on Activity#getIntent can read it.
         setIntent(intent)
+        deviceDesktopBridge?.onIntent(intent)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        deviceDesktopBridge = DeviceDesktopBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        deviceDesktopBridge?.onIntent(intent)
 
         MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -48,6 +53,12 @@ class MainActivity : AudioServiceActivity() {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        deviceDesktopBridge?.close()
+        deviceDesktopBridge = null
+        super.cleanUpFlutterEngine(flutterEngine)
     }
 
     companion object {

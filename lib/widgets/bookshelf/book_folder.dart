@@ -44,6 +44,7 @@ class _BookFolderState extends ConsumerState<BookFolder> {
     }
 
     Widget scaleTransition(Widget child) {
+      if (MediaQuery.disableAnimationsOf(context)) return child;
       return willAcceptBook
           ? ScaleTransition(
               scale: Tween<double>(begin: 1.0, end: 1.1).animate(

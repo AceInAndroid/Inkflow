@@ -43,6 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/android/.kotlin/
+/android/build/
 
 # riverpod generated files
 lib/gen/
@@ -53,12 +55,15 @@ release.sh
 /.vscode/
 CLAUDE.md
 .claude/
-AGENTS.md
 
 macos/DerivedData/
 
 .env
+.env.*
+!.env.example
+local/
 *.jks
+*.keystore
 key.properties
 google_service_account.json
 **/fastlane/report.xml

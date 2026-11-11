@@ -1,0 +1,12 @@
+{$CLOUD_DOMAIN} {
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options "nosniff"
+    X-Robots-Tag "noindex, nofollow"
+    -Server
+  }
+  request_body {
+    max_size 65536
+  }
+  reverse_proxy api:8080
+}
