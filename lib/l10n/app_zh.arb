@@ -1351,5 +1351,16 @@
   "selectionColorPurple": "紫色",
   "selectionColorYellow": "黄色",
   "readingPageSwipeToTurnPage": "滑动翻页",
-  "readingPageSwipeToTurnPageHint": "默认关闭：在文字上滑动选句，点击或使用音量键翻页。连续滚动模式保留纵向滚动；开启后恢复滑动翻页。"
+  "readingPageSwipeToTurnPageHint": "默认关闭：在文字上滑动选句，点击或使用音量键翻页。连续滚动模式保留纵向滚动；开启后恢复滑动翻页。",
+  "selectionQuickCharacter": "字",
+  "selectionQuickWord": "词",
+  "selectionQuickSentence": "句",
+  "selectionQuickParagraph": "段",
+  "selectionFineTune": "精调",
+  "selectionQuickStyle": "样式",
+  "selectionSolidUnderline": "实线",
+  "selectionDashedUnderline": "虚线",
+  "selectionWavyUnderline": "波浪线",
+  "selectionResolvingWord": "正在选词",
+  "selectionWordFallback": "未识别词语，已选单字"
 }

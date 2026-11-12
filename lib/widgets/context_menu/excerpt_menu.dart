@@ -4,6 +4,7 @@ import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/models/selection_snapshot.dart';
 import 'package:anx_reader/providers/ai_workspace.dart';
 import 'package:flutter/material.dart';
+import 'package:anx_reader/widgets/context_menu/selection_mark_style_picker.dart';
 
 String selectionActionLabel(BuildContext context, SelectionMenuAction action,
     {bool dictionary = false, bool generating = false}) {
@@ -80,8 +81,13 @@ class ExcerptMenu extends StatelessWidget {
     final l = L10n.of(context);
     final minimum = Prefs().eInkMode ? 56.0 : 48.0;
     final adjusting = controller.selectionToolPage == SelectionToolPage.range;
+    final styling = controller.selectionToolPage == SelectionToolPage.style;
+    final busy = controller.selectionBusy || selection.resolvingRange;
+    final markType = controller.selectionStyleType ??
+        controller.selectionEditingAnnotation?.type ??
+        Prefs().annotationType;
     final style = OutlinedButton.styleFrom(
-        minimumSize: Size(48, minimum),
+        minimumSize: Size(minimum, minimum),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8));
     final inheritedTheme = Theme.of(context);
     final theme = Prefs().eInkMode
@@ -115,24 +121,9 @@ class ExcerptMenu extends StatelessWidget {
             padding: const EdgeInsets.all(8),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Row(children: [
-                if (adjusting)
-                  IconButton(
-                      tooltip: l.selectionReturn,
-                      constraints:
-                          BoxConstraints(minWidth: minimum, minHeight: minimum),
-                      onPressed: () => controller
-                          .setSelectionToolPage(SelectionToolPage.actions),
-                      icon: const Icon(Icons.arrow_back)),
                 Expanded(
                     child: Text(selection.text,
                         maxLines: 2, overflow: TextOverflow.ellipsis)),
-                if (!adjusting && selection.supportsRangeSelection)
-                  TextButton(
-                      onPressed: () => controller
-                          .setSelectionToolPage(SelectionToolPage.range),
-                      style:
-                          TextButton.styleFrom(minimumSize: Size(48, minimum)),
-                      child: Text(l.selectionAdjustRange)),
                 IconButton(
                     tooltip: l.selectionContinue,
                     constraints:
@@ -141,48 +132,89 @@ class ExcerptMenu extends StatelessWidget {
                     icon: const Icon(Icons.close)),
               ]),
               const SizedBox(height: 8),
-              if (!adjusting)
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  for (final action in actions) ...[
-                    Expanded(
-                        child: OutlinedButton(
-                      key: ValueKey('selection-action-${action.name}'),
-                      style: style,
-                      onPressed: controller.selectionBusy
-                          ? null
-                          : () => onAction(action),
-                      child: Text(
-                          selectionActionLabel(context, action,
-                              dictionary: dictionary, generating: generating),
-                          textAlign: TextAlign.center),
-                    )),
-                    const SizedBox(width: 4),
-                  ],
-                  Expanded(
-                      child: OutlinedButton(
-                          style: style,
-                          onPressed: controller.selectionBusy ? null : onMore,
-                          child: Text(l.contextMenuMore,
-                              textAlign: TextAlign.center))),
-                ])
-              else ...[
+              if (selection.supportsRangeSelection) ...[
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final type in [
+                    SelectionRangeType.character,
                     SelectionRangeType.word,
                     SelectionRangeType.sentence,
                     SelectionRangeType.paragraph
                   ])
                     OutlinedButton(
-                        style: style,
-                        onPressed: () => onRange(type),
-                        child: Text(switch (type) {
-                          SelectionRangeType.word => l.selectionRangeWord,
-                          SelectionRangeType.sentence =>
-                            l.selectionRangeSentence,
-                          _ => l.selectionRangeParagraph,
-                        })),
+                      key: ValueKey('selection-range-${type.name}'),
+                      style: style.copyWith(
+                          side: selection.rangeType == type
+                              ? WidgetStatePropertyAll(BorderSide(
+                                  width: 2, color: theme.colorScheme.primary))
+                              : null),
+                      onPressed:
+                          controller.selectionBusy ? null : () => onRange(type),
+                      child: Text(switch (type) {
+                        SelectionRangeType.character =>
+                          l.selectionQuickCharacter,
+                        SelectionRangeType.word => l.selectionQuickWord,
+                        SelectionRangeType.sentence => l.selectionQuickSentence,
+                        _ => l.selectionQuickParagraph,
+                      }),
+                    ),
+                  TextButton(
+                    key: const ValueKey('selection-fine-tune'),
+                    style: TextButton.styleFrom(
+                        minimumSize: Size(minimum, minimum)),
+                    onPressed: controller.selectionBusy
+                        ? null
+                        : () => controller.setSelectionToolPage(adjusting
+                            ? SelectionToolPage.actions
+                            : SelectionToolPage.range),
+                    child: Text(l.selectionFineTune),
+                  ),
                 ]),
                 const SizedBox(height: 8),
+              ],
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final action in actions) ...[
+                  OutlinedButton(
+                    key: ValueKey('selection-action-${action.name}'),
+                    style: style,
+                    onPressed: busy ? null : () => onAction(action),
+                    child: Text(
+                        action == SelectionMenuAction.highlight &&
+                                markType.startsWith('underline')
+                            ? l.selectionUnderline
+                            : selectionActionLabel(context, action,
+                                dictionary: dictionary, generating: generating),
+                        textAlign: TextAlign.center),
+                  ),
+                  if (action == SelectionMenuAction.highlight)
+                    TextButton(
+                      key: const ValueKey('selection-style'),
+                      style: TextButton.styleFrom(
+                          minimumSize: Size(minimum, minimum)),
+                      onPressed: busy
+                          ? null
+                          : () => controller.setSelectionToolPage(styling
+                              ? SelectionToolPage.actions
+                              : SelectionToolPage.style),
+                      child: Text(l.selectionQuickStyle),
+                    ),
+                ],
+                OutlinedButton(
+                    style: style,
+                    onPressed: busy ? null : onMore,
+                    child: Text(l.contextMenuMore)),
+              ]),
+              if (selection.resolvingRange || selection.wordFallback)
+                Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(selection.resolvingRange
+                        ? l.selectionResolvingWord
+                        : l.selectionWordFallback)),
+              if (styling) ...[
+                const Divider(height: 24),
+                SelectionMarkStylePicker(controller: controller),
+              ],
+              if (adjusting) ...[
+                const Divider(height: 24),
                 Wrap(spacing: 8, runSpacing: 8, children: [
                   for (final endpoint in ['start', 'end'])
                     ChoiceChip(

@@ -10,12 +10,14 @@ class BookNoteDao extends BaseDao {
   static const List<String> annotationTypes = [
     'highlight',
     'underline',
+    'underline.dashed',
+    'underline.wavy',
     'bookmark'
   ];
 
   /// Helper to build type filter SQL
   static String get _typeFilter =>
-      "type IN ('${annotationTypes.join("', '")}')";
+      "(type IN ('${annotationTypes.join("', '")}') OR type GLOB 'underline.*')";
 
   Future<int> save(BookNote bookNote) async {
     if (bookNote.id != null) {
@@ -114,7 +116,7 @@ class BookNoteDao extends BaseDao {
     if (query.isEmpty) {
       return Future.value(const []);
     }
-    return searchBookNotesAdvanced(keyword: query, types: annotationTypes);
+    return searchBookNotesAdvanced(keyword: query);
   }
 
   Future<List<BookNote>> searchBookNotesAdvanced({
@@ -130,9 +132,11 @@ class BookNoteDao extends BaseDao {
     final query = keyword?.trim();
 
     // Filter by types (defaults to annotation types if not specified)
-    final filterTypes = types ?? annotationTypes;
-    if (filterTypes.isNotEmpty) {
-      where.add("type IN ('${filterTypes.join("', '")}')");
+    if (types == null) {
+      where.add(_typeFilter);
+    } else if (types.isNotEmpty) {
+      where.add('type IN (${List.filled(types.length, '?').join(', ')})');
+      whereArgs.addAll(types);
     }
 
     if (query != null && query.isNotEmpty) {

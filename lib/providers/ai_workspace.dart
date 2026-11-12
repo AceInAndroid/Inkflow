@@ -14,7 +14,7 @@ enum AiWorkspaceView { chat, coach, history, sessionDetail, agentsAndSources }
 
 enum AiWorkspaceSurface { assistant, book }
 
-enum SelectionToolPage { actions, range }
+enum SelectionToolPage { actions, range, style }
 
 enum SelectionPanelPage { more, lookup, style, note, search }
 
@@ -176,10 +176,12 @@ class AiWorkspaceController extends ChangeNotifier {
         : previousTarget != null
             ? selectionTargetAnnotationId
             : selectionAnnotationId;
-    selectionEditingAnnotation = null;
-    selectionNoteDraft = '';
-    selectionStyleType = null;
-    selectionStyleColor = null;
+    if (previousTarget != null && previousTarget != selectionTarget) {
+      selectionEditingAnnotation = null;
+      selectionNoteDraft = '';
+      selectionStyleType = null;
+      selectionStyleColor = null;
+    }
     selectionPanelPage = page;
     selectionDockVisible = false;
     selectionError = null;
@@ -198,6 +200,13 @@ class AiWorkspaceController extends ChangeNotifier {
   }
 
   void returnToSelection() {
+    if (selectionTarget != null && selectionTarget != selection) {
+      // The frozen help source may differ from the selection awaiting return.
+      selectionEditingAnnotation = null;
+      selectionNoteDraft = '';
+      selectionStyleType = null;
+      selectionStyleColor = null;
+    }
     selectionPanelRevision++;
     _selectionPanelHistory.clear();
     selectionBusy = false;

@@ -118,6 +118,7 @@ class AgentActionService {
     required String color,
     required String type,
     int? annotationId,
+    bool preserveExistingColor = false,
     String? readerNote,
     String? chapterHref,
     double? sourceProgress,
@@ -158,7 +159,7 @@ class AgentActionService {
         cfi: existing?.cfi ?? cfi,
         chapter: existing?.chapter ?? chapter,
         type: type,
-        color: color,
+        color: preserveExistingColor ? existing?.color ?? color : color,
         readerNote: readerNote ?? existing?.readerNote,
         createTime: existing?.createTime ?? now,
         updateTime: now);

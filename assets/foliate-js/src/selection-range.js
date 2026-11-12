@@ -149,7 +149,17 @@ const nearestBlock = (doc, node) => {
 const wordBounds = (text, offset) => {
   if (!text.length) return null
   const index = Math.max(0, Math.min(text.length - 1, offset === text.length ? offset - 1 : offset))
-  if (CJK_CHAR.test(text[index] || '')) return { start: index, end: index + 1, needsDictionary: true }
+  if (CJK_CHAR.test(text[index] || '')) {
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      const segments = new Intl.Segmenter('zh', { granularity: 'word' }).segment(text)
+      for (const item of segments) {
+        if (item.index <= index && index < item.index + item.segment.length && item.isWordLike !== false) {
+          return { start: item.index, end: item.index + item.segment.length, needsDictionary: false }
+        }
+      }
+    }
+    return { ...characterBounds(text, index), needsDictionary: true }
+  }
   if (!WORD_CHAR.test(text[index] || '')) return null
   let start = index
   let end = index + 1
@@ -296,7 +306,7 @@ export const createSelectionPageAdapter = (view, doc, index) => {
 
 
 export class SelectionRangeController {
-  constructor({ doc, index, emitSelection, requestWordBoundary, pageAdapter = null, longPressMode = 'word' }) {
+  constructor({ doc, index, emitSelection, requestWordBoundary, resolveReference = null, pageAdapter = null, longPressMode = 'word' }) {
     this.doc = doc
     this.index = index
     this.pageAdapter = pageAdapter
@@ -305,6 +315,7 @@ export class SelectionRangeController {
     this.extending = false
     this.emitSelection = emitSelection
     this.requestWordBoundary = requestWordBoundary
+    this.resolveReference = resolveReference
     this.longPressMode = longPressMode
     this.swipeToTurnPage = false
     this.offlineDictionaryMode = false
@@ -312,6 +323,14 @@ export class SelectionRangeController {
     this.rangeType = 'custom'
     this.trigger = 'manual'
     this.anchor = null
+    this.referencePoint = null
+    this.referenceSessionId = 0
+    this.referenceCfi = null
+    this.referenceCfiSessionId = 0
+    this.bookId = null
+    this.nextWordRequestId = 0
+    this.resolvingRange = false
+    this.wordFallback = false
     this.programmatic = false
     this.lastTouch = null
     this.pendingWordTimer = null
@@ -325,6 +344,7 @@ export class SelectionRangeController {
   }
 
   configure(config) {
+    if (config.bookId != null) this.bookId = config.bookId
     if (typeof config.swipeToTurnPage === 'boolean') {
       this.swipeToTurnPage = config.swipeToTurnPage
     }
@@ -361,7 +381,10 @@ export class SelectionRangeController {
     }, { passive: true, capture: true })
     this.doc.addEventListener('selectstart', () => {
       if (this.programmatic) return
-      if (!this.lastTouch?.hadSelection || !this.sessionId) this.sessionId = ++nextSelectionSessionId
+      if (!this.lastTouch?.hadSelection || !this.sessionId) {
+        this.sessionId = ++nextSelectionSessionId
+        this.referencePoint = null
+      }
       this.rangeType = 'custom'
       this.trigger = 'manual'
       this.nativeSelectionStarted = false
@@ -376,6 +399,9 @@ export class SelectionRangeController {
     this.lastReportedSelection = null
     this.extensionHistory = []
     this.pendingWordRequest = null
+    this.resolvingRange = false
+    this.wordFallback = false
+    this.referencePoint = null
     clearTimeout(this.pendingWordTimer)
     this.revision += 1
     this.doc.__anxSelectionClearedAt = Date.now()
@@ -566,7 +592,8 @@ export class SelectionRangeController {
       previous.range.startOffset === range.startOffset &&
       previous.range.endContainer === range.endContainer &&
       previous.range.endOffset === range.endOffset
-    return sameRange
+    return sameRange && previous.rangeType === this.rangeType &&
+      previous.resolvingRange === this.resolvingRange && previous.wordFallback === this.wordFallback
   }
 
   recordSelectionReport(range) {
@@ -574,62 +601,82 @@ export class SelectionRangeController {
     this.lastReportedSelection = {
       sessionId: this.sessionId,
       range: range.cloneRange(),
+      rangeType: this.rangeType,
+      resolvingRange: this.resolvingRange,
+      wordFallback: this.wordFallback,
     }
   }
 
   selectAtPoint(x, y, type, trigger) {
     const caret = caretRangeFromPoint(this.doc, x, y)
     if (!caret) return false
-    const block = nearestBlock(this.doc, caret.startContainer)
-    if (!block || block.closest(SKIP_SELECTOR)) return false
-    let map = buildTextMap(block)
-    const offset = offsetForPoint(map, caret.startContainer, caret.startOffset)
-    if (offset < 0) return false
-    if (type === 'paragraph' && block.classList.contains('textLayer')) {
-      map = pdfParagraphMap(block, caret.startContainer)
-      if (!map) return false
-    }
-    this.anchor = { block, map, offset }
     if (trigger !== 'rangeButton') {
       this.sessionId = ++nextSelectionSessionId
       this.extensionHistory = []
     }
+    // Keep the original touched DOM position separately from the changing
+    // selection. Expanding to a paragraph must never move its reference point.
+    this.referenceCfi = null
+    this.referenceCfiSessionId = 0
+    this.referencePoint = caret.cloneRange()
+    this.referencePoint.collapse(true)
+    this.referenceSessionId = this.sessionId
     this.trigger = trigger
-    if (type === 'paragraph') return this.applyBounds(0, map.text.length, 'paragraph')
-    if (type === 'sentence') {
-      const bounds = sentenceBounds(map.text, offset)
-      return bounds ? this.applyBounds(bounds.start, bounds.end, 'sentence') : false
-    }
-    if (type === 'character') {
-      const bounds = characterBounds(map.text, offset)
-      return bounds ? this.applyBounds(bounds.start, bounds.end, 'character') : false
-    }
-    const bounds = wordBounds(map.text, offset)
+    return this.selectFromReference(type)
+  }
+
+  selectFromReference(type) {
+    const point = this.referencePoint
+    if (!point || !point.startContainer.isConnected) return false
+    const block = nearestBlock(this.doc, point.startContainer)
+    if (!block || block.closest(SKIP_SELECTOR)) return false
+    const map = type === 'paragraph' && block.classList.contains('textLayer')
+      ? pdfParagraphMap(block, point.startContainer) : buildTextMap(block)
+    if (!map) return false
+    const pointOffset = offsetForPoint(map, point.startContainer, point.startOffset)
+    if (pointOffset < 0 || !map.text.length) return false
+    const offset = Math.min(map.text.length - 1, pointOffset)
+    this.anchor = { block, map, offset }
+    if (type === 'paragraph') return this.applyBounds(0, map.text.length, type)
+    const bounds = type === 'character' ? characterBounds(map.text, offset)
+      : type === 'sentence' ? sentenceBounds(map.text, offset)
+        : wordBounds(map.text, offset)
     if (!bounds) return false
-    // Long press selects the touched character; dictionary expansion belongs
-    // to an explicit range action, independently of connectivity.
-    if (trigger === 'longPress' &&
-        bounds.needsDictionary) {
-      return this.applyBounds(bounds.start, bounds.end, 'character')
+    if (type !== 'word' || !bounds.needsDictionary) {
+      return this.applyBounds(bounds.start, bounds.end, type)
     }
-    if (!bounds.needsDictionary || !this.requestWordBoundary) {
-      return this.applyBounds(bounds.start, bounds.end, 'word')
+    if (!this.requestWordBoundary) {
+      return this.applyBounds(bounds.start, bounds.end, 'character', { wordFallback: true })
     }
+    // Show the touched grapheme immediately, while the local dictionary loads.
+    // The pending revision is captured after that provisional range is reported.
+    this.applyBounds(bounds.start, bounds.end, 'character', { resolvingRange: true })
     const contextStart = Math.max(0, offset - 12)
     const contextEnd = Math.min(map.text.length, offset + 13)
-    const requestSession = this.sessionId
-    const requestRevision = this.revision
-    const requestAnchor = this.anchor
-    this.pendingWordRequest = { sessionId: requestSession, revision: requestRevision, anchor: requestAnchor }
-    this.requestWordBoundary({
-      sessionId: requestSession,
+    const pending = {
+      bookId: this.bookId,
+      sessionId: this.sessionId,
+      revision: this.revision,
+      requestId: ++this.nextWordRequestId,
+      anchor: this.anchor,
+      range: selectedRange(this.doc).cloneRange(),
+      contextStart,
       text: map.text.slice(contextStart, contextEnd),
       offset: offset - contextStart,
-    })
-    clearTimeout(this.pendingWordTimer)
+    }
+    this.pendingWordRequest = pending
     this.pendingWordTimer = setTimeout(() => {
-      if (this.sessionId === requestSession && this.revision === requestRevision && this.anchor === requestAnchor) this.applyBounds(bounds.start, bounds.end, 'word')
-    }, 180)
+      if (!this.isCurrentWordRequest(pending)) return
+      this.applyBounds(bounds.start, bounds.end, 'character', { wordFallback: true })
+    }, 2000)
+    this.requestWordBoundary({
+      bookId: pending.bookId,
+      sessionId: pending.sessionId,
+      revision: pending.revision,
+      requestId: pending.requestId,
+      text: pending.text,
+      offset: pending.offset,
+    })
     return true
   }
 
@@ -638,26 +685,40 @@ export class SelectionRangeController {
     return this.selectAtPoint(this.lastTouch.x, this.lastTouch.y, 'word', 'longPress')
   }
 
-  applyResolvedWord({ sessionId, startOffset, endOffset }) {
-    const pending = this.pendingWordRequest
-    if (!this.anchor || sessionId !== this.sessionId || !pending ||
-        pending.sessionId !== sessionId || pending.revision !== this.revision || pending.anchor !== this.anchor) return false
-    clearTimeout(this.pendingWordTimer)
-    const contextStart = Math.max(0, this.anchor.offset - 12)
-    return this.applyBounds(contextStart + startOffset, contextStart + endOffset, 'word')
+  isCurrentWordRequest(pending) {
+    return this.pendingWordRequest === pending && this.bookId === pending.bookId &&
+      this.sessionId === pending.sessionId && this.revision === pending.revision &&
+      this.anchor === pending.anchor && sameRange(selectedRange(this.doc), pending.range)
   }
 
-  applyBounds(start, end, type) {
+  applyResolvedWord({ bookId, sessionId, revision, requestId, startOffset, endOffset }) {
+    const pending = this.pendingWordRequest
+    if (!pending || !this.isCurrentWordRequest(pending) || bookId !== pending.bookId ||
+        sessionId !== pending.sessionId || revision !== pending.revision || requestId !== pending.requestId) return false
+    if (!Number.isInteger(startOffset) || !Number.isInteger(endOffset) ||
+        startOffset < 0 || endOffset > pending.text.length || startOffset > pending.offset ||
+        endOffset <= pending.offset || startOffset >= endOffset) return false
+    const boundaries = new Set([0, ...graphemeSegments(pending.anchor.map.text).map(item => item.end)])
+    if (!boundaries.has(pending.contextStart + startOffset) || !boundaries.has(pending.contextStart + endOffset)) return false
+    const fallback = endOffset - startOffset === characterBounds(pending.text, pending.offset).end -
+      characterBounds(pending.text, pending.offset).start
+    return this.applyBounds(pending.contextStart + startOffset, pending.contextStart + endOffset,
+      fallback ? 'character' : 'word', { wordFallback: fallback })
+  }
+
+  applyBounds(start, end, type, options) {
     if (!this.anchor) return false
     const range = rangeFromOffsets(this.doc, this.anchor.map, start, end)
     if (!range || !range.toString().trim()) return false
-    return this.applyRange(range, type)
+    return this.applyRange(range, type, options)
   }
 
-  applyRange(range, type = 'custom') {
+  applyRange(range, type = 'custom', { resolvingRange = false, wordFallback = false } = {}) {
     if (!range || range.collapsed || !range.toString().trim()) return false
     this.pendingWordRequest = null
     clearTimeout(this.pendingWordTimer)
+    this.resolvingRange = resolvingRange
+    this.wordFallback = wordFallback
     this.programmatic = true
     const selection = this.doc.getSelection()
     selection.removeAllRanges()
@@ -670,36 +731,22 @@ export class SelectionRangeController {
 
   changeRange(type) {
     if (!['character', 'word', 'sentence', 'paragraph'].includes(type)) return false
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return false
-    const range = selection.getRangeAt(0)
-    const block = nearestBlock(this.doc, range.startContainer)
-    if (!block) return false
-    let map = buildTextMap(block)
-    const offset = offsetForPoint(map, range.startContainer, range.startOffset)
-    if (offset < 0) return false
-    if (type === 'paragraph' && block.classList.contains('textLayer')) {
-      map = pdfParagraphMap(block, range.startContainer)
-      if (!map) return false
+    const range = selectedRange(this.doc) || this.lastReportedSelection?.range
+    if (!range || !range.startContainer.isConnected) return false
+    if (!this.referencePoint || this.referenceSessionId !== this.sessionId ||
+        !this.referencePoint.startContainer.isConnected) {
+      if (this.referenceCfi && this.referenceCfiSessionId === this.sessionId) {
+        // A replacement document must restore the original touch CFI. Never
+        // replace a temporarily unavailable reference with the expanded start.
+        const point = this.resolveReference?.(this.referenceCfi)
+        if (!point || point.startContainer.ownerDocument !== this.doc || !point.startContainer.isConnected) return false
+        this.referencePoint = point.cloneRange()
+      } else this.referencePoint = range.cloneRange()
+      this.referencePoint.collapse(true)
+      this.referenceSessionId = this.sessionId
     }
-    this.anchor = { block, map, offset }
     this.trigger = 'rangeButton'
-    if (type === 'paragraph') return this.applyBounds(0, map.text.length, type)
-    const bounds = type === 'character'
-      ? characterBounds(map.text, offset)
-      : type === 'word'
-        ? wordBounds(map.text, offset)
-        : sentenceBounds(map.text, offset)
-    if (!bounds) return false
-    if (type === 'word' && bounds.needsDictionary && this.requestWordBoundary) {
-      return this.selectAtPointFromRange(range, type)
-    }
-    return this.applyBounds(bounds.start, bounds.end, type)
-  }
-
-  selectAtPointFromRange(range, type) {
-    const rect = range.getBoundingClientRect()
-    return this.selectAtPoint(rect.left + 1, rect.top + Math.min(8, rect.height / 2), type, 'rangeButton')
+    return this.selectFromReference(type)
   }
 
   adjacentSentence(direction, apply) {
@@ -942,6 +989,8 @@ export class SelectionRangeController {
     return {
       sessionId: this.sessionId,
       revision: this.revision,
+      resolvingRange: this.resolvingRange,
+      wordFallback: this.wordFallback,
       canAdjustStartPrevious: Boolean(this.adjustedBoundary('start', -1, 'character', boundaryState)),
       canAdjustStartNext: Boolean(this.adjustedBoundary('start', 1, 'character', boundaryState)),
       canAdjustEndPrevious: Boolean(this.adjustedBoundary('end', -1, 'character', boundaryState)),

@@ -149,6 +149,18 @@ let selectionConfiguration = {
   platform: 'android',
 }
 
+const resolveSelectionReference = (view, doc, cfi) => {
+  try {
+    const resolved = view.resolveCFI(cfi)
+    if (!resolved || typeof resolved.anchor !== 'function' ||
+        !view.renderer.getContents().some(item => item.index === resolved.index && item.doc === doc)) return null
+    const point = resolved.anchor(doc)
+    if (!point || point.startContainer.ownerDocument !== doc) return null
+    point.collapse(true)
+    return point
+  } catch (_) { return null }
+}
+
 const handleSelection = (view, doc, index, controller = selectionControllers.get(doc)) => {
   const selection = doc.getSelection();
   const range = getSelectionRange(selection);
@@ -165,6 +177,13 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
 
   const position = getPosition(range);
   const cfi = view.getCFI(index, range);
+  if (controller?.referencePoint && controller.referenceSessionId === controller.sessionId &&
+      controller.referenceCfiSessionId !== controller.sessionId) {
+    try {
+      controller.referenceCfi = view.getCFI(index, controller.referencePoint)
+      controller.referenceCfiSessionId = controller.sessionId
+    } catch (_) { /* The live DOM reference remains valid if CFI encoding fails. */ }
+  }
   const lang = 'en-US'
 
   let text = selection.toString();
@@ -219,6 +238,7 @@ const setSelectionHandler = (view, doc, index) => {
     index,
     longPressMode: selectionConfiguration.longPressMode,
     pageAdapter: createSelectionPageAdapter(view, doc, index),
+    resolveReference: cfi => resolveSelectionReference(view, doc, cfi),
     emitSelection: () => handleSelection(view, doc, index, rangeController),
     requestWordBoundary: payload => {
       activeSelectionController = rangeController
@@ -1301,11 +1321,10 @@ class Reader {
     view.addEventListener('draw-annotation', e => {
       const { draw, annotation } = e.detail
       const { color, type, note } = annotation
-      const opts = { color, writingMode: this.view.renderer.writingMode }
-      if (type === 'highlight') draw(Overlayer.highlight, { ...opts })
-      else if (type === 'underline' && note === 'reading-difficulty')
-        draw(Overlayer.dashedUnderline, { ...opts })
-      else if (type === 'underline') draw(Overlayer.underline, { ...opts })
+      const opts = { color: style.eInkMode ? '#000000' : color,
+        writingMode: this.view.renderer.writingMode }
+      const painter = Overlayer.annotation(type, note)
+      if (painter) draw(painter, opts)
     })
 
     view.addEventListener('show-annotation', e => {
@@ -2180,7 +2199,8 @@ window.restoreSelection = async cfi => {
   if (!content) {
     await view.goTo(cfi)
     // A new user selection wins over an asynchronous return/rotation restore.
-    if (activeSelectionController !== previous || (previous && previous.sessionId !== sessionId)) return false
+    if (activeSelectionController !== previous ||
+        (previous && (previous.sessionId !== sessionId || previous.revision !== revision))) return false
     content = view.renderer.getContents().find(item => item.index === resolved.index)
   }
   const controller = content && selectionControllers.get(content.doc)
@@ -2192,6 +2212,10 @@ window.restoreSelection = async cfi => {
     controller.sessionId = sessionId || controller.sessionId
     controller.revision = Math.max(controller.revision, revision)
     controller.rangeType = previous?.rangeType || 'custom'
+    controller.referenceCfi = previous?.referenceCfiSessionId === sessionId ? previous.referenceCfi : null
+    controller.referenceCfiSessionId = controller.referenceCfi ? controller.sessionId : 0
+    controller.referencePoint = controller.referenceCfi ? controller.resolveReference?.(controller.referenceCfi) || null : null
+    controller.referenceSessionId = controller.referencePoint ? controller.sessionId : 0
   }
   activeSelectionController = controller
   return controller.restoreRange(range)

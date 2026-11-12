@@ -1264,6 +1264,39 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     }
   }
 
+  /// Existing marks must be loaded before any quick save or inline style edit.
+  Future<void> loadSelectionAnnotation(SelectionSnapshot source, int id) async {
+    if (aiWorkspaceController.selectionPanelPage != null ||
+        aiWorkspaceController.selectionEditingAnnotation?.id == id ||
+        aiWorkspaceController.selectionBusy) {
+      return;
+    }
+    final operationFailed = L10n.of(context).selectionOperationFailed;
+    final revision = aiWorkspaceController.selectionPanelRevision;
+    aiWorkspaceController.setSelectionFeedback(busy: true);
+    bool current() =>
+        mounted &&
+        aiWorkspaceController.selectionPanelRevision == revision &&
+        aiWorkspaceController.selection?.sessionId == source.sessionId &&
+        aiWorkspaceController.selection?.revision == source.revision &&
+        aiWorkspaceController.selection?.cfi == source.cfi &&
+        aiWorkspaceController.selectionAnnotationId == id;
+    try {
+      await _ensureReadingSession();
+      if (!current()) return;
+      final note = await AgentActionService().readAnnotation(id);
+      if (!current()) return;
+      if (note == null) throw StateError('Annotation unavailable');
+      aiWorkspaceController.selectionEditingAnnotation = note;
+      aiWorkspaceController.selectionNoteDraft = note.readerNote ?? '';
+      aiWorkspaceController.setSelectionFeedback();
+    } catch (_) {
+      if (current()) {
+        aiWorkspaceController.setSelectionFeedback(error: operationFailed);
+      }
+    }
+  }
+
   ReadingContextSnapshot _selectionContext(SelectionSnapshot source) {
     final player = epubPlayerKey.currentState;
     return ReadingContextSnapshot(
@@ -1300,12 +1333,26 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   Future<void> handleSelectionAction(SelectionMenuAction action) async {
     final source = aiWorkspaceController.selectionTarget ??
         aiWorkspaceController.selection;
-    if (source == null || aiWorkspaceController.selectionBusy) return;
+    if (source == null ||
+        aiWorkspaceController.selectionBusy ||
+        source.resolvingRange) {
+      return;
+    }
     final targetId = aiWorkspaceController.selectionTarget != null
         ? aiWorkspaceController.selectionTargetAnnotationId
         : aiWorkspaceController.selectionAnnotationId;
     switch (action) {
       case SelectionMenuAction.highlight:
+        if (targetId != null &&
+            aiWorkspaceController.selectionEditingAnnotation == null &&
+            aiWorkspaceController.selectionPanelPage == null) {
+          await loadSelectionAnnotation(source, targetId);
+          if (!mounted ||
+              aiWorkspaceController.selection?.sessionId != source.sessionId ||
+              aiWorkspaceController.selection?.revision != source.revision) {
+            return;
+          }
+        }
         await _saveSelectionAnnotation(source: source, annotationId: targetId);
       case SelectionMenuAction.lookupOrTranslate:
         await openSelectionPanel(SelectionPanelPage.lookup,
@@ -1414,6 +1461,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         aiWorkspaceController.selection;
     if (source == null ||
         aiWorkspaceController.selectionBusy ||
+        source.resolvingRange ||
         !_selectionWithinVisibleBoundary(source)) {
       return;
     }
@@ -1422,11 +1470,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         aiWorkspaceController.selectionTargetAnnotationId ??
         aiWorkspaceController.selectionAnnotationId;
     final editor = aiWorkspaceController.selectionEditingAnnotation;
-    if (id != null &&
-        (aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note ||
-            aiWorkspaceController.selectionPanelPage ==
-                SelectionPanelPage.style) &&
-        editor == null) {
+    if (id != null && editor == null) {
       aiWorkspaceController.setSelectionFeedback(
           error: L10n.of(context).selectionOperationFailed);
       return;
@@ -1440,9 +1484,11 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     final type = aiWorkspaceController.selectionStyleType ??
         editor?.type ??
         Prefs().annotationType;
-    final color = aiWorkspaceController.selectionStyleColor ??
-        editor?.color ??
-        Prefs().annotationColor;
+    final color = Prefs().eInkMode
+        ? editor?.color ?? '000000'
+        : aiWorkspaceController.selectionStyleColor ??
+            editor?.color ??
+            Prefs().annotationColor;
     final body =
         aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note
             ? aiWorkspaceController.selectionNoteDraft
@@ -1467,6 +1513,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
               type: type,
               readerNote: body,
               annotationId: id,
+              preserveExistingColor: Prefs().eInkMode,
               sourceProgress:
                   snapshot.sourceProgress ?? _visibleReadingProgress,
               visibleFromProgress:
@@ -1475,7 +1522,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
       if (!mounted) return;
       if (!delete) {
         Prefs().annotationType = type;
-        Prefs().annotationColor = color;
+        if (!Prefs().eInkMode) Prefs().annotationColor = color;
       }
       if (aiWorkspaceController.selection?.sessionId == snapshot.sessionId &&
           aiWorkspaceController.selection?.revision == snapshot.revision) {
@@ -1516,6 +1563,8 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     // The DOM may have collapsed while a keyboard/result panel had focus.
     final selection = aiWorkspaceController.selection;
     if (selection != null) {
+      final id = aiWorkspaceController.selectionAnnotationId;
+      if (id != null) loadSelectionAnnotation(selection, id);
       epubPlayerKey.currentState?.restoreSelection(selection.cfi);
     }
   }

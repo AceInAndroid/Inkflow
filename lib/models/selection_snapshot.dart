@@ -62,6 +62,8 @@ class SelectionSnapshot {
     this.visibleFromProgress,
     this.flow = 'paginated',
     this.pointerType = 'unknown',
+    this.resolvingRange = false,
+    this.wordFallback = false,
   });
 
   final int sessionId;
@@ -87,6 +89,8 @@ class SelectionSnapshot {
   final double? visibleFromProgress;
   final String flow;
   final String pointerType;
+  final bool resolvingRange;
+  final bool wordFallback;
 
   factory SelectionSnapshot.fromJson(Map<String, dynamic> json) {
     final context = json['contextText']?.toString();
@@ -115,6 +119,8 @@ class SelectionSnapshot {
       visibleFromProgress: _progress(json['visibleFromProgress']),
       flow: json['flow']?.toString() ?? 'paginated',
       pointerType: json['pointerType']?.toString() ?? 'unknown',
+      resolvingRange: json['resolvingRange'] == true,
+      wordFallback: json['wordFallback'] == true,
     );
   }
 

@@ -531,6 +531,8 @@ await test('Late word-boundary resolution cannot overwrite a newer paragraph ran
   const caretRangeFromPoint = doc.caretRangeFromPoint
   let request
   const requestWordBoundary = controller.requestWordBoundary
+  const segmenter = Intl.Segmenter
+  Intl.Segmenter = undefined
   doc.caretRangeFromPoint = () => {
     const caret = doc.createRange()
     caret.setStart(first, 0)
@@ -542,11 +544,12 @@ await test('Late word-boundary resolution cannot overwrite a newer paragraph ran
     truthy(controller.selectAtPoint(0, 0, 'word', 'rangeButton'))
     truthy(request)
     truthy(controller.changeRange('paragraph'))
-    equal(controller.applyResolvedWord({ sessionId: request.sessionId, startOffset: 0, endOffset: 3 }), false)
+    equal(controller.applyResolvedWord({ ...request, startOffset: 0, endOffset: 3 }), false)
     equal(text(), '第一句。第二句！第三句。')
   } finally {
     doc.caretRangeFromPoint = caretRangeFromPoint
     controller.requestWordBoundary = requestWordBoundary
+    Intl.Segmenter = segmenter
   }
 })
 await test('Unknown bridge boundary commands leave the range untouched', () => {
@@ -581,6 +584,296 @@ await test('Shift-arrow native selection adjustment is not consumed', () => {
   doc.body.dispatchEvent(event)
   equal(event.defaultPrevented, false)
   equal(text(), '第一句。')
+})
+const anchored = doc.createElement('p')
+anchored.innerHTML = '开头一句。我们学习<em>机器</em><strong>学习</strong>。最后一句！'
+doc.body.append(anchored)
+const touched = anchored.querySelector('em').firstChild
+const pressAt = (node, offset, type = 'word') => {
+  const previousCaret = doc.caretRangeFromPoint
+  doc.caretRangeFromPoint = () => {
+    const caret = doc.createRange()
+    caret.setStart(node, offset)
+    caret.collapse(true)
+    return caret
+  }
+  try { truthy(controller.selectAtPoint(0, 0, type, 'longPress')) }
+  finally { doc.caretRangeFromPoint = previousCaret }
+}
+const withoutSegmenter = async run => {
+  const segmenter = Intl.Segmenter
+  try { Intl.Segmenter = undefined; await run() }
+  finally { Intl.Segmenter = segmenter }
+}
+await test('Range shortcuts always reference the first touched character across inline tags', () => {
+  pressAt(touched, 1)
+  const initialWord = text()
+  equal(controller.rangeType, 'word')
+  truthy(initialWord.includes('器'))
+  for (let repeat = 0; repeat < 3; repeat++) {
+    truthy(controller.changeRange('paragraph'))
+    equal(text(), anchored.textContent)
+    truthy(controller.changeRange('character'))
+    equal(text(), '器')
+    truthy(controller.changeRange('sentence'))
+    equal(text(), '我们学习机器学习。')
+    truthy(controller.changeRange('word'))
+    equal(text(), initialWord)
+  }
+})
+await test('Exact CFI-style restoration after layout collapse retains the original reference', () => {
+  pressAt(touched, 1)
+  truthy(controller.changeRange('paragraph'))
+  const exact = doc.getSelection().getRangeAt(0).cloneRange()
+  const session = controller.sessionId
+  doc.getSelection().removeAllRanges()
+  truthy(controller.restoreRange(exact))
+  equal(controller.sessionId, session)
+  truthy(controller.changeRange('character'))
+  equal(text(), '器')
+  truthy(controller.changeRange('sentence'))
+  equal(text(), '我们学习机器学习。')
+})
+await test('Local word resolution may finish after 180ms without losing its request', () => withoutSegmenter(async () => {
+  const previousRequest = controller.requestWordBoundary
+  let request
+  controller.requestWordBoundary = value => { request = value }
+  try {
+    controller.configure({ bookId: 42 })
+    pressAt(touched, 1)
+    equal(text(), '器')
+    truthy(controller.snapshot().resolvingRange)
+    equal(request.bookId, 42)
+    await new Promise(resolve => setTimeout(resolve, 230))
+    const startOffset = request.text.indexOf('机器')
+    truthy(controller.applyResolvedWord({ ...request, startOffset, endOffset: startOffset + 2 }))
+    equal(text(), '机器')
+    equal(controller.snapshot().resolvingRange, false)
+    truthy(controller.changeRange('paragraph'))
+    truthy(controller.changeRange('character'))
+    equal(text(), '器')
+  } finally { controller.requestWordBoundary = previousRequest }
+}))
+await test('Old WebView word shortcut uses original offset without screen hit testing', () => withoutSegmenter(() => {
+  const previousRequest = controller.requestWordBoundary
+  let request
+  controller.requestWordBoundary = value => { request = value }
+  try {
+    pressAt(touched, 1, 'character')
+    truthy(controller.changeRange('paragraph'))
+    truthy(controller.changeRange('word'))
+    const startOffset = request.text.indexOf('机器')
+    truthy(controller.applyResolvedWord({ ...request, startOffset, endOffset: startOffset + 2 }))
+    equal(text(), '机器')
+    truthy(controller.changeRange('sentence'))
+    equal(text(), '我们学习机器学习。')
+  } finally { controller.requestWordBoundary = previousRequest }
+}))
+await test('Word responses must match book, revision, request and contain the touch point', () => withoutSegmenter(() => {
+  const previousRequest = controller.requestWordBoundary
+  let request
+  controller.requestWordBoundary = value => { request = value }
+  try {
+    pressAt(touched, 1)
+    const startOffset = request.text.indexOf('机器')
+    const valid = { ...request, startOffset, endOffset: startOffset + 2 }
+    equal(controller.applyResolvedWord({ ...valid, bookId: 999 }), false)
+    equal(controller.applyResolvedWord({ ...valid, revision: request.revision + 1 }), false)
+    equal(controller.applyResolvedWord({ ...valid, requestId: request.requestId + 1 }), false)
+    equal(controller.applyResolvedWord({ ...valid, startOffset: request.offset + 1 }), false)
+    equal(controller.applyResolvedWord({ ...valid, endOffset: request.text.length + 1 }), false)
+    truthy(controller.applyResolvedWord(valid))
+    equal(text(), '机器')
+    truthy(controller.changeRange('word'))
+    const late = { ...request, startOffset, endOffset: startOffset + 2 }
+    controller.consumeNavigation()
+    equal(controller.applyResolvedWord(late), false)
+  } finally { controller.requestWordBoundary = previousRequest }
+}))
+await test('Unreported native handle changes reject a pending local word result', () => withoutSegmenter(() => {
+  const previousRequest = controller.requestWordBoundary
+  let request
+  controller.requestWordBoundary = value => { request = value }
+  try {
+    pressAt(touched, 1)
+    const range = doc.createRange()
+    range.selectNodeContents(anchored)
+    const selection = doc.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    const startOffset = request.text.indexOf('机器')
+    equal(controller.applyResolvedWord({ ...request, startOffset, endOffset: startOffset + 2 }), false)
+    equal(text(), anchored.textContent)
+    controller.consumeNavigation()
+  } finally { controller.requestWordBoundary = previousRequest }
+}))
+await test('Caret at text end still selects the last complete sentence', () => {
+  pressAt(second, second.length, 'sentence')
+  equal(text(), 'Next sentence.')
+  truthy(controller.changeRange('paragraph'))
+  truthy(controller.changeRange('character'))
+  equal(text(), '.')
+  truthy(controller.changeRange('sentence'))
+  equal(text(), 'Next sentence.')
+})
+await test('Timed-out local word request keeps character and rejects its late result', () => withoutSegmenter(() => {
+  const previousRequest = controller.requestWordBoundary
+  const previousTimeout = globalThis.setTimeout
+  let request, expire
+  controller.requestWordBoundary = value => { request = value }
+  globalThis.setTimeout = (callback, milliseconds, ...args) => milliseconds === 2000
+    ? (expire = callback, 0) : previousTimeout(callback, milliseconds, ...args)
+  try {
+    pressAt(touched, 1)
+    truthy(controller.snapshot().resolvingRange)
+    expire()
+    equal(text(), '器')
+    equal(controller.snapshot().resolvingRange, false)
+    truthy(controller.snapshot().wordFallback)
+    const startOffset = request.text.indexOf('机器')
+    equal(controller.applyResolvedWord({ ...request, startOffset, endOffset: startOffset + 2 }), false)
+    truthy(controller.changeRange('sentence'))
+    equal(controller.snapshot().wordFallback, false)
+  } finally {
+    controller.requestWordBoundary = previousRequest
+    globalThis.setTimeout = previousTimeout
+  }
+}))
+await test('Word callback cannot cut an emoji grapheme beside the touched character', () => withoutSegmenter(() => {
+  const paragraph = doc.createElement('p')
+  paragraph.textContent = '学👩🏽‍💻习。'
+  doc.body.append(paragraph)
+  const previousRequest = controller.requestWordBoundary
+  let request
+  controller.requestWordBoundary = value => { request = value }
+  try {
+    pressAt(paragraph.firstChild, 0)
+    equal(controller.applyResolvedWord({ ...request, startOffset: 0, endOffset: 2 }), false)
+    equal(text(), '学')
+    controller.consumeNavigation()
+  } finally {
+    controller.requestWordBoundary = previousRequest
+    paragraph.remove()
+  }
+}))
+await test('Production CFI restoration transfers the original touch across replacement documents', async () => {
+  anchored.id = 'reference-anchor'
+  const replacement = document.createElement('iframe')
+  replacement.srcdoc = anchored.outerHTML
+  const loaded = new Promise(resolve => replacement.onload = resolve)
+  document.body.append(replacement)
+  await loaded
+  const replacementDoc = replacement.contentDocument
+  const controllers = new Map()
+  const references = new Map()
+  let referenceSequence = 0
+  let currentDoc = doc
+  let referenceAvailable = true
+  const view = {
+    renderer: { getContents: () => currentDoc ? [{ index: 2, doc: currentDoc }] : [] },
+    getCFI: (_, range) => {
+      if (!range.collapsed) return 'epubcfi(expanded)'
+      const path = []
+      let node = range.startContainer
+      const root = doc.querySelector('#reference-anchor')
+      while (node !== root) {
+        path.unshift(Array.from(node.parentNode.childNodes).indexOf(node))
+        node = node.parentNode
+      }
+      const cfi = `epubcfi(reference-${++referenceSequence})`
+      references.set(cfi, { path, offset: range.startOffset })
+      return cfi
+    },
+    resolveCFI: cfi => ({ index: 2, anchor: targetDoc => {
+      const range = targetDoc.createRange()
+      const root = targetDoc.querySelector('#reference-anchor')
+      if (cfi === 'epubcfi(expanded)') range.selectNodeContents(root)
+      else {
+        if (!referenceAvailable) throw Error('Reference temporarily unavailable')
+        const reference = references.get(cfi)
+        let node = root
+        for (const child of reference.path) node = node.childNodes[child]
+        range.setStart(node, reference.offset)
+        range.collapse(true)
+      }
+      return range
+    } }),
+  }
+  const helperStart = bookSource.indexOf('const resolveSelectionReference =')
+  const helperEnd = bookSource.indexOf('const consumeSelectionNavigation =', helperStart)
+  const restoreStart = bookSource.indexOf('window.restoreSelection = async cfi => {')
+  const restoreEnd = bookSource.indexOf('window.applyResolvedWord =', restoreStart)
+  const production = new Function('selectionControllers', 'getSelectionRange', 'getPosition',
+    'buildRangeContextText', 'onSelectionEnd', 'reader', `
+      let activeSelectionController = null
+      ${bookSource.slice(helperStart, helperEnd)}
+      ${bookSource.slice(restoreStart, restoreEnd).replace('window.restoreSelection =', 'const restoreSelection =')}
+      return { handleSelection, restoreSelection, resolveSelectionReference }
+    `)(controllers, selection => selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null,
+      () => ({}), () => '', () => {}, { view })
+  const source = new SelectionRangeController({ doc, index: 2,
+    emitSelection: () => production.handleSelection(view, doc, 2, source),
+    resolveReference: cfi => production.resolveSelectionReference(view, doc, cfi) })
+  const restored = new SelectionRangeController({ doc: replacementDoc, index: 2,
+    emitSelection: () => production.handleSelection(view, replacementDoc, 2, restored),
+    resolveReference: cfi => production.resolveSelectionReference(view, replacementDoc, cfi) })
+  controllers.set(doc, source)
+  controllers.set(replacementDoc, restored)
+  const previousCaret = doc.caretRangeFromPoint
+  doc.caretRangeFromPoint = () => {
+    const caret = doc.createRange()
+    caret.setStart(touched, 1)
+    caret.collapse(true)
+    return caret
+  }
+  try {
+    truthy(source.selectAtPoint(0, 0, 'character', 'longPress'))
+    const referenceCfi = source.referenceCfi
+    truthy(referenceCfi)
+    truthy(source.changeRange('paragraph'))
+    equal(source.referenceCfi, referenceCfi)
+    currentDoc = null
+    view.goTo = async () => {
+      source.changeRange('character')
+      currentDoc = replacementDoc
+    }
+    equal(await production.restoreSelection('epubcfi(expanded)'), false)
+    equal(doc.getSelection().toString(), '器')
+    currentDoc = doc
+    truthy(source.changeRange('paragraph'))
+    currentDoc = replacementDoc
+    referenceAvailable = false
+    truthy(await production.restoreSelection('epubcfi(expanded)'))
+    equal(restored.referenceCfi, referenceCfi)
+    // An unavailable original reference must not turn into the paragraph start.
+    equal(restored.changeRange('character'), false)
+    equal(replacementDoc.getSelection().toString(), anchored.textContent)
+    referenceAvailable = true
+    truthy(restored.changeRange('character'))
+    equal(replacementDoc.getSelection().toString(), '器')
+    truthy(restored.changeRange('sentence'))
+    equal(replacementDoc.getSelection().toString(), '我们学习机器学习。')
+    // A subsequent new touch must not reuse the transferred reference CFI.
+    replacementDoc.caretRangeFromPoint = () => {
+      const caret = replacementDoc.createRange()
+      const last = replacementDoc.querySelector('#reference-anchor').lastChild
+      caret.setStart(last, last.textContent.indexOf('最'))
+      caret.collapse(true)
+      return caret
+    }
+    // getCFI's path encoder accepts either equivalent document.
+    view.getCFI = (_, range) => range.collapsed ? 'epubcfi(new-touch)' : 'epubcfi(expanded)'
+    truthy(restored.selectAtPoint(0, 0, 'character', 'longPress'))
+    equal(restored.referenceCfi, 'epubcfi(new-touch)')
+    truthy(restored.changeRange('paragraph'))
+    truthy(restored.changeRange('character'))
+    equal(replacementDoc.getSelection().toString(), '最')
+  } finally {
+    doc.caretRangeFromPoint = previousCaret
+    source.consumeNavigation()
+    restored.consumeNavigation()
+    replacement.remove()
+  }
 })
 const failures = results.filter(item => !item.passed)
 document.querySelector('#results').textContent = JSON.stringify({ passed: results.length - failures.length, failed: failures.length, results }, null, 2)

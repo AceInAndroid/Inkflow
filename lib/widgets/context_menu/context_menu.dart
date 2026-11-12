@@ -62,6 +62,11 @@ Future<void> showContextMenu(
     return;
   }
   player.setSelectionClearLocked(controller.selectionPanelPage != null);
+  final annotationId = controller.selectionAnnotationId;
+  if (annotationId != null) {
+    // Frozen result editors belong to their source, never a newly selected mark.
+    page.loadSelectionAnnotation(snapshot, annotationId);
+  }
   if (player.contextMenuEntry?.mounted == true) return;
   final overlay = Overlay.of(context);
   final entry = OverlayEntry(

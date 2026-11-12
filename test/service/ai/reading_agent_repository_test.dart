@@ -644,6 +644,41 @@ void main() {
         'Before');
   });
 
+  for (final type in [
+    'underline',
+    'underline.dashed',
+    'underline.wavy',
+    'underline.future',
+  ]) {
+    test('$type survives style edit, delete, undo and serialization', () async {
+      final original = manualAnnotation(body: 'Keep my note')..type = type;
+      final created = await repository.saveManualAnnotation(original,
+          sessionId: 'session', sourceProgress: .3, visibleFromProgress: .3);
+      expect(created.value.type, type);
+      expect(BookNote.fromDb(created.value.toMap()).toJson()['type'], type);
+
+      final modified = BookNote.fromDb(created.value.toMap())
+        ..type = 'highlight'
+        ..color = '00ff00';
+      final edited = await repository.saveManualAnnotation(modified,
+          sessionId: 'session', expected: created.value);
+      expect(await repository.undo(edited.action.id), UndoResult.undone);
+      final restored = (await repository.readAnnotation(created.value.id!))!;
+      expect(restored.type, type);
+      expect(restored.color, original.color);
+      expect(restored.readerNote, original.readerNote);
+      expect(restored.cfi, original.cfi);
+
+      final deleted = await repository.deleteManualAnnotation(restored,
+          sessionId: 'session');
+      expect(await repository.undo(deleted.action.id), UndoResult.undone);
+      expect((await repository.readAnnotation(restored.id!))!.type, type);
+      expect(await db.query('tb_reading_notes'), hasLength(1));
+      expect(await repository.undo(created.action.id), UndoResult.undone);
+      expect(await repository.readAnnotation(restored.id!), isNull);
+    });
+  }
+
   test('manual delete undo restores original annotation and note identities',
       () async {
     final created = await repository.saveManualAnnotation(
@@ -849,6 +884,23 @@ void main() {
     expect(paints.last.color, '00ff00');
     expect(await service.undo(modified.action), UndoResult.undone);
     expect(paints.last.color, 'ffff00');
+    // Re-selecting exactly the same CFI is deduplicated even without an ID.
+    // An ink-only device may change its line style without erasing saved color.
+    final inkEdit = await service.saveManualAnnotation(
+        bookId: 1,
+        text: 'Selected source',
+        cfi: 'epubcfi(/6/2)',
+        chapter: 'One',
+        color: '000000',
+        type: 'underline.wavy',
+        preserveExistingColor: true);
+    expect(inkEdit.value.id, created.value.id);
+    expect(inkEdit.value.color, 'ffff00');
+    expect(inkEdit.value.type, 'underline.wavy');
+    expect(await service.undo(inkEdit.action), UndoResult.undone);
+    expect(paints.last.type, 'highlight');
+    expect(paints.last.color, 'ffff00');
+
     final deleted = await service.deleteManualAnnotation(
         bookId: 1, annotationId: created.value.id!);
     expect(hidden.last, created.value.cfi);

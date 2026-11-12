@@ -197,6 +197,7 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     _lastSelectionPreferences = _selectionPreferences;
     await webViewController.evaluateJavascript(source: '''
       window.configureSelection && window.configureSelection({
+        bookId: ${widget.book.id},
         longPressMode: ${jsonEncode(longPressMode)},
         swipeToTurnPage: ${Prefs().swipeToTurnPage},
         eInkMode: ${Prefs().eInkMode},
@@ -1227,22 +1228,39 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       callback: (args) async {
         if (args.isEmpty || args.first is! Map) return false;
         final request = Map<String, dynamic>.from(args.first as Map);
+        final bookId = (request['bookId'] as num?)?.toInt();
         final sessionId = (request['sessionId'] as num?)?.toInt();
+        final revision = (request['revision'] as num?)?.toInt();
+        final requestId = (request['requestId'] as num?)?.toInt();
         final text = request['text']?.toString() ?? '';
         final offset = (request['offset'] as num?)?.toInt();
-        if (sessionId == null || text.isEmpty || offset == null) return false;
-        final boundary = await ChineseDictionaryService.resolveBoundary(
-          text,
-          offset,
-        );
-        if (!_webViewReady) return false;
-        await webViewController.evaluateJavascript(source: '''
-          window.applyResolvedWord && window.applyResolvedWord({
-            sessionId: $sessionId,
-            startOffset: ${boundary.startOffset},
-            endOffset: ${boundary.endOffset}
-          });
-        ''');
+        if (bookId != widget.book.id ||
+            sessionId == null ||
+            revision == null ||
+            requestId == null ||
+            text.isEmpty ||
+            text.length > 64 ||
+            offset == null ||
+            offset < 0 ||
+            offset >= text.length) {
+          return false;
+        }
+        final boundary =
+            await ChineseDictionaryService.resolveBoundary(text, offset);
+        if (!mounted || !_webViewReady || widget.book.id != bookId) {
+          return false;
+        }
+        final response = jsonEncode({
+          'bookId': bookId,
+          'sessionId': sessionId,
+          'revision': revision,
+          'requestId': requestId,
+          'startOffset': boundary.startOffset,
+          'endOffset': boundary.endOffset,
+        });
+        await webViewController.evaluateJavascript(
+            source:
+                'window.applyResolvedWord && window.applyResolvedWord($response);');
         return true;
       },
     );

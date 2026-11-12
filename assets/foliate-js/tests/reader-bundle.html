@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Production reader bundle regression</title>
+<style>body { margin: 0 } iframe { width: 720px; height: 900px; border: 0 }</style>
+<pre id="results">RUNNING</pre>
+<div id="footnote-dialog"><main></main></div>
+<script type="module">
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+const until = async (predicate, message) => {
+  const deadline = Date.now() + 12000
+  while (Date.now() < deadline) {
+    const result = predicate()
+    if (result) return result
+    await wait(25)
+  }
+  throw Error(message)
+}
+if (new URLSearchParams(location.search).get('frame') === '1') {
+  document.querySelector('#results').remove()
+  document.documentElement.style.height = '100vh'
+  document.body.style.height = '100vh'
+  window.__calls = []
+  window.__externalRequests = []
+  const originalFetch = window.fetch.bind(window)
+  window.fetch = (input, options) => {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href)
+    if (url.protocol !== 'blob:' && url.origin !== location.origin) {
+      window.__externalRequests.push(url.href)
+      return Promise.reject(Error('Unexpected remote request: ' + url.href))
+    }
+    return originalFetch(input, options)
+  }
+  window.flutter_inappwebview = {
+    callHandler(name, data) {
+      window.__calls.push({ name, data })
+      if (name === 'onLoadEnd') window.__loaded = true
+      if (name === 'onBookLoadError') window.__loadError = data
+      return Promise.resolve(null)
+    },
+  }
+  const script = document.createElement('script')
+  script.type = 'module'
+  script.src = '../dist/bundle.js'
+  document.head.append(script)
+} else {
+  const results = []
+  const equal = (actual, expected) => {
+    if (actual !== expected) throw Error(`Expected ${expected}, got ${actual}`)
+  }
+  const test = async (name, run) => {
+    try { await run(); results.push({ name, passed: true }) }
+    catch (error) { results.push({ name, passed: false, error: String(error.stack || error) }) }
+  }
+  const params = new URLSearchParams({ frame: '1' })
+  const configuration = {
+    importing: false,
+    url: new URL('reader-bundle.fb2', location.href).href,
+    initialCfi: null,
+    readingRules: { convertChineseMode: 'none', bionicReadingMode: false },
+    style: {
+      fontSize: 1.4, fontName: 'serif', fontPath: '', fontWeight: 400,
+      letterSpacing: 0, spacing: 1.5, paragraphSpacing: 1, textIndent: 0,
+      fontColor: '#111111', backgroundColor: '#ffffff',
+      topMargin: 20, bottomMargin: 20, sideMargin: 5, justify: false,
+      hyphenate: false, pageTurnStyle: 'noAnimation', maxColumnCount: 1,
+      columnThreshold: 600, writingMode: 'horizontal-tb', backgroundImage: 'none',
+      allowScript: false, useBookStyles: true, eInkMode: false,
+    },
+  }
+  for (const [key, value] of Object.entries(configuration)) params.set(key, JSON.stringify(value))
+  const frame = document.createElement('iframe')
+  frame.src = location.pathname + '?' + params
+  document.body.append(frame)
+  let win, doc, content, target
+  await test('built bundle opens a real local book with production renderer', async () => {
+    win = frame.contentWindow
+    await until(() => win.__loaded || win.__loadError, 'Book load did not finish')
+    if (win.__loadError) throw Error(JSON.stringify(win.__loadError))
+    content = await until(() => win.reader?.view?.renderer?.getContents?.().find(item => item.doc.body?.textContent.includes('认真阅读')), 'Book text did not render')
+    doc = content.doc
+    const walker = doc.createTreeWalker(doc.body, win.NodeFilter.SHOW_TEXT)
+    let node
+    while ((node = walker.nextNode())) if (node.textContent.includes('认真阅读')) { target = node; break }
+    if (!target) throw Error('Expected paragraph not found')
+    equal(typeof win.changeSelectionRange, 'function')
+  })
+  await test('production bridge keeps the touched character through every range switch', async () => {
+    if (!target) throw Error('Book did not load')
+    win.configureSelection({ longPressMode: 'word', swipeToTurnPage: false })
+    const offset = target.textContent.indexOf('阅读')
+    const range = doc.createRange()
+    range.setStart(target, offset)
+    range.setEnd(target, offset + 1)
+    const rect = range.getBoundingClientRect()
+    doc.getSelection().removeAllRanges()
+    doc.getSelection().addRange(range)
+    win.showContextMenu()
+    equal(win.selectAtPoint({ x: rect.left + rect.width * .2, y: rect.top + rect.height * .5, rangeType: 'word', trigger: 'longPress' }), true)
+    await until(() => doc.getSelection().toString() === '阅读', 'Long press did not select the local word')
+    for (const [type, expected] of [
+      ['paragraph', '开头一句。我们喜欢认真阅读。末尾一句。'],
+      ['character', '阅'], ['word', '阅读'], ['sentence', '我们喜欢认真阅读。'],
+      ['paragraph', '开头一句。我们喜欢认真阅读。末尾一句。'], ['character', '阅'],
+    ]) {
+      equal(win.changeSelectionRange(type), true)
+      equal(doc.getSelection().toString(), expected)
+    }
+  })
+  await test('production annotation bridge renders dashed and wavy marks', async () => {
+    if (!target) throw Error('Book did not load')
+    const cfi = win.reader.view.getCFI(content.index, doc.getSelection().getRangeAt(0))
+    for (const [type, expectedTag] of [['underline.dashed', 'line'], ['underline.wavy', 'path']]) {
+      win.addAnnotation({ value: cfi, type, color: '#66CCFF', note: 'Exact source' })
+      await until(() => content.overlayer.element.querySelector(expectedTag), `${type} did not draw`)
+      equal(win.reader.annotationsByValue.get(cfi).type, type)
+    }
+  })
+  await test('selection and marking never call a model or remote service', () => {
+    equal(win.__externalRequests.length, 0)
+    const forbidden = win.__calls.filter(call => /translateText|generate|\bai\b/i.test(call.name))
+    equal(forbidden.length, 0)
+    equal(win.performance.getEntriesByType('resource').filter(entry => /^https?:/.test(entry.name) && new URL(entry.name).origin !== location.origin).length, 0)
+  })
+  win?.disposeReader?.()
+  frame.remove()
+  document.querySelector('#results').textContent = JSON.stringify({
+    results,
+    passed: results.filter(result => result.passed).length,
+    failed: results.filter(result => !result.passed).length,
+  })
+}
+</script>

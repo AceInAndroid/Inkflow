@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Annotation styles browser regression</title>
+<pre id="results">RUNNING</pre>
+<script type="module">
+import { Overlayer } from '../src/overlayer.js'
+
+const results = []
+const test = (name, run) => {
+  try { run(); results.push({ name, passed: true }) }
+  catch (error) { results.push({ name, passed: false, error: String(error.stack || error) }) }
+}
+const equal = (actual, expected) => {
+  if (actual !== expected) throw Error(`Expected ${expected}, got ${actual}`)
+}
+const rects = [
+  { left: 10, right: 80, top: 10, bottom: 30, width: 70, height: 20 },
+  { left: 10, right: 32, top: 34, bottom: 54, width: 22, height: 20 },
+]
+for (const [type, child, dash] of [
+  ['underline', 'rect', false],
+  ['underline.dashed', 'line', true],
+  ['underline.wavy', 'path', false],
+  ['underline.future', 'rect', false],
+]) {
+  for (const writingMode of ['horizontal-tb', 'vertical-rl', 'vertical-lr']) {
+    test(`${type} draws each selected line in ${writingMode}`, () => {
+      const painter = Overlayer.annotation(type)
+      const group = painter(rects, { color: '#66CCFF', writingMode })
+      equal(group.children.length, 2)
+      equal(group.children[0].localName, child)
+      equal(group.getAttribute(dash || child === 'path' ? 'stroke' : 'fill'), '#66CCFF')
+      if (dash) equal(group.getAttribute('stroke-dasharray'), '4 3')
+      for (const node of group.children) {
+        equal(node.outerHTML.includes('NaN'), false)
+        equal(node.outerHTML.includes('Infinity'), false)
+        if (child === 'path') equal(node.getAttribute('d').includes('Q'), true)
+      }
+      if (child === 'line') {
+        const line = group.firstChild
+        equal(writingMode === 'horizontal-tb'
+          ? line.getAttribute('y1') === line.getAttribute('y2')
+          : line.getAttribute('x1') === line.getAttribute('x2'), true)
+      }
+    })
+  }
+}
+test('a tiny selection still has a finite wavy path', () => {
+  const rect = { left: 0, right: .1, top: 0, bottom: .1, width: .1, height: .1 }
+  for (const writingMode of ['horizontal-tb', 'vertical-rl']) {
+    const path = Overlayer.squiggly([rect], { writingMode }).firstChild.getAttribute('d')
+    equal(path.includes('Q'), true)
+    equal(/NaN|Infinity/.test(path), false)
+  }
+})
+test('reading difficulty retains legacy dashed underline and unknown types are ignored', () => {
+  equal(Overlayer.annotation('underline', 'reading-difficulty'), Overlayer.dashedUnderline)
+  equal(Overlayer.annotation('underline'), Overlayer.underline)
+  equal(Overlayer.annotation('unknown.kind'), null)
+})
+
+// Exercise the production event handler, without booting the book renderer.
+const source = await (await fetch('../src/book.js')).text()
+const start = source.indexOf("view.addEventListener('draw-annotation', e => {")
+const end = source.indexOf("view.addEventListener('show-annotation'", start)
+const install = new Function('view', 'style', 'Overlayer', source.slice(start, end))
+for (const eInkMode of [false, true]) {
+  test(`annotation presentation ${eInkMode ? 'uses ink black' : 'uses stored color'} without rewriting data`, () => {
+    let handler
+    install.call({ view: { renderer: { writingMode: 'horizontal-tb' } } },
+      { addEventListener: (_, callback) => { handler = callback } }, { eInkMode }, Overlayer)
+    const annotation = { type: 'underline.wavy', color: '#66CCFF', note: 'User note' }
+    const before = JSON.stringify(annotation)
+    let painted
+    handler({ detail: { annotation, draw: (painter, options) => { painted = painter(rects, options) } } })
+    equal(painted.getAttribute('stroke'), eInkMode ? '#000000' : '#66CCFF')
+    equal(JSON.stringify(annotation), before)
+  })
+}
+document.querySelector('#results').textContent = JSON.stringify({
+  results,
+  passed: results.filter(result => result.passed).length,
+  failed: results.filter(result => !result.passed).length,
+})
+</script>

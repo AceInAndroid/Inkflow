@@ -176,7 +176,7 @@ void main() {
           onShowEnd: () => showEnd++),
     )));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Adjust selection'));
+    await tester.tap(find.byKey(const ValueKey('selection-fine-tune')));
     await tester.pumpAndSettle();
     OutlinedButton button(String text) => tester.widget<OutlinedButton>(find
         .ancestor(
@@ -193,7 +193,7 @@ void main() {
     expect(button('Later').onPressed, isNull);
     await tester.tap(find.text('Earlier'));
     expect(adjusted.last, ('start', -1, 'character'));
-    await tester.tap(find.text('Paragraph'));
+    await tester.tap(find.byKey(const ValueKey('selection-range-paragraph')));
     expect(ranges, [SelectionRangeType.paragraph]);
     expect(extensions, 0);
     await tester.tap(find.text('Extend to next page'));
@@ -206,6 +206,99 @@ void main() {
     expect(button('Show selection end').onPressed, isNull);
     expect(find.text('End of this chapter'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'range shortcuts are direct and marking style never saves implicitly',
+      (tester) async {
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection());
+    final ranges = <SelectionRangeType>[];
+    final actions = <SelectionMenuAction>[];
+    await tester.pumpWidget(app(Align(
+        alignment: Alignment.bottomCenter,
+        child:
+            toolbar(controller, onRange: ranges.add, onAction: actions.add))));
+    await tester.pumpAndSettle();
+    for (final type in [
+      SelectionRangeType.character,
+      SelectionRangeType.word,
+      SelectionRangeType.sentence,
+      SelectionRangeType.paragraph,
+      SelectionRangeType.word
+    ]) {
+      await tester.tap(find.byKey(ValueKey('selection-range-${type.name}')));
+    }
+    expect(ranges, [
+      SelectionRangeType.character,
+      SelectionRangeType.word,
+      SelectionRangeType.sentence,
+      SelectionRangeType.paragraph,
+      SelectionRangeType.word
+    ]);
+    expect(controller.selectionToolPage, SelectionToolPage.actions);
+    await tester.tap(find.byKey(const ValueKey('selection-style')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('mark-style-underline.wavy')));
+    await tester.pump();
+    expect(controller.selectionStyleType, 'underline.wavy');
+    expect(Prefs().annotationType, 'highlight');
+    expect(actions, isEmpty);
+    expect(find.text('Underline'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('selection-action-highlight')));
+    expect(actions, [SelectionMenuAction.highlight]);
+  });
+
+  testWidgets('EINK inline styles hide all colors and preserve saved color',
+      (tester) async {
+    Prefs().eInkMode = true;
+    Prefs().annotationColor = 'FF0000';
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection());
+    await tester.pumpWidget(app(
+        Align(alignment: Alignment.bottomCenter, child: toolbar(controller)),
+        eink: true));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('selection-style')));
+    await tester.pumpAndSettle();
+    expect(find.text('Solid'), findsOneWidget);
+    expect(find.text('Dashed'), findsOneWidget);
+    expect(find.text('Wavy'), findsOneWidget);
+    expect(find.byKey(const ValueKey('mark-color-FF0000')), findsNothing);
+    expect(find.text('Red'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('mark-style-underline.dashed')));
+    expect(Prefs().annotationColor, 'FF0000');
+    expect(controller.selectionStyleColor, isNull);
+  });
+
+  testWidgets(
+      'pending offline word resolution disables help and mark but allows switching range',
+      (tester) async {
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(SelectionSnapshot.fromJson({
+      'sessionId': 1,
+      'revision': 2,
+      'text': '学',
+      'cfi': 'cfi',
+      'supportsRangeSelection': true,
+      'resolvingRange': true,
+    }));
+    var actions = 0;
+    final ranges = <SelectionRangeType>[];
+    await tester.pumpWidget(app(Align(
+        alignment: Alignment.bottomCenter,
+        child: toolbar(controller,
+            onRange: ranges.add, onAction: (_) => actions++))));
+    await tester.pumpAndSettle();
+    expect(find.text('Selecting word'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('selection-action-highlight')));
+    await tester.tap(find.byKey(const ValueKey('selection-action-ai')));
+    expect(actions, 0);
+    await tester.tap(find.byKey(const ValueKey('selection-range-sentence')));
+    expect(ranges, [SelectionRangeType.sentence]);
   });
 
   test('same-session placement is stable and stale revisions cannot replace it',
@@ -311,6 +404,36 @@ void main() {
     expect(controller.sheetExpanded, isFalse);
     expect(controller.surface, AiWorkspaceSurface.book);
     expect(controller.view, AiWorkspaceView.history);
+  });
+
+  test(
+      'returning from a frozen result cannot copy its note or style to another selection',
+      () {
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    final first = selection();
+    controller.updateSelection(first, annotationId: 41);
+    controller.openSelectionPanel(SelectionPanelPage.note);
+    controller.selectionNoteDraft = 'Only belongs to first source';
+    controller.selectionStyleType = 'underline.wavy';
+    controller.selectionStyleColor = 'FF0000';
+    controller.selectionEditingAnnotation = BookNote(
+        bookId: 7,
+        content: first.text,
+        cfi: first.cfi,
+        chapter: 'One',
+        type: 'underline.wavy',
+        color: 'FF0000',
+        updateTime: DateTime(2026));
+    controller.updateSelection(
+        selection(session: 2, text: 'Another source', cfi: 'cfi-B'));
+    controller.returnToSelection();
+    controller.openSelectionPanel(SelectionPanelPage.note);
+    expect(controller.selectionTarget!.cfi, 'cfi-B');
+    expect(controller.selectionNoteDraft, isEmpty);
+    expect(controller.selectionStyleType, isNull);
+    expect(controller.selectionStyleColor, isNull);
+    expect(controller.selectionEditingAnnotation, isNull);
   });
 
   test('explicit AI intent preserves the question draft and is consumed once',
@@ -430,6 +553,11 @@ void main() {
             greaterThanOrEqualTo(min));
       }
       await captureVisual(tester, capture, 'selection-${spec.name}');
+      controller.setSelectionToolPage(SelectionToolPage.style);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await captureVisual(tester, capture, 'style-${spec.name}',
+          monochrome: spec.eink);
       controller.setSelectionToolPage(SelectionToolPage.range);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

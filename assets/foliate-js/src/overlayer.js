@@ -102,6 +102,17 @@ export class Overlayer {
         }
         return []
     }
+    // Unknown synchronized underline variants retain their identity while
+    // remaining readable as a plain underline on this client.
+    static annotation(type, note) {
+        if (type === 'highlight') return Overlayer.highlight
+        if (type === 'underline.dashed' ||
+            (type === 'underline' && note === 'reading-difficulty')) return Overlayer.dashedUnderline
+        if (type === 'underline.wavy') return Overlayer.squiggly
+        if (type === 'underline' || (typeof type === 'string' && type.startsWith('underline.')))
+            return Overlayer.underline
+        return null
+    }
     static underline(rects, options = {}) {
         const { color = 'red', width: strokeWidth = 2, padding = 0, writingMode } = options
         const g = createSVGElement('g')
@@ -180,24 +191,29 @@ export class Overlayer {
         g.setAttribute('fill', 'none')
         g.setAttribute('stroke', color)
         g.setAttribute('stroke-width', strokeWidth)
-        const block = strokeWidth * 1.5
+        const halfWave = Math.max(3, strokeWidth * 2)
+        const wave = (length, start, baseline, vertical) => {
+            const n = Math.max(1, Math.ceil(length / halfWave))
+            const step = length / n
+            let path = vertical ? `M${baseline} ${start}` : `M${start} ${baseline}`
+            for (let i = 0; i < n; i++) {
+                const control = baseline + (i % 2 ? -strokeWidth : strokeWidth)
+                const middle = start + step * (i + .5)
+                const end = start + step * (i + 1)
+                path += vertical ? `Q${control} ${middle} ${baseline} ${end}`
+                    : `Q${middle} ${control} ${end} ${baseline}`
+            }
+            return path
+        }
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
             for (const { right, top, height } of rects) {
                 const el = createSVGElement('path')
-                const n = Math.round(height / block / 1.5)
-                const inline = height / n
-                const ls = Array.from({ length: n },
-                    (_, i) => `l${i % 2 ? -block : block} ${inline}`).join('')
-                el.setAttribute('d', `M${right - strokeWidth / 2 + padding} ${top}${ls}`)
+                el.setAttribute('d', wave(height, top, right + padding, true))
                 g.append(el)
             }
         else for (const { left, bottom, width } of rects) {
             const el = createSVGElement('path')
-            const n = Math.round(width / block / 1.5)
-            const inline = width / n
-            const ls = Array.from({ length: n },
-                (_, i) => `l${inline} ${i % 2 ? block : -block}`).join('')
-            el.setAttribute('d', `M${left} ${bottom + strokeWidth / 2 + padding}${ls}`)
+            el.setAttribute('d', wave(width, left, bottom + padding, false))
             g.append(el)
         }
         return g

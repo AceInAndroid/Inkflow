@@ -28,4 +28,12 @@ const List<NoteTypeOption> notesType = [
     type: 'underline',
     icon: Icons.format_underline,
   ),
+  NoteTypeOption(
+    type: 'underline.dashed',
+    icon: Icons.horizontal_rule,
+  ),
+  NoteTypeOption(
+    type: 'underline.wavy',
+    icon: Icons.waves,
+  ),
 ];

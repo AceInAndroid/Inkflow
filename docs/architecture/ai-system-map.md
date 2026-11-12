@@ -23,6 +23,16 @@
 - 回归入口：`node assets/foliate-js/tests/run-selection-browser.cjs`、选区模型/偏好/
   控制器及 context_menu Widget 测试、批注动作仓库/运行时测试。
 
+### 长按快捷范围与线型（2026-11-12）
+
+- 主操作栏直接切换字/词/句/段，均基于首次长按的 DOM 参考字素；精调和样式原位展开，
+  不创建新选区会话、弹窗或助手。`AiWorkspaceController` 保留待保存样式与既有批注原值。
+- 离线分词优先 Intl.Segmenter，旧 WebView 复用本地中文字典；2 秒超时明确退回字素，
+  book/session/revision/request 标识拒绝迟到回复。操作只产生本地事件，不联网或调用模型。
+- 批注实线/虚线/波浪线复用现有 type、动作事务、撤销和同步格式；旧 underline 为实线，
+  新 underline.dashed / underline.wavy 及未知 underline.* 均进入批注查询，未知线型按实线显示。
+  E-INK 隐藏颜色，显示黑色但保留已有存储颜色。
+- 回归包含真实 DOM 参考点和异步桥接、批注 SVG 线型、DAO/动作撤销、Widget 与离线视觉。
 
 ## 阅读界面入口更新（2026-11）
 

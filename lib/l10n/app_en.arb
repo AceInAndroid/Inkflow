@@ -1496,5 +1496,16 @@
   "selectionColorPurple": "Purple",
   "selectionColorYellow": "Yellow",
   "readingPageSwipeToTurnPage": "Swipe to turn pages",
-  "readingPageSwipeToTurnPageHint": "Off by default: swipe on text to select a sentence. Tap or use volume keys to turn pages. In continuous scrolling, vertical swipes still scroll. Enabling this restores swipe page turning."
+  "readingPageSwipeToTurnPageHint": "Off by default: swipe on text to select a sentence. Tap or use volume keys to turn pages. In continuous scrolling, vertical swipes still scroll. Enabling this restores swipe page turning.",
+  "selectionQuickCharacter": "Char",
+  "selectionQuickWord": "Word",
+  "selectionQuickSentence": "Sentence",
+  "selectionQuickParagraph": "Paragraph",
+  "selectionFineTune": "Fine tune",
+  "selectionQuickStyle": "Style",
+  "selectionSolidUnderline": "Solid",
+  "selectionDashedUnderline": "Dashed",
+  "selectionWavyUnderline": "Wavy",
+  "selectionResolvingWord": "Selecting word",
+  "selectionWordFallback": "Word not recognized. Character selected."
 }

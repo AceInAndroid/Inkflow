@@ -1,5 +1,4 @@
 import 'package:anx_reader/config/shared_preference_provider.dart';
-import 'package:anx_reader/constants/note_annotations.dart';
 import 'package:anx_reader/enums/selection_menu_action.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/providers/ai_workspace.dart';
@@ -10,6 +9,7 @@ import 'package:anx_reader/widgets/context_menu/selection_action_policy.dart';
 import 'package:anx_reader/widgets/context_menu/translation_menu.dart';
 import 'package:anx_reader/utils/env_var.dart';
 import 'package:flutter/material.dart';
+import 'package:anx_reader/widgets/context_menu/selection_mark_style_picker.dart';
 
 /// Temporary help rendered in the existing reading workspace. The target is a
 /// frozen snapshot, independent of subsequent changes to the native selection.
@@ -147,49 +147,7 @@ class SelectionPanel extends StatelessWidget {
         SelectionPanelPage.style => controller.selectionBusy
             ? Center(child: Text(l.selectionSaving))
             : ListView(padding: const EdgeInsets.all(16), children: [
-                for (final option in notesType)
-                  ListTile(
-                      minTileHeight: min,
-                      title: Text(option.type == 'underline'
-                          ? l.selectionUnderline
-                          : l.selectionHighlightStyle),
-                      leading: Icon(option.icon),
-                      trailing: (controller.selectionStyleType ??
-                                  controller.selectionEditingAnnotation?.type ??
-                                  Prefs().annotationType) ==
-                              option.type
-                          ? const Icon(Icons.check)
-                          : null,
-                      onTap: () {
-                        controller.selectionStyleType = option.type;
-                        controller.setSelectionFeedback();
-                      }),
-                const SizedBox(height: 16),
-                Wrap(spacing: 8, runSpacing: 8, children: [
-                  for (final color in notesColors)
-                    OutlinedButton(
-                        onPressed: () {
-                          controller.selectionStyleColor = color;
-                          controller.setSelectionFeedback();
-                        },
-                        style: OutlinedButton.styleFrom(
-                            minimumSize: Size(48, min)),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(
-                              (controller.selectionStyleColor ??
-                                          controller.selectionEditingAnnotation
-                                              ?.color ??
-                                          Prefs().annotationColor) ==
-                                      color
-                                  ? Icons.check_circle
-                                  : Icons.circle,
-                              color: Prefs().eInkMode
-                                  ? Colors.black
-                                  : Color(int.parse('0xff$color'))),
-                          const SizedBox(width: 8),
-                          Text(_colorName(l, color)),
-                        ])),
-                ]),
+                SelectionMarkStylePicker(controller: controller),
                 const SizedBox(height: 16),
                 FilledButton(
                     onPressed: editorUnavailable ? null : onSave,
@@ -207,12 +165,4 @@ class SelectionPanel extends StatelessWidget {
       }),
     ]);
   }
-
-  String _colorName(L10n l, String color) => switch (color) {
-        '66CCFF' => l.selectionColorBlue,
-        'FF0000' => l.selectionColorRed,
-        '00FF00' => l.selectionColorGreen,
-        'EB3BFF' => l.selectionColorPurple,
-        _ => l.selectionColorYellow,
-      };
 }
