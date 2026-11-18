@@ -806,6 +806,22 @@ merge rules; the server only isolates and returns packages.
   on slider release or an explicit button; save/readback failures attempt
   rollback and remain visible. Advanced controls retain expansion while saving.
   Root navigator routes capture the desktop's black/white theme.
+- Wi-Fi sleep settings configure the inspected Android 11 firmware's existing
+  `WifiSleepController`, via `AocWifiSleepControls` on the same bridge worker.
+  Only AOC-8R1 / WT82T0CN20260528 is accepted. An explicit read button requests
+  root because ordinary reads of the vendor property misleadingly return empty.
+  Startup, navigation and lifecycle resume never invoke root. Choices preserve
+  native 5/10/15/30/60 minute intervals; finite intervals use global policy 1
+  (unplugged at screen-off), connected standby uses policy 2 and the stock max
+  delay. No new receiver, alarm, background service, wake lock or Wi-Fi toggle
+  is added. The system remembers pre-sleep Wi-Fi and restores it on wake.
+  Each explicit apply durably saves the first original property/policy in
+  Android noBackupFilesDir before writing, verifies both values, and attempts
+  rollback inside the root transaction on failure. Restore validates firmware,
+  preserves unset values and clears the baseline only after verified success.
+  This state is excluded from reading/cloud preferences. Changes apply to the
+  next sleep cycle; plugging/unplugging during sleep does not reschedule the
+  firmware timer. Long-term battery improvement requires a separate comparison.
 - Wallpaper creation is deterministic and offline: badge, brush calligraphy,
   and boot poster templates, imported image/font, local drafts/gallery, PNG
   export. Bundled Ma Shan Zheng provides Chinese brush lettering with its OFL

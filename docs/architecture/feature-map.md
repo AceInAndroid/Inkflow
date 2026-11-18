@@ -29,6 +29,11 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 - `lib/page/wallpaper/wallpaper_workshop_page.dart` 通过 `WallpaperDocument`、
   `WallpaperRenderer`、`WallpaperStore` 实现离线工牌、毛笔字、开机海报、图片/
   字体导入、本地草稿和 PNG 导出；不调用模型、不新增阅读同步类型。
+- `device_wifi_sleep_page.dart` 在设备设置中提供系统 Wi-Fi 休眠策略；
+  `AocWifiSleepControls.kt` 限定已检查固件，复用系统 `WifiSleepController`，
+  提供 5/10/15/30/60 分钟与联网待机。仅明确读取/应用/恢复请求 Root；首次原值
+  保存于 Android noBackupFilesDir，写入校验与失败回退，不进入云偏好或书籍同步。
+  不新增后台定时器、服务或唤醒锁。实机覆盖范围见设备文档，续航收益未验证。
 - 已实测保留数据升级、HOME、书架阅读进度、应用搜索/启动/详情、前光数值读写、
   休眠设置及待机壁纸文件应用/恢复；其他状态的面板效果、全刷和续航仍需验收。开机画面只支持
   制作与导出，RKEL 离线工具在 Aoc8R1 仓库，无设备分区写入器。

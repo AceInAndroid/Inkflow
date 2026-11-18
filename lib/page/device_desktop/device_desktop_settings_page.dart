@@ -1,5 +1,6 @@
 import 'package:anx_reader/page/device_desktop/desktop_strings.dart';
 import 'package:anx_reader/page/device_desktop/device_eink_page.dart';
+import 'package:anx_reader/page/device_desktop/device_wifi_sleep_page.dart';
 import 'package:anx_reader/page/home_page/settings_page.dart';
 import 'package:anx_reader/page/wallpaper/wallpaper_workshop_page.dart';
 import 'package:anx_reader/service/device_desktop/device_desktop_controller.dart';
@@ -253,6 +254,20 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
               const Divider(),
             ],
             _heading(context, '网络与应用', 'Network & apps'),
+            if (controller.available)
+              ListTile(
+                leading: const Icon(Icons.wifi_off_outlined),
+                title: Text(
+                    desktopText(context, 'Wi-Fi 休眠策略', 'Wi-Fi sleep policy')),
+                subtitle: Text(desktopText(context, '休眠断网、唤醒恢复与原配置还原',
+                    'Sleep disconnect, wake restore and original configuration')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: _busy
+                    ? null
+                    : () => Navigator.of(context).push(MaterialPageRoute<void>(
+                        builder: (_) => InheritedTheme.captureAll(
+                            context, DeviceWifiSleepPage(platform: platform)))),
+              ),
             for (final (destination, icon, chinese, english) in [
               ('wifi', Icons.wifi, 'Wi-Fi', 'Wi-Fi'),
               ('bluetooth', Icons.bluetooth, '蓝牙', 'Bluetooth'),

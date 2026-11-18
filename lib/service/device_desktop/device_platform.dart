@@ -66,6 +66,18 @@ class DevicePlatform {
       await _channel.invokeMethod<int>('getSleepTimeout') ?? 600000;
   Future<void> setSleepTimeout(int millis) =>
       _channel.invokeMethod('setSleepTimeout', {'millis': millis});
+
+  /// Explicit user action: this firmware hides its sleep property from non-root.
+  Future<Map<String, dynamic>> readWifiSleepSettings() async =>
+      Map<String, dynamic>.from(
+          await _channel.invokeMapMethod('readWifiSleepSettings') ?? {});
+  Future<Map<String, dynamic>> setWifiSleepSettings(int delayMillis) async =>
+      Map<String, dynamic>.from(await _channel.invokeMapMethod(
+              'setWifiSleepSettings', {'delayMillis': delayMillis}) ??
+          {});
+  Future<Map<String, dynamic>> restoreWifiSleepSettings() async =>
+      Map<String, dynamic>.from(
+          await _channel.invokeMapMethod('restoreWifiSleepSettings') ?? {});
   Future<Map<String, int>> getEinkSettings() async => Map<String, int>.from(
       await _channel.invokeMapMethod('getEinkSettings') ?? {});
   Future<Map<String, int>> setEinkSettings(Map<String, int> patch) async =>

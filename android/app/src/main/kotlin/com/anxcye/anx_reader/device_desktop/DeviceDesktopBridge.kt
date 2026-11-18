@@ -40,6 +40,8 @@ class DeviceDesktopBridge(private val activity: Activity, private val messenger:
     private val channel = MethodChannel(messenger, "com.anxcye.anx_reader/device_desktop")
     private val worker = Executors.newSingleThreadExecutor()
     private val einkControls = AocEinkControls(activity, ::root)
+    private val wifiSleepControls = AocWifiSleepControls(
+        File(activity.noBackupFilesDir, "aoc_wifi_sleep_original.properties"), Build.FINGERPRINT, ::root)
     private val main = Handler(Looper.getMainLooper())
     // AudioService retains the Dart engine when Android replaces the Activity.
     // Its listener remains initialized even though this bridge is a new object.
@@ -155,6 +157,12 @@ class DeviceDesktopBridge(private val activity: Activity, private val messenger:
                     result.success(null)
                 }
                 "getEinkSettings" -> background(result) { requireAoc(); einkControls.getEink() }
+                "readWifiSleepSettings" -> background(result) { requireWifiSleep(); wifiSleepControls.read() }
+                "setWifiSleepSettings" -> background(result) {
+                    requireWifiSleep()
+                    wifiSleepControls.apply(call.argument<Int>("delayMillis") ?: -1)
+                }
+                "restoreWifiSleepSettings" -> background(result) { requireWifiSleep(); wifiSleepControls.restore() }
                 "setEinkSettings" -> background(result) {
                     requireAoc()
                     val patch = call.argument<Map<String, Int>>("patch") ?: emptyMap()
@@ -196,6 +204,11 @@ class DeviceDesktopBridge(private val activity: Activity, private val messenger:
     }
 
     private fun requireAoc() { require(isAoc && Build.VERSION.SDK_INT >= 30) { "This control is only supported on AOC-8R1 Android 11 or later" } }
+    private fun requireWifiSleep() {
+        require(isAoc && Build.VERSION.SDK_INT == 30 && Build.DISPLAY == "WT82T0CN20260528") {
+            "Wi-Fi sleep control requires the inspected AOC-8R1 WT82T0CN20260528 firmware"
+        }
+    }
     private fun requiredString(call: MethodCall, key: String) =
         call.argument<String>(key)?.takeIf { it.isNotBlank() }
             ?: throw IllegalArgumentException("Missing $key")
