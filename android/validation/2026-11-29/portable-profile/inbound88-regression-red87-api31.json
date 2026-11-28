@@ -1,0 +1,29 @@
+{
+  "integration": 88,
+  "harnessNote": "Regression demonstration: frozen87 production with88 conflict-policy test harness",
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "total": 1,
+  "elapsedSeconds": 0.052,
+  "appSha256": "758255a8c080303d831dc57980be5449b62cad64d16d451e6c8e9f33cee5497f",
+  "testSha256": "2b5c844ca988291acd8a13ccc2f581fb9c039a8b4581e18b51eec09893f978c4",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableProfileImportTest",
+      "test": "importedConflictPoliciesCannotReplaceOrIgnoreAnotherLocalWinner",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    }
+  ],
+  "productionIntegration": 87,
+  "testHarness": 88,
+  "expectedFailure": true,
+  "failureDescription": "Schema UNIQUE(status) ON CONFLICT REPLACE silently evicted an earlier local winner; no IOException was thrown"
+}

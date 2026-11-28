@@ -1,0 +1,104 @@
+{
+  "integration": 87,
+  "harnessNote": null,
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 17,
+  "elapsedSeconds": 0.807,
+  "appSha256": "758255a8c080303d831dc57980be5449b62cad64d16d451e6c8e9f33cee5497f",
+  "testSha256": "35bf7c8626764890ba381a315223124c7f86a55ec2fbfbd1b2c4729056fcb9a5",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "sessionsAreBookScopedPreserveFutureColumnsAndSurviveZipBackup",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "providerRolesKeysAndCustomSkillsPersistWithoutPlaintextCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "sessionAppendPreservesUnknownMessageKindsAndFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "epubArchiveUsesExactRangeCfiAndRejectsAChangedPersistedCursor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "previewAuthorizationAndCompleteKeepProgressAndPendingOutcomes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "stricterSyncedVisibilitySurvivesUndoWithoutLosingTheArchive",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureNestedPayloadFieldsRemainOpaqueRatherThanBeingDiscarded",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureSyncClockDoesNotExtendJournalExpiryOrDeleteUnexpiredActions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "changedOutcomeOrSourceRejectsDisplayedPreviewWithoutPartialWrites",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "portableCodecRemapsEveryNestedBookIdentityAndRoundTripsMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "repeatedCreationUndoCannotResurrectFromAnOlderSyncRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "actualIncrementalTransferRemapsArchiveAndUndoTombstoneToAnotherLocalBookId",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "reopenAndUndoUseFreshRevisionAndCreationUndoLeavesSyncTombstone",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "nativeZipRoundTripPreservesCompletionAndItsConflictSafeUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureSchemaAndRetractedArchiveRemainOpaqueAndCannotBeOverwritten",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "rewindHidesEntireArchiveAndActualPersistedPositionCannotBeWidened",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "concurrentRawEditAndThirtyDayExpiryProtectUndo",
+      "status": "passed"
+    }
+  ]
+}

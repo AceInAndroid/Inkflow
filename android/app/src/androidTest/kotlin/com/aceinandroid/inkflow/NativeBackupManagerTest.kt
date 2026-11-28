@@ -11,6 +11,7 @@ import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONObject
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
@@ -456,6 +457,201 @@ class NativeBackupManagerTest {
         assertFalse(File(context.filesDir, "fonts/new.ttf").exists())
         assertEquals(appearance, ReaderAppearanceStore(context).load())
         assertFalse(File(context.filesDir, ".native-restore-marker").exists())
+    }
+
+    @Test fun zipAndFullWebDavImportSanitizeLegacyProfilesAndPreserveLocalDecisions() = withSandbox { root ->
+        val source = SandboxContext(root, "legacy-profile-source")
+        val sourceStore = BookStore(source)
+        val sourceFile = addBook(source, sourceStore, "Incoming profile library", "incoming.txt")
+        val opaque = """ { "future": [1, {"setting":"opaque"}] } """
+        sourceStore.writableDatabase.let { db ->
+            portableProfile(db, "future.conflict", "confirmed", "older incoming", 100)
+            portableProfile(db, "future.remote", "rejected", opaque, 300, 301)
+            portableProfile(db, "future.candidate", "candidate", "PRIVATE_INBOUND_CANDIDATE".repeat(2000), 999)
+            portableAction(db, "PRIVATE_INBOUND_TYPED", type = "profile", before = "malformed typed snapshot")
+            portableAction(db, "PRIVATE_INBOUND_BEFORE", before = """{"profile_key":"future","session":"PRIVATE_INBOUND_SNAPSHOT"}""")
+            portableAction(db, "PRIVATE_INBOUND_AFTER", after = """{"nativeReadingVersion":1,"scopes":[{"table":"tb_reader_profile_items","key":"profile_key","value":"future","rows":[]}]}""")
+            portableAction(db, "unrelated", before = """{"futureMetadata":true}""", after = "{}")
+        }
+        sourceStore.close()
+        val sourceDb = source.getDatabasePath("app_database.db")
+        val sourceBytes = sourceDb.readBytes()
+        val archive = File(root, "legacy-profiles.zip")
+        archive(archive, listOf("databases/app_database.db" to sourceDb, "file/incoming.txt" to sourceFile))
+        val remote = FakeWebDavClient().apply {
+            files["inkflow/database22.db"] = sourceBytes
+            files["inkflow/data/file/incoming.txt"] = sourceFile.readBytes()
+        }
+        for (transport in listOf("zip", "webdav")) {
+            val context = SandboxContext(root, "profile-import-$transport")
+            val store = BookStore(context)
+            val oldFile = addBook(context, store, "Local library", "old.txt")
+            store.writableDatabase.let { db ->
+                portableProfile(db, "future.conflict", "rejected", "local rejection", 200, 201)
+                portableProfile(db, "future.local", "confirmed", "missing remotely", 200)
+                portableProfile(db, "future.candidate", "confirmed", "candidate cannot erase", 200)
+            }
+            if (transport == "zip") NativeBackupManager(context).restore(Uri.fromFile(archive), store)
+            else NativeWebDavSync(context, remote).let { it.download(store, it.status()) }
+            assertEquals("Incoming profile library", store.all().single().title)
+            assertFalse(oldFile.exists())
+            store.close()
+            val installed = context.getDatabasePath("app_database.db")
+            assertFalse(installed.readBytes().toString(Charsets.ISO_8859_1).contains("PRIVATE_"))
+            SQLiteDatabase.openDatabase(installed.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+                db.rawQuery("SELECT * FROM tb_reader_profile_items ORDER BY profile_key", null).use { rows ->
+                    assertEquals(4, rows.count)
+                    val expected = mapOf(
+                        "future.conflict" to Triple("rejected", "local rejection", 200L),
+                        "future.local" to Triple("confirmed", "missing remotely", 200L),
+                        "future.candidate" to Triple("confirmed", "candidate cannot erase", 200L),
+                        "future.remote" to Triple("rejected", opaque, 300L),
+                    )
+                    while (rows.moveToNext()) {
+                        val key = rows.getString(rows.getColumnIndexOrThrow("profile_key"))
+                        val (status, value, updated) = expected.getValue(key)
+                        assertEquals(status, rows.getString(rows.getColumnIndexOrThrow("status")))
+                        assertEquals(value, rows.getString(rows.getColumnIndexOrThrow("value_json")))
+                        assertEquals(1L, rows.getLong(rows.getColumnIndexOrThrow("created_at")))
+                        assertEquals(updated, rows.getLong(rows.getColumnIndexOrThrow("updated_at")))
+                        if (status == "rejected") assertEquals(updated + 1, rows.getLong(rows.getColumnIndexOrThrow("rejected_until")))
+                        assertEquals(0, rows.getInt(rows.getColumnIndexOrThrow("evidence_count")))
+                        assertEquals("[]", rows.getString(rows.getColumnIndexOrThrow("evidence_sessions_json")))
+                        assertEquals(if (status == "confirmed") 1.0 else 0.0,
+                            rows.getDouble(rows.getColumnIndexOrThrow("confidence")), 0.0)
+                    }
+                }
+                db.rawQuery("SELECT id, before_snapshot, after_snapshot, after_hash, session_id FROM tb_agent_actions", null).use { rows ->
+                    assertEquals(1, rows.count); assertTrue(rows.moveToFirst())
+                    assertEquals("unrelated", rows.getString(0))
+                    assertEquals("""{"futureMetadata":true}""", rows.getString(1))
+                    assertEquals("{}", rows.getString(2)); assertEquals("hash-unrelated", rows.getString(3))
+                    assertEquals("session-unrelated", rows.getString(4))
+                }
+            }
+            assertFalse(File(context.filesDir, ".native-restore-marker").exists())
+            assertFalse(File(context.filesDir, ".native-restore-stage").exists())
+            assertFalse(File(context.filesDir, ".native-restore-old").exists())
+        }
+        assertArrayEquals(sourceBytes, sourceDb.readBytes())
+        assertArrayEquals(sourceBytes, remote.files.getValue("inkflow/database22.db"))
+    }
+
+    @Test fun malformedInboundProfilesFailBeforeReplacementForZipAndFullWebDav() = withSandbox { root ->
+        val source = SandboxContext(root, "invalid-profile-source")
+        val sourceStore = BookStore(source)
+        val sourceFile = addBook(source, sourceStore, "Invalid incoming library", "incoming.txt")
+        portableProfile(sourceStore.writableDatabase, "future", "rejected", "opaque", 10, 11)
+        sourceStore.close()
+        val local = SandboxContext(root, "invalid-profile-destination")
+        val store = BookStore(local)
+        val oldFile = addBook(local, store, "Current library", "old.txt")
+        portableProfile(store.writableDatabase, "future", "confirmed", "keep local", 100)
+        portableProfile(store.writableDatabase, "future.second", "confirmed", "keep second local", 100)
+        val appearance = ReaderAppearance(21, 1.7f, ReaderPalette.WARM)
+        ReaderAppearanceStore(local).save(appearance)
+        store.close()
+        val original = local.getDatabasePath("app_database.db").readBytes()
+        val changes: List<Pair<String, (SQLiteDatabase) -> Unit>> = listOf(
+            "fractional" to { it.execSQL("UPDATE tb_reader_profile_items SET updated_at = 1.5") },
+            "negative" to { it.execSQL("UPDATE tb_reader_profile_items SET created_at = -1") },
+            "text" to { it.execSQL("UPDATE tb_reader_profile_items SET updated_at = 'bad'") },
+            "reversed" to { it.execSQL("UPDATE tb_reader_profile_items SET created_at = 11") },
+            "overflow" to { it.execSQL("UPDATE tb_reader_profile_items SET updated_at = 9223372036854775808") },
+            "expiry" to { it.execSQL("UPDATE tb_reader_profile_items SET rejected_until = NULL") },
+            "candidate-clock" to { it.execSQL("UPDATE tb_reader_profile_items SET status = 'candidate', updated_at = -1") },
+            "missing-table" to { it.execSQL("DROP TABLE tb_reader_profile_items") },
+            "profile-layout" to { it.execSQL("ALTER TABLE tb_reader_profile_items ADD COLUMN future_evidence TEXT") },
+            "replace-constraint" to { db ->
+                val sql = db.rawQuery("SELECT sql FROM sqlite_master WHERE name = 'tb_reader_profile_items'", null)
+                    .use { it.moveToFirst(); it.getString(0).trimEnd() }
+                db.execSQL("DROP TABLE tb_reader_profile_items")
+                db.execSQL(sql.dropLast(1) + ", UNIQUE(status) ON CONFLICT REPLACE)")
+            },
+            "action-layout" to { it.execSQL("ALTER TABLE tb_agent_actions ADD COLUMN future_evidence TEXT") },
+            "profile-trigger" to { it.execSQL("CREATE TRIGGER private_delete AFTER DELETE ON tb_reader_profile_items BEGIN UPDATE tb_books SET title = 'changed'; END") },
+            "before-json" to { portableAction(it, "ambiguous", before = """{"id":1,"id":2}""") },
+            "after-json" to { portableAction(it, "ambiguous", after = """{"profile_key":"x","profile_\u006bey":"y"}""") },
+            "scope-layout" to { portableAction(it, "ambiguous", after = """{"nativeReadingVersion":1,"scopes":{}}""") },
+        )
+        changes.forEach { (name, change) ->
+            val incoming = File(root, "invalid-$name.db")
+            source.getDatabasePath("app_database.db").copyTo(incoming)
+            SQLiteDatabase.openDatabase(incoming.path, null, SQLiteDatabase.OPEN_READWRITE).use(change)
+            val archive = File(root, "invalid-$name.zip")
+            archive(archive, listOf("databases/app_database.db" to incoming, "file/incoming.txt" to sourceFile))
+            val remote = FakeWebDavClient().apply {
+                files["inkflow/database22.db"] = incoming.readBytes()
+                files["inkflow/data/file/incoming.txt"] = sourceFile.readBytes()
+            }
+            for (transport in listOf("zip", "webdav")) {
+                assertThrows("$name via $transport", IOException::class.java) {
+                    if (transport == "zip") NativeBackupManager(local).restore(Uri.fromFile(archive), store)
+                    else NativeWebDavSync(local, remote).let { it.download(store, it.status()) }
+                }
+                assertArrayEquals("$name via $transport changed the live DB", original,
+                    local.getDatabasePath("app_database.db").readBytes())
+                assertTrue(oldFile.isFile)
+                assertFalse(File(local.filesDir, "file/incoming.txt").exists())
+                assertEquals(appearance, ReaderAppearanceStore(local).load())
+                for (path in listOf(".native-restore-marker", ".native-restore-marker.tmp", ".native-restore-stage", ".native-restore-old"))
+                    assertFalse("$name via $transport left $path", File(local.filesDir, path).exists())
+            }
+        }
+    }
+
+    @Test fun interruptedProfileReplacementRecoversOriginalDatabaseEvidenceAndActions() = withSandbox { root ->
+        val context = SandboxContext(root, "profile-recovery")
+        val store = BookStore(context)
+        val oldBook = addBook(context, store, "Original library", "old.txt")
+        portableProfile(store.writableDatabase, "future", "rejected", "original", 10, 11)
+        portableAction(store.writableDatabase, "PRIVATE_ORIGINAL_ACTION", type = "profile", before = "local-only snapshot")
+        store.close()
+        val database = context.getDatabasePath("app_database.db")
+        val original = database.readBytes()
+        val staged = File(context.filesDir, ".native-restore-stage/databases/app_database.db").apply { parentFile!!.mkdirs() }
+        database.copyTo(staged)
+        NativePortableProfileImport.prepare(staged, database)
+        assertFalse(staged.readBytes().toString(Charsets.ISO_8859_1).contains("PRIVATE_"))
+        val previous = File(context.filesDir, ".native-restore-old/database").apply { parentFile!!.mkdirs() }
+        assertTrue(database.renameTo(previous))
+        assertTrue(staged.renameTo(database))
+        File(context.filesDir, ".native-restore-marker").writeText(JSONObject().put("database", true).toString())
+        NativeBackupManager(context).recoverInterrupted()
+        assertArrayEquals(original, database.readBytes())
+        assertEquals("Original library", store.all().single().title)
+        assertTrue(oldBook.isFile)
+        store.readableDatabase.rawQuery("SELECT evidence_count, evidence_sessions_json FROM tb_reader_profile_items", null).use {
+            assertTrue(it.moveToFirst()); assertEquals(3, it.getInt(0)); assertTrue(it.getString(1).contains("PRIVATE_"))
+        }
+        store.readableDatabase.rawQuery("SELECT id FROM tb_agent_actions WHERE action_type = 'profile'", null).use {
+            assertTrue(it.moveToFirst()); assertEquals("PRIVATE_ORIGINAL_ACTION", it.getString(0))
+        }
+        store.close()
+        assertFalse(File(context.filesDir, ".native-restore-marker").exists())
+        assertFalse(File(context.filesDir, ".native-restore-stage").exists())
+        assertFalse(File(context.filesDir, ".native-restore-old").exists())
+    }
+
+    private fun portableProfile(db: SQLiteDatabase, key: String, status: String, value: String,
+                                updated: Long, until: Long? = null) {
+        db.insertOrThrow("tb_reader_profile_items", null, ContentValues().apply {
+            put("profile_key", key); put("status", status); put("value_json", value)
+            put("created_at", 1L); put("updated_at", updated)
+            if (until != null) put("rejected_until", until)
+            put("confidence", 0.6); put("evidence_count", 3)
+            put("evidence_sessions_json", """["PRIVATE_INBOUND_WITNESS","second","third"]""")
+        })
+    }
+
+    private fun portableAction(db: SQLiteDatabase, id: String, type: String = "goal",
+                               before: String? = null, after: String? = null) {
+        db.insertOrThrow("tb_agent_actions", null, ContentValues().apply {
+            put("id", id); put("action_type", type); put("target_id", "future")
+            put("before_snapshot", before); put("after_snapshot", after); put("after_hash", "hash-$id")
+            put("status", "applied"); put("session_id", "session-$id")
+            put("created_at", 1L); put("expires_at", 2L)
+        })
     }
 
     @Test fun zipAndFullWebDavExportPortableProfileDecisionsWithoutChangingLocalEvidence() = withSandbox { root ->

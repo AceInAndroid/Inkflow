@@ -76,9 +76,10 @@ Unknown kinds/keys/statuses/versions stay opaque and inactive. The 14 rule and
 compilation passed, not a rebuilt framework link or new XCTest run.
 [Architecture, follow-up boundaries and evidence](../docs/architecture/native-reader-profile.md).
 
-Stable authenticated session capture, global authorized actions/undo, confirmed
-prompt adoption, portable-snapshot privacy filtering, confirmed/rejected sync and
-native confirmation UI remain implementation work. C5 is not enabled or complete.
+The subsequent native/Flutter transport adapters below implement their bounded
+portable-privacy work. Stable authenticated session capture, global authorized
+actions/undo, confirmed prompt adoption, full decision/default synchronization
+and native confirmation UI remain implementation work. C5 is not enabled or complete.
 
 ## Real whole-book and two-hour stability gates
 
@@ -325,9 +326,10 @@ Validation and retained failures:
   [API31 default suite](validation/2026-11-29/integration86/api31-default.json),
   [API34 default suite](validation/2026-11-29/integration86/api34-default.json).
 
-Installable APKs: `build/deliverables/integration86/`. This does not complete C5:
-Flutter outbound integration, incoming legacy evidence stripping/decision merging,
-global incremental decisions/default tombstones, authentic session capture,
+Frozen86 APKs: `build/deliverables/integration86/`. This does not complete C5.
+The later Flutter outbound and native inbound slices below close their stated
+transport gaps. Flutter incoming merging, global incremental decisions/default
+tombstones, authentic session capture,
 authorized global undo/default actions, typed confirmed-only context and UI remain
 gates. API24–30 reservation behavior, physical WebDAV and the broad UI matrix are
 uncovered; API31/34 component passes do not stand in for them. Backup version and
@@ -361,3 +363,84 @@ platform driver; real Flutter-device/WebDAV and toast widget behavior remain
 uncovered. Writer tests check consistency without deterministically forcing
 write overlap during VACUUM; simultaneous exports and cleanup-I/O failures are
 not proven. Incoming Flutter merge/default semantics remain separate C5 gates.
+
+
+## Instrumented100k-character reader sample — integration86
+
+API34 fullOcr completed **20/20 real bookshelf opens and100/100 hardware page
+turns** in the existing opt-in performance harness (**501.670s**). Every open
+restored the same exact persisted anchor/visible source page; turns matched the
+fixture's source intervals. Existing book positions, preferences and accounted
+AI usage were preserved; fixture cleanup passed.
+
+Observed p50/p95: all20 opens **2348.52/3003.99ms**;100 hardware turns
+**3619.89/7463.71ms**. The first fixture open was5236.60ms and was not a
+process-cold measurement. These durations include instrumentation/source-semantics
+observation. Gradle87 ran during part of the sample; there is **no controlled
+before/after baseline**, no demonstrated cache speedup and no10-percent regression
+acceptance from these numbers. The source is the synthetic100k single chapter;
+private-book performance, process-cold starts and physical-device timing remain
+uncovered. High observed latency remains a measurement/diagnosis item.
+
+[Terminal test](validation/2026-11-29/integration86/api34-performance-test.json),
+[all samples](validation/2026-11-29/integration86/api34-performance-samples.json),
+[provenance and limits](validation/2026-11-29/integration86/api34-performance-provenance.json).
+
+
+## Native inbound staged-profile protection — integration88
+
+ZIP restore and full-WebDAV download now call `NativePortableProfileImport` after
+BookStore closes and before the recovery marker/live replacement. The adapter
+reads local decisions without writes, validates imported profile clocks/layout,
+merges only confirmed/rejected opaque decisions, then reuses the existing strict
+privacy sanitizer on the staged database. Imported candidates, evidence and whole
+profile action records are removed; deleted bytes are compacted before install.
+
+Greater `updated_at` wins; equal-time rejection wins; equal time/status retains
+local. Absence/candidates cannot erase local decisions. Winning value, timestamps
+and expiry remain unchanged, including an already-expired rejection. Creation/
+update/expiry require valid integral clocks; rejection expiry must follow its
+update timestamp. Missing incoming privacy table with local decisions, malformed
+clocks/layouts and ambiguous action snapshots fail before replacement. A minimal
+backup with no decisions remains supported; no new schema owner/table/version.
+
+Independent review identified one P1 after87's original tests passed: an imported
+extra `UNIQUE(status) ON CONFLICT REPLACE` constraint retained expected column
+metadata but could silently evict another local winner during ordinary INSERT.
+The fix explicitly uses `CONFLICT_ABORT` and checks unsuccessful insertion. This
+also overrides imported IGNORE policies; failure rolls back staging before live
+replacement. A new component case tests both REPLACE and IGNORE, and ZIP/fake-
+WebDAV malformed-backup coverage checks database bytes, files, appearance and
+restore-artifact cleanup. Review of the fix found no remaining actionable issue.
+
+Retained regression evidence: frozen87 app plus corrected88 test harness fails
+**0 passed /1 failed** as expected on API31 in **0.052s** because no IOException
+was thrown for REPLACE. Its installed hashes/mixed-pair provenance are explicit.
+[Red regression](validation/2026-11-29/portable-profile/inbound88-regression-red87-api31.json).
+The original87 build,51+17 per-API passes and missed constraint coverage remain
+in this evidence directory;87 is not the final delivered build.
+
+Final frozen88 validation:
+
+- Core **332/332**, standard JVM **303/303**, fullOcr JVM **303/303**.
+  Both application/test APKs built; strict lint has **0 errors**, **0 missing
+  translations**,136 existing warnings/five hints each. Four-language parity904.
+  [Build, sources and hashes](validation/2026-11-29/integration88/build.json).
+- API31 standard **69/69** in **11.587s**; API34 fullOcr **69/69** in **13.885s**;
+  no skips/failures.52 privacy/backup cases comprise11 import +17 snapshot +24
+  backup/transport cases.17 related restore-caller regressions cover AI session
+  persistence, unknown-message compatibility, private config exclusion and
+  completed-book archive/actions/undo backup behavior.
+  [API31](validation/2026-11-29/portable-profile/inbound88-final-api31.json),
+  [API34](validation/2026-11-29/portable-profile/inbound88-final-api34.json).
+
+Current installable APKs: `build/deliverables/integration88/`; copied hashes were
+verified against the frozen pair. This boundary is deliberately separate from
+witness-bearing `ReaderProfileCodec`; it fabricates no evidence, authorization
+receipt or model invocation. The current application has no native profile
+writers. Enabling them requires a shared capture-to-replacement mutation gate;
+the backup mutex alone is not arbitrary-writer protection. Same-time/local ties
+do not promise convergence; clock skew, unconfirmation/default tombstones,
+Flutter incoming merging, global deltas, collection/context/actions/UI and physical
+WebDAV remain gaps. The65/66 two-hour and86 default/performance evidence above
+retain their own build attribution; no88 two-hour/default-full-suite pass is claimed.

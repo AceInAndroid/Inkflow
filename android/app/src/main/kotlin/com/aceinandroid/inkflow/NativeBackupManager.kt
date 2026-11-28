@@ -63,6 +63,7 @@ class NativeBackupManager(context: Context) {
             val flutterSettings = validatePreferences()
             val nativeSettings = validateNativeSettings()
             store.close()
+            NativePortableProfileImport.prepare(File(stage, "databases/app_database.db"), database)
             val targets = targets().filter { nativeSettings != null || it.first != "native-fonts" }
             val original = JSONObject()
             targets.forEach { (name, target) -> original.put(name, target.exists()) }

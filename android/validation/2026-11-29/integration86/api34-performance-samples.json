@@ -1,0 +1,2477 @@
+{
+  "version": 1,
+  "runId": "9e69e4c7-6b23-4340-95a7-231307147feb",
+  "startedAtEpochMs": 1795900295056,
+  "status": "passed",
+  "device": {
+    "manufacturer": "unknown",
+    "model": "Android SDK built for arm64",
+    "device": "emu64a",
+    "product": "sdk_phone64_arm64",
+    "fingerprint": "Android/sdk_phone64_arm64/emu64a:14/UE1A.230829.036.A1/11228894:userdebug/test-keys",
+    "buildId": "UE1A.230829.036.A1",
+    "display": "sdk_phone64_arm64-userdebug 14 UE1A.230829.036.A1 11228894 test-keys",
+    "sdk": 34,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "package": "com.aceinandroid.inkflow",
+    "versionName": "0.2.0",
+    "versionCode": 2,
+    "widthDp": 393,
+    "heightDp": 753,
+    "densityDpi": 440,
+    "fontScale": 1
+  },
+  "protocol": {
+    "engine": "NATIVE_PAGED",
+    "chapterCharacters": 100000,
+    "requestedOpens": 20,
+    "requestedHardwareTurns": 100,
+    "hardwareKey": "KEYCODE_PAGE_DOWN: ACTION_DOWN + ACTION_UP via Activity.dispatchKeyEvent",
+    "runBudgetMs": 600000,
+    "stepBudgetMs": 30000,
+    "pollIntervalMs": 25,
+    "stabilityWindowMs": 150,
+    "duration": "dispatch start to first matching body semantics in the subsequently stable window",
+    "confirmedDuration": "dispatch start through stability confirmation; memory sampled afterwards",
+    "visibleOffsetSource": "native paged SemanticsProperties.Text uniquely mapped to fixture chapter",
+    "firstOpenMeaning": "first fixture UI open after import in this process; not process-cold",
+    "percentileMethod": "nearest rank; no pre-change baseline or speedup claim"
+  },
+  "opens": [
+    {
+      "index": 1,
+      "durationMs": 5236.600127,
+      "confirmedDurationMs": 5421.751044,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 10673984,
+        "javaCommittedBytes": 17174685,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 41805712,
+        "totalPssKiB": 294103,
+        "dalvikPssKiB": 8333,
+        "nativePssKiB": 96633
+      },
+      "kind": "firstFixtureOpen"
+    },
+    {
+      "index": 2,
+      "durationMs": 2815.741376,
+      "confirmedDurationMs": 2967.413459,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 22203952,
+        "javaCommittedBytes": 26693119,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42369328,
+        "totalPssKiB": 246814,
+        "dalvikPssKiB": 17381,
+        "nativePssKiB": 40017
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 3,
+      "durationMs": 3003.987668,
+      "confirmedDurationMs": 3184.28246,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 16220536,
+        "javaCommittedBytes": 21046365,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42461824,
+        "totalPssKiB": 299961,
+        "dalvikPssKiB": 12193,
+        "nativePssKiB": 98025
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 4,
+      "durationMs": 2546.27171,
+      "confirmedDurationMs": 2718.518126,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 10912088,
+        "javaCommittedBytes": 19721263,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42464640,
+        "totalPssKiB": 241517,
+        "dalvikPssKiB": 8945,
+        "nativePssKiB": 42689
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 5,
+      "durationMs": 2416.362668,
+      "confirmedDurationMs": 2600.465835,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 9968464,
+        "javaCommittedBytes": 19904157,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42488672,
+        "totalPssKiB": 247149,
+        "dalvikPssKiB": 15973,
+        "nativePssKiB": 40741
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 6,
+      "durationMs": 2348.518251,
+      "confirmedDurationMs": 2535.123084,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 18955640,
+        "javaCommittedBytes": 20917694,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42545968,
+        "totalPssKiB": 271713,
+        "dalvikPssKiB": 14041,
+        "nativePssKiB": 67097
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 7,
+      "durationMs": 2311.021043,
+      "confirmedDurationMs": 2477.613626,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 17963944,
+        "javaCommittedBytes": 21592797,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42557888,
+        "totalPssKiB": 247029,
+        "dalvikPssKiB": 13369,
+        "nativePssKiB": 42869
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 8,
+      "durationMs": 2318.529376,
+      "confirmedDurationMs": 2501.917168,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 11081640,
+        "javaCommittedBytes": 20027599,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42542272,
+        "totalPssKiB": 273117,
+        "dalvikPssKiB": 9113,
+        "nativePssKiB": 73197
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 9,
+      "durationMs": 2353.400001,
+      "confirmedDurationMs": 2531.184543,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 18228312,
+        "javaCommittedBytes": 21461277,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42586272,
+        "totalPssKiB": 309101,
+        "dalvikPssKiB": 13549,
+        "nativePssKiB": 104449
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 10,
+      "durationMs": 2358.694959,
+      "confirmedDurationMs": 2531.125501,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 10057328,
+        "javaCommittedBytes": 20081887,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42566848,
+        "totalPssKiB": 274829,
+        "dalvikPssKiB": 16161,
+        "nativePssKiB": 67237
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 11,
+      "durationMs": 2370.728168,
+      "confirmedDurationMs": 2539.181627,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 17590096,
+        "javaCommittedBytes": 21796303,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42619152,
+        "totalPssKiB": 303237,
+        "dalvikPssKiB": 13129,
+        "nativePssKiB": 98693
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 12,
+      "durationMs": 2214.555709,
+      "confirmedDurationMs": 2389.101084,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 17933944,
+        "javaCommittedBytes": 22624958,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42641680,
+        "totalPssKiB": 244877,
+        "dalvikPssKiB": 13349,
+        "nativePssKiB": 41581
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 13,
+      "durationMs": 2297.141292,
+      "confirmedDurationMs": 2470.531209,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 16548664,
+        "javaCommittedBytes": 23031727,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42649328,
+        "totalPssKiB": 293609,
+        "dalvikPssKiB": 12477,
+        "nativePssKiB": 91029
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 14,
+      "durationMs": 2437.528001,
+      "confirmedDurationMs": 2614.861626,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 14354448,
+        "javaCommittedBytes": 22436013,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42648896,
+        "totalPssKiB": 252617,
+        "dalvikPssKiB": 11133,
+        "nativePssKiB": 51233
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 15,
+      "durationMs": 2185.882085,
+      "confirmedDurationMs": 2355.797668,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 15436816,
+        "javaCommittedBytes": 22330351,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42663120,
+        "totalPssKiB": 277469,
+        "dalvikPssKiB": 11809,
+        "nativePssKiB": 75277
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 16,
+      "durationMs": 2296.149293,
+      "confirmedDurationMs": 2467.896251,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 14346696,
+        "javaCommittedBytes": 23081997,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42669856,
+        "totalPssKiB": 306073,
+        "dalvikPssKiB": 11125,
+        "nativePssKiB": 104469
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 17,
+      "durationMs": 2168.304584,
+      "confirmedDurationMs": 2347.621418,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 11300152,
+        "javaCommittedBytes": 24290126,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42670128,
+        "totalPssKiB": 269225,
+        "dalvikPssKiB": 9297,
+        "nativePssKiB": 69353
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 18,
+      "durationMs": 2233.157792,
+      "confirmedDurationMs": 2408.182126,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 20641592,
+        "javaCommittedBytes": 23285551,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42710128,
+        "totalPssKiB": 306989,
+        "dalvikPssKiB": 15641,
+        "nativePssKiB": 100773
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 19,
+      "durationMs": 2298.732334,
+      "confirmedDurationMs": 2482.786626,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 20015952,
+        "javaCommittedBytes": 21052303,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42713504,
+        "totalPssKiB": 265149,
+        "dalvikPssKiB": 15045,
+        "nativePssKiB": 59361
+      },
+      "kind": "subsequentOpen"
+    },
+    {
+      "index": 20,
+      "durationMs": 2453.625293,
+      "confirmedDurationMs": 2630.686626,
+      "page": 22,
+      "pageCount": 1099,
+      "visibleStartOffset": 1919,
+      "visibleEndOffset": 2011,
+      "persistedAnchor": 2000,
+      "memory": {
+        "javaUsedBytes": 14338016,
+        "javaCommittedBytes": 23011951,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 42702208,
+        "totalPssKiB": 293009,
+        "dalvikPssKiB": 11109,
+        "nativePssKiB": 91089
+      },
+      "kind": "subsequentOpen"
+    }
+  ],
+  "hardwareTurns": [
+    {
+      "index": 1,
+      "durationMs": 5357.115211,
+      "confirmedDurationMs": 5537.923545,
+      "page": 23,
+      "pageCount": 1099,
+      "visibleStartOffset": 2011,
+      "visibleEndOffset": 2101,
+      "persistedAnchor": 2011,
+      "memory": {
+        "javaUsedBytes": 13325664,
+        "javaCommittedBytes": 23011951,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56657536,
+        "totalPssKiB": 306533,
+        "dalvikPssKiB": 10521,
+        "nativePssKiB": 105193
+      },
+      "previousVisibleOffset": 1919
+    },
+    {
+      "index": 2,
+      "durationMs": 3716.366794,
+      "confirmedDurationMs": 3887.550877,
+      "page": 24,
+      "pageCount": 1099,
+      "visibleStartOffset": 2101,
+      "visibleEndOffset": 2193,
+      "persistedAnchor": 2101,
+      "memory": {
+        "javaUsedBytes": 12181040,
+        "javaCommittedBytes": 20123486,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56686016,
+        "totalPssKiB": 332949,
+        "dalvikPssKiB": 9781,
+        "nativePssKiB": 132589
+      },
+      "previousVisibleOffset": 2011
+    },
+    {
+      "index": 3,
+      "durationMs": 3534.215502,
+      "confirmedDurationMs": 3703.201169,
+      "page": 25,
+      "pageCount": 1099,
+      "visibleStartOffset": 2193,
+      "visibleEndOffset": 2283,
+      "persistedAnchor": 2193,
+      "memory": {
+        "javaUsedBytes": 13539336,
+        "javaCommittedBytes": 20123486,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63627008,
+        "totalPssKiB": 295409,
+        "dalvikPssKiB": 10713,
+        "nativePssKiB": 93953
+      },
+      "previousVisibleOffset": 2101
+    },
+    {
+      "index": 4,
+      "durationMs": 3294.424835,
+      "confirmedDurationMs": 3465.466085,
+      "page": 26,
+      "pageCount": 1099,
+      "visibleStartOffset": 2283,
+      "visibleEndOffset": 2375,
+      "persistedAnchor": 2283,
+      "memory": {
+        "javaUsedBytes": 15523992,
+        "javaCommittedBytes": 20238254,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56701120,
+        "totalPssKiB": 275733,
+        "dalvikPssKiB": 11861,
+        "nativePssKiB": 73185
+      },
+      "previousVisibleOffset": 2193
+    },
+    {
+      "index": 5,
+      "durationMs": 3587.626668,
+      "confirmedDurationMs": 3742.301668,
+      "page": 27,
+      "pageCount": 1099,
+      "visibleStartOffset": 2375,
+      "visibleEndOffset": 2465,
+      "persistedAnchor": 2375,
+      "memory": {
+        "javaUsedBytes": 15598872,
+        "javaCommittedBytes": 20238254,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63633376,
+        "totalPssKiB": 292713,
+        "dalvikPssKiB": 11969,
+        "nativePssKiB": 89905
+      },
+      "previousVisibleOffset": 2283
+    },
+    {
+      "index": 6,
+      "durationMs": 3302.843044,
+      "confirmedDurationMs": 3462.56146,
+      "page": 28,
+      "pageCount": 1099,
+      "visibleStartOffset": 2465,
+      "visibleEndOffset": 2557,
+      "persistedAnchor": 2465,
+      "memory": {
+        "javaUsedBytes": 16686840,
+        "javaCommittedBytes": 20198863,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56703872,
+        "totalPssKiB": 314425,
+        "dalvikPssKiB": 12601,
+        "nativePssKiB": 111113
+      },
+      "previousVisibleOffset": 2375
+    },
+    {
+      "index": 7,
+      "durationMs": 3282.230502,
+      "confirmedDurationMs": 3451.63196,
+      "page": 29,
+      "pageCount": 1099,
+      "visibleStartOffset": 2557,
+      "visibleEndOffset": 2647,
+      "persistedAnchor": 2557,
+      "memory": {
+        "javaUsedBytes": 18670784,
+        "javaCommittedBytes": 20198863,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63690208,
+        "totalPssKiB": 348805,
+        "dalvikPssKiB": 13953,
+        "nativePssKiB": 144013
+      },
+      "previousVisibleOffset": 2465
+    },
+    {
+      "index": 8,
+      "durationMs": 3606.492085,
+      "confirmedDurationMs": 3771.438127,
+      "page": 30,
+      "pageCount": 1099,
+      "visibleStartOffset": 2647,
+      "visibleEndOffset": 2739,
+      "persistedAnchor": 2647,
+      "memory": {
+        "javaUsedBytes": 10403016,
+        "javaCommittedBytes": 20215934,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56733728,
+        "totalPssKiB": 292857,
+        "dalvikPssKiB": 8825,
+        "nativePssKiB": 93193
+      },
+      "previousVisibleOffset": 2557
+    },
+    {
+      "index": 9,
+      "durationMs": 3424.517002,
+      "confirmedDurationMs": 3618.324877,
+      "page": 31,
+      "pageCount": 1099,
+      "visibleStartOffset": 2739,
+      "visibleEndOffset": 2829,
+      "persistedAnchor": 2739,
+      "memory": {
+        "javaUsedBytes": 11241944,
+        "javaCommittedBytes": 20184367,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56708560,
+        "totalPssKiB": 320989,
+        "dalvikPssKiB": 9237,
+        "nativePssKiB": 121041
+      },
+      "previousVisibleOffset": 2647
+    },
+    {
+      "index": 10,
+      "durationMs": 3330.345168,
+      "confirmedDurationMs": 3500.484668,
+      "page": 32,
+      "pageCount": 1099,
+      "visibleStartOffset": 2829,
+      "visibleEndOffset": 2921,
+      "persistedAnchor": 2829,
+      "memory": {
+        "javaUsedBytes": 11569752,
+        "javaCommittedBytes": 20184367,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63641264,
+        "totalPssKiB": 282077,
+        "dalvikPssKiB": 9553,
+        "nativePssKiB": 81677
+      },
+      "previousVisibleOffset": 2739
+    },
+    {
+      "index": 11,
+      "durationMs": 3535.146669,
+      "confirmedDurationMs": 3710.08396,
+      "page": 33,
+      "pageCount": 1099,
+      "visibleStartOffset": 2921,
+      "visibleEndOffset": 3011,
+      "persistedAnchor": 2921,
+      "memory": {
+        "javaUsedBytes": 13222528,
+        "javaCommittedBytes": 20168863,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56705632,
+        "totalPssKiB": 304349,
+        "dalvikPssKiB": 10405,
+        "nativePssKiB": 103277
+      },
+      "previousVisibleOffset": 2829
+    },
+    {
+      "index": 12,
+      "durationMs": 3284.041918,
+      "confirmedDurationMs": 3451.06996,
+      "page": 34,
+      "pageCount": 1099,
+      "visibleStartOffset": 3011,
+      "visibleEndOffset": 3103,
+      "persistedAnchor": 3011,
+      "memory": {
+        "javaUsedBytes": 13683584,
+        "javaCommittedBytes": 20168863,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63642592,
+        "totalPssKiB": 339045,
+        "dalvikPssKiB": 10849,
+        "nativePssKiB": 137401
+      },
+      "previousVisibleOffset": 2921
+    },
+    {
+      "index": 13,
+      "durationMs": 3521.451168,
+      "confirmedDurationMs": 3698.907376,
+      "page": 35,
+      "pageCount": 1099,
+      "visibleStartOffset": 3103,
+      "visibleEndOffset": 3193,
+      "persistedAnchor": 3103,
+      "memory": {
+        "javaUsedBytes": 15277616,
+        "javaCommittedBytes": 20138719,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56715744,
+        "totalPssKiB": 287573,
+        "dalvikPssKiB": 11657,
+        "nativePssKiB": 85233
+      },
+      "previousVisibleOffset": 3011
+    },
+    {
+      "index": 14,
+      "durationMs": 3284.570002,
+      "confirmedDurationMs": 3451.289543,
+      "page": 36,
+      "pageCount": 1099,
+      "visibleStartOffset": 3193,
+      "visibleEndOffset": 3285,
+      "persistedAnchor": 3193,
+      "memory": {
+        "javaUsedBytes": 16900392,
+        "javaCommittedBytes": 20138719,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63655920,
+        "totalPssKiB": 323489,
+        "dalvikPssKiB": 12829,
+        "nativePssKiB": 119833
+      },
+      "previousVisibleOffset": 3103
+    },
+    {
+      "index": 15,
+      "durationMs": 3925.161127,
+      "confirmedDurationMs": 4094.906127,
+      "page": 37,
+      "pageCount": 1099,
+      "visibleStartOffset": 3285,
+      "visibleEndOffset": 3375,
+      "persistedAnchor": 3285,
+      "memory": {
+        "javaUsedBytes": 14947320,
+        "javaCommittedBytes": 20231551,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56742736,
+        "totalPssKiB": 275333,
+        "dalvikPssKiB": 11653,
+        "nativePssKiB": 72981
+      },
+      "previousVisibleOffset": 3193
+    },
+    {
+      "index": 16,
+      "durationMs": 3633.844585,
+      "confirmedDurationMs": 3816.991085,
+      "page": 38,
+      "pageCount": 1099,
+      "visibleStartOffset": 3375,
+      "visibleEndOffset": 3467,
+      "persistedAnchor": 3375,
+      "memory": {
+        "javaUsedBytes": 16658232,
+        "javaCommittedBytes": 20231551,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63690240,
+        "totalPssKiB": 311389,
+        "dalvikPssKiB": 12593,
+        "nativePssKiB": 107949
+      },
+      "previousVisibleOffset": 3285
+    },
+    {
+      "index": 17,
+      "durationMs": 3304.002918,
+      "confirmedDurationMs": 3460.874876,
+      "page": 39,
+      "pageCount": 1099,
+      "visibleStartOffset": 3467,
+      "visibleEndOffset": 3557,
+      "persistedAnchor": 3467,
+      "memory": {
+        "javaUsedBytes": 17375192,
+        "javaCommittedBytes": 20232079,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56727472,
+        "totalPssKiB": 333493,
+        "dalvikPssKiB": 13081,
+        "nativePssKiB": 129689
+      },
+      "previousVisibleOffset": 3375
+    },
+    {
+      "index": 18,
+      "durationMs": 3488.671543,
+      "confirmedDurationMs": 3661.972919,
+      "page": 40,
+      "pageCount": 1099,
+      "visibleStartOffset": 3557,
+      "visibleEndOffset": 3649,
+      "persistedAnchor": 3557,
+      "memory": {
+        "javaUsedBytes": 19228008,
+        "javaCommittedBytes": 20232079,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63661760,
+        "totalPssKiB": 294981,
+        "dalvikPssKiB": 14293,
+        "nativePssKiB": 89833
+      },
+      "previousVisibleOffset": 3467
+    },
+    {
+      "index": 19,
+      "durationMs": 3577.717294,
+      "confirmedDurationMs": 3750.869252,
+      "page": 41,
+      "pageCount": 1099,
+      "visibleStartOffset": 3649,
+      "visibleEndOffset": 3739,
+      "persistedAnchor": 3649,
+      "memory": {
+        "javaUsedBytes": 10426584,
+        "javaCommittedBytes": 20299005,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63643440,
+        "totalPssKiB": 317641,
+        "dalvikPssKiB": 8849,
+        "nativePssKiB": 117933
+      },
+      "previousVisibleOffset": 3557
+    },
+    {
+      "index": 20,
+      "durationMs": 3285.704293,
+      "confirmedDurationMs": 3440.107252,
+      "page": 42,
+      "pageCount": 1099,
+      "visibleStartOffset": 3739,
+      "visibleEndOffset": 3831,
+      "persistedAnchor": 3739,
+      "memory": {
+        "javaUsedBytes": 11251408,
+        "javaCommittedBytes": 20236063,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56727712,
+        "totalPssKiB": 336293,
+        "dalvikPssKiB": 9237,
+        "nativePssKiB": 136321
+      },
+      "previousVisibleOffset": 3649
+    },
+    {
+      "index": 21,
+      "durationMs": 3394.957252,
+      "confirmedDurationMs": 3549.28246,
+      "page": 43,
+      "pageCount": 1099,
+      "visibleStartOffset": 3831,
+      "visibleEndOffset": 3921,
+      "persistedAnchor": 3831,
+      "memory": {
+        "javaUsedBytes": 18787048,
+        "javaCommittedBytes": 20236063,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63665264,
+        "totalPssKiB": 304873,
+        "dalvikPssKiB": 14109,
+        "nativePssKiB": 100029
+      },
+      "previousVisibleOffset": 3739
+    },
+    {
+      "index": 22,
+      "durationMs": 3420.309835,
+      "confirmedDurationMs": 3610.606126,
+      "page": 44,
+      "pageCount": 1099,
+      "visibleStartOffset": 3921,
+      "visibleEndOffset": 4013,
+      "persistedAnchor": 3921,
+      "memory": {
+        "javaUsedBytes": 16542320,
+        "javaCommittedBytes": 20236063,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63687344,
+        "totalPssKiB": 331349,
+        "dalvikPssKiB": 12793,
+        "nativePssKiB": 127685
+      },
+      "previousVisibleOffset": 3831
+    },
+    {
+      "index": 23,
+      "durationMs": 3808.376211,
+      "confirmedDurationMs": 3984.984752,
+      "page": 45,
+      "pageCount": 1099,
+      "visibleStartOffset": 4013,
+      "visibleEndOffset": 4103,
+      "persistedAnchor": 4013,
+      "memory": {
+        "javaUsedBytes": 18109464,
+        "javaCommittedBytes": 20220237,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56739424,
+        "totalPssKiB": 279293,
+        "dalvikPssKiB": 13525,
+        "nativePssKiB": 75021
+      },
+      "previousVisibleOffset": 3921
+    },
+    {
+      "index": 24,
+      "durationMs": 3393.149168,
+      "confirmedDurationMs": 3606.24946,
+      "page": 46,
+      "pageCount": 1099,
+      "visibleStartOffset": 4103,
+      "visibleEndOffset": 4195,
+      "persistedAnchor": 4103,
+      "memory": {
+        "javaUsedBytes": 19049616,
+        "javaCommittedBytes": 20220237,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63669360,
+        "totalPssKiB": 315129,
+        "dalvikPssKiB": 14301,
+        "nativePssKiB": 109941
+      },
+      "previousVisibleOffset": 4013
+    },
+    {
+      "index": 25,
+      "durationMs": 3907.373461,
+      "confirmedDurationMs": 4090.120002,
+      "page": 47,
+      "pageCount": 1099,
+      "visibleStartOffset": 4195,
+      "visibleEndOffset": 4285,
+      "persistedAnchor": 4195,
+      "memory": {
+        "javaUsedBytes": 10433968,
+        "javaCommittedBytes": 20240431,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63653216,
+        "totalPssKiB": 337249,
+        "dalvikPssKiB": 8857,
+        "nativePssKiB": 137501
+      },
+      "previousVisibleOffset": 4103
+    },
+    {
+      "index": 26,
+      "durationMs": 3669.462043,
+      "confirmedDurationMs": 3836.66821,
+      "page": 48,
+      "pageCount": 1099,
+      "visibleStartOffset": 4285,
+      "visibleEndOffset": 4377,
+      "persistedAnchor": 4285,
+      "memory": {
+        "javaUsedBytes": 11170720,
+        "javaCommittedBytes": 20172991,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56722000,
+        "totalPssKiB": 273257,
+        "dalvikPssKiB": 9181,
+        "nativePssKiB": 73301
+      },
+      "previousVisibleOffset": 4195
+    },
+    {
+      "index": 27,
+      "durationMs": 3709.539002,
+      "confirmedDurationMs": 3884.554918,
+      "page": 49,
+      "pageCount": 1099,
+      "visibleStartOffset": 4377,
+      "visibleEndOffset": 4467,
+      "persistedAnchor": 4377,
+      "memory": {
+        "javaUsedBytes": 13399168,
+        "javaCommittedBytes": 20172991,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63662752,
+        "totalPssKiB": 315537,
+        "dalvikPssKiB": 10581,
+        "nativePssKiB": 114049
+      },
+      "previousVisibleOffset": 4285
+    },
+    {
+      "index": 28,
+      "durationMs": 3480.510543,
+      "confirmedDurationMs": 3654.71446,
+      "page": 50,
+      "pageCount": 1099,
+      "visibleStartOffset": 4467,
+      "visibleEndOffset": 4559,
+      "persistedAnchor": 4467,
+      "memory": {
+        "javaUsedBytes": 12344112,
+        "javaCommittedBytes": 20285791,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56729280,
+        "totalPssKiB": 335301,
+        "dalvikPssKiB": 9929,
+        "nativePssKiB": 134593
+      },
+      "previousVisibleOffset": 4377
+    },
+    {
+      "index": 29,
+      "durationMs": 3839.186877,
+      "confirmedDurationMs": 3996.688961,
+      "page": 51,
+      "pageCount": 1099,
+      "visibleStartOffset": 4559,
+      "visibleEndOffset": 4649,
+      "persistedAnchor": 4559,
+      "memory": {
+        "javaUsedBytes": 13568560,
+        "javaCommittedBytes": 20285791,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63668704,
+        "totalPssKiB": 297721,
+        "dalvikPssKiB": 10741,
+        "nativePssKiB": 96069
+      },
+      "previousVisibleOffset": 4467
+    },
+    {
+      "index": 30,
+      "durationMs": 3449.873001,
+      "confirmedDurationMs": 3662.315251,
+      "page": 52,
+      "pageCount": 1099,
+      "visibleStartOffset": 4649,
+      "visibleEndOffset": 4741,
+      "persistedAnchor": 4649,
+      "memory": {
+        "javaUsedBytes": 11279224,
+        "javaCommittedBytes": 20258925,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56728912,
+        "totalPssKiB": 317153,
+        "dalvikPssKiB": 9273,
+        "nativePssKiB": 117093
+      },
+      "previousVisibleOffset": 4559
+    },
+    {
+      "index": 31,
+      "durationMs": 3603.591669,
+      "confirmedDurationMs": 3781.101544,
+      "page": 53,
+      "pageCount": 1099,
+      "visibleStartOffset": 4741,
+      "visibleEndOffset": 4831,
+      "persistedAnchor": 4741,
+      "memory": {
+        "javaUsedBytes": 10451392,
+        "javaCommittedBytes": 20258925,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63663248,
+        "totalPssKiB": 342633,
+        "dalvikPssKiB": 8873,
+        "nativePssKiB": 142825
+      },
+      "previousVisibleOffset": 4649
+    },
+    {
+      "index": 32,
+      "durationMs": 3863.027168,
+      "confirmedDurationMs": 4037.848794,
+      "page": 54,
+      "pageCount": 1099,
+      "visibleStartOffset": 4831,
+      "visibleEndOffset": 4923,
+      "persistedAnchor": 4831,
+      "memory": {
+        "javaUsedBytes": 12209096,
+        "javaCommittedBytes": 20179437,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56719280,
+        "totalPssKiB": 299897,
+        "dalvikPssKiB": 9809,
+        "nativePssKiB": 99277
+      },
+      "previousVisibleOffset": 4741
+    },
+    {
+      "index": 33,
+      "durationMs": 3487.094085,
+      "confirmedDurationMs": 3671.130543,
+      "page": 55,
+      "pageCount": 1099,
+      "visibleStartOffset": 4923,
+      "visibleEndOffset": 5013,
+      "persistedAnchor": 4923,
+      "memory": {
+        "javaUsedBytes": 12634464,
+        "javaCommittedBytes": 20179437,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63657840,
+        "totalPssKiB": 334865,
+        "dalvikPssKiB": 10213,
+        "nativePssKiB": 133689
+      },
+      "previousVisibleOffset": 4831
+    },
+    {
+      "index": 34,
+      "durationMs": 3834.419251,
+      "confirmedDurationMs": 4013.012543,
+      "page": 56,
+      "pageCount": 1099,
+      "visibleStartOffset": 5013,
+      "visibleEndOffset": 5105,
+      "persistedAnchor": 5013,
+      "memory": {
+        "javaUsedBytes": 14282200,
+        "javaCommittedBytes": 20250765,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56745376,
+        "totalPssKiB": 283033,
+        "dalvikPssKiB": 11053,
+        "nativePssKiB": 81141
+      },
+      "previousVisibleOffset": 4923
+    },
+    {
+      "index": 35,
+      "durationMs": 3750.366918,
+      "confirmedDurationMs": 3925.230543,
+      "page": 57,
+      "pageCount": 1099,
+      "visibleStartOffset": 5105,
+      "visibleEndOffset": 5195,
+      "persistedAnchor": 5105,
+      "memory": {
+        "javaUsedBytes": 15625112,
+        "javaCommittedBytes": 20250765,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63670032,
+        "totalPssKiB": 318993,
+        "dalvikPssKiB": 11989,
+        "nativePssKiB": 116033
+      },
+      "previousVisibleOffset": 5013
+    },
+    {
+      "index": 36,
+      "durationMs": 3709.837544,
+      "confirmedDurationMs": 3889.897461,
+      "page": 58,
+      "pageCount": 1099,
+      "visibleStartOffset": 5195,
+      "visibleEndOffset": 5287,
+      "persistedAnchor": 5195,
+      "memory": {
+        "javaUsedBytes": 16499824,
+        "javaCommittedBytes": 20316477,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56754528,
+        "totalPssKiB": 276221,
+        "dalvikPssKiB": 12441,
+        "nativePssKiB": 72937
+      },
+      "previousVisibleOffset": 5105
+    },
+    {
+      "index": 37,
+      "durationMs": 3548.873085,
+      "confirmedDurationMs": 3723.045419,
+      "page": 59,
+      "pageCount": 1099,
+      "visibleStartOffset": 5287,
+      "visibleEndOffset": 5377,
+      "persistedAnchor": 5287,
+      "memory": {
+        "javaUsedBytes": 17399224,
+        "javaCommittedBytes": 20316477,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 69705488,
+        "totalPssKiB": 309127,
+        "dalvikPssKiB": 13193,
+        "nativePssKiB": 104957
+      },
+      "previousVisibleOffset": 5195
+    },
+    {
+      "index": 38,
+      "durationMs": 3960.917877,
+      "confirmedDurationMs": 4118.626169,
+      "page": 60,
+      "pageCount": 1099,
+      "visibleStartOffset": 5377,
+      "visibleEndOffset": 5469,
+      "persistedAnchor": 5377,
+      "memory": {
+        "javaUsedBytes": 17851344,
+        "javaCommittedBytes": 20272125,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56709520,
+        "totalPssKiB": 329169,
+        "dalvikPssKiB": 13445,
+        "nativePssKiB": 124873
+      },
+      "previousVisibleOffset": 5287
+    },
+    {
+      "index": 39,
+      "durationMs": 6743.976628,
+      "confirmedDurationMs": 6927.61967,
+      "page": 61,
+      "pageCount": 1099,
+      "visibleStartOffset": 5469,
+      "visibleEndOffset": 5559,
+      "persistedAnchor": 5469,
+      "memory": {
+        "javaUsedBytes": 19596400,
+        "javaCommittedBytes": 20272125,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63661664,
+        "totalPssKiB": 291441,
+        "dalvikPssKiB": 14549,
+        "nativePssKiB": 85909
+      },
+      "previousVisibleOffset": 5377
+    },
+    {
+      "index": 40,
+      "durationMs": 5416.178044,
+      "confirmedDurationMs": 5587.307252,
+      "page": 62,
+      "pageCount": 1099,
+      "visibleStartOffset": 5559,
+      "visibleEndOffset": 5651,
+      "persistedAnchor": 5559,
+      "memory": {
+        "javaUsedBytes": 10448368,
+        "javaCommittedBytes": 20345678,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63679024,
+        "totalPssKiB": 313809,
+        "dalvikPssKiB": 8869,
+        "nativePssKiB": 113949
+      },
+      "previousVisibleOffset": 5469
+    },
+    {
+      "index": 41,
+      "durationMs": 3324.007043,
+      "confirmedDurationMs": 3519.404793,
+      "page": 63,
+      "pageCount": 1099,
+      "visibleStartOffset": 5651,
+      "visibleEndOffset": 5741,
+      "persistedAnchor": 5651,
+      "memory": {
+        "javaUsedBytes": 11274104,
+        "javaCommittedBytes": 20281454,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56733664,
+        "totalPssKiB": 334825,
+        "dalvikPssKiB": 9269,
+        "nativePssKiB": 134689
+      },
+      "previousVisibleOffset": 5559
+    },
+    {
+      "index": 42,
+      "durationMs": 3842.738461,
+      "confirmedDurationMs": 4015.052211,
+      "page": 64,
+      "pageCount": 1099,
+      "visibleStartOffset": 5741,
+      "visibleEndOffset": 5833,
+      "persistedAnchor": 5741,
+      "memory": {
+        "javaUsedBytes": 12530872,
+        "javaCommittedBytes": 20281454,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63688656,
+        "totalPssKiB": 297109,
+        "dalvikPssKiB": 10133,
+        "nativePssKiB": 95969
+      },
+      "previousVisibleOffset": 5651
+    },
+    {
+      "index": 43,
+      "durationMs": 3398.749751,
+      "confirmedDurationMs": 3602.294335,
+      "page": 65,
+      "pageCount": 1099,
+      "visibleStartOffset": 5833,
+      "visibleEndOffset": 5923,
+      "persistedAnchor": 5833,
+      "memory": {
+        "javaUsedBytes": 12360208,
+        "javaCommittedBytes": 20317982,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56757296,
+        "totalPssKiB": 318049,
+        "dalvikPssKiB": 9945,
+        "nativePssKiB": 117201
+      },
+      "previousVisibleOffset": 5741
+    },
+    {
+      "index": 44,
+      "durationMs": 3500.302918,
+      "confirmedDurationMs": 3672.409085,
+      "page": 66,
+      "pageCount": 1099,
+      "visibleStartOffset": 5923,
+      "visibleEndOffset": 6015,
+      "persistedAnchor": 5923,
+      "memory": {
+        "javaUsedBytes": 12655424,
+        "javaCommittedBytes": 20317982,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63676928,
+        "totalPssKiB": 343989,
+        "dalvikPssKiB": 10245,
+        "nativePssKiB": 142709
+      },
+      "previousVisibleOffset": 5833
+    },
+    {
+      "index": 45,
+      "durationMs": 3803.598461,
+      "confirmedDurationMs": 3982.057836,
+      "page": 67,
+      "pageCount": 1099,
+      "visibleStartOffset": 6015,
+      "visibleEndOffset": 6105,
+      "persistedAnchor": 6015,
+      "memory": {
+        "javaUsedBytes": 13261840,
+        "javaCommittedBytes": 20214943,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56763072,
+        "totalPssKiB": 300717,
+        "dalvikPssKiB": 10445,
+        "nativePssKiB": 99365
+      },
+      "previousVisibleOffset": 5923
+    },
+    {
+      "index": 46,
+      "durationMs": 3393.265544,
+      "confirmedDurationMs": 3601.586585,
+      "page": 68,
+      "pageCount": 1099,
+      "visibleStartOffset": 6105,
+      "visibleEndOffset": 6197,
+      "persistedAnchor": 6105,
+      "memory": {
+        "javaUsedBytes": 10418368,
+        "javaCommittedBytes": 20214943,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63690160,
+        "totalPssKiB": 333809,
+        "dalvikPssKiB": 8825,
+        "nativePssKiB": 133945
+      },
+      "previousVisibleOffset": 6015
+    },
+    {
+      "index": 47,
+      "durationMs": 3564.402918,
+      "confirmedDurationMs": 3738.172085,
+      "page": 69,
+      "pageCount": 1099,
+      "visibleStartOffset": 6197,
+      "visibleEndOffset": 6287,
+      "persistedAnchor": 6197,
+      "memory": {
+        "javaUsedBytes": 10319904,
+        "javaCommittedBytes": 20607038,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56774032,
+        "totalPssKiB": 304429,
+        "dalvikPssKiB": 15901,
+        "nativePssKiB": 97613
+      },
+      "previousVisibleOffset": 6105
+    },
+    {
+      "index": 48,
+      "durationMs": 3582.174002,
+      "confirmedDurationMs": 3777.643043,
+      "page": 70,
+      "pageCount": 1099,
+      "visibleStartOffset": 6287,
+      "visibleEndOffset": 6379,
+      "persistedAnchor": 6287,
+      "memory": {
+        "javaUsedBytes": 19977120,
+        "javaCommittedBytes": 20607038,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63717456,
+        "totalPssKiB": 323741,
+        "dalvikPssKiB": 14889,
+        "nativePssKiB": 117937
+      },
+      "previousVisibleOffset": 6197
+    },
+    {
+      "index": 49,
+      "durationMs": 3602.589626,
+      "confirmedDurationMs": 3758.583668,
+      "page": 71,
+      "pageCount": 1099,
+      "visibleStartOffset": 6379,
+      "visibleEndOffset": 6469,
+      "persistedAnchor": 6379,
+      "memory": {
+        "javaUsedBytes": 17955928,
+        "javaCommittedBytes": 20607038,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 70644976,
+        "totalPssKiB": 354713,
+        "dalvikPssKiB": 13701,
+        "nativePssKiB": 149965
+      },
+      "previousVisibleOffset": 6287
+    },
+    {
+      "index": 50,
+      "durationMs": 3751.983835,
+      "confirmedDurationMs": 3917.685044,
+      "page": 72,
+      "pageCount": 1099,
+      "visibleStartOffset": 6469,
+      "visibleEndOffset": 6561,
+      "persistedAnchor": 6469,
+      "memory": {
+        "javaUsedBytes": 19652672,
+        "javaCommittedBytes": 20296286,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56813856,
+        "totalPssKiB": 298781,
+        "dalvikPssKiB": 14613,
+        "nativePssKiB": 93245
+      },
+      "previousVisibleOffset": 6379
+    },
+    {
+      "index": 51,
+      "durationMs": 3623.891335,
+      "confirmedDurationMs": 3797.047085,
+      "page": 73,
+      "pageCount": 1099,
+      "visibleStartOffset": 6561,
+      "visibleEndOffset": 6651,
+      "persistedAnchor": 6561,
+      "memory": {
+        "javaUsedBytes": 10146072,
+        "javaCommittedBytes": 20259374,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56760912,
+        "totalPssKiB": 334593,
+        "dalvikPssKiB": 15521,
+        "nativePssKiB": 127861
+      },
+      "previousVisibleOffset": 6469
+    },
+    {
+      "index": 52,
+      "durationMs": 3480.241835,
+      "confirmedDurationMs": 3665.06846,
+      "page": 74,
+      "pageCount": 1099,
+      "visibleStartOffset": 6651,
+      "visibleEndOffset": 6743,
+      "persistedAnchor": 6651,
+      "memory": {
+        "javaUsedBytes": 11461472,
+        "javaCommittedBytes": 20259374,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63683504,
+        "totalPssKiB": 282281,
+        "dalvikPssKiB": 9457,
+        "nativePssKiB": 81761
+      },
+      "previousVisibleOffset": 6561
+    },
+    {
+      "index": 53,
+      "durationMs": 3977.748543,
+      "confirmedDurationMs": 4156.06546,
+      "page": 75,
+      "pageCount": 1099,
+      "visibleStartOffset": 6743,
+      "visibleEndOffset": 6833,
+      "persistedAnchor": 6743,
+      "memory": {
+        "javaUsedBytes": 12232536,
+        "javaCommittedBytes": 20226477,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56770016,
+        "totalPssKiB": 304149,
+        "dalvikPssKiB": 9833,
+        "nativePssKiB": 103381
+      },
+      "previousVisibleOffset": 6651
+    },
+    {
+      "index": 54,
+      "durationMs": 3597.756377,
+      "confirmedDurationMs": 3776.536127,
+      "page": 76,
+      "pageCount": 1099,
+      "visibleStartOffset": 6833,
+      "visibleEndOffset": 6925,
+      "persistedAnchor": 6833,
+      "memory": {
+        "javaUsedBytes": 14419528,
+        "javaCommittedBytes": 20226477,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63708800,
+        "totalPssKiB": 339761,
+        "dalvikPssKiB": 11193,
+        "nativePssKiB": 137485
+      },
+      "previousVisibleOffset": 6743
+    },
+    {
+      "index": 55,
+      "durationMs": 3765.007418,
+      "confirmedDurationMs": 3939.29921,
+      "page": 77,
+      "pageCount": 1099,
+      "visibleStartOffset": 6925,
+      "visibleEndOffset": 7015,
+      "persistedAnchor": 6925,
+      "memory": {
+        "javaUsedBytes": 17515280,
+        "javaCommittedBytes": 20277086,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56789152,
+        "totalPssKiB": 289321,
+        "dalvikPssKiB": 13049,
+        "nativePssKiB": 85313
+      },
+      "previousVisibleOffset": 6833
+    },
+    {
+      "index": 56,
+      "durationMs": 3970.869293,
+      "confirmedDurationMs": 4150.831794,
+      "page": 78,
+      "pageCount": 1099,
+      "visibleStartOffset": 7015,
+      "visibleEndOffset": 7107,
+      "persistedAnchor": 7015,
+      "memory": {
+        "javaUsedBytes": 19392744,
+        "javaCommittedBytes": 20277086,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63724384,
+        "totalPssKiB": 285629,
+        "dalvikPssKiB": 14461,
+        "nativePssKiB": 80077
+      },
+      "previousVisibleOffset": 6925
+    },
+    {
+      "index": 57,
+      "durationMs": 3661.291668,
+      "confirmedDurationMs": 3834.553376,
+      "page": 79,
+      "pageCount": 1099,
+      "visibleStartOffset": 7107,
+      "visibleEndOffset": 7197,
+      "persistedAnchor": 7107,
+      "memory": {
+        "javaUsedBytes": 10475288,
+        "javaCommittedBytes": 20340878,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63689088,
+        "totalPssKiB": 342981,
+        "dalvikPssKiB": 8893,
+        "nativePssKiB": 142993
+      },
+      "previousVisibleOffset": 7015
+    },
+    {
+      "index": 58,
+      "durationMs": 3884.580877,
+      "confirmedDurationMs": 4057.191293,
+      "page": 80,
+      "pageCount": 1099,
+      "visibleStartOffset": 7197,
+      "visibleEndOffset": 7289,
+      "persistedAnchor": 7197,
+      "memory": {
+        "javaUsedBytes": 12237048,
+        "javaCommittedBytes": 20235501,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56772368,
+        "totalPssKiB": 298105,
+        "dalvikPssKiB": 9837,
+        "nativePssKiB": 97297
+      },
+      "previousVisibleOffset": 7107
+    },
+    {
+      "index": 59,
+      "durationMs": 3692.24896,
+      "confirmedDurationMs": 3870.021002,
+      "page": 81,
+      "pageCount": 1099,
+      "visibleStartOffset": 7289,
+      "visibleEndOffset": 7379,
+      "persistedAnchor": 7289,
+      "memory": {
+        "javaUsedBytes": 13594792,
+        "javaCommittedBytes": 20235501,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63717072,
+        "totalPssKiB": 333645,
+        "dalvikPssKiB": 10769,
+        "nativePssKiB": 131777
+      },
+      "previousVisibleOffset": 7197
+    },
+    {
+      "index": 60,
+      "durationMs": 3554.623585,
+      "confirmedDurationMs": 3723.606335,
+      "page": 82,
+      "pageCount": 1099,
+      "visibleStartOffset": 7379,
+      "visibleEndOffset": 7471,
+      "persistedAnchor": 7379,
+      "memory": {
+        "javaUsedBytes": 15328096,
+        "javaCommittedBytes": 20239677,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56789072,
+        "totalPssKiB": 281813,
+        "dalvikPssKiB": 11705,
+        "nativePssKiB": 79121
+      },
+      "previousVisibleOffset": 7289
+    },
+    {
+      "index": 61,
+      "durationMs": 3431.646835,
+      "confirmedDurationMs": 3618.306251,
+      "page": 83,
+      "pageCount": 1099,
+      "visibleStartOffset": 7471,
+      "visibleEndOffset": 7561,
+      "persistedAnchor": 7471,
+      "memory": {
+        "javaUsedBytes": 15849640,
+        "javaCommittedBytes": 20239677,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63726512,
+        "totalPssKiB": 317413,
+        "dalvikPssKiB": 12193,
+        "nativePssKiB": 114105
+      },
+      "previousVisibleOffset": 7379
+    },
+    {
+      "index": 62,
+      "durationMs": 4617.390377,
+      "confirmedDurationMs": 4798.514002,
+      "page": 84,
+      "pageCount": 1099,
+      "visibleStartOffset": 7561,
+      "visibleEndOffset": 7653,
+      "persistedAnchor": 7561,
+      "memory": {
+        "javaUsedBytes": 17554656,
+        "javaCommittedBytes": 20323070,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56798352,
+        "totalPssKiB": 338677,
+        "dalvikPssKiB": 13077,
+        "nativePssKiB": 134609
+      },
+      "previousVisibleOffset": 7471
+    },
+    {
+      "index": 63,
+      "durationMs": 3315.234001,
+      "confirmedDurationMs": 3514.445168,
+      "page": 85,
+      "pageCount": 1099,
+      "visibleStartOffset": 7653,
+      "visibleEndOffset": 7743,
+      "persistedAnchor": 7653,
+      "memory": {
+        "javaUsedBytes": 18421528,
+        "javaCommittedBytes": 20323070,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63730512,
+        "totalPssKiB": 301105,
+        "dalvikPssKiB": 13885,
+        "nativePssKiB": 96093
+      },
+      "previousVisibleOffset": 7561
+    },
+    {
+      "index": 64,
+      "durationMs": 3698.765668,
+      "confirmedDurationMs": 3875.136085,
+      "page": 86,
+      "pageCount": 1099,
+      "visibleStartOffset": 7743,
+      "visibleEndOffset": 7835,
+      "persistedAnchor": 7743,
+      "memory": {
+        "javaUsedBytes": 20062768,
+        "javaCommittedBytes": 20331487,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56801808,
+        "totalPssKiB": 323065,
+        "dalvikPssKiB": 14917,
+        "nativePssKiB": 117117
+      },
+      "previousVisibleOffset": 7653
+    },
+    {
+      "index": 65,
+      "durationMs": 3370.962377,
+      "confirmedDurationMs": 3549.26496,
+      "page": 87,
+      "pageCount": 1099,
+      "visibleStartOffset": 7835,
+      "visibleEndOffset": 7925,
+      "persistedAnchor": 7835,
+      "memory": {
+        "javaUsedBytes": 16940808,
+        "javaCommittedBytes": 20331487,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63763232,
+        "totalPssKiB": 347113,
+        "dalvikPssKiB": 13077,
+        "nativePssKiB": 142873
+      },
+      "previousVisibleOffset": 7743
+    },
+    {
+      "index": 66,
+      "durationMs": 3559.465002,
+      "confirmedDurationMs": 3774.077127,
+      "page": 88,
+      "pageCount": 1099,
+      "visibleStartOffset": 7925,
+      "visibleEndOffset": 8017,
+      "persistedAnchor": 7925,
+      "memory": {
+        "javaUsedBytes": 15886848,
+        "javaCommittedBytes": 20320221,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56798672,
+        "totalPssKiB": 276673,
+        "dalvikPssKiB": 12293,
+        "nativePssKiB": 73329
+      },
+      "previousVisibleOffset": 7835
+    },
+    {
+      "index": 67,
+      "durationMs": 3737.570293,
+      "confirmedDurationMs": 3915.37896,
+      "page": 89,
+      "pageCount": 1099,
+      "visibleStartOffset": 8017,
+      "visibleEndOffset": 8107,
+      "persistedAnchor": 8017,
+      "memory": {
+        "javaUsedBytes": 17654296,
+        "javaCommittedBytes": 20320221,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63724368,
+        "totalPssKiB": 336121,
+        "dalvikPssKiB": 13173,
+        "nativePssKiB": 131765
+      },
+      "previousVisibleOffset": 7925
+    },
+    {
+      "index": 68,
+      "durationMs": 3456.352293,
+      "confirmedDurationMs": 3607.24596,
+      "page": 90,
+      "pageCount": 1099,
+      "visibleStartOffset": 8107,
+      "visibleEndOffset": 8199,
+      "persistedAnchor": 8107,
+      "memory": {
+        "javaUsedBytes": 18726464,
+        "javaCommittedBytes": 20345949,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 67482928,
+        "totalPssKiB": 284265,
+        "dalvikPssKiB": 14089,
+        "nativePssKiB": 79117
+      },
+      "previousVisibleOffset": 8017
+    },
+    {
+      "index": 69,
+      "durationMs": 3500.244543,
+      "confirmedDurationMs": 3684.720543,
+      "page": 91,
+      "pageCount": 1099,
+      "visibleStartOffset": 8199,
+      "visibleEndOffset": 8289,
+      "persistedAnchor": 8199,
+      "memory": {
+        "javaUsedBytes": 19608696,
+        "javaCommittedBytes": 20345949,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63759760,
+        "totalPssKiB": 330633,
+        "dalvikPssKiB": 14737,
+        "nativePssKiB": 124709
+      },
+      "previousVisibleOffset": 8107
+    },
+    {
+      "index": 70,
+      "durationMs": 3649.700919,
+      "confirmedDurationMs": 3825.314336,
+      "page": 92,
+      "pageCount": 1099,
+      "visibleStartOffset": 8289,
+      "visibleEndOffset": 8381,
+      "persistedAnchor": 8289,
+      "memory": {
+        "javaUsedBytes": 10484144,
+        "javaCommittedBytes": 20395183,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63721296,
+        "totalPssKiB": 346577,
+        "dalvikPssKiB": 8905,
+        "nativePssKiB": 146485
+      },
+      "previousVisibleOffset": 8199
+    },
+    {
+      "index": 71,
+      "durationMs": 3596.792252,
+      "confirmedDurationMs": 3778.970127,
+      "page": 93,
+      "pageCount": 1099,
+      "visibleStartOffset": 8381,
+      "visibleEndOffset": 8471,
+      "persistedAnchor": 8381,
+      "memory": {
+        "javaUsedBytes": 12251080,
+        "javaCommittedBytes": 20263375,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56794912,
+        "totalPssKiB": 295129,
+        "dalvikPssKiB": 9849,
+        "nativePssKiB": 94213
+      },
+      "previousVisibleOffset": 8289
+    },
+    {
+      "index": 72,
+      "durationMs": 3482.263668,
+      "confirmedDurationMs": 3679.528668,
+      "page": 94,
+      "pageCount": 1099,
+      "visibleStartOffset": 8471,
+      "visibleEndOffset": 8563,
+      "persistedAnchor": 8471,
+      "memory": {
+        "javaUsedBytes": 18740568,
+        "javaCommittedBytes": 20263375,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63743088,
+        "totalPssKiB": 332121,
+        "dalvikPssKiB": 14037,
+        "nativePssKiB": 127017
+      },
+      "previousVisibleOffset": 8381
+    },
+    {
+      "index": 73,
+      "durationMs": 3757.840627,
+      "confirmedDurationMs": 3931.652085,
+      "page": 95,
+      "pageCount": 1099,
+      "visibleStartOffset": 8563,
+      "visibleEndOffset": 8653,
+      "persistedAnchor": 8563,
+      "memory": {
+        "javaUsedBytes": 10167800,
+        "javaCommittedBytes": 20270061,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56790368,
+        "totalPssKiB": 358485,
+        "dalvikPssKiB": 15297,
+        "nativePssKiB": 151849
+      },
+      "previousVisibleOffset": 8471
+    },
+    {
+      "index": 74,
+      "durationMs": 3619.893793,
+      "confirmedDurationMs": 3798.170918,
+      "page": 96,
+      "pageCount": 1099,
+      "visibleStartOffset": 8653,
+      "visibleEndOffset": 8745,
+      "persistedAnchor": 8653,
+      "memory": {
+        "javaUsedBytes": 19823808,
+        "javaCommittedBytes": 20270061,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63732256,
+        "totalPssKiB": 314105,
+        "dalvikPssKiB": 14741,
+        "nativePssKiB": 108293
+      },
+      "previousVisibleOffset": 8563
+    },
+    {
+      "index": 75,
+      "durationMs": 3628.920419,
+      "confirmedDurationMs": 3804.534544,
+      "page": 97,
+      "pageCount": 1099,
+      "visibleStartOffset": 8745,
+      "visibleEndOffset": 8835,
+      "persistedAnchor": 8745,
+      "memory": {
+        "javaUsedBytes": 10174192,
+        "javaCommittedBytes": 20282846,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56792416,
+        "totalPssKiB": 349617,
+        "dalvikPssKiB": 15557,
+        "nativePssKiB": 142701
+      },
+      "previousVisibleOffset": 8653
+    },
+    {
+      "index": 76,
+      "durationMs": 3361.110127,
+      "confirmedDurationMs": 3559.938794,
+      "page": 98,
+      "pageCount": 1099,
+      "visibleStartOffset": 8835,
+      "visibleEndOffset": 8927,
+      "persistedAnchor": 8835,
+      "memory": {
+        "javaUsedBytes": 11501576,
+        "javaCommittedBytes": 20282846,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63732544,
+        "totalPssKiB": 290889,
+        "dalvikPssKiB": 9493,
+        "nativePssKiB": 90161
+      },
+      "previousVisibleOffset": 8745
+    },
+    {
+      "index": 77,
+      "durationMs": 11169.197047,
+      "confirmedDurationMs": 11325.734172,
+      "page": 99,
+      "pageCount": 1099,
+      "visibleStartOffset": 8927,
+      "visibleEndOffset": 9017,
+      "persistedAnchor": 8927,
+      "memory": {
+        "javaUsedBytes": 10191960,
+        "javaCommittedBytes": 20351150,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56760784,
+        "totalPssKiB": 296165,
+        "dalvikPssKiB": 15597,
+        "nativePssKiB": 89169
+      },
+      "previousVisibleOffset": 8835
+    },
+    {
+      "index": 78,
+      "durationMs": 14508.372048,
+      "confirmedDurationMs": 14685.067048,
+      "page": 100,
+      "pageCount": 1099,
+      "visibleStartOffset": 9017,
+      "visibleEndOffset": 9109,
+      "persistedAnchor": 9017,
+      "memory": {
+        "javaUsedBytes": 19701232,
+        "javaCommittedBytes": 20351150,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63722016,
+        "totalPssKiB": 351121,
+        "dalvikPssKiB": 14617,
+        "nativePssKiB": 145393
+      },
+      "previousVisibleOffset": 8927
+    },
+    {
+      "index": 79,
+      "durationMs": 9697.514421,
+      "confirmedDurationMs": 9880.259671,
+      "page": 101,
+      "pageCount": 1099,
+      "visibleStartOffset": 9109,
+      "visibleEndOffset": 9199,
+      "persistedAnchor": 9109,
+      "memory": {
+        "javaUsedBytes": 18845504,
+        "javaCommittedBytes": 20351150,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 70639840,
+        "totalPssKiB": 314533,
+        "dalvikPssKiB": 14189,
+        "nativePssKiB": 109101
+      },
+      "previousVisibleOffset": 9017
+    },
+    {
+      "index": 80,
+      "durationMs": 8111.358129,
+      "confirmedDurationMs": 8270.814962,
+      "page": 102,
+      "pageCount": 1099,
+      "visibleStartOffset": 9199,
+      "visibleEndOffset": 9291,
+      "persistedAnchor": 9199,
+      "memory": {
+        "javaUsedBytes": 10438224,
+        "javaCommittedBytes": 20367134,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56830256,
+        "totalPssKiB": 275717,
+        "dalvikPssKiB": 8857,
+        "nativePssKiB": 75613
+      },
+      "previousVisibleOffset": 9109
+    },
+    {
+      "index": 81,
+      "durationMs": 7690.303087,
+      "confirmedDurationMs": 7866.468921,
+      "page": 103,
+      "pageCount": 1099,
+      "visibleStartOffset": 9291,
+      "visibleEndOffset": 9381,
+      "persistedAnchor": 9291,
+      "memory": {
+        "javaUsedBytes": 10196024,
+        "javaCommittedBytes": 20359279,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56756752,
+        "totalPssKiB": 293161,
+        "dalvikPssKiB": 15621,
+        "nativePssKiB": 86177
+      },
+      "previousVisibleOffset": 9199
+    },
+    {
+      "index": 82,
+      "durationMs": 7463.710961,
+      "confirmedDurationMs": 7651.466045,
+      "page": 104,
+      "pageCount": 1099,
+      "visibleStartOffset": 9381,
+      "visibleEndOffset": 9473,
+      "persistedAnchor": 9381,
+      "memory": {
+        "javaUsedBytes": 10502664,
+        "javaCommittedBytes": 20359279,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63688976,
+        "totalPssKiB": 314433,
+        "dalvikPssKiB": 8925,
+        "nativePssKiB": 114261
+      },
+      "previousVisibleOffset": 9291
+    },
+    {
+      "index": 83,
+      "durationMs": 6264.881878,
+      "confirmedDurationMs": 6434.556836,
+      "page": 105,
+      "pageCount": 1099,
+      "visibleStartOffset": 9473,
+      "visibleEndOffset": 9563,
+      "persistedAnchor": 9473,
+      "memory": {
+        "javaUsedBytes": 12263848,
+        "javaCommittedBytes": 20289103,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56809632,
+        "totalPssKiB": 336013,
+        "dalvikPssKiB": 9861,
+        "nativePssKiB": 135029
+      },
+      "previousVisibleOffset": 9381
+    },
+    {
+      "index": 84,
+      "durationMs": 3350.718835,
+      "confirmedDurationMs": 3519.409751,
+      "page": 106,
+      "pageCount": 1099,
+      "visibleStartOffset": 9563,
+      "visibleEndOffset": 9655,
+      "persistedAnchor": 9563,
+      "memory": {
+        "javaUsedBytes": 12690160,
+        "javaCommittedBytes": 20289103,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63746064,
+        "totalPssKiB": 297745,
+        "dalvikPssKiB": 10265,
+        "nativePssKiB": 96229
+      },
+      "previousVisibleOffset": 9473
+    },
+    {
+      "index": 85,
+      "durationMs": 3630.514043,
+      "confirmedDurationMs": 3800.697293,
+      "page": 107,
+      "pageCount": 1099,
+      "visibleStartOffset": 9655,
+      "visibleEndOffset": 9745,
+      "persistedAnchor": 9655,
+      "memory": {
+        "javaUsedBytes": 14336440,
+        "javaCommittedBytes": 20293838,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56818640,
+        "totalPssKiB": 319737,
+        "dalvikPssKiB": 11109,
+        "nativePssKiB": 117501
+      },
+      "previousVisibleOffset": 9563
+    },
+    {
+      "index": 86,
+      "durationMs": 3679.505835,
+      "confirmedDurationMs": 3861.82996,
+      "page": 108,
+      "pageCount": 1099,
+      "visibleStartOffset": 9745,
+      "visibleEndOffset": 9837,
+      "persistedAnchor": 9745,
+      "memory": {
+        "javaUsedBytes": 15710664,
+        "javaCommittedBytes": 20293838,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63757872,
+        "totalPssKiB": 348457,
+        "dalvikPssKiB": 12057,
+        "nativePssKiB": 145141
+      },
+      "previousVisibleOffset": 9655
+    },
+    {
+      "index": 87,
+      "durationMs": 3697.639377,
+      "confirmedDurationMs": 3871.857002,
+      "page": 109,
+      "pageCount": 1099,
+      "visibleStartOffset": 9837,
+      "visibleEndOffset": 9927,
+      "persistedAnchor": 9837,
+      "memory": {
+        "javaUsedBytes": 16534848,
+        "javaCommittedBytes": 20353629,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56827920,
+        "totalPssKiB": 303241,
+        "dalvikPssKiB": 12461,
+        "nativePssKiB": 99649
+      },
+      "previousVisibleOffset": 9745
+    },
+    {
+      "index": 88,
+      "durationMs": 3553.657377,
+      "confirmedDurationMs": 3720.544377,
+      "page": 110,
+      "pageCount": 1099,
+      "visibleStartOffset": 9927,
+      "visibleEndOffset": 10019,
+      "persistedAnchor": 9927,
+      "memory": {
+        "javaUsedBytes": 16332928,
+        "javaCommittedBytes": 20353629,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63759120,
+        "totalPssKiB": 343585,
+        "dalvikPssKiB": 12561,
+        "nativePssKiB": 139761
+      },
+      "previousVisibleOffset": 9837
+    },
+    {
+      "index": 89,
+      "durationMs": 3544.881294,
+      "confirmedDurationMs": 3700.662294,
+      "page": 111,
+      "pageCount": 1099,
+      "visibleStartOffset": 10019,
+      "visibleEndOffset": 10109,
+      "persistedAnchor": 10019,
+      "memory": {
+        "javaUsedBytes": 17069952,
+        "javaCommittedBytes": 20596927,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 67437408,
+        "totalPssKiB": 292469,
+        "dalvikPssKiB": 12885,
+        "nativePssKiB": 88441
+      },
+      "previousVisibleOffset": 9927
+    },
+    {
+      "index": 90,
+      "durationMs": 3770.520419,
+      "confirmedDurationMs": 3960.115211,
+      "page": 112,
+      "pageCount": 1099,
+      "visibleStartOffset": 10109,
+      "visibleEndOffset": 10201,
+      "persistedAnchor": 10109,
+      "memory": {
+        "javaUsedBytes": 18614264,
+        "javaCommittedBytes": 20596927,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63769200,
+        "totalPssKiB": 327381,
+        "dalvikPssKiB": 13913,
+        "nativePssKiB": 122173
+      },
+      "previousVisibleOffset": 10019
+    },
+    {
+      "index": 91,
+      "durationMs": 3841.43821,
+      "confirmedDurationMs": 3991.881294,
+      "page": 113,
+      "pageCount": 1099,
+      "visibleStartOffset": 10201,
+      "visibleEndOffset": 10291,
+      "persistedAnchor": 10201,
+      "memory": {
+        "javaUsedBytes": 18944616,
+        "javaCommittedBytes": 20395485,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56865168,
+        "totalPssKiB": 344041,
+        "dalvikPssKiB": 14209,
+        "nativePssKiB": 138661
+      },
+      "previousVisibleOffset": 10109
+    },
+    {
+      "index": 92,
+      "durationMs": 6602.820961,
+      "confirmedDurationMs": 6784.403294,
+      "page": 114,
+      "pageCount": 1099,
+      "visibleStartOffset": 10291,
+      "visibleEndOffset": 10383,
+      "persistedAnchor": 10291,
+      "memory": {
+        "javaUsedBytes": 10204112,
+        "javaCommittedBytes": 20375455,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56799936,
+        "totalPssKiB": 311165,
+        "dalvikPssKiB": 15401,
+        "nativePssKiB": 104305
+      },
+      "previousVisibleOffset": 10201
+    },
+    {
+      "index": 93,
+      "durationMs": 5488.489794,
+      "confirmedDurationMs": 5663.354544,
+      "page": 115,
+      "pageCount": 1099,
+      "visibleStartOffset": 10383,
+      "visibleEndOffset": 10473,
+      "persistedAnchor": 10383,
+      "memory": {
+        "javaUsedBytes": 10510528,
+        "javaCommittedBytes": 20375455,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63737216,
+        "totalPssKiB": 332325,
+        "dalvikPssKiB": 8933,
+        "nativePssKiB": 132089
+      },
+      "previousVisibleOffset": 10291
+    },
+    {
+      "index": 94,
+      "durationMs": 5515.285086,
+      "confirmedDurationMs": 5676.653044,
+      "page": 116,
+      "pageCount": 1099,
+      "visibleStartOffset": 10473,
+      "visibleEndOffset": 10565,
+      "persistedAnchor": 10473,
+      "memory": {
+        "javaUsedBytes": 12275888,
+        "javaCommittedBytes": 20313021,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56808848,
+        "totalPssKiB": 280413,
+        "dalvikPssKiB": 9873,
+        "nativePssKiB": 79337
+      },
+      "previousVisibleOffset": 10383
+    },
+    {
+      "index": 95,
+      "durationMs": 5683.73017,
+      "confirmedDurationMs": 5836.303545,
+      "page": 117,
+      "pageCount": 1099,
+      "visibleStartOffset": 10565,
+      "visibleEndOffset": 10655,
+      "persistedAnchor": 10565,
+      "memory": {
+        "javaUsedBytes": 12582208,
+        "javaCommittedBytes": 20313021,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63760176,
+        "totalPssKiB": 315901,
+        "dalvikPssKiB": 10185,
+        "nativePssKiB": 114385
+      },
+      "previousVisibleOffset": 10473
+    },
+    {
+      "index": 96,
+      "durationMs": 3866.813543,
+      "confirmedDurationMs": 4045.262127,
+      "page": 118,
+      "pageCount": 1099,
+      "visibleStartOffset": 10655,
+      "visibleEndOffset": 10747,
+      "persistedAnchor": 10655,
+      "memory": {
+        "javaUsedBytes": 13316392,
+        "javaCommittedBytes": 20324047,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56831232,
+        "totalPssKiB": 336917,
+        "dalvikPssKiB": 10497,
+        "nativePssKiB": 135217
+      },
+      "previousVisibleOffset": 10565
+    },
+    {
+      "index": 97,
+      "durationMs": 3576.895043,
+      "confirmedDurationMs": 3750.22746,
+      "page": 119,
+      "pageCount": 1099,
+      "visibleStartOffset": 10747,
+      "visibleEndOffset": 10837,
+      "persistedAnchor": 10747,
+      "memory": {
+        "javaUsedBytes": 14657736,
+        "javaCommittedBytes": 20324047,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 63771968,
+        "totalPssKiB": 301137,
+        "dalvikPssKiB": 11429,
+        "nativePssKiB": 98373
+      },
+      "previousVisibleOffset": 10655
+    },
+    {
+      "index": 98,
+      "durationMs": 3570.988127,
+      "confirmedDurationMs": 3721.226543,
+      "page": 120,
+      "pageCount": 1099,
+      "visibleStartOffset": 10837,
+      "visibleEndOffset": 10929,
+      "persistedAnchor": 10837,
+      "memory": {
+        "javaUsedBytes": 15491568,
+        "javaCommittedBytes": 20370014,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56840672,
+        "totalPssKiB": 322433,
+        "dalvikPssKiB": 11849,
+        "nativePssKiB": 119377
+      },
+      "previousVisibleOffset": 10747
+    },
+    {
+      "index": 99,
+      "durationMs": 3344.23896,
+      "confirmedDurationMs": 3504.046043,
+      "page": 121,
+      "pageCount": 1099,
+      "visibleStartOffset": 10929,
+      "visibleEndOffset": 11019,
+      "persistedAnchor": 10929,
+      "memory": {
+        "javaUsedBytes": 15949472,
+        "javaCommittedBytes": 20370014,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 74382064,
+        "totalPssKiB": 349657,
+        "dalvikPssKiB": 12277,
+        "nativePssKiB": 146009
+      },
+      "previousVisibleOffset": 10837
+    },
+    {
+      "index": 100,
+      "durationMs": 3769.618502,
+      "confirmedDurationMs": 3942.146419,
+      "page": 122,
+      "pageCount": 1099,
+      "visibleStartOffset": 11019,
+      "visibleEndOffset": 11111,
+      "persistedAnchor": 11019,
+      "memory": {
+        "javaUsedBytes": 16696712,
+        "javaCommittedBytes": 20710255,
+        "javaMaxBytes": 201326592,
+        "nativeAllocatedBytes": 56837216,
+        "totalPssKiB": 305433,
+        "dalvikPssKiB": 12621,
+        "nativePssKiB": 101565
+      },
+      "previousVisibleOffset": 10929
+    }
+  ],
+  "fixture": {
+    "bookId": 455,
+    "restoreAnchor": 2000,
+    "chapterCount": 1,
+    "chapterCharacters": 100000
+  },
+  "existingBookPositionsUnchanged": true,
+  "aiUsageUnchanged": true,
+  "finishedAtEpochMs": 1795900796667,
+  "summary": {
+    "firstOpen": {
+      "count": 1,
+      "p50Ms": 5236.600127,
+      "p95Ms": 5236.600127
+    },
+    "subsequentOpens": {
+      "count": 19,
+      "p50Ms": 2348.518251,
+      "p95Ms": 3003.987668
+    },
+    "allOpens": {
+      "count": 20,
+      "p50Ms": 2348.518251,
+      "p95Ms": 3003.987668
+    },
+    "hardwareTurns": {
+      "count": 100,
+      "p50Ms": 3619.893793,
+      "p95Ms": 7463.710961
+    }
+  }
+}

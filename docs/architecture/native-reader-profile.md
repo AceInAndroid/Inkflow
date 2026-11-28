@@ -190,9 +190,61 @@ snapshot plus21 backup/transport component tests on API31 and34, source-byte and
 rollback/WAL concurrent-writer contracts included. Exact evidence and retained
 platform failures are in the [November29 report](../../android/IMPLEMENTATION_2026-11-29.md).
 
-This closes only native outbound full-snapshot leakage. Flutter full snapshots,
-incoming legacy data and merge/default semantics, global delta, authentic session
-capture, global authorized actions, context/adoption audit and UI remain separate
-unimplemented gates. Collection/adoption remain disabled. The earlier foundation
+Native and Flutter outbound full snapshots now have separately tested privacy
+adapters. Native inbound decision protection is recorded below. Flutter inbound
+merging, default/deletion semantics, global delta, authentic session capture,
+global authorized actions, context/adoption audit and UI remain separate gates. Collection/adoption remain disabled. The earlier foundation
 status and no-caller statement continue to apply to `ReaderProfileRules`/codec;
 they are not the implementation status of the new outbound-only adapter.
+
+
+## Native inbound full-snapshot decision boundary (2026-11-29, integration88)
+
+The reusable transport adapter runs on the validated staged v22 database after
+BookStore closes and before the recovery marker/live-file replacement. ZIP and
+full WebDAV share this hook. It reuses outbound sanitation; imported candidates,
+witnesses and whole profile action records are never installed. It then merges
+existing local confirmed/rejected decisions through a separate evidence-free
+projection, never the local witness-bearing ReaderProfile codec.
+
+Per key, a greater `updated_at` wins. At equal timestamps, rejection wins over
+confirmation; at equal timestamp and equal status, retain the local payload.
+This last conservative rule is not a convergence guarantee. Import does not
+change the winning value, creation/update timestamps or rejection expiry, even
+when that expiry is already past. Clocks must be usable nonnegative integers and
+update cannot precede creation; rejection expiry must be an integer greater
+than its decision update clock (it may already be past relative to import time).
+Malformed portable decisions fail before any live replacement. Opaque values/unknown keys remain data, never adopted context.
+Missing incoming rows and candidates cannot erase local decisions. An incoming
+minimal v22 database lacking the profile table is accepted only when there are
+no local decisions to preserve; otherwise fail before replacement rather than
+create a second schema owner or silently lose decisions.
+
+This is snapshot conflict protection, not a local authorization/default action.
+The current application has no native profile writers. Capture-to-replacement
+relies on that precondition; enabling authorized global profile writes must add
+a shared mutation gate covering restore. Existing general database writers are
+not claimed to be synchronized by the backup-operation mutex.
+
+The v22 layout cannot represent default/deletion tombstones or distinguish an
+explicit unconfirmation candidate from an observation. Those semantics, clock
+skew/causal ordering and global deltas remain unresolved gates. Collection,
+context adoption, actions and UI must stay disabled until those contracts and
+verification are complete.
+
+Implementation now uses `NativePortableProfileImport` and the existing staged
+sanitizer. Independent review found that schema-level REPLACE/IGNORE constraints
+could evict local winners despite matching column metadata. Inbound inserts now
+explicitly use CONFLICT_ABORT. A new device regression fails on frozen87; final88
+passes **69/69** per API31 standard and API34 fullOcr:52 snapshot/import/ZIP/fake-
+WebDAV cases (11 import,17 snapshot,24 backup) plus17 related AI persistence/
+completed-book regressions. Original87 green results and its red regression are
+retained; they are not final acceptance.
+Clocks/conflict ties, expired rejection/idempotence, incoming legacy witnesses and
+both action snapshots, missing table, failure-before-replacement and interrupted
+recovery are covered. Shared core332 and each Android JVM303 pass; both APKs and
+strict lint pass with zero translation errors. Flutter outbound has81 targeted/
+migration plus16 retained-sync/preference tests; incoming Flutter remains pending.
+See the [November29 report](../../android/IMPLEMENTATION_2026-11-29.md) for exact
+hashes, commands, results and limitations. These passes do not enable collection
+or validate physical WebDAV, concurrent profile writers or default tombstones.

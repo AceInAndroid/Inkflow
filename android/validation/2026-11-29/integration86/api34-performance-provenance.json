@@ -1,0 +1,24 @@
+{
+  "applicationIntegration": 86,
+  "testHarness": 86,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "source": "Synthetic single 100,000-character chapter, not private EPUB",
+  "openCount": 20,
+  "hardwareTurnCount": 100,
+  "instrumentationSeconds": 501.67,
+  "fixtureAndPreferenceCleanup": "passed; positions and accounted AI usage unchanged",
+  "processColdOpen": false,
+  "beforeAfterComparison": false,
+  "cacheSpeedupProven": false,
+  "hostLoad": "Android integration87 build/lint ran during part of this measurement; do not use as controlled comparative gate",
+  "claims": [
+    "20 opens restored the same exact anchor and visible source page",
+    "100 hardware turns matched mapped source intervals"
+  ],
+  "gaps": [
+    "Controlled pre-change comparison and 10-percent regression gate",
+    "Private-book 20-open/100-turn timing",
+    "Unaccounted provider-call detection: performance harness only guards usage accounting; separate stability harness has canary"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "integration": 86,
+  "harnessNote": null,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 1,
+  "elapsedSeconds": 501.67,
+  "appSha256": "2451eb3b0fe5da9b2800e157caf77167f363e65abb29d0415c05a6eb72989354",
+  "testSha256": "e0e4014587c3cc9f3f2be9dd9cf3150c6fa415433cd222925749cd413098b323",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderPerformanceTest",
+      "test": "repeatedBookshelfOpensAndHardwarePageTurns",
+      "status": "passed"
+    }
+  ]
+}

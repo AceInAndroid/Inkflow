@@ -94,13 +94,13 @@ internal object NativePortableDatabaseSnapshot {
         }
     }
 
-    private fun sanitize(file: File) {
+    internal fun sanitize(file: File) {
         SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
             if (db.version != 22) throw IOException("Unsupported portable database version: ${db.version}")
             for (table in listOf("tb_books", "tb_notes", "tb_reading_time")) {
                 if (!hasTable(db, table)) throw IOException("Missing v22 table: $table")
             }
-            val profile = validatePrivacyTable(db, "tb_reader_profile_items", profileColumns)
+            val profile = validateProfileTable(db)
             val actions = validatePrivacyTable(db, "tb_agent_actions", actionColumns)
             db.rawQuery("PRAGMA journal_mode=DELETE", null).use {
                 if (!it.moveToFirst() || !it.getString(0).equals("delete", true))
@@ -131,6 +131,9 @@ internal object NativePortableDatabaseSnapshot {
             }
         }
     }
+
+    internal fun validateProfileTable(db: SQLiteDatabase): Boolean =
+        validatePrivacyTable(db, "tb_reader_profile_items", profileColumns)
 
     private fun hasTable(db: SQLiteDatabase, name: String): Boolean =
         db.rawQuery("SELECT type FROM sqlite_master WHERE name = ? COLLATE NOCASE", arrayOf(name)).use {
