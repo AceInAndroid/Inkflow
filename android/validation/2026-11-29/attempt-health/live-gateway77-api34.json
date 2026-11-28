@@ -1,0 +1,23 @@
+{
+  "integration": 77,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 1,
+  "elapsedSeconds": 4.921,
+  "appSha256": "e194385e11c4317ec1fd6644b13cd91039c42882171dd80a785acf80b0467290",
+  "testSha256": "0d34b5ee4b25288b06dc51180fed3af58ce16706b9d5018222e935498468520d",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalAiEndpointTest",
+      "test": "explicitlyConfiguredLocalProvidersRespondThroughGateway",
+      "status": "passed"
+    }
+  ]
+}

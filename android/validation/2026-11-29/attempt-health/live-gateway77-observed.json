@@ -1,0 +1,32 @@
+{
+  "integration": 77,
+  "serial": "emulator-5580",
+  "api": 34,
+  "flavor": "fullOcr",
+  "tests": 1,
+  "providerCalls": 2,
+  "scope": "Explicit diagnostic only, not book chat, generation or semantic output-quality validation.",
+  "actualConfiguredModelMatches": true,
+  "attempts": [
+    {
+      "providerId": "live-OPENAI_COMPATIBLE",
+      "status": "SUCCEEDED",
+      "ordinal": 1,
+      "workload": "provider.test",
+      "role": "CONVERSATION",
+      "startedAt": 1795895828796,
+      "updatedAt": 1795895832303
+    },
+    {
+      "providerId": "live-ANTHROPIC",
+      "status": "SUCCEEDED",
+      "ordinal": 1,
+      "workload": "provider.test",
+      "role": "CONVERSATION",
+      "startedAt": 1795895832318,
+      "updatedAt": 1795895833691
+    }
+  ],
+  "privateConfigRestoredExactly": true,
+  "credentialsOrBodiesExported": false
+}

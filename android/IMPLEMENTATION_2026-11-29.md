@@ -44,7 +44,23 @@ Validation performed so far:
   to test the existing selected-provider key policy, without changing routing.
   [Retained initial failure](validation/2026-11-29/attempt-health/retained-core-fixture-failure67.json).
 
-The API34 full default instrumentation suite for integration77 is still running.
+Integration77 API34 fullOcr default instrumentation finished in **433.238s**:
+**329 passed, 0 failed, 45 skipped** (374 terminal results). Skipped opt-in
+network/real-book/specialized UI tests are not counted as passes. Installed app
+and test hashes matched the frozen pair.
+[Full per-test result](validation/2026-11-29/integration77/api34-full-suite.json).
+The explicit current-build live gateway diagnostic also passed **1/1 test in
+4.921s**, exercising **two real calls**: OpenAI-compatible and Anthropic, each
+one attempt with the configured local model. The persisted attempt journal has
+SUCCEEDED for both provider.test observations. The supplied private config was
+kept in memory and restored byte-for-byte after the opted-in test cleaned its
+input file. No provider registry setting was changed and no credential, endpoint,
+prompt or generated body was exported.
+[Terminal result](validation/2026-11-29/attempt-health/live-gateway77-api34.json),
+[safe journal observations](validation/2026-11-29/attempt-health/live-gateway77-observed.json).
+This validates provider diagnostics, not Anthropic whole-book generation or
+semantic answer quality.
+
 The new health UI has not received a full four-language visual/device matrix.
 Physical-device network behavior, failure token accounting, real pricing and the
 entire C4/milestone are not claimed complete.
