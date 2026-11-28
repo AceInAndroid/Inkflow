@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_table_image">表 · 拡大して表示</string>
+    <string name="inkflow_original_content">元の表・数式</string>
+    <string name="inkflow_original_limitations">この一時プレビューでは読書位置を保持します。本の書式は異なる場合があります。数式の表示はシステム WebView に依存します。</string>
+    <string name="inkflow_original_table">表 %1$d</string>
+    <string name="inkflow_original_formula">数式 %1$d</string>
+    <string name="inkflow_original_failed">元の内容を表示できませんでした。読書位置は保持されています。</string>
+    <string name="inkflow_original_blocked">非対応または外部のリソースを一部ブロックしました。</string>
+    <string name="inkflow_original_loading">元の内容を読み込み中…</string>
+</resources>

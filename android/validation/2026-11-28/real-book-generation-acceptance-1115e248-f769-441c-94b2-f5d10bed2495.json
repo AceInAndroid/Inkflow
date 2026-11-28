@@ -1,0 +1,17 @@
+{
+  "protocol": "openai",
+  "scope": "SELECTED_CHAPTERS",
+  "taskstatus": "completed",
+  "requestCount": 2,
+  "completedRequestCount": 2,
+  "completedTransportAttempts": 2,
+  "inputTokens": 4152,
+  "outputTokens": 12902,
+  "estimatedTokenRequests": 0,
+  "checkpointCount": 2,
+  "expectedCheckpointCount": 2,
+  "safeCount": 12,
+  "allCount": 24,
+  "stage": "completed",
+  "exceptionCategory": "none"
+}

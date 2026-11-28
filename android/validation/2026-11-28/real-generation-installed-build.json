@@ -1,0 +1,13 @@
+{
+  "device": "emulator-5582",
+  "api": "31",
+  "purpose": "real gateway generation; package held unchanged for this run",
+  "packages": {
+    "com.aceinandroid.inkflow": [
+      "ff5f0027bcea529fb46b19c478a83657bad47619dc520e98574e4c73f4d6c406"
+    ],
+    "com.aceinandroid.inkflow.test": [
+      "1b6c1627020f33977e038cc5ed7e7e493183058ed934a0b6401c056d5130dbdf"
+    ]
+  }
+}

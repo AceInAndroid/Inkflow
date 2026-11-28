@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_auto_start">Start automatic reading</string>
+    <string name="inkflow_auto_stop">Stop automatic reading</string>
+    <string name="inkflow_auto_speed">Reading speed · %1$.1fx</string>
+    <string name="inkflow_auto_pause_hint">Advances by sentence. Menus, selection, AI, lookup, speech and leaving the foreground pause it. Closing all interruptions resumes it. Manual page turns stop it.</string>
+</resources>

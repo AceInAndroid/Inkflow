@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "stageIndex": 0,
+  "status": "passed",
+  "pid": 4903,
+  "processStartTicks": 141991,
+  "startedEpochMs": 1795890037083,
+  "startUptimeMs": 1420614,
+  "startElapsedMs": 1420614,
+  "targetActiveMs": 15000,
+  "bootstrap": "reader-stability-bootstrap-43d57320-6daf-49d3-bb03-7f0619f30440",
+  "activeReadingMs": 15180,
+  "turnCount": 11,
+  "requestCount": 0,
+  "forwardChapterCrossings": 1,
+  "backwardChapterCrossings": 1,
+  "backgroundRestores": 1,
+  "processRestoreMatched": false,
+  "canaryCalibrated": true,
+  "sourceRegionChapters": 7,
+  "restoredAnchorDigest": "ed2a67e79e207e6bdac756cd6a10c2c9b5d81edb032bb277a154eb272ef84876",
+  "lastTurn": {
+    "chapter": 6,
+    "previousChapter": 6,
+    "page": 3,
+    "start": 160,
+    "end": 245,
+    "offset": 160
+  },
+  "distinctChapters": 2,
+  "samples": [
+    {
+      "uptimeMs": 1424241,
+      "elapsedMs": 1424241,
+      "totalPssKiB": 250087,
+      "nativeHeapBytes": 29413296,
+      "turnCount": 1,
+      "activeReadingMs": 1409,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 1438727,
+      "elapsedMs": 1438727,
+      "totalPssKiB": 232618,
+      "nativeHeapBytes": 25428864,
+      "turnCount": 11,
+      "activeReadingMs": 15180,
+      "requestCount": 0
+    }
+  ],
+  "checkpointAnchorDigest": "3f39b3b6286024749ec61235d197ca69be98f9af64e8bfccf816292fc7a0366e",
+  "usageUnchanged": true,
+  "finishedEpochMs": 1795890055166,
+  "endUptimeMs": 1438697,
+  "endElapsedMs": 1438697
+}

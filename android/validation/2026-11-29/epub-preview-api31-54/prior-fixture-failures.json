@@ -1,0 +1,23 @@
+[
+  {
+    "attempt": 50,
+    "failure": "Timed out: keyboard input mode and View focus before physical press",
+    "logFile": "inkflow-preview50-api31-device.log",
+    "failed": 1,
+    "skipped": 6
+  },
+  {
+    "attempt": 52,
+    "failure": "Native reader View hierarchy must accept keyboard focus",
+    "logFile": "inkflow-menu52-api31-device.log",
+    "failed": 1,
+    "skipped": 0
+  },
+  {
+    "attempt": 53,
+    "failure": "Timed out: keyboard input mode and Window focus before physical press",
+    "logFile": "inkflow-menu53-api31-device.log",
+    "failed": 1,
+    "skipped": 0
+  }
+]

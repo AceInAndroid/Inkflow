@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "stageIndex": 0,
+  "status": "failed",
+  "pid": 4336,
+  "processStartTicks": 110366,
+  "startedEpochMs": 1795889720827,
+  "startUptimeMs": 1104357,
+  "startElapsedMs": 1104357,
+  "targetActiveMs": 15000,
+  "bootstrap": "reader-stability-bootstrap-5f54b246-0be8-449e-9bb2-a7b56852f67e",
+  "activeReadingMs": 0,
+  "turnCount": 0,
+  "requestCount": 0,
+  "forwardChapterCrossings": 0,
+  "backwardChapterCrossings": 0,
+  "backgroundRestores": 0,
+  "processRestoreMatched": false,
+  "canaryCalibrated": true,
+  "sourceRegionChapters": 7,
+  "restoredAnchorDigest": "ed2a67e79e207e6bdac756cd6a10c2c9b5d81edb032bb277a154eb272ef84876",
+  "exceptionCategory": "IllegalStateException",
+  "phase": "reading",
+  "failureLine": 226,
+  "finishedEpochMs": 1795889754318,
+  "endUptimeMs": 1137848,
+  "endElapsedMs": 1137848,
+  "samples": [
+    {
+      "uptimeMs": 1137876,
+      "elapsedMs": 1137876,
+      "totalPssKiB": 226238,
+      "nativeHeapBytes": 20914528,
+      "turnCount": 0,
+      "activeReadingMs": 0,
+      "requestCount": 0
+    }
+  ]
+}

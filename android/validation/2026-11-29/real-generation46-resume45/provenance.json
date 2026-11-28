@@ -1,0 +1,14 @@
+{
+  "runId": "2e6c78a0-9e6e-4cb0-beab-2207ad013d6e",
+  "build": 46,
+  "serial": "emulator-5580",
+  "api": 34,
+  "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+  "apks": {
+    "app.apk": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+    "test.apk": "cf4749219678e8cea5e05b84623afcf1dc3828e4390ac50e466f07e90a830f5c"
+  },
+  "status": "resumed_in_progress_not_full_book_pass",
+  "sameTaskSameProviderSameScope": true,
+  "initialCheckpointCount": 45
+}

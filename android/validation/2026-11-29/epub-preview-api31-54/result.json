@@ -1,0 +1,28 @@
+{
+  "scope": "API31 synthetic original preview, inline fragments, and actual reader-menu return; not full UI matrix",
+  "device": {
+    "serial": "emulator-5582",
+    "ro.build.version.sdk": "31",
+    "ro.build.fingerprint": "Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys"
+  },
+  "runs": [
+    {
+      "name": "preview_and_inline",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 7.973
+    },
+    {
+      "name": "reader_menu",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "seconds": 35.866
+    }
+  ],
+  "installedApks": {
+    "com.aceinandroid.inkflow": "3cafccd77f652917f26185d474e3e87687e31b4bb19e7dbf4ab1e12f952ab2e4",
+    "com.aceinandroid.inkflow.test": "ed7b7b63adc3ba01908c5db80699ed4aefd900ebe592fab5cb9386472a623b4a"
+  }
+}

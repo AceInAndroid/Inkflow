@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_table_image">Table · Open larger</string>
+    <string name="inkflow_original_content">Original tables and formulas</string>
+    <string name="inkflow_original_limitations">This temporary preview keeps your reading position. Local book styles may differ; formula support depends on Android System WebView.</string>
+    <string name="inkflow_original_table">Table %1$d</string>
+    <string name="inkflow_original_formula">Formula %1$d</string>
+    <string name="inkflow_original_failed">The original content could not be displayed. Your reading position is unchanged.</string>
+    <string name="inkflow_original_blocked">Some unsupported or external resources were blocked.</string>
+    <string name="inkflow_original_loading">Loading original content…</string>
+</resources>

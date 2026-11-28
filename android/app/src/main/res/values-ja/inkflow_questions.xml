@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_questions_suggested">質問のヒント</string>
+    <string name="inkflow_questions_follow_up">さらに考える</string>
+    <string name="inkflow_questions_general">ここまで読んだ内容で、さらに理解を深めるべき点は何ですか？</string>
+    <string name="inkflow_questions_passage">読んだ範囲で「%1$s」はどういう意味ですか？</string>
+    <string name="inkflow_questions_chapter">「%1$s」のうち、すでに読んだ部分の要点は何ですか？</string>
+    <string name="inkflow_questions_characters">読んだ本文から、登場人物やその動機について何が分かりますか？</string>
+    <string name="inkflow_questions_background">読んだ内容の背景で、説明や確認が必要な点はありますか？</string>
+    <string name="inkflow_questions_argument">読んだ内容には、どのような主張と根拠がありますか？</string>
+    <string name="inkflow_questions_language">読んだ内容で、詳しく見たい表現や文の構造はありますか？</string>
+    <string name="inkflow_questions_method">読んだ範囲だけで、この読書法を試すのを手伝ってください：%1$s</string>
+    <string name="inkflow_questions_answer_explanation">先ほどの回答の「%1$s」を、もっと簡単に説明できますか？</string>
+    <string name="inkflow_questions_evidence">どの点が読んだ本文に基づき、どの点がまだ不確かですか？</string>
+</resources>

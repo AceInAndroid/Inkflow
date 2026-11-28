@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_questions_suggested">可以这样问</string>
+    <string name="inkflow_questions_follow_up">继续探讨</string>
+    <string name="inkflow_questions_general">读到这里，有哪些值得进一步弄清的问题？</string>
+    <string name="inkflow_questions_passage">在我已读的内容中，“%1$s”是什么意思？</string>
+    <string name="inkflow_questions_chapter">“%1$s”中我已读部分的要点是什么？</string>
+    <string name="inkflow_questions_characters">已读原文能说明人物及其动机的哪些方面？</string>
+    <string name="inkflow_questions_background">已读内容中的哪些背景细节需要解释或核实？</string>
+    <string name="inkflow_questions_argument">已读内容提出了哪些主张，有哪些支持证据？</string>
+    <string name="inkflow_questions_language">已读内容中的哪些措辞或句式值得细读？</string>
+    <string name="inkflow_questions_method">请只根据已读内容，帮我尝试这个阅读方法：%1$s</string>
+    <string name="inkflow_questions_answer_explanation">你刚才回答中的“%1$s”，能解释得更简单些吗？</string>
+    <string name="inkflow_questions_evidence">哪些要点有已读原文支持，哪些仍不确定？</string>
+</resources>

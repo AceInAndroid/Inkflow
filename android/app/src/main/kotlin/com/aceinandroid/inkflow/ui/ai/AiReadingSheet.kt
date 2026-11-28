@@ -39,6 +39,28 @@ import com.aceinandroid.inkflow.ui.localization.localizedSkillSummary
 import kotlinx.coroutines.*
 import java.util.UUID
 
+/** A source lookup cannot outlive the user action that authorized its navigation. */
+internal class QueryBackSourceNavigation(private val scope: CoroutineScope) {
+    private var revision = 0L
+    private var pending: Job? = null
+
+    fun invalidate() {
+        revision++
+        pending?.cancel()
+        pending = null
+    }
+
+    fun <T> open(resolve: suspend () -> T, deliver: (T) -> Unit): Job {
+        invalidate()
+        val requestedRevision = revision
+        return scope.launch {
+            val result = resolve()
+            currentCoroutineContext().ensureActive()
+            if (revision == requestedRevision) deliver(result)
+        }.also { pending = it }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AiReadingSheet(
@@ -55,6 +77,10 @@ fun AiReadingSheet(
     panelWidth: Float = 400f,
     onPanelWidthChange: (Float) -> Unit = {},
     onOpenSource: ((BookMaterialSource) -> Unit)? = null,
+    openMaterialsRequest: Int = 0,
+    queryBackState: QueryBackState? = null,
+    onOpenQueryBackSource: ((BookMaterialSource, QueryBackAiAnchor) -> Unit)? = null,
+    onQueryBackInvalidated: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val aiStore = remember(context) { NativeAiStore(context) }
@@ -83,6 +109,9 @@ fun AiReadingSheet(
     var renameSessionId by remember(bookId) { mutableStateOf<String?>(null) }
     var skillOpen by remember { mutableStateOf(false) }
     var bookTab by rememberSaveable(bookId) { mutableStateOf(false) }
+    LaunchedEffect(bookId, openMaterialsRequest) {
+        if (openMaterialsRequest > 0) bookTab = true
+    }
     var expanded by rememberSaveable(bookId) { mutableStateOf(false) }
     var allContentForNextSend by remember(bookId) { mutableStateOf(false) }
     var viewAuthorization by remember(bookId) { mutableStateOf<BookViewAuthorization?>(null) }
@@ -91,21 +120,75 @@ fun AiReadingSheet(
     var requestError by remember { mutableStateOf<String?>(null) }
     var autoActionConsumed by remember(initialQuickAction) { mutableStateOf(false) }
     val listState = rememberLazyListState()
-    val visibleMessages = messages.filter { it.visibleFromProgress in 0..(if (fullView) 100 else snapshot.progressPercent) &&
-        it.sourceProgress.isFinite() && it.sourceProgress in 0.0..(if (fullView) 1.0 else snapshot.readingProgress) &&
-        (fullView || snapshot.chapterIndex < 0 || (it.chapterIndex >= 0 && (it.chapterIndex < snapshot.chapterIndex ||
-            it.chapterIndex == snapshot.chapterIndex && it.readOffset in 0..snapshot.readOffset))) }
+    val selectedQuestionSkill = aiStore.skills().find(skillId)
+    val questionScope = ReadingQuestionScope(bookId, snapshot, agentId, selectedQuestionSkill)
+    var questionAnswer by remember(questionScope) { mutableStateOf<ReadingQuestionAnswer?>(null) }
+    val suggestedQuestions = ReadingQuestionSuggestions.generate(questionScope, activeId, questionAnswer)
+    // Keep the originating conversation visible during a source excursion. New sends still use snapshot.
+    val queryBackAnchor = queryBackState?.takeIf { it.bookId == bookId }?.origin?.ai
+        ?.takeIf { it.bookId == bookId && it.sessionId == activeId }
+    val displaySnapshot = queryBackAnchor?.snapshot ?: snapshot
+    var pendingQueryBackScroll by remember(bookId) { mutableStateOf<QueryBackAiAnchor?>(null) }
+    val restoreRequest = queryBackState?.takeIf { it.bookId == bookId }?.restoreRequest
+    LaunchedEffect(bookId, restoreRequest) {
+        val anchor = restoreRequest?.anchor?.takeIf { it.bookId == bookId }
+        if (anchor == null) {
+            pendingQueryBackScroll = null
+            return@LaunchedEffect
+        }
+        if (anchor.sessionId != activeId) {
+            val session = sessions?.list(bookId)?.firstOrNull { it.id == anchor.sessionId }
+            if (anchor.sessionId != null && session == null) {
+                requestError = context.getString(R.string.inkflow_query_back_unavailable)
+                onQueryBackInvalidated()
+                return@LaunchedEffect
+            }
+            activeJob?.cancelAndJoin()
+            activeId = anchor.sessionId
+            anchor.sessionId?.let { aiStore.setActiveSession(bookId, it) }
+            messages = anchor.sessionId?.let { sessions?.loadMessages(bookId, it) } ?: aiStore.loadMessages(bookId)
+            skillId = session?.skillId ?: aiStore.skillForBook(bookId).id
+        }
+        draft = anchor.draft
+        bookTab = anchor.bookTab
+        expanded = anchor.expanded
+        pendingQueryBackScroll = anchor
+    }
+    val visibleMessages = messages.filter { it.visibleFromProgress in 0..(if (fullView) 100 else displaySnapshot.progressPercent) &&
+        it.sourceProgress.isFinite() && it.sourceProgress in 0.0..(if (fullView) 1.0 else displaySnapshot.readingProgress) &&
+        (fullView || displaySnapshot.chapterIndex < 0 || (it.chapterIndex >= 0 && (it.chapterIndex < displaySnapshot.chapterIndex ||
+            it.chapterIndex == displaySnapshot.chapterIndex && it.readOffset in 0..displaySnapshot.readOffset))) }
 
-    fun openSource(source: BookMaterialSource) {
+    val sourceNavigation = remember(bookId) { QueryBackSourceNavigation(scope) }
+    val latestVisible by rememberUpdatedState(visible)
+    val latestSourceSnapshot by rememberUpdatedState(displaySnapshot)
+    val latestSessionId by rememberUpdatedState(activeId)
+    fun openSource(source: BookMaterialSource, messageId: String? = null) {
         val currentStore = store ?: return
         val grant = viewAuthorization
-        scope.launch {
-            val verified = withContext(Dispatchers.IO) {
-                NativeBookSourceResolver(currentStore).resolve(bookId, source, snapshot, grant)
+        val anchor = QueryBackAiAnchor(bookId, displaySnapshot, activeId, messageId, draft,
+            listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset,
+            visibleMessages.getOrNull(listState.firstVisibleItemIndex)?.id, bookTab, expanded,
+            queryBackAnchor?.navigationAuthorization,
+            listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == messageId }?.offset)
+        sourceNavigation.open(resolve = {
+            withContext(Dispatchers.IO) {
+                val resolver = NativeBookSourceResolver(currentStore)
+                val authorization = anchor.navigationAuthorization
+                    ?: resolver.captureNavigationAuthorization(bookId, anchor.snapshot)
+                resolver.resolve(bookId, source, anchor.snapshot, grant, authorization) to
+                    anchor.copy(navigationAuthorization = authorization)
             }
-            if (verified != null && grant == viewAuthorization) onOpenSource?.invoke(verified)
-            else requestError = context.getString(R.string.inkflow_ai_invalid_source)
-        }
+        }, deliver = { (verified, authorizedAnchor) ->
+            // Ignore a late result after dismissal, a new selection/session or another source click.
+            if (!latestVisible || latestSourceSnapshot != anchor.snapshot || latestSessionId != anchor.sessionId) return@open
+            if (verified != null && grant == viewAuthorization) {
+                if (onOpenQueryBackSource != null) onOpenQueryBackSource(verified, authorizedAnchor)
+                else onOpenSource?.invoke(verified)
+            } else {
+                requestError = context.getString(R.string.inkflow_ai_invalid_source)
+            }
+        })
     }
 
     fun persist(id: String?, current: List<AiChatMessage>, frozen: ReadingContextSnapshot, skill: String, selected: AiProviderConfig) {
@@ -119,6 +202,8 @@ fun AiReadingSheet(
         if (!snapshot.selectionWithinBoundary) { requestError = context.getString(R.string.ai_selection_boundary); return }
         requestError = null
         if (!config.isConfigured) { settingsOpen = true; return }
+        sourceNavigation.invalidate()
+        onQueryBackInvalidated()
         val frozen = snapshot.copy()
         val selectedConfig = config
         val selectedSkill = skillId
@@ -144,6 +229,7 @@ fun AiReadingSheet(
         messages = history + user + assistant
         persist(requestSession, messages, frozen, selectedSkill, selectedConfig)
         draft = ""
+        questionAnswer = null
         streaming = true
         activeJob = scope.launch {
             val buffer = StringBuilder()
@@ -159,6 +245,10 @@ fun AiReadingSheet(
                 }) { delta ->
                     buffer.append(delta)
                     messages = messages.map { if (it.id == assistant.id) it.copy(content = buffer.toString()) else it }
+                }
+                if (requestView == null) {
+                    questionAnswer = ReadingQuestionAnswer(questionScope, requestSession,
+                        assistant.copy(content = buffer.toString()))
                 }
                 usage = "${result.usage.input} + ${result.usage.output}${if (result.usage.estimated) " ≈" else ""}"
             } catch (cancelled: CancellationException) {
@@ -183,8 +273,23 @@ fun AiReadingSheet(
                 ?: AiReadingPrompts.quickActionPrompt(initialQuickAction, snapshot, preferChinese)
         }
     }
-    DisposableEffect(bookId) { onDispose { activeJob?.cancel() } }
-    LaunchedEffect(visibleMessages.size) { if (visibleMessages.isNotEmpty()) listState.scrollToItem(visibleMessages.lastIndex) }
+    DisposableEffect(bookId) { onDispose { activeJob?.cancel(); sourceNavigation.invalidate() } }
+    LaunchedEffect(visible, pendingQueryBackScroll, visibleMessages.size) {
+        val anchor = pendingQueryBackScroll ?: return@LaunchedEffect
+        if (!visible) return@LaunchedEffect
+        anchor.scrollPosition(visibleMessages.map { it.id })?.let { (index, offset) ->
+            listState.scrollToItem(index, offset)
+        }
+        pendingQueryBackScroll = null
+    }
+    // Only a newly appended message follows the tail. Reopening/filtering/layout changes keep scroll.
+    var previousMessageIds by remember(bookId, activeId) { mutableStateOf(emptySet<String>()) }
+    LaunchedEffect(messages.lastOrNull()?.id, activeId) {
+        val appended = messages.lastOrNull()?.id?.let { it !in previousMessageIds } == true
+        previousMessageIds = messages.map { it.id }.toSet()
+        if (appended && pendingQueryBackScroll == null && restoreRequest == null && visibleMessages.isNotEmpty())
+            listState.scrollToItem(visibleMessages.lastIndex)
+    }
 
     val keyboardController = LocalSoftwareKeyboardController.current
     val density = LocalDensity.current
@@ -217,7 +322,7 @@ fun AiReadingSheet(
                 }
             }
             if (bookTab && book != null && store != null) {
-                BookHubContent(book, store, snapshot, ::openSource, viewAuthorization, { viewAuthorization = it }, scope, taskJobState)
+                BookHubContent(book, store, snapshot, { openSource(it) }, viewAuthorization, { viewAuthorization = it }, scope, taskJobState)
             } else {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(modifier = Modifier.weight(1f), enabled = !streaming, onClick = { sessionsOpen = true }) {
@@ -258,8 +363,8 @@ fun AiReadingSheet(
                                 message.quote?.takeIf(String::isNotBlank)?.let { Text(it.take(400), style = MaterialTheme.typography.bodySmall) }
                                 androidx.compose.foundation.text.selection.SelectionContainer { AiMarkdownText(message.content) }
                                 message.citations.filter { citation -> citation.bookId == bookId &&
-                                    (fullView || citation.source.progress <= snapshot.readingProgress) }.forEachIndexed { index, citation ->
-                                    TextButton(onClick = { openSource(citation.source) }) {
+                                    (fullView || citation.source.progress <= displaySnapshot.readingProgress) }.forEachIndexed { index, citation ->
+                                    TextButton(onClick = { openSource(citation.source, message.id) }) {
                                         Text("[${index + 1}] ${citation.source.chapterTitle}")
                                     }
                                 }
@@ -270,6 +375,22 @@ fun AiReadingSheet(
                                                 chapterIndex = message.chapterIndex, readOffset = message.readOffset)) }) {
                                         Text(stringResource(R.string.ai_save_to_notes))
                                     }
+                                }
+                            }
+                        }
+                    }
+                    if (!streaming && suggestedQuestions.isNotEmpty()) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(stringResource(if (suggestedQuestions.firstOrNull()?.kind == ReadingQuestionKind.ANSWER_EXPLANATION)
+                                    R.string.inkflow_questions_follow_up else R.string.inkflow_questions_suggested),
+                                    style = MaterialTheme.typography.labelMedium)
+                                suggestedQuestions.forEach { suggestion ->
+                                    val question = readingQuestionText(suggestion, selectedQuestionSkill)
+                                    OutlinedButton(modifier = Modifier.fillMaxWidth(), onClick = {
+                                        draft = question
+                                        sendPrompt(question)
+                                    }) { Text(question) }
                                 }
                             }
                         }
@@ -423,3 +544,22 @@ private fun agentTitle(id: String): String = stringResource(when (id) {
     "agent.coach" -> R.string.inkflow_agents_coach
     else -> R.string.inkflow_agents_general
 })
+
+@Composable
+private fun readingQuestionText(question: ReadingQuestionSuggestion, skill: ReadingSkill?): String {
+    val resource = when (question.kind) {
+        ReadingQuestionKind.GENERAL -> R.string.inkflow_questions_general
+        ReadingQuestionKind.PASSAGE -> R.string.inkflow_questions_passage
+        ReadingQuestionKind.CHAPTER -> R.string.inkflow_questions_chapter
+        ReadingQuestionKind.CHARACTERS -> R.string.inkflow_questions_characters
+        ReadingQuestionKind.BACKGROUND -> R.string.inkflow_questions_background
+        ReadingQuestionKind.ARGUMENT -> R.string.inkflow_questions_argument
+        ReadingQuestionKind.LANGUAGE -> R.string.inkflow_questions_language
+        ReadingQuestionKind.METHOD -> R.string.inkflow_questions_method
+        ReadingQuestionKind.ANSWER_EXPLANATION -> R.string.inkflow_questions_answer_explanation
+        ReadingQuestionKind.ANSWER_EVIDENCE -> R.string.inkflow_questions_evidence
+    }
+    val subject = if (question.kind == ReadingQuestionKind.METHOD && question.subject.isBlank())
+        skill?.let { localizedSkillSummary(it) }.orEmpty() else question.subject
+    return stringResource(resource, subject)
+}

@@ -1,0 +1,36 @@
+{
+  "integration": 55,
+  "sdk": 34,
+  "serial": "emulator-5584",
+  "flavor": "fullOcr",
+  "runner": "NativeReaderStabilityRunner",
+  "optIn": {
+    "exerciseOriginalPreview": true,
+    "exerciseFragmentRenderer": true
+  },
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "elapsedSeconds": 9.837,
+  "appSha256": "bc71d923b6cc725afb4e4d6c6099e8e6204589d00b1231817fd2e20e1b1400f3",
+  "testSha256": "67c48e378744ccff3de9d4aaf4c357c56cfa67dd7bd6a0cbe015bc043c7c83b0",
+  "evidence": [
+    {
+      "case": "owner_cancellation_cleanup",
+      "attachedLoadingObserved": true,
+      "closed": true,
+      "remainingViews": 0,
+      "cacheBytes": 0
+    },
+    {
+      "case": "local_resources_target_pixels",
+      "scrollY": 8756,
+      "redPixels": 30976,
+      "greenPixels": 204311,
+      "firstGreenY": 52,
+      "resources": 4,
+      "requests": 5,
+      "remoteRequests": 0
+    }
+  ]
+}

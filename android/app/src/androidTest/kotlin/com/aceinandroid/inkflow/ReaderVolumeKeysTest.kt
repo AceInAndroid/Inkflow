@@ -24,7 +24,9 @@ import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class ReaderVolumeKeysTest {
+    private var evidenceCase = "volume-keys"
     @Test fun volumeUpOpensPreviousChapterAtItsEnd() {
+        evidenceCase = "volume-up"
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
         val controls = ReaderControlsStore(context)
@@ -52,11 +54,17 @@ class ReaderVolumeKeysTest {
             openLibraryBook(requireNotNull(activity), title)
             waitUntil { findOnScreen("1 / 2") != null &&
                 findOnScreen("Line 1 has enough words to fill the reader page.") != null }
+            captureEvidence("initial-body")
             click(NativeLocaleContext(context).getString(R.string.next))
             waitUntil { findOnScreen("2 / 2") != null && findOnScreen("Last chapter.") != null }
             dispatchPageKey(activity as MainActivity, KeyEvent.KEYCODE_VOLUME_UP)
             try {
-                waitUntil { findOnScreen("1 / 2") != null && store.textOffset(book.id, 0) > 0 }
+                waitUntil {
+                    val page = nativePage(1)
+                    findOnScreen("1 / 2") != null && store.textOffset(book.id, 0) > 0 &&
+                        page != null && page.first > 1 && page.first == page.second
+                }
+                captureEvidence("previous-chapter-end")
             } catch (failure: AssertionError) {
                 throw AssertionError("chapter=${findOnScreen("1 / 2") != null}, offset=${store.textOffset(book.id, 0)}", failure)
             }
@@ -72,6 +80,7 @@ class ReaderVolumeKeysTest {
     }
 
     @Test fun volumeDownMovesFromChapterToVisibleText() {
+        evidenceCase = "volume-down"
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext
         val controls = ReaderControlsStore(context)
@@ -97,11 +106,13 @@ class ReaderVolumeKeysTest {
             })
             openLibraryBook(requireNotNull(activity), title)
             waitUntil { findOnScreen("1 / 2") != null && findOnScreen("First.") != null }
+            captureEvidence("initial-body")
             dispatchPageKey(activity as MainActivity, KeyEvent.KEYCODE_VOLUME_DOWN)
             waitUntil { findOnScreen("2 / 2") != null &&
                 findOnScreen("Line 1 has enough words to fill the reader page.") != null }
             dispatchPageKey(activity as MainActivity, KeyEvent.KEYCODE_PAGE_DOWN)
-            waitUntil { store.textOffset(book.id, 1) > 0 }
+            waitUntil { store.textOffset(book.id, 1) > 0 && nativePage(2)?.first == 2 }
+            captureEvidence("next-page")
         } finally {
             activity?.finish()
             bookId?.let { store.removeBook(it) }
@@ -274,8 +285,18 @@ class ReaderVolumeKeysTest {
             (it.text?.toString()?.contains(label) == true || it.contentDescription?.toString() == label)
     }
 
+    private fun nativePage(chapter: Int): Pair<Int, Int>? {
+        val pattern = Regex("Chapter $chapter, (\\d+)/(\\d+)")
+        val node = findNode { pattern.matches(it.contentDescription?.toString().orEmpty()) } ?: return null
+        val match = pattern.matchEntire(node.contentDescription.toString()) ?: return null
+        return match.groupValues[1].toInt() to match.groupValues[2].toInt()
+    }
+
     private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
-        val root = InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        // API 34 can retain the loading spinner subtree after Canvas pagination is delivered.
+        if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+        val root = automation.rootInActiveWindow
         fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
             if (node == null) return null
             if (predicate(node)) return node
@@ -285,11 +306,45 @@ class ReaderVolumeKeysTest {
         return find(root)
     }
 
+    private fun captureEvidence(stage: String) {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val directory = File(context.getExternalFilesDir(null), "reader-input-evidence").apply { mkdirs() }
+        val name = "$evidenceCase-$stage"
+        if (stage != "timeout") {
+            // Page semantics arrive before the outgoing turn image finishes drawing.
+            SystemClock.sleep(500)
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            runCatching { automation.waitForIdle(250, 3000) }
+        }
+        automation.takeScreenshot()?.let { bitmap ->
+            File(directory, "$name.png").outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+            bitmap.recycle()
+        }
+        fun tree(): String = buildString {
+            fun appendNode(node: AccessibilityNodeInfo?, depth: Int) {
+                if (node == null) return
+                append("  ".repeat(depth)).append(node.className).append(" text=").append(node.text)
+                    .append(" desc=").append(node.contentDescription)
+                    .append(" bounds=").append(Rect().also(node::getBoundsInScreen))
+                    .append(" visible=").append(node.isVisibleToUser).append(" editable=").append(node.isEditable).append('\n')
+                for (index in 0 until node.childCount) appendNode(node.getChild(index), depth + 1)
+            }
+            appendNode(automation.rootInActiveWindow, 0)
+        }
+        File(directory, "$name-cached.txt").writeText(tree())
+        if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+        File(directory, "$name-fresh.txt").writeText(tree())
+    }
+
     private fun waitUntil(description: String = "reader state", condition: () -> Boolean) {
         repeat(100) {
             if (condition()) return
             SystemClock.sleep(100)
         }
+        captureEvidence("timeout")
         val labels = mutableListOf<String>()
         fun collect(node: AccessibilityNodeInfo?) {
             if (node == null) return

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_menu_contents">목차와 검색</string>
+    <string name="inkflow_menu_notes">노트와 자료</string>
+    <string name="inkflow_menu_progress">독서 진행</string>
+    <string name="inkflow_menu_display">밝기와 배경</string>
+    <string name="inkflow_menu_typesetting">서식과 넘기기</string>
+    <string name="inkflow_menu_materials">이 책의 자료</string>
+    <string name="inkflow_menu_chapter">장／페이지 %1$d / %2$d</string>
+    <string name="inkflow_menu_chapter_position">현재 장의 위치</string>
+    <string name="inkflow_menu_fixed_layout">원본 레이아웃에서는 서식을 조정할 수 없습니다.</string>
+    <string name="inkflow_menu_animation">페이지 넘김 효과</string>
+    <string name="inkflow_turn_none">없음</string>
+    <string name="inkflow_turn_slide">슬라이드</string>
+    <string name="inkflow_turn_cover">덮기</string>
+    <string name="inkflow_turn_eink">E-INK는 정적 페이지를 사용합니다. 일반 화면의 효과 설정은 유지됩니다.</string>
+    <string name="inkflow_skin_sepia">세피아</string>
+    <string name="inkflow_skin_green">그린</string>
+    <string name="inkflow_bookmark_added">책갈피 추가됨</string>
+    <string name="inkflow_bookmark_removed">책갈피 삭제됨</string>
+    <string name="inkflow_bookmark_failed">책갈피를 업데이트할 수 없습니다</string>
+    <string name="inkflow_quick_ai">AI</string>
+    <string name="inkflow_quick_listen">듣기</string>
+</resources>

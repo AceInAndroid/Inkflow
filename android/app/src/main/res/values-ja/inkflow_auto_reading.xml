@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_auto_start">自動読み進めを開始</string>
+    <string name="inkflow_auto_stop">自動読み進めを停止</string>
+    <string name="inkflow_auto_speed">読書速度 · %1$.1f 倍</string>
+    <string name="inkflow_auto_pause_hint">文ごとに進みます。メニュー、選択、AI、辞書、音声再生、バックグラウンドでは一時停止し、すべて閉じると再開します。手動のページ送りで停止します。</string>
+</resources>

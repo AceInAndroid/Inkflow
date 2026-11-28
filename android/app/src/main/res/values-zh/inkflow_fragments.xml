@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_table_image">表格 · 点击放大</string>
+    <string name="inkflow_original_content">原版表格与公式</string>
+    <string name="inkflow_original_limitations">临时预览保留当前阅读位置。本地书籍样式可能存在差异；公式显示取决于系统 WebView 的支持。</string>
+    <string name="inkflow_original_table">表格 %1$d</string>
+    <string name="inkflow_original_formula">公式 %1$d</string>
+    <string name="inkflow_original_failed">无法显示原版内容，阅读位置已保留。</string>
+    <string name="inkflow_original_blocked">部分不支持或外部资源已被阻止。</string>
+    <string name="inkflow_original_loading">正在加载原版内容…</string>
+</resources>

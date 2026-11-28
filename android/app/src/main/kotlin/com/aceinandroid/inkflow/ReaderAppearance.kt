@@ -79,6 +79,8 @@ data class ReaderBackgroundImage(
 enum class ReaderPalette(val background: Color, val foreground: Color) {
     LIGHT(Color(0xFFFBFBF3), Color(0xFF343434)),
     WARM(Color(0xFFF2EBDB), Color(0xFF302F2B)),
+    SEPIA(Color(0xFFE8D7B5), Color(0xFF3B2B1A)),
+    GREEN(Color(0xFFE5EFE2), Color(0xFF25382B)),
     DARK(Color(0xFF161A19), Color(0xFFE5E9E6)),
     CUSTOM(Color(0xFFFBFBF3), Color(0xFF343434)),
 }

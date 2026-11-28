@@ -1,0 +1,10 @@
+{
+  "integration": 55,
+  "sdk": 34,
+  "serial": "emulator-5584",
+  "appSha256": "bc71d923b6cc725afb4e4d6c6099e8e6204589d00b1231817fd2e20e1b1400f3",
+  "testSha256": "67c48e378744ccff3de9d4aaf4c357c56cfa67dd7bd6a0cbe015bc043c7c83b0",
+  "testStatus": "failed",
+  "testFailureCategory": "native_allocated_zero_not_reproduced",
+  "meaning": "The zero-counter reproduction assertion failed on this API34 image. This does not pass a reading gate. All 898 raw samples remained positive with both buffer calibrations; retained without changing the diagnostic or historical API31 failure."
+}

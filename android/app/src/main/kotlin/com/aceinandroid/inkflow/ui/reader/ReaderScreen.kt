@@ -14,6 +14,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -37,6 +39,8 @@ import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -62,6 +66,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -86,6 +91,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -93,6 +99,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
@@ -150,6 +157,9 @@ import com.aceinandroid.inkflow.TxtChapterRuleStore
 import com.aceinandroid.inkflow.VocabularyEnrichmentWorker
 import com.aceinandroid.inkflow.pdfPageCount
 import com.aceinandroid.inkflow.renderPdfPage
+import com.aceinandroid.inkflow.ui.ai.QueryBackState
+import com.aceinandroid.inkflow.ui.ai.QueryBackReaderAnchor
+import com.aceinandroid.inkflow.ui.ai.QueryBackBar
 import com.aceinandroid.inkflow.ui.ai.AiReadingSheet
 import com.aceinandroid.inkflow.ui.ai.ReadingWorkspaceHost
 import com.aceinandroid.inkflow.ai.NativeReadingActions
@@ -159,6 +169,9 @@ import kotlinx.coroutines.Job
 import com.aceinandroid.inkflow.ui.ai.LookupSheet
 import com.aceinandroid.inkflow.ui.theme.InkflowPalette
 import com.aceinandroid.inkflow.ui.theme.LocalEInkConfig
+import com.aceinandroid.inkflow.core.AutomaticReading
+import com.aceinandroid.inkflow.core.AutomaticReadingState
+import com.aceinandroid.inkflow.core.AutomaticReadingPause
 import com.aceinandroid.inkflow.core.AiQuickAction
 import com.aceinandroid.inkflow.core.PaginationSummary
 import com.aceinandroid.inkflow.core.ReaderEngineMode
@@ -174,6 +187,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.max
@@ -197,6 +212,17 @@ private data class VocabularyDraft(
     val chapterTitle: String,
     val initialDefinition: String = "",
 )
+
+internal data class QueryBackReaderLoadState(val current: Boolean, val loaded: Boolean)
+
+/** Wait through parsing AND its queued position write before restoring the exact source anchor. */
+internal suspend fun restoreQueryBackAfterLoad(
+    states: Flow<QueryBackReaderLoadState>,
+    restore: () -> Unit,
+) {
+    val ready = states.first { !it.current || it.loaded }
+    if (ready.current) restore()
+}
 
 @Composable
 fun ReaderScreen(
@@ -257,7 +283,7 @@ private fun ReaderSystemBars(appearance: ReaderAppearance) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun ReaderContent(
     book: StoredBook,
@@ -277,10 +303,15 @@ private fun ReaderContent(
     var actualSpread by remember(book.id) { mutableStateOf(false) }
     var followsNarration by remember(book.id) { mutableStateOf(true) }
     var narrationNavigationTarget by remember(book.id) { mutableStateOf<Int?>(null) }
+    var pageTurnAnimation by remember { mutableStateOf(controlsStore.pageTurnAnimation()) }
+    var manualPageTurnToken by remember(book.id) { mutableIntStateOf(0) }
+    var readerMenu by rememberSaveable(book.id) { mutableStateOf<ReaderMenuSection?>(null) }
+    var openMaterialsRequest by rememberSaveable(book.id) { mutableIntStateOf(0) }
     var spreadEnabled by remember { mutableStateOf(controlsStore.twoPageLayout()) }
     var swipeToTurnPage by remember { mutableStateOf(controlsStore.swipeToTurnPage()) }
     var edgeSelectionEnabled by remember { mutableStateOf(controlsStore.edgeSelectionEnabled()) }
     var fullScreenImage by remember(book.id) { mutableStateOf<Bitmap?>(null) }
+    var readerImageDialogOpen by remember(book.id) { mutableStateOf(false) }
     val readerFontFamily = remember(context, appearance.font, appearance.customFontId) {
         ReaderAppearanceStore(context).fontFamily(appearance)
     }
@@ -323,6 +354,19 @@ private fun ReaderContent(
         )
     }
     var chromeVisible by remember(book.id) { mutableStateOf(true) }
+    // A process restart never starts a timer; only the explicit Start action enables it.
+    var automaticReadingEnabled by remember(book.id) { mutableStateOf(false) }
+    var automaticReadingSpeed by remember { mutableFloatStateOf(controlsStore.automaticReadingSpeed()) }
+    var readerResumed by remember(lifecycleOwner) {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, _ ->
+            readerResumed = lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
     var document by remember(book.id) { mutableStateOf<BookDocument?>(null) }
     var text by remember(book.id) { mutableStateOf("") }
     var readable by remember(book.id) { mutableStateOf<EpubText?>(null) }
@@ -330,6 +374,7 @@ private fun ReaderContent(
     var pdfTextMode by remember(book.id) { mutableStateOf(book.format == "pdf" && initialOffset != null) }
     var pdfTextLoading by remember(book.id) { mutableStateOf(false) }
     var position by remember(book.id) { mutableIntStateOf(book.position) }
+    var originalPreviewOpen by remember(book.id, position) { mutableStateOf(false) }
     var pageCount by remember(book.id) { mutableIntStateOf(0) }
     var error by remember(book.id) { mutableStateOf<String?>(null) }
     var initialChapterLoaded by remember(book.id) { mutableStateOf(false) }
@@ -354,11 +399,12 @@ private fun ReaderContent(
     var selection by remember(book.id) { mutableStateOf<TextSelectionRange?>(null) }
     var webViewSelectedText by remember(book.id) { mutableStateOf<String?>(null) }
     var selectionMenu by remember(book.id) { mutableStateOf(false) }
-    var aiPanelWidth by rememberSaveable(book.id) { mutableStateOf(400f) }
+    var aiPanelWidth by rememberSaveable(book.id) { mutableFloatStateOf(400f) }
     var aiSheetOpen by remember(book.id) { mutableStateOf(false) }
     var aiQuickAction by remember(book.id) { mutableStateOf<AiQuickAction?>(null) }
     var aiTranslation by remember(book.id) { mutableStateOf<com.aceinandroid.inkflow.core.translate.TranslationRequest?>(null) }
-    var referenceReturn by remember(book.id) { mutableStateOf<Pair<Int, Int>?>(null) }
+    var queryBack by remember(book.id) { mutableStateOf(QueryBackState(book.id)) }
+    var queryBackReturnJob by remember(book.id) { mutableStateOf<Job?>(null) }
     var lookupQuery by remember(book.id) { mutableStateOf<String?>(null) }
 
     var bookmarks by remember(book.id) { mutableStateOf<List<StoredBookmark>>(emptyList()) }
@@ -429,6 +475,15 @@ private fun ReaderContent(
         }
     }
 
+    // All progress producers share one queue, including chapter loads and lifecycle flushes.
+    fun enqueuePositionWrite(write: suspend () -> Unit): Job {
+        val previousWrite = pendingPositionWrite
+        return lifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            previousWrite?.join()
+            runCatching { write() }
+        }.also { pendingPositionWrite = it }
+    }
+
     fun persistCurrentOffset(offset: Int): Job? {
         currentOffset = offset
         val chapters = document?.chapters ?: return null
@@ -442,19 +497,15 @@ private fun ReaderContent(
             body?.cfiAt(base, offset) ?: return null
         } else null
         if (cfi != null) currentCfi = cfi
-        val previousWrite = pendingPositionWrite
-        return lifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
-            previousWrite?.join()
-            runCatching {
-                if (cfi != null) {
-                    val progress = (chapterIndex + offset.toDouble() / body!!.text.length.coerceAtLeast(1)) / chapters.size
-                    store.savePosition(book.id, chapterIndex, cfi, progress)
-                } else if (book.format != "pdf") {
-                    val progress = (chapterIndex + offset.toDouble() / textLength) / chapters.size
-                    store.saveTextPosition(book.id, chapterIndex, offset, progress)
-                }
+        return enqueuePositionWrite {
+            if (cfi != null) {
+                val progress = (chapterIndex + offset.toDouble() / body!!.text.length.coerceAtLeast(1)) / chapters.size
+                store.savePosition(book.id, chapterIndex, cfi, progress)
+            } else if (book.format != "pdf") {
+                val progress = (chapterIndex + offset.toDouble() / textLength) / chapters.size
+                store.saveTextPosition(book.id, chapterIndex, offset, progress)
             }
-        }.also { pendingPositionWrite = it }
+        }
     }
 
     val onChapterFinished: () -> Unit = {
@@ -514,8 +565,10 @@ private fun ReaderContent(
             currentPage = 0
             pagination = null
             if (book.format == "pdf") {
-                if (pageCount > 0) withContext(Dispatchers.IO) {
-                    store.savePosition(book.id, position, progress = (position + 1).toDouble() / pageCount)
+                if (pageCount > 0) {
+                    val target = position
+                    val progress = (target + 1).toDouble() / pageCount
+                    enqueuePositionWrite { store.savePosition(book.id, target, progress = progress) }.join()
                 }
                 if (pageCount > 0 && pdfTextMode) {
                     pdfPage = null
@@ -546,9 +599,10 @@ private fun ReaderContent(
                     currentCfi = chapterBaseCfi?.let { loaded.cfiAt(it, currentOffset) }.orEmpty()
                     if (chapterBaseCfi != null) {
                         val cfi = loaded.cfiAt(chapterBaseCfi, currentOffset)
-                        if (cfi != null && (initialChapterLoaded || book.cfi.isBlank())) withContext(Dispatchers.IO) {
-                            val progress = (position + currentOffset.toDouble() / loaded.text.length.coerceAtLeast(1)) / chapters.size
-                            store.savePosition(book.id, position, cfi, progress)
+                        if (cfi != null && (initialChapterLoaded || book.cfi.isBlank())) {
+                            val target = position
+                            val progress = (target + currentOffset.toDouble() / loaded.text.length.coerceAtLeast(1)) / chapters.size
+                            enqueuePositionWrite { store.savePosition(book.id, target, cfi, progress) }.join()
                         }
                     }
                 } else {
@@ -575,14 +629,10 @@ private fun ReaderContent(
                     }
                     pendingOffset = null
                     pendingFragment = null
-                    withContext(Dispatchers.IO) {
-                        store.saveTextPosition(
-                            book.id,
-                            position,
-                            currentOffset,
-                            (position + currentOffset.toDouble() / text.length.coerceAtLeast(1)) / chapters.size,
-                        )
-                    }
+                    val target = position
+                    val offset = currentOffset
+                    val progress = (target + offset.toDouble() / text.length.coerceAtLeast(1)) / chapters.size
+                    enqueuePositionWrite { store.saveTextPosition(book.id, target, offset, progress) }.join()
                 }
                 initialChapterLoaded = true
                 loadedChapter = position
@@ -698,19 +748,62 @@ private fun ReaderContent(
         }
     }
 
+    fun currentAutomaticReadingState() = AutomaticReadingState(automaticReadingEnabled)
+        .pause(AutomaticReadingPause.TOOLBAR, chromeVisible)
+        .pause(AutomaticReadingPause.LIFECYCLE, !readerResumed)
+        .pause(AutomaticReadingPause.SELECTION, selection != null || !webViewSelectedText.isNullOrBlank())
+        .pause(AutomaticReadingPause.AI_SHEET, aiSheetOpen)
+        .pause(AutomaticReadingPause.LOOKUP, lookupQuery != null)
+        .pause(AutomaticReadingPause.NARRATION, narrator.state in setOf(NarrationState.PLAYING, NarrationState.PREPARING))
+        .pause(AutomaticReadingPause.DIALOG, readerMenu != null || annotationDialog || annotationsDialog ||
+            bookmarkDialog || tocDialog || searchDialog || appearanceDialog || brightnessDialog ||
+            narrationDialog || moreMenu || remoteOffer != null || fullScreenImage != null || readerImageDialogOpen || originalPreviewOpen)
+        .pause(AutomaticReadingPause.CONTENT_LOADING, loadedChapter != position || pagination == null ||
+            book.format == "pdf" || engineMode != ReaderEngineMode.NATIVE_PAGED || error != null)
+    val automaticReadingState = currentAutomaticReadingState()
+    LaunchedEffect(automaticReadingState, automaticReadingSpeed, position, loadedChapter, activeSourceText, currentOffset) {
+        transientHighlights.clear(ReaderHighlightKind.AUTO_READING)
+        transientHighlight = transientHighlights.visible(position, android.os.SystemClock.elapsedRealtime())
+        if (!currentAutomaticReadingState().advancing) return@LaunchedEffect
+        val expectedChapter = position
+        val expectedOffset = currentOffset
+        val sentence = AutomaticReading.sentenceAtOrAfter(activeSourceText, expectedOffset)
+        if (sentence != null) {
+            transientHighlights.put(ReaderTransientHighlight(book.id, position, sentence,
+                ReaderHighlightKind.AUTO_READING), activeSourceText.length)
+            transientHighlight = transientHighlights.visible(position, android.os.SystemClock.elapsedRealtime())
+            delay(AutomaticReading.dwellMillis(activeSourceText.substring(sentence.start, sentence.end), automaticReadingSpeed))
+            // Recheck live state before writing: a pause can arrive before Compose cancels this effect.
+            if (!currentAutomaticReadingState().advancing || position != expectedChapter ||
+                currentOffset != expectedOffset || (readable?.text ?: text) != activeSourceText) return@LaunchedEffect
+            val next = AutomaticReading.sentenceAtOrAfter(activeSourceText, sentence.end)
+            if (next != null) {
+                resumeOffset = next.start
+                persistCurrentOffset(next.start)
+                return@LaunchedEffect
+            }
+            persistCurrentOffset(activeSourceText.length)
+        }
+        if (position + 1 < total) {
+            pendingOffset = 0
+            position++
+        } else automaticReadingEnabled = false
+    }
+
     // Hardware & volume key turning
     val activity = LocalActivity.current as? MainActivity
     val turnPage: (Int) -> Boolean = { keyCode ->
         if (total == 0 || (book.format != "pdf" && loadedChapter != position) ||
             error != null || remoteOffer != null || annotationDialog || annotationsDialog ||
             bookmarkDialog || tocDialog || searchDialog || appearanceDialog || brightnessDialog ||
-            narrationDialog || moreMenu || aiSheetOpen || lookupQuery != null
+            narrationDialog || moreMenu || readerMenu != null || aiSheetOpen || lookupQuery != null
         ) false
         else if (selection != null || webViewSelectedText != null) {
             selection = null
             webViewSelectedText = null
             true
         } else {
+            automaticReadingEnabled = false
             followsNarration = false
             val forward = keyCode in forwardPageKeys
             val summary = pagination
@@ -721,11 +814,13 @@ private fun ReaderContent(
                 when {
                     forward && visiblePage + pageStep < summary.pageCount -> {
                         val nextPage = visiblePage + pageStep
+                        manualPageTurnToken++
                         currentPage = nextPage
                         summary.pages.getOrNull(nextPage)?.startOffset?.let(::persistCurrentOffset)
                     }
                     !forward && visiblePage > 0 -> {
                         val prevPage = (visiblePage - pageStep).coerceAtLeast(0)
+                        manualPageTurnToken++
                         currentPage = prevPage
                         summary.pages.getOrNull(prevPage)?.startOffset?.let(::persistCurrentOffset)
                     }
@@ -926,6 +1021,36 @@ private fun ReaderContent(
         annotationDialog = true
     }
 
+    val bookmarkAnchor = readerBookmarkAnchor(book.format, position, currentOffset, currentCfi)
+    val currentBookmark = bookmarks.firstOrNull { it.cfi == bookmarkAnchor }
+    fun toggleBookmark(addOnly: Boolean = false) {
+        if (bookmarkSaving || document == null || total <= 0) return
+        val anchor = bookmarkAnchor ?: return
+        val existing = currentBookmark
+        if (addOnly && existing != null) return
+        val chapterTitle = document?.chapters?.getOrNull(position)?.title.orEmpty()
+        val source = activeSourceText
+        val offset = currentOffset.coerceIn(0, source.length)
+        val excerpt = source.substring(offset).replace("\uFFFC", "").trim().take(120)
+            .ifBlank { chapterTitle.ifBlank { book.title } }
+        val progress = if (book.format == "pdf") (position + 1).toDouble() / total
+            else (position + offset.toDouble() / source.length.coerceAtLeast(1)) / total
+        bookmarkSaving = true
+        scope.launch {
+            try {
+                bookmarks = withContext(Dispatchers.IO) {
+                    if (existing == null) store.addBookmark(book.id, anchor, chapterTitle, excerpt, progress)
+                    else store.deleteBookmark(book.id, existing.id)
+                    store.bookmarks(book.id)
+                }
+                snackbar.showSnackbar(context.getString(if (existing == null)
+                    R.string.inkflow_bookmark_added else R.string.inkflow_bookmark_removed))
+            } catch (cancelled: CancellationException) { throw cancelled }
+            catch (_: Exception) { snackbar.showSnackbar(context.getString(R.string.inkflow_bookmark_failed)) }
+            finally { bookmarkSaving = false }
+        }
+    }
+
     ReadingWorkspaceHost(aiSheetOpen, aiPanelWidth) { workspaceDocked, readerModifier, workspaceWidth ->
         val showSpread = spreadEnabled && workspaceWidth >= 840.dp && !aiSheetOpen && engineMode == ReaderEngineMode.NATIVE_PAGED
         SideEffect {
@@ -935,7 +1060,31 @@ private fun ReaderContent(
         modifier = readerModifier,
         containerColor = appearance.background,
         snackbarHost = { SnackbarHost(snackbar) },
+        floatingActionButton = {
+            if (activeSelectedString.isNullOrBlank() && !aiSheetOpen && readerMenu == null &&
+                !annotationDialog && !annotationsDialog && !bookmarkDialog && !tocDialog && !searchDialog &&
+                !appearanceDialog && !brightnessDialog && !narrationDialog && !moreMenu && lookupQuery == null) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (automaticReadingEnabled) FilledTonalButton(onClick = { automaticReadingEnabled = false },
+                        modifier = Modifier.heightIn(min = if (eInk.enabled) 56.dp else 48.dp)) {
+                        Icon(Icons.Default.Stop, null)
+                        Text(stringResource(R.string.inkflow_auto_stop))
+                    }
+                    FilledTonalButton(onClick = { aiQuickAction = null; aiSheetOpen = true },
+                        modifier = Modifier.heightIn(min = if (eInk.enabled) 56.dp else 48.dp)) {
+                        Icon(Icons.Default.AutoAwesome, stringResource(R.string.ai_assistant))
+                        Text(stringResource(R.string.inkflow_quick_ai))
+                    }
+                    FilledTonalButton(onClick = { narrationDialog = true },
+                        modifier = Modifier.heightIn(min = if (eInk.enabled) 56.dp else 48.dp)) {
+                        Icon(Icons.AutoMirrored.Filled.VolumeUp, stringResource(R.string.read_aloud))
+                        Text(stringResource(R.string.inkflow_quick_listen))
+                    }
+                }
+            }
+        },
         topBar = {
+            Column {
             if (chromeVisible) {
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -951,11 +1100,11 @@ private fun ReaderContent(
                         }
                     },
                     actions = {
-                        IconButton(onClick = {
-                            aiQuickAction = null
-                            aiSheetOpen = true
-                        }) {
-                            Icon(Icons.Default.AutoAwesome, stringResource(R.string.ai_assistant))
+                        IconToggleButton(checked = currentBookmark != null,
+                            enabled = !bookmarkSaving && bookmarkAnchor != null && total > 0,
+                            onCheckedChange = { toggleBookmark() }) {
+                            Icon(if (currentBookmark != null) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                stringResource(if (currentBookmark != null) R.string.delete_bookmark else R.string.add_bookmark))
                         }
                         if (document != null) {
                             IconButton(onClick = { searchDialog = true }) {
@@ -976,9 +1125,6 @@ private fun ReaderContent(
                                     stringResource(if (pdfTextMode) R.string.pdf_page_mode else R.string.pdf_text_mode),
                                 )
                             }
-                        }
-                        IconButton(onClick = { appearanceDialog = true }) {
-                            Icon(Icons.Default.Tune, stringResource(R.string.reader_appearance))
                         }
                         Box {
                             IconButton(onClick = { moreMenu = true }) {
@@ -1002,12 +1148,12 @@ private fun ReaderContent(
                                     leadingIcon = { Icon(Icons.AutoMirrored.Filled.VolumeUp, null) },
                                     onClick = { moreMenu = false; narrationDialog = true },
                                 )
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.bookmarks)) },
+                                    leadingIcon = { Icon(Icons.Default.Bookmarks, null) },
+                                    onClick = { moreMenu = false; bookmarkDialog = true },
+                                )
                                 if (book.format == "epub") {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.bookmarks)) },
-                                        leadingIcon = { Icon(Icons.Default.Bookmarks, null) },
-                                        onClick = { moreMenu = false; bookmarkDialog = true },
-                                    )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.annotations)) },
                                         leadingIcon = { Icon(Icons.Default.FormatUnderlined, null) },
@@ -1065,21 +1211,58 @@ private fun ReaderContent(
                     },
                 )
             }
+            if (queryBack.origin != null) MaterialTheme(colorScheme = appColorScheme) {
+                QueryBackBar(onReturnToReading = {
+                    automaticReadingEnabled = false
+                    queryBackReturnJob?.cancel()
+                    queryBack.origin?.takeIf { it.reader.bookId == book.id }?.let { origin ->
+                        val anchor = origin.reader
+                        if (anchor.chapterIndex != position) {
+                            // Do not mistake an earlier visit to the target for this load completing.
+                            loadedChapter = -1
+                            pendingCfi = anchor.cfi.takeIf { book.format == "epub" && it.isNotBlank() }
+                            pendingOffset = anchor.offset
+                            position = anchor.chapterIndex
+                        }
+                        queryBackReturnJob = scope.launch {
+                            restoreQueryBackAfterLoad(snapshotFlow {
+                                QueryBackReaderLoadState(
+                                    current = queryBack.origin === origin && position == anchor.chapterIndex,
+                                    loaded = book.format == "pdf" || loadedChapter == anchor.chapterIndex,
+                                )
+                            }) {
+                                // The loader may already have consumed the source's pending offset.
+                                pendingCfi = null
+                                pendingFragment = null
+                                pendingOffset = null
+                                resumeOffset = anchor.offset
+                                persistCurrentOffset(anchor.offset)
+                                transientHighlights.clear(ReaderHighlightKind.AI_SOURCE)
+                                pendingHighlight = null
+                                transientHighlight = transientHighlights.visible(position, android.os.SystemClock.elapsedRealtime())
+                                queryBack = queryBack.clear()
+                            }
+                        }
+                    }
+                }, onReturnToAi = {
+                    queryBackReturnJob?.cancel()
+                    automaticReadingEnabled = false
+                    queryBack = queryBack.returnToAi()
+                    aiQuickAction = null
+                    aiTranslation = null
+                    aiSheetOpen = true
+                }, onDismiss = {
+                    queryBackReturnJob?.cancel()
+                    queryBack = queryBack.clear()
+                    transientHighlights.clear(ReaderHighlightKind.AI_SOURCE)
+                    pendingHighlight = null
+                    transientHighlight = transientHighlights.visible(position, android.os.SystemClock.elapsedRealtime())
+                })
+            }
+            }
         },
         bottomBar = {
             Column(Modifier.fillMaxWidth().background(appearance.background.copy(alpha = 0.96f))) {
-                referenceReturn?.let { point ->
-                    Row {
-                    TextButton(onClick = {
-                        if (point.first == position) resumeOffset = point.second
-                        else { pendingOffset = point.second; position = point.first }
-                        referenceReturn = null
-                        transientHighlights.clear(ReaderHighlightKind.AI_SOURCE)
-                        transientHighlight = transientHighlights.visible(position, android.os.SystemClock.elapsedRealtime())
-                    }) { Text(stringResource(R.string.ai_source_return)) }
-                    TextButton(onClick = { aiSheetOpen = true }) { Text(stringResource(R.string.inkflow_ai_return)) }
-                    }
-                }
                 // Edge selection action bar (low-distraction, E-INK friendly)
                 if (!activeSelectedString.isNullOrBlank()) {
                     if (selectionStyleOpen && book.format == "epub" && selection != null) SelectionStyleCapsule(
@@ -1172,14 +1355,6 @@ private fun ReaderContent(
 
                 if (chromeVisible) {
                     HorizontalDivider(color = appearance.foreground.copy(alpha = 0.1f))
-                    if (total > 1) {
-                        Slider(
-                            value = position.toFloat(),
-                            onValueChange = { position = it.roundToInt().coerceIn(0, total - 1) },
-                            valueRange = 0f..(total - 1).toFloat(),
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                        )
-                    }
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -1246,6 +1421,7 @@ private fun ReaderContent(
                             Icon(Icons.Default.ChevronRight, stringResource(R.string.next), tint = appearance.foreground)
                         }
                     }
+                    ReaderMenuBar(eInk.enabled) { readerMenu = it }
                 }
             }
         },
@@ -1332,6 +1508,9 @@ private fun ReaderContent(
                         file = book.file,
                         chapter = chapter,
                         swipeToTurnPage = swipeToTurnPage,
+                        pageTurnAnimation = pageTurnAnimation,
+                        onImageDialogVisibilityChanged = { readerImageDialogOpen = it },
+                        manualPageTurnToken = manualPageTurnToken,
                         chapterTitle = chapter.title,
                         chapterIndex = position,
                         totalChapters = total,
@@ -1347,7 +1526,7 @@ private fun ReaderContent(
                         selectionController = selectionController,
                         edgeSelectionEnabled = edgeSelectionEnabled && !eInk.enabled,
                         transientHighlight = transientHighlight,
-                        onManualNavigation = { followsNarration = false },
+                        onManualNavigation = { automaticReadingEnabled = false; followsNarration = false },
                         onLayoutReflow = { page, offset ->
                             // Reflow/restoration changes geometry, not reading progress.
                             currentPage = page
@@ -1390,7 +1569,7 @@ private fun ReaderContent(
                         fontFamily = readerFontFamily,
                         initialOffset = resumeOffset,
                         transientHighlight = transientHighlight,
-                        onManualNavigation = { followsNarration = false },
+                        onManualNavigation = { automaticReadingEnabled = false; followsNarration = false },
                         onOffsetSettled = { offset -> persistCurrentOffset(offset) },
                         onSelectionChange = { selection = it; directlySelectedEnd = it?.normalized()?.end ?: 0 },
                     )
@@ -1405,6 +1584,7 @@ private fun ReaderContent(
     MaterialTheme(colorScheme = appColorScheme) {
         AiReadingSheet(
             visible = aiSheetOpen,
+            openMaterialsRequest = openMaterialsRequest,
             bookId = book.id,
             book = book,
             store = store,
@@ -1414,27 +1594,27 @@ private fun ReaderContent(
             snapshot = buildContextSnapshot(),
             initialQuickAction = aiQuickAction,
             initialTranslation = aiTranslation,
-            onOpenSource = { source ->
+            queryBackState = queryBack,
+            onQueryBackInvalidated = { queryBackReturnJob?.cancel(); queryBack = queryBack.clear() },
+            onOpenQueryBackSource = { source, aiAnchor ->
+                queryBackReturnJob?.cancel()
                 val chapters = document?.chapters.orEmpty()
                 val target = source.chapterIndex.takeIf { it in chapters.indices }
                     ?: chapters.indexOfFirst { it.path == source.chapterHref }.takeIf { it >= 0 }
                 if (target != null) {
                     if (!workspaceDocked) aiSheetOpen = false
-                    if (referenceReturn == null) referenceReturn = position to currentOffset
+                    automaticReadingEnabled = false
+                    queryBack = queryBack.openSource(QueryBackReaderAnchor(book.id, position, currentOffset, currentCfi), aiAnchor)
                     val offset = (source.endOffset - source.text.length).coerceAtLeast(0)
                     followsNarration = false
                     pendingHighlight = ReaderTransientHighlight(book.id, target,
                         TextSelectionRange(offset, source.endOffset), ReaderHighlightKind.AI_SOURCE)
-                    if (target == position) resumeOffset = offset else { pendingOffset = offset; position = target }
+                    if (target == position) {
+                        resumeOffset = offset
+                        persistCurrentOffset(offset)
+                    } else { pendingOffset = offset; position = target }
                     selection = null
-                    scope.launch {
-                        val result = snackbar.showSnackbar(context.getString(R.string.ai_source_opened), context.getString(R.string.ai_source_return), duration = SnackbarDuration.Long)
-                        if (result == SnackbarResult.ActionPerformed) referenceReturn?.let { point ->
-                            if (point.first == position) resumeOffset = point.second else { pendingOffset = point.second; position = point.first }
-                            referenceReturn = null
-                        }
-                    }
-                }
+                } else queryBack = queryBack.clear()
             },
             onSaveToNotes = { title, content, quote, source ->
                 scope.launch {
@@ -1572,6 +1752,47 @@ private fun ReaderContent(
     }
 
     fullScreenImage?.let { image -> ImageViewerDialog(image, onDismiss = { fullScreenImage = null }) }
+
+    val originalPreviewSource = if (book.format == "epub")
+        nativeOriginalPreviewSource(document?.chapters.orEmpty(), position, loadedChapter, readable) else null
+    if (originalPreviewOpen) originalPreviewSource?.let { source ->
+        NativeOriginalPreviewDialog(book.file, source.chapter, source.fragments,
+            onDismiss = { originalPreviewOpen = false })
+    }
+
+    readerMenu?.let { section ->
+        ReaderMenuSheet(section, position, total, currentOffset, activeSourceText.length,
+            hasToc = document?.toc?.isNotEmpty() == true,
+            canSearch = document != null, canAnnotate = book.format == "epub",
+            reflowable = book.format != "pdf" && engineMode != ReaderEngineMode.WEBVIEW_FALLBACK,
+            paged = engineMode == ReaderEngineMode.NATIVE_PAGED,
+            appearance = appearance, pageTurnAnimation = pageTurnAnimation, eInk = eInk.enabled,
+            automaticReadingEnabled = automaticReadingEnabled, automaticReadingSpeed = automaticReadingSpeed,
+            onAutomaticReading = {
+                automaticReadingEnabled = !automaticReadingEnabled
+                readerMenu = null
+                if (automaticReadingEnabled) chromeVisible = false
+            },
+            onAutomaticReadingSpeed = { automaticReadingSpeed = it; controlsStore.setAutomaticReadingSpeed(it) },
+            onDismiss = { readerMenu = null },
+            onContents = { readerMenu = null; tocDialog = true },
+            onSearch = { readerMenu = null; searchDialog = true },
+            onAnnotations = { readerMenu = null; annotationsDialog = true },
+            onBookmarks = { readerMenu = null; bookmarkDialog = true },
+            onMaterials = { readerMenu = null; openMaterialsRequest++; aiQuickAction = null; aiSheetOpen = true },
+            onChapter = { target -> if (target != position) { followsNarration = false; position = target } },
+            onOffset = { offset -> followsNarration = false; resumeOffset = offset; persistCurrentOffset(offset) },
+            onBrightness = { readerMenu = null; brightnessDialog = true },
+            onAppearance = onAppearanceChange,
+            onTypesetting = { readerMenu = null; appearanceDialog = true },
+            onPageTurnAnimation = { pageTurnAnimation = it; controlsStore.setPageTurnAnimation(it) },
+            onOriginalContent = if (originalPreviewSource != null) ({
+                // Recheck the state at activation as a chapter load may have started.
+                if (nativeOriginalPreviewSource(document?.chapters.orEmpty(), position, loadedChapter, readable) != null) {
+                    readerMenu = null; originalPreviewOpen = true
+                }
+            }) else null)
+    }
 
     if (brightnessDialog) ReaderBrightnessDialog(onDismiss = { brightnessDialog = false })
 
@@ -1858,16 +2079,21 @@ private fun ReaderContent(
                             TextButton(
                                 onClick = {
                                     val chapters = document?.chapters.orEmpty()
-                                    val target = EpubCfi.chapterIndex(bookmark.cfi, chapters) ?: return@TextButton
+                                    val native = nativeBookmarkTarget(bookmark.cfi, book.format, total)
+                                    val target = if (book.format == "epub") EpubCfi.chapterIndex(bookmark.cfi, chapters)
+                                        else native?.chapter
+                                    if (target == null) return@TextButton
                                     bookmarkDialog = false
-                                    if (target == position) {
-                                        resumeOffset = readable?.offsetForCfi(bookmark.cfi) ?: 0
+                                    followsNarration = false
+                                    if (book.format == "pdf") position = target
+                                    else if (book.format != "epub") {
+                                        val offset = native?.offset ?: return@TextButton
+                                        if (target == position) { resumeOffset = offset; persistCurrentOffset(offset) }
+                                        else { pendingOffset = offset; position = target }
                                     } else {
-                                        pendingCfi = bookmark.cfi
-                                        position = target
-                                    }
-                                    scope.launch(Dispatchers.IO) {
-                                        store.savePosition(book.id, target, bookmark.cfi, bookmark.percentage)
+                                        if (target == position) resumeOffset = readable?.offsetForCfi(bookmark.cfi) ?: 0
+                                        else { pendingCfi = bookmark.cfi; position = target }
+                                        enqueuePositionWrite { store.savePosition(book.id, target, bookmark.cfi, bookmark.percentage) }
                                     }
                                 },
                                 modifier = Modifier.weight(1f),
@@ -1889,25 +2115,8 @@ private fun ReaderContent(
             },
             confirmButton = {
                 TextButton(
-                    enabled = !bookmarkSaving && readable != null && currentCfi.isNotBlank(),
-                    onClick = {
-                        val chapters = document?.chapters ?: return@TextButton
-                        val body = readable ?: return@TextButton
-                        val chapter = chapters.getOrNull(position) ?: return@TextButton
-                        val cfi = currentCfi.ifBlank { return@TextButton }
-                        val percentage = (position + currentOffset.toDouble() / body.text.length.coerceAtLeast(1)) / chapters.size
-                        val excerpt = body.text.substring(currentOffset.coerceIn(0, body.text.length))
-                            .replace("\uFFFC", "").trim().take(120).ifBlank { chapter.title }
-                        bookmarkSaving = true
-                        scope.launch {
-                            try {
-                                withContext(Dispatchers.IO) { store.addBookmark(book.id, cfi, chapter.title, excerpt, percentage) }
-                                bookmarks = withContext(Dispatchers.IO) { store.bookmarks(book.id) }
-                            } finally {
-                                bookmarkSaving = false
-                            }
-                        }
-                    },
+                    enabled = !bookmarkSaving && bookmarkAnchor != null && currentBookmark == null && total > 0,
+                    onClick = { toggleBookmark(addOnly = true) },
                 ) {
                     Icon(Icons.Default.Add, null)
                     Text(stringResource(R.string.add_bookmark))

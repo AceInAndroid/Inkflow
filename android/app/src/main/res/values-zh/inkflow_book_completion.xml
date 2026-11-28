@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_book_completion_title">本书完成与归档</string>
+    <string name="inkflow_book_completion_local">仅在本地保留已读范围内、来源已核实的资料。不调用模型，不改变阅读进度。</string>
+    <string name="inkflow_book_completion_loading">正在读取本地完成资料…</string>
+    <string name="inkflow_book_completion_error">无法读取或准备归档。请刷新后重试。</string>
+    <string name="inkflow_book_completion_refresh">刷新完成资料</string>
+    <string name="inkflow_book_completion_completed">已标记完成本书</string>
+    <string name="inkflow_book_completion_reopened">已重新打开本书 · 保留此前归档</string>
+    <string name="inkflow_book_completion_show">展开完成归档</string>
+    <string name="inkflow_book_completion_hide">收起完成归档</string>
+    <string name="inkflow_book_completion_historical">以下是归档时的状态，不代表当前状态。完成本书不会完成或解决这些遗留事项。</string>
+    <string name="inkflow_book_completion_date">归档时间：%1$s</string>
+    <string name="inkflow_book_completion_summary_label">你的总结（可选）</string>
+    <string name="inkflow_book_completion_no_summary">未保存用户总结。</string>
+    <string name="inkflow_book_completion_history_title">归档时保留的成果与待办</string>
+    <string name="inkflow_book_completion_no_items">暂无可安全保留的成果或资料。</string>
+    <string name="inkflow_book_completion_history_item">%1$s — %2$s</string>
+    <string name="inkflow_book_completion_historical_plan">归档时建议的下一步</string>
+    <string name="inkflow_book_completion_no_plan">暂无建议的待办。</string>
+    <string name="inkflow_book_completion_start">在本地完成本书</string>
+    <string name="inkflow_book_completion_reopen">重新打开本书</string>
+    <string name="inkflow_book_completion_summary_hint">可选，最多 10,000 字。这是你自行填写的总结，不会生成任何内容。</string>
+    <string name="inkflow_book_completion_preview">预览本地归档</string>
+    <string name="inkflow_book_completion_cancel">取消</string>
+    <string name="inkflow_book_completion_preview_title">确认完成本书</string>
+    <string name="inkflow_book_completion_confirm_explanation">仅保留已读范围内且来源已核实的资料。未完成目标、检查点、难点、卡片和悬念保留原状态。不调用模型，不改变阅读进度。可在历史记录中撤销。</string>
+    <string name="inkflow_book_completion_next_plan">建议的下一步</string>
+    <string name="inkflow_book_completion_confirm">保留未完成事项并完成本书</string>
+    <string name="inkflow_book_completion_process">先处理未完成事项</string>
+    <string name="inkflow_book_completion_reopen_explanation">重新打开本书，保留此前归档及所有成果原状态。不调用模型，不改变阅读进度。可在历史记录中撤销。</string>
+    <string name="inkflow_book_completion_reopen_confirm">确认重新打开</string>
+    <string name="inkflow_book_completion_counts">目标：%1$d · 检查点：%2$d · 难点：%3$d · 卡片：%4$d · 资料：%5$d</string>
+    <string name="inkflow_book_completion_status_active">归档时活跃</string>
+    <string name="inkflow_book_completion_status_pending">归档时待处理</string>
+    <string name="inkflow_book_completion_status_unresolved">归档时未解决</string>
+    <string name="inkflow_book_completion_status_completed">归档时已完成</string>
+    <string name="inkflow_book_completion_status_resolved">归档时已解决</string>
+    <string name="inkflow_book_completion_status_mastered">归档时已掌握</string>
+    <string name="inkflow_book_completion_status_abandoned">归档时已放弃</string>
+    <string name="inkflow_book_completion_status_unknown">未知状态原样保留</string>
+    <string name="inkflow_book_completion_write_failed">未能保存更改。请刷新并重新打开预览后重试。</string>
+</resources>

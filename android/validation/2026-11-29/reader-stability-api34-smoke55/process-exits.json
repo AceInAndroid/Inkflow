@@ -1,0 +1,13 @@
+{
+  "exits": [
+    {
+      "pid": 4336,
+      "reason": 10,
+      "timestamp": 1795889754359
+    }
+  ],
+  "crashCount": 0,
+  "anrCount": 0,
+  "exitHistoryComplete": true,
+  "bootstrap": "reader-stability-bootstrap-0025c188-4038-4f1f-8e71-f7fa7ff00138"
+}

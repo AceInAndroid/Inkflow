@@ -1,0 +1,22 @@
+{
+  "protocol": "openai",
+  "scope": "WHOLE_BOOK",
+  "taskstatus": "running",
+  "requestCount": 2,
+  "completedRequestCount": 2,
+  "completedTransportAttempts": 2,
+  "inputTokens": 9251,
+  "outputTokens": 18225,
+  "estimatedTokenRequests": 0,
+  "checkpointCount": 47,
+  "initialCheckpointCount": 45,
+  "expectedCheckpointCount": 63,
+  "safeCount": -1,
+  "allCount": -1,
+  "stage": "generation_validation",
+  "failureLine": -1,
+  "exceptionCategory": "none",
+  "causeCategory": "none",
+  "retryable": false,
+  "httpStatus": "NOT_EXPOSED"
+}

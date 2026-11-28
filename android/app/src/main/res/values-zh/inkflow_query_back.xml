@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_query_back_reading">回原阅读处</string>
+    <string name="inkflow_query_back_ai">回 AI</string>
+    <string name="inkflow_query_back_dismiss">关闭来源返回</string>
+    <string name="inkflow_query_back_unavailable">此会话已不可用。</string>
+</resources>

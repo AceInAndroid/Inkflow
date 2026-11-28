@@ -1,0 +1,152 @@
+{
+  "device": "emulator-5584",
+  "productionOrTestSourceModified": false,
+  "builtOrInstalled": false,
+  "appProcessAbsentAfterHostCleanup": true,
+  "deviceReleased": true,
+  "historicalFailure": {
+    "evidence": "reader-stability-api34-smoke55/",
+    "status": "failed",
+    "phase": "reading",
+    "failureLine": 226,
+    "turnCount": 0,
+    "initialAnchorVerified": true,
+    "localization": "awaitPage after first hardware turn; not initial awaitPage"
+  },
+  "rootCause": "unresolved; historical report has no post-key observed page, null-match reason or key-dispatch result; two identical-APK reruns did not reproduce",
+  "matching55Reruns": [
+    {
+      "evidence": "api34-smoke55-rerun-1/",
+      "result": {
+        "status": "smoke_passed_below_2h",
+        "meetsTwoHourGate": false,
+        "activeReadingMs": 32976,
+        "requestedSeconds": 30,
+        "turnCount": 24,
+        "requestCount": 0,
+        "backgroundRestores": 2,
+        "processRestores": 1,
+        "crashCount": 0,
+        "anrCount": 0,
+        "peakPssKiB": 248013,
+        "peakNativeHeapBytes": 29400992,
+        "pssBudgetMiB": 1024,
+        "stageMemory": [
+          {
+            "firstPssKiB": 248013,
+            "lastPssKiB": 235217,
+            "firstNativeHeapBytes": 29400992,
+            "lastNativeHeapBytes": 25888624
+          },
+          {
+            "firstPssKiB": 236989,
+            "lastPssKiB": 222638,
+            "firstNativeHeapBytes": 27289680,
+            "lastNativeHeapBytes": 24784752
+          }
+        ],
+        "runId": "ddbd3d05-9584-45cd-82dd-23ffbe4c6c74",
+        "exitEvidenceAvailable": true,
+        "ownedFixtureCleaned": true,
+        "forceStopBoundaries": [
+          {
+            "forceStopSucceeded": true,
+            "pidAbsent": true
+          }
+        ],
+        "installedApkSha256": [
+          "bc71d923b6cc725afb4e4d6c6099e8e6204589d00b1231817fd2e20e1b1400f3",
+          "67c48e378744ccff3de9d4aaf4c357c56cfa67dd7bd6a0cbe015bc043c7c83b0"
+        ]
+      },
+      "stageProofs": [
+        {
+          "stageIndex": 0,
+          "status": "passed",
+          "forwardChapterCrossings": 1,
+          "backwardChapterCrossings": 1,
+          "distinctChapters": 2,
+          "processRestoreMatched": false,
+          "usageUnchanged": true
+        },
+        {
+          "stageIndex": 1,
+          "status": "passed",
+          "forwardChapterCrossings": 1,
+          "backwardChapterCrossings": 1,
+          "distinctChapters": 2,
+          "processRestoreMatched": true,
+          "usageUnchanged": true
+        }
+      ]
+    },
+    {
+      "evidence": "api34-smoke55-rerun-2/",
+      "result": {
+        "status": "smoke_passed_below_2h",
+        "meetsTwoHourGate": false,
+        "activeReadingMs": 30220,
+        "requestedSeconds": 30,
+        "turnCount": 22,
+        "requestCount": 0,
+        "backgroundRestores": 2,
+        "processRestores": 1,
+        "crashCount": 0,
+        "anrCount": 0,
+        "peakPssKiB": 250087,
+        "peakNativeHeapBytes": 29413296,
+        "pssBudgetMiB": 1024,
+        "stageMemory": [
+          {
+            "firstPssKiB": 250087,
+            "lastPssKiB": 232618,
+            "firstNativeHeapBytes": 29413296,
+            "lastNativeHeapBytes": 25428864
+          },
+          {
+            "firstPssKiB": 236412,
+            "lastPssKiB": 233718,
+            "firstNativeHeapBytes": 27306400,
+            "lastNativeHeapBytes": 25859488
+          }
+        ],
+        "runId": "3795afc3-e34c-4688-9164-c7ea34473922",
+        "exitEvidenceAvailable": true,
+        "ownedFixtureCleaned": true,
+        "forceStopBoundaries": [
+          {
+            "forceStopSucceeded": true,
+            "pidAbsent": true
+          }
+        ],
+        "installedApkSha256": [
+          "bc71d923b6cc725afb4e4d6c6099e8e6204589d00b1231817fd2e20e1b1400f3",
+          "67c48e378744ccff3de9d4aaf4c357c56cfa67dd7bd6a0cbe015bc043c7c83b0"
+        ]
+      },
+      "stageProofs": [
+        {
+          "stageIndex": 0,
+          "status": "passed",
+          "forwardChapterCrossings": 1,
+          "backwardChapterCrossings": 1,
+          "distinctChapters": 2,
+          "processRestoreMatched": false,
+          "usageUnchanged": true
+        },
+        {
+          "stageIndex": 1,
+          "status": "passed",
+          "forwardChapterCrossings": 1,
+          "backwardChapterCrossings": 1,
+          "distinctChapters": 2,
+          "processRestoreMatched": true,
+          "usageUnchanged": true
+        }
+      ]
+    }
+  ],
+  "fixApplied": false,
+  "twoHourAcceptanceProven": false,
+  "heapProbeInterpretation": "898 positive samples; zero-not-reproduced assertion failed; no zero sample was observed; no long-reader acceptance implied"
+}

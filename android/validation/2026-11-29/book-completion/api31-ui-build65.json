@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "device": "emulator-5582",
+  "api": 31,
+  "installedBuild": 65,
+  "flavor": "standard",
+  "pairManifest": "/tmp/inkflow-integration65-apks/pair.json",
+  "installed": {
+    "standard-app.apk": {
+      "sha256": "11ae37f988eae4a6cf490e6f5409b3db80e4d37cbf08a00467bef7e78b848852",
+      "matchesIntegration65": true
+    },
+    "standard-test.apk": {
+      "sha256": "4be30b5ade169a76f43f6ebee69307f3ecef10ece0a5dc54b9edb676cb2b0d37",
+      "matchesIntegration65": true
+    }
+  },
+  "runner": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "optIn": {
+    "exerciseBookCompletionUi": true
+  },
+  "command": "adb -s emulator-5582 shell am instrument -w -r -e exerciseBookCompletionUi true -e class com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest com.aceinandroid.inkflow.test/com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "durationSeconds": 46.609,
+  "instrumentationCode": -1,
+  "instrumentationCodeMeaning": "Android successful instrumentation completion (RESULT_OK)",
+  "tests": [
+    {
+      "test": "englishCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "koreanCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubCancelAndHandleUnfinishedFirstDoNotWriteOrResolveItems",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubReopenNeedsSeparateConfirmationAndHistoryUndoKeepsArchive",
+      "result": "passed"
+    },
+    {
+      "test": "japaneseCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "chineseCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "bookSwitchClosesPreparedConfirmationWithoutWritingEitherBook",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubCompletionNeedsExplicitConfirmationAndExistingHistoryCanUndo",
+      "result": "passed"
+    },
+    {
+      "test": "exactSnapshotChangeClosesPreparedConfirmationWithoutWriting",
+      "result": "passed"
+    }
+  ],
+  "successfulCaseEvidence": [
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "ko",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "hub_cancel_process_pending",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    },
+    {
+      "case": "hub_reopen_cancel_confirm_undo",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "ja",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "zh",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "book_switch_invalidates_preview",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    },
+    {
+      "case": "hub_confirm_history_undo",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 2
+    },
+    {
+      "case": "full_snapshot_and_exact_offset_invalidate_preview",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    }
+  ],
+  "aggregateEvidence": {
+    "applicationRequests": 0,
+    "calibrationRequests": 9,
+    "exactPositionUnchangedCases": 9,
+    "unfinishedStatusUnchangedCases": 9
+  },
+  "deviceReleased": true,
+  "releaseCheck": {
+    "targetProcessRunning": false,
+    "pidofExitCode": 1
+  },
+  "scope": {
+    "fixtureFormat": "synthetic TXT",
+    "isolatedStoreAndPreferences": true,
+    "actualBookHubCasesLocale": "en",
+    "compactSectionLocales": [
+      "en",
+      "zh",
+      "ja",
+      "ko"
+    ],
+    "actualEpubUiVerified": false,
+    "sourceModifiedDuringVerification": false
+  },
+  "limitations": [
+    "Synthetic TXT fixtures do not prove actual EPUB CFI restoration; the CFI field is included in position equality but is typically empty for TXT.",
+    "Four locales exercise compact section controls; actual BookHub history-label assertions run in English.",
+    "Nine positive-control canary requests calibrate the local listener; all application-request counts remain zero.",
+    "This is targeted UI verification, not a full standard/fullOcr suite result."
+  ],
+  "historicalFailure": {
+    "build": 60,
+    "passed": 8,
+    "failed": 1,
+    "skipped": 0,
+    "durationSeconds": 30.217,
+    "test": "actualHubCompletionNeedsExplicitConfirmationAndExistingHistoryCanUndo",
+    "category": "summary_written_to_hub_search_in_test",
+    "report": "/tmp/inkflow-c3-ui-build60/results.json",
+    "reportSha256": "8121eae5327584b3c94574cbf2b8fd20442b75008578f33774449c86d7ff0e97",
+    "raw": "/tmp/inkflow-c3-ui-build60/instrumentation.txt",
+    "repeat": "/tmp/inkflow-c3-ui-build60/summary-single-recheck.txt",
+    "diagnosis": "/tmp/inkflow-c3-ui-build60/summary-diagnosis/",
+    "resolution": "The test waits for the active summary editor, verifies input readback and summary in preview before authorization. The previously failing method passed on build65.",
+    "originalResultPreserved": true,
+    "superseded": false
+  },
+  "evidenceFiles": {
+    "instrumentation.txt": {
+      "path": "/tmp/inkflow-c3-ui-build65/instrumentation.txt",
+      "sha256": "f22e1d284796e0b866de5f08e2534b25ad70ea2ea087bdafa1d659218c436f79"
+    },
+    "provenance.json": {
+      "path": "/tmp/inkflow-c3-ui-build65/provenance.json",
+      "sha256": "e5b3905bd592c6720a828404bea50db3c139b5049e52ebf4ec722bb282b9c7cf"
+    },
+    "release-check.json": {
+      "path": "/tmp/inkflow-c3-ui-build65/release-check.json",
+      "sha256": "e6c854d297bf5cb3d91b557eed84562b118fc4695aa6ec7d65c105f35387b3fe"
+    }
+  }
+}

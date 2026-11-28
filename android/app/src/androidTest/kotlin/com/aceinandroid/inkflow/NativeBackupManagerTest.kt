@@ -29,6 +29,45 @@ import java.util.zip.ZipOutputStream
 class NativeBackupManagerTest {
     private val testPrefs = mutableSetOf<String>()
 
+    @Test fun unknownPageAnimationRoundTripsWithoutOverwritingItsNameWithTheRuntimeFallback() = withSandbox { root ->
+        val source = SandboxContext(root, "animation-source")
+        val destination = SandboxContext(root, "animation-destination")
+        val futureAnimation = "FUTURE_PAGE_TRANSITION_V8"
+        val sourcePrefs = source.getSharedPreferences("native_reader_appearance", Context.MODE_PRIVATE)
+        assertTrue(sourcePrefs.edit().putString("page_turn_animation", futureAnimation).commit())
+        assertEquals(com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation.SLIDE,
+            ReaderControlsStore(source).pageTurnAnimation())
+        assertEquals(futureAnimation, sourcePrefs.getString("page_turn_animation", null))
+
+        val backup = NativeSettingsBackup.capture(source)
+        assertEquals(futureAnimation, backup.getJSONObject("native_reader_appearance")
+            .getJSONObject("page_turn_animation").getString("value"))
+        NativeSettingsBackup.apply(destination, backup)
+        assertEquals(com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation.SLIDE,
+            ReaderControlsStore(destination).pageTurnAnimation())
+        assertEquals(futureAnimation, destination.getSharedPreferences("native_reader_appearance", Context.MODE_PRIVATE)
+            .getString("page_turn_animation", null))
+        assertEquals(futureAnimation, NativeSettingsBackup.capture(destination).getJSONObject("native_reader_appearance")
+            .getJSONObject("page_turn_animation").getString("value"))
+    }
+
+    @Test fun unknownAnimationCompatibilityStillRejectsWrongTypesAndInvalidAutoReadSpeed() = withSandbox { root ->
+        val source = SandboxContext(root, "invalid-animation-source")
+        listOf("bool" to true, "int" to 1, "string" to true).forEach { (type, value) ->
+            val backup = NativeSettingsBackup.capture(source)
+            backup.getJSONObject("native_reader_appearance").put("page_turn_animation",
+                JSONObject().put("type", type).put("value", value))
+            assertThrows(IOException::class.java) { NativeSettingsBackup.parse(backup) }
+        }
+        listOf(0.49, 3.01).forEach { speed ->
+            val backup = NativeSettingsBackup.capture(source)
+            backup.getJSONObject("native_reader_appearance")
+                .put("page_turn_animation", JSONObject().put("type", "string").put("value", "FUTURE_ANIMATION"))
+                .put("auto_read_speed", JSONObject().put("type", "float").put("value", speed))
+            assertThrows(IOException::class.java) { NativeSettingsBackup.parse(backup) }
+        }
+    }
+
     @Test fun restoresFlutterStyleArchiveWithoutKeepingOldBookFiles() = withSandbox { root ->
         val source = SandboxContext(root, "source")
         val sourceStore = BookStore(source)

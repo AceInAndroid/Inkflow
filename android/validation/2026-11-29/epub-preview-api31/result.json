@@ -1,0 +1,28 @@
+{
+  "device": "emulator-5582",
+  "api": 31,
+  "runner": "NativeReaderStabilityRunner",
+  "tests": 6,
+  "failures": 0,
+  "skipped": 0,
+  "seconds": 8.014,
+  "scope": "Synthetic EPUB original preview2 and inline fragment4; not full UI/device matrix",
+  "sourceSha256": {
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubOriginalPreview.kt": "d0e1b10faa345cebfc739c60bf7870118fa1eb0d8fd659f0cb2c78aec8ec2b7e",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubOriginalPreviewSupport.kt": "8cd7d04a0fdb6242866f92dec876bcd57dbe727662e4defc2baa33067903a12c",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt": "15d3e65667fb3b214296223f5f3aec910bb20d097120454097cf9927a86fffe6",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/ui/reader/NativePagedReader.kt": "27be92b1f1d732fbecc4038019e62e52e5fd117e204c2345eed0f25f0fe948ab",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/ui/reader/NativeFragmentPresentation.kt": "4e2f114b0d2304b1ebb125f3fad4b594e1cde5b9c91cbf814cfee012645c3243",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEpubOriginalPreviewDeviceTest.kt": "1f96ac1686948e9787067f62c0c255769aa8c4afa4a44711b236f3b973119f75",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRendererDeviceTest.kt": "2b11a65d5afe453285461c40a288a18ba1345edb1742ca2afa6bdbbe3b6ff404"
+  },
+  "observed": {
+    "localRedImagePixels": 30976,
+    "localGreenTablePixels": 204311,
+    "targetScrollY": 8756,
+    "remoteRequests": 0,
+    "remainingViewsAfterOwnerCancellation": 0,
+    "remainingCacheBytesAfterOwnerCancellation": 0
+  },
+  "log": "/tmp/anx-preview-parent-touch-api31/device-tests.log"
+}

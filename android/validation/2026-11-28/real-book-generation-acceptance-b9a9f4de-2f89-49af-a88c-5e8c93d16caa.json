@@ -1,0 +1,17 @@
+{
+  "protocol": "openai",
+  "scope": "WHOLE_BOOK",
+  "taskstatus": "failed",
+  "requestCount": 16,
+  "completedRequestCount": 15,
+  "completedTransportAttempts": 15,
+  "inputTokens": 37945,
+  "outputTokens": 80741,
+  "estimatedTokenRequests": 0,
+  "checkpointCount": 15,
+  "expectedCheckpointCount": 63,
+  "safeCount": 15,
+  "allCount": 130,
+  "stage": "gateway",
+  "exceptionCategory": "AiTransportFailure"
+}

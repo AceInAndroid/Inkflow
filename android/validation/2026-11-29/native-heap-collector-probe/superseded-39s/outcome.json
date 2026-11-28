@@ -1,0 +1,7 @@
+{
+  "status": "aborted_superseded_duration_requirement",
+  "reason": "minimum_eight_minutes_requested_after_start",
+  "sampleCount": 61,
+  "lastElapsedMs": 39078,
+  "notFinalEvidence": true
+}

@@ -1,0 +1,16 @@
+{
+  "status": "failed",
+  "meetsTwoHourGate": false,
+  "runId": "b6bae027-7b2b-42ba-9c15-96cb1ef07189",
+  "exceptionCategory": "EvidenceFailure",
+  "failureCode": "instrumentation_failed",
+  "exitEvidenceAvailable": true,
+  "crashCount": 0,
+  "anrCount": 0,
+  "ownedFixtureCleaned": true,
+  "forceStopBoundaries": [],
+  "installedApkSha256": [
+    "bc71d923b6cc725afb4e4d6c6099e8e6204589d00b1231817fd2e20e1b1400f3",
+    "67c48e378744ccff3de9d4aaf4c357c56cfa67dd7bd6a0cbe015bc043c7c83b0"
+  ]
+}

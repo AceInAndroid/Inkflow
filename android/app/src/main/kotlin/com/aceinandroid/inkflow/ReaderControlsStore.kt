@@ -1,6 +1,7 @@
 package com.aceinandroid.inkflow
 
 import android.content.Context
+import androidx.core.content.edit
 import com.aceinandroid.inkflow.core.BookshelfViewMode
 import com.aceinandroid.inkflow.core.EInkDisplayConfig
 import com.aceinandroid.inkflow.core.ReaderEngineMode
@@ -8,6 +9,23 @@ import com.aceinandroid.inkflow.core.ReaderEngineMode
 class ReaderControlsStore(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences(
         "native_reader_appearance", Context.MODE_PRIVATE)
+
+    fun pageTurnAnimation(): com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation =
+        com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation.entries.firstOrNull {
+            it.name == preferences.getString("page_turn_animation", null)
+        } ?: com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation.SLIDE
+
+    fun setPageTurnAnimation(mode: com.aceinandroid.inkflow.ui.reader.ReaderPageTurnAnimation) {
+        preferences.edit { putString("page_turn_animation", mode.name) }
+    }
+
+    fun automaticReadingSpeed(): Float = preferences.getFloat("auto_read_speed", 1f)
+        .takeIf { it.isFinite() && it in 0.5f..3f } ?: 1f
+
+    fun setAutomaticReadingSpeed(speed: Float) {
+        require(speed.isFinite() && speed in 0.5f..3f)
+        preferences.edit { putFloat("auto_read_speed", speed) }
+    }
 
     fun edgeSelectionEnabled(): Boolean = preferences.getBoolean("edge_selection_enabled", false)
     fun setEdgeSelectionEnabled(enabled: Boolean) { preferences.edit().putBoolean("edge_selection_enabled", enabled).apply() }

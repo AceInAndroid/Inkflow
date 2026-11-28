@@ -80,7 +80,7 @@ internal object NativeSettingsBackup {
                         "latin_font" to "string", "latin_custom_font_id" to "string",
                         "background_image" to "string", "background_image_fit" to "string",
                         "volume_key_turn_page" to "bool", "swipe_to_turn_page" to "bool", "two_page_layout" to "bool",
-                        "edge_selection_enabled" to "bool",
+                        "edge_selection_enabled" to "bool", "page_turn_animation" to "string", "auto_read_speed" to "float",
                         "reader_engine_mode" to "string", "bookshelf_view_mode" to "string",
                         "page_margin" to "int", "paragraph_spacing" to "int", "first_line_indent" to "int",
                         "text_alignment" to "string", "show_header" to "bool", "show_footer" to "bool",
@@ -111,7 +111,9 @@ internal object NativeSettingsBackup {
                     "string" -> value is String
                     else -> false
                 }
-                if (!valid || (name == "native_reader_appearance" &&
+                if (!valid || (name == "native_reader_appearance" && key == "auto_read_speed" &&
+                        (value !is Number || value.toFloat() !in 0.5f..3f)) ||
+                    (name == "native_reader_appearance" &&
                         key in setOf("cjk_font", "latin_font") && ReaderFont.entries.none { it.name == value }) ||
                     (name == "native_reader_appearance" && key in setOf("cjk_custom_font_id", "latin_custom_font_id") &&
                         (value !is String || !importedReaderFontIdPattern.matches(value))) ||

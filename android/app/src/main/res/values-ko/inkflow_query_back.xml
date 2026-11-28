@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_query_back_reading">원래 읽던 위치로</string>
+    <string name="inkflow_query_back_ai">AI로 돌아가기</string>
+    <string name="inkflow_query_back_dismiss">출처 복귀 닫기</string>
+    <string name="inkflow_query_back_unavailable">이 대화는 더 이상 사용할 수 없습니다.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_table_image">표 · 크게 보기</string>
+    <string name="inkflow_original_content">원본 표와 수식</string>
+    <string name="inkflow_original_limitations">임시 미리보기는 읽기 위치를 유지합니다. 책의 서식은 다를 수 있으며 수식 표시는 시스템 WebView 지원에 따라 달라집니다.</string>
+    <string name="inkflow_original_table">표 %1$d</string>
+    <string name="inkflow_original_formula">수식 %1$d</string>
+    <string name="inkflow_original_failed">원본 내용을 표시할 수 없습니다. 읽기 위치는 유지됩니다.</string>
+    <string name="inkflow_original_blocked">지원하지 않는 리소스 또는 외부 리소스 일부를 차단했습니다.</string>
+    <string name="inkflow_original_loading">원본 내용 불러오는 중…</string>
+</resources>

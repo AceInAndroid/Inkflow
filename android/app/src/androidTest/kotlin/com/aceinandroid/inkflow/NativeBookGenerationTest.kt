@@ -486,6 +486,78 @@ class NativeBookGenerationTest {
         assertEquals(.6, f.book.progress, 0.0)
     } }
 
+    @Test fun queryBackFrozenBoundaryAllowsLaterReadSourceAfterEarlierJumpButNeverUnread() = runBlocking { fixture { f ->
+        val original = f.snapshot()
+        val originalChapter = f.document.chapters[3]
+        val originalBody = BookParser.readEpubText(f.book.file, originalChapter)
+        f.store.savePosition(f.bookId, 3, requireNotNull(originalBody.cfiAt(requireNotNull(originalChapter.baseCfi), 0)), .6)
+        fun source(chapterIndex: Int, progress: Double): BookMaterialSource {
+            val chapter = f.document.chapters[chapterIndex]
+            val text = BookParser.readChapter(f.book.file, chapter).take(30)
+            return BookMaterialSource(chapter.path, chapter.title, "", text, progress, chapterIndex, text.length)
+        }
+        val early = source(1, .2)
+        val later = source(2, .4)
+        val unread = source(4, .8)
+        val resolver = NativeBookSourceResolver(f.store)
+        val authorization = requireNotNull(resolver.captureNavigationAuthorization(f.bookId, original))
+        assertEquals(early, resolver.resolve(f.bookId, early, original, navigationAuthorization = authorization))
+        val earlyChapter = f.document.chapters[1]
+        val earlyBody = BookParser.readEpubText(f.book.file, earlyChapter)
+        f.store.savePosition(f.bookId, 1, requireNotNull(earlyBody.cfiAt(requireNotNull(earlyChapter.baseCfi), 0)), .2)
+        assertNull("Current boundary alone must still reject the later source", resolver.resolve(f.bookId, later, original))
+        assertNull(resolver.resolve(f.bookId, early.copy(text = "Unverified quotation"), original, navigationAuthorization = authorization))
+        assertEquals("A bad quote must not consume the navigation capability", later,
+            resolver.resolve(f.bookId, later, original, navigationAuthorization = authorization))
+        assertNull(resolver.resolve(f.bookId, unread, original, navigationAuthorization = authorization))
+        assertNull(resolver.resolve(f.bookId, unread.copy(progress = .1), original, navigationAuthorization = authorization))
+        val fresh = requireNotNull(resolver.captureNavigationAuthorization(f.bookId, original))
+        assertNull("A newly captured boundary cannot reuse the old high-water mark",
+            resolver.resolve(f.bookId, later, original, navigationAuthorization = fresh))
+        assertEquals(.2, f.book.progress, 0.0)
+    } }
+
+    @Test fun queryBackLargerSnapshotCannotAuthorizePastActualStoredCursor() = runBlocking { fixture { f ->
+        val chapter = f.document.chapters[1]
+        val body = BookParser.readEpubText(f.book.file, chapter)
+        f.store.savePosition(f.bookId, 1, requireNotNull(body.cfiAt(requireNotNull(chapter.baseCfi), 200)), .4)
+        val larger = f.snapshot().copy(chapterIndex = 4, readOffset = Int.MAX_VALUE, readingProgress = 1.0, progressPercent = 100)
+        val resolver = NativeBookSourceResolver(f.store)
+        val authorization = requireNotNull(resolver.captureNavigationAuthorization(f.bookId, larger))
+        fun source(end: Int, progress: Double) = BookMaterialSource(chapter.path, chapter.title, "",
+            body.text.substring(end - 30, end), progress, 1, end)
+        assertEquals(source(100, .2), resolver.resolve(f.bookId, source(100, .2), larger, navigationAuthorization = authorization))
+        assertNull("Even a false low percentage cannot bypass the actual offset",
+            resolver.resolve(f.bookId, source(250, .1), larger, navigationAuthorization = authorization))
+        assertNull("The actual progress also bounds navigation",
+            resolver.resolve(f.bookId, source(100, .5), larger, navigationAuthorization = authorization))
+        assertNull(resolver.captureNavigationAuthorization(f.bookId, larger.copy(readingProgress = Double.NaN)))
+    } }
+
+    @Test fun queryBackNavigationCapabilityRejectsBookSnapshotAndContentChanges() = runBlocking { fixture { f ->
+        val chapter = f.document.chapters[3]
+        val body = BookParser.readEpubText(f.book.file, chapter)
+        f.store.savePosition(f.bookId, 3, requireNotNull(body.cfiAt(requireNotNull(chapter.baseCfi), 0)), .6)
+        val sourceChapter = f.document.chapters[1]
+        val source = BookMaterialSource(sourceChapter.path, sourceChapter.title, "",
+            BookParser.readChapter(f.book.file, sourceChapter).take(30), .2, 1, 30)
+        val resolver = NativeBookSourceResolver(f.store)
+        val original = f.snapshot()
+        val authorization = requireNotNull(resolver.captureNavigationAuthorization(f.bookId, original))
+        val otherFile = File(f.context.cacheDir, "other.epub").apply {
+            writeBytes(f.book.file.readBytes() + byteArrayOf(10))
+        }
+        val other = f.store.import(Uri.fromFile(otherFile))
+        assertNotEquals(f.bookId, other.id)
+        assertNull(resolver.resolve(other.id, source, original, navigationAuthorization = authorization))
+        assertNull(resolver.resolve(f.bookId, source, original.copy(readOffset = 1), navigationAuthorization = authorization))
+        assertNull(resolver.resolve(f.bookId, source, original.copy(readingProgress = 1.0), navigationAuthorization = authorization))
+        // Appending leaves the EPUB readable while changing its exact content fingerprint.
+        f.book.file.appendBytes(byteArrayOf(10))
+        assertNull(resolver.resolve(f.bookId, source, original, navigationAuthorization = authorization))
+        assertNull(resolver.resolve(f.bookId, source, original, BookViewAuthorization(f.bookId, true), authorization))
+    } }
+
     @Test fun threeAnnotationStylesShareConflictSafeUndoAndPreserveSelectionSource() = runBlocking { fixture { f ->
         val chapter = f.document.chapters[1]
         val body = BookParser.readEpubText(f.book.file, chapter)

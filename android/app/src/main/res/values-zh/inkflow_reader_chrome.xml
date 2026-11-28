@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_menu_contents">目录与搜索</string>
+    <string name="inkflow_menu_notes">笔记与资料</string>
+    <string name="inkflow_menu_progress">阅读进度</string>
+    <string name="inkflow_menu_display">亮度与皮肤</string>
+    <string name="inkflow_menu_typesetting">排版与翻页</string>
+    <string name="inkflow_menu_materials">本书资料</string>
+    <string name="inkflow_menu_chapter">章节／页 %1$d / %2$d</string>
+    <string name="inkflow_menu_chapter_position">当前章节位置</string>
+    <string name="inkflow_menu_fixed_layout">原版布局不支持调整排版。</string>
+    <string name="inkflow_menu_animation">翻页动画</string>
+    <string name="inkflow_turn_none">无动画</string>
+    <string name="inkflow_turn_slide">滑动</string>
+    <string name="inkflow_turn_cover">覆盖</string>
+    <string name="inkflow_turn_eink">墨水屏使用静态翻页，普通屏的动画选择会保留。</string>
+    <string name="inkflow_skin_sepia">羊皮纸</string>
+    <string name="inkflow_skin_green">护眼绿</string>
+    <string name="inkflow_bookmark_added">已添加书签</string>
+    <string name="inkflow_bookmark_removed">已移除书签</string>
+    <string name="inkflow_bookmark_failed">无法更新书签</string>
+    <string name="inkflow_quick_ai">AI</string>
+    <string name="inkflow_quick_listen">听</string>
+</resources>

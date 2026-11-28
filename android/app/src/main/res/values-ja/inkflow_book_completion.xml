@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_book_completion_title">本の完了と保存</string>
+    <string name="inkflow_book_completion_local">読了範囲内の出典確認済み資料を端末内に保存します。モデル呼び出しや読書位置の変更はありません。</string>
+    <string name="inkflow_book_completion_loading">端末内の完了データを読み込み中…</string>
+    <string name="inkflow_book_completion_error">保存内容の読み込みまたは準備ができませんでした。更新して再試行してください。</string>
+    <string name="inkflow_book_completion_refresh">完了データを更新</string>
+    <string name="inkflow_book_completion_completed">この本は完了に設定されています</string>
+    <string name="inkflow_book_completion_reopened">再開済み・以前の保存内容を保持</string>
+    <string name="inkflow_book_completion_show">完了時の保存内容を表示</string>
+    <string name="inkflow_book_completion_hide">完了時の保存内容を閉じる</string>
+    <string name="inkflow_book_completion_historical">以下は保存時点の状態であり、現在の状態ではありません。本の完了で未処理事項が解決されることはありません。</string>
+    <string name="inkflow_book_completion_date">保存日時：%1$s</string>
+    <string name="inkflow_book_completion_summary_label">自分のまとめ（任意）</string>
+    <string name="inkflow_book_completion_no_summary">まとめは保存されていません。</string>
+    <string name="inkflow_book_completion_history_title">保存時に保持した成果と未処理事項</string>
+    <string name="inkflow_book_completion_no_items">安全に保持できる成果や資料はありません。</string>
+    <string name="inkflow_book_completion_history_item">%1$s — %2$s</string>
+    <string name="inkflow_book_completion_historical_plan">保存時点での次の行動</string>
+    <string name="inkflow_book_completion_no_plan">推奨する未処理事項はありません。</string>
+    <string name="inkflow_book_completion_start">この本を端末内で完了にする</string>
+    <string name="inkflow_book_completion_reopen">この本を再開する</string>
+    <string name="inkflow_book_completion_summary_hint">任意、10,000文字以内。自分で記入するまとめです。内容の生成は行いません。</string>
+    <string name="inkflow_book_completion_preview">端末内の保存内容を確認</string>
+    <string name="inkflow_book_completion_cancel">キャンセル</string>
+    <string name="inkflow_book_completion_preview_title">本の完了を確認</string>
+    <string name="inkflow_book_completion_confirm_explanation">読了範囲内の出典確認済み資料のみ保持します。未完了の目標、チェックポイント、疑問点、カード、謎は元の状態を保持します。モデル呼び出しや読書位置の変更はありません。履歴から取り消せます。</string>
+    <string name="inkflow_book_completion_next_plan">次の行動の提案</string>
+    <string name="inkflow_book_completion_confirm">未処理事項を保持して本を完了する</string>
+    <string name="inkflow_book_completion_process">未処理事項を先に確認する</string>
+    <string name="inkflow_book_completion_reopen_explanation">以前の保存内容とすべての成果の状態を保持して再開します。モデル呼び出しや読書位置の変更はありません。履歴から取り消せます。</string>
+    <string name="inkflow_book_completion_reopen_confirm">再開を確認</string>
+    <string name="inkflow_book_completion_counts">目標：%1$d・チェックポイント：%2$d・疑問点：%3$d・カード：%4$d・資料：%5$d</string>
+    <string name="inkflow_book_completion_status_active">保存時点で有効</string>
+    <string name="inkflow_book_completion_status_pending">保存時点で未処理</string>
+    <string name="inkflow_book_completion_status_unresolved">保存時点で未解決</string>
+    <string name="inkflow_book_completion_status_completed">保存時点で完了</string>
+    <string name="inkflow_book_completion_status_resolved">保存時点で解決済み</string>
+    <string name="inkflow_book_completion_status_mastered">保存時点で習得済み</string>
+    <string name="inkflow_book_completion_status_abandoned">保存時点で中止</string>
+    <string name="inkflow_book_completion_status_unknown">未知の状態をそのまま保持</string>
+    <string name="inkflow_book_completion_write_failed">変更を保存できませんでした。更新して新しい確認画面を開き、再試行してください。</string>
+</resources>

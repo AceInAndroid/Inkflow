@@ -9,6 +9,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -20,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.aceinandroid.inkflow.BookStore
+import com.aceinandroid.inkflow.NativeProgressIdentity
 import com.aceinandroid.inkflow.R
 import com.aceinandroid.inkflow.StoredBook
 import com.aceinandroid.inkflow.ai.*
@@ -44,6 +46,7 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
                    taskJobState: MutableState<Job?>? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
     val repository = remember(store) { BookWikiRepository(store) }
     val tasks = remember(store) { ReadingTaskRepository(store) }
     val actions = remember(store) { NativeReadingActions(store) }
@@ -51,6 +54,13 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
     val noteRepository = remember(store) { NativeNoteOrganizationRepository(store) }
     val noteService = remember(store, context) { NativeNoteOrganizationService(context, store) }
     val outcomeRepository = remember(store) { NativeReadingOutcomeRepository(store) }
+    val completionRepository = remember(store) { NativeBookCompletionRepository(store) }
+    var completionArchive by remember(store, book.id, snapshot) { mutableStateOf<BookCompletionArchive?>(null) }
+    var completionLoading by remember(store, book.id, snapshot) { mutableStateOf(true) }
+    var completionLoadFailed by remember(store, book.id, snapshot) { mutableStateOf(false) }
+    var completionLoadVersion by remember(store, book.id, snapshot) { mutableIntStateOf(0) }
+    var completionBusy by remember(store, book.id, snapshot) { mutableStateOf(false) }
+    var completionMutationFailed by remember(store, book.id, snapshot) { mutableStateOf(false) }
     var practiceOpen by rememberSaveable(book.id) { mutableStateOf(false) }
     var outcomes by remember(book.id) { mutableStateOf(emptyList<ReadingOutcome>()) }
     var closureId by remember(book.id) { mutableStateOf("fiction.immersion") }
@@ -85,6 +95,17 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
     val emptyMessage = stringResource(R.string.p1_generate_empty)
 
     suspend fun refresh() {
+        val loadVersion = ++completionLoadVersion
+        completionLoading = true
+        // Completion always uses the actual read snapshot, never the whole-book display grant.
+        val loadedCompletion = withContext(Dispatchers.IO) {
+            runCatching { completionRepository.load(book.id, snapshot) }
+        }
+        if (loadVersion == completionLoadVersion) {
+            completionArchive = loadedCompletion.getOrNull()
+            completionLoadFailed = loadedCompletion.isFailure
+            completionLoading = false
+        }
         val data = withContext(Dispatchers.IO) {
             val fresh = store.all().firstOrNull { it.id == book.id }
             val safe = minOf(fresh?.progress ?: 0.0, snapshot.readingProgress).coerceIn(0.0, 1.0)
@@ -96,11 +117,13 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
         selectedNotes = selectedNotes.intersect(notes.map { it.id }.toSet())
         boundary = data.first.first; materials = data.first.second; taskRows = data.first.third; history = data.second
     }
-    fun localAction(block: suspend () -> Unit) {
+    fun localAction(onFinished: (Boolean) -> Unit = {}, block: suspend () -> Unit) {
         scope.launch {
-            try { withContext(Dispatchers.IO) { block() }; refresh() }
+            var succeeded = false
+            try { withContext(Dispatchers.IO) { block() }; refresh(); succeeded = true }
             catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { message = errorMessage }
+            finally { onFinished(succeeded) }
         }
     }
     fun runTask(task: StoredReadingTask) {
@@ -140,7 +163,7 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
     val nextAction = NextReadingActionResolver().resolve(book.id, policy, outcomes, System.currentTimeMillis(), boundary, snapshot.chapterIndex, snapshot.readOffset)
     val eligibleNotes = notes.filter { it.source.length <= 32_000 }
     val busy = activeJob?.isActive == true
-    LazyColumn(Modifier.fillMaxWidth().heightIn(min = 240.dp), contentPadding = PaddingValues(16.dp),
+    LazyColumn(Modifier.fillMaxWidth().heightIn(min = 240.dp), state = listState, contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -237,6 +260,38 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
             }
         }
         if (category == BookHubCategory.RECORDS) {
+            item(key = "book-completion") {
+                BookCompletionSection(book.id, snapshot, closureId, completionArchive,
+                    completionLoading, completionLoadFailed, completionBusy,
+                    onPrepare = { summary -> withContext(Dispatchers.IO) {
+                        completionRepository.prepare(book.id, snapshot, closureId, summary)
+                    } },
+                    onComplete = { displayed ->
+                        if (!completionBusy) {
+                            completionBusy = true; completionMutationFailed = false
+                            localAction(onFinished = { succeeded ->
+                                completionBusy = false; completionMutationFailed = !succeeded
+                            }) { actions.completeBook(displayed, userAuthorized = true,
+                                deviceId = NativeProgressIdentity.getOrCreate(context)) }
+                        }
+                    },
+                    onReopen = { displayed ->
+                        if (!completionBusy) {
+                            completionBusy = true; completionMutationFailed = false
+                            localAction(onFinished = { succeeded ->
+                                completionBusy = false; completionMutationFailed = !succeeded
+                            }) { actions.reopenBook(book.id, displayed, snapshot, userAuthorized = true,
+                                deviceId = NativeProgressIdentity.getOrCreate(context)) }
+                        }
+                    },
+                    onProcessPending = {
+                        val firstPending = outcomes.indexOfFirst { it.status in setOf("active", "pending", "unresolved") }.coerceAtLeast(0)
+                        scope.launch { listState.animateScrollToItem(taskRows.size + 3 + firstPending) }
+                    },
+                    onRefresh = { localAction {} })
+                if (completionMutationFailed) Text(stringResource(R.string.inkflow_book_completion_write_failed),
+                    color = MaterialTheme.colorScheme.error)
+            }
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.p1_reading_outcomes), style = MaterialTheme.typography.titleMedium)
@@ -394,7 +449,12 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
         if (history.isNotEmpty()) item { Text(stringResource(R.string.p1_history), style = MaterialTheme.typography.titleMedium) }
         items(history.take(20), key = { "action:${it.id}" }) { action ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text(action.title.ifBlank { stringResource(R.string.p1_saved_material) }, Modifier.weight(1f))
+                val actionLabel = when (action.kind) {
+                    "completion.complete" -> stringResource(R.string.inkflow_book_completion_completed)
+                    "completion.reopen" -> stringResource(R.string.inkflow_book_completion_reopened)
+                    else -> action.title.ifBlank { stringResource(R.string.p1_saved_material) }
+                }
+                Text(actionLabel, Modifier.weight(1f))
                 TextButton(enabled = action.status == "applied", onClick = {
                     scope.launch {
                         try {

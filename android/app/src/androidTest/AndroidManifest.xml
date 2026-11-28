@@ -1,0 +1,10 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- AGP assigns its configured runner to the first instrumentation element. -->
+    <instrumentation
+        android:name="androidx.test.runner.AndroidJUnitRunner"
+        android:targetPackage="com.aceinandroid.inkflow" />
+    <!-- Selected explicitly by the soak host; ordinary tests retain their default runner. -->
+    <instrumentation
+        android:name="com.aceinandroid.inkflow.NativeReaderStabilityRunner"
+        android:targetPackage="com.aceinandroid.inkflow" />
+</manifest>

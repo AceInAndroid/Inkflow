@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-29",
+  "device": "emulator-5582",
+  "api": 31,
+  "installedBuild": 60,
+  "pair": {
+    "standard-app.apk": "3e9e879a3e0fa7cd4e086c0a5303c9e0a2f9ce68bcc757aa0571206a262fed22",
+    "standard-test.apk": "cc61d88bbc0f2aad8022a30b549ebb070354e9a948d16f16099af4e46787b26d"
+  },
+  "runner": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "optIn": {
+    "exerciseBookCompletionUi": true
+  },
+  "tests": [
+    {
+      "test": "englishCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "koreanCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubCancelAndHandleUnfinishedFirstDoNotWriteOrResolveItems",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubReopenNeedsSeparateConfirmationAndHistoryUndoKeepsArchive",
+      "result": "passed"
+    },
+    {
+      "test": "japaneseCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "chineseCompactControlsReachRealConfirmAndReopen",
+      "result": "passed"
+    },
+    {
+      "test": "bookSwitchClosesPreparedConfirmationWithoutWritingEitherBook",
+      "result": "passed"
+    },
+    {
+      "test": "actualHubCompletionNeedsExplicitConfirmationAndExistingHistoryCanUndo",
+      "result": "failed"
+    },
+    {
+      "test": "exactSnapshotChangeClosesPreparedConfirmationWithoutWriting",
+      "result": "passed"
+    }
+  ],
+  "passed": 8,
+  "failed": 1,
+  "skipped": 0,
+  "durationSeconds": 30.217,
+  "successfulCaseEvidence": [
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "ko",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "hub_cancel_process_pending",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    },
+    {
+      "case": "hub_reopen_cancel_confirm_undo",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "ja",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "localized_compact_confirm_reopen",
+      "locale": "zh",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 3
+    },
+    {
+      "case": "book_switch_invalidates_preview",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    },
+    {
+      "case": "exact_snapshot_invalidates_preview",
+      "locale": "en",
+      "applicationRequests": 0,
+      "calibrationRequests": 1,
+      "exactPositionUnchanged": true,
+      "unfinishedStatusUnchanged": true,
+      "historyCount": 1
+    }
+  ],
+  "failure": {
+    "category": "summary_written_to_hub_search_in_test",
+    "singleMethodRepeatDurationSeconds": 2.616,
+    "proofFrames": [
+      "summary-diagnosis/frame-05.png",
+      "summary-diagnosis/frame-06.png"
+    ],
+    "completionUndoCoverage": "not reached in failed case; reopen undo passed"
+  },
+  "pendingFixes": [
+    "Test waits for summary editor exclusive preview control before locating editable, verifies field readback and preview summary.",
+    "Section compares normalized snapshot matching repository; full original snapshot remains composition key.",
+    "All 9 test fixtures now carry nonempty read context/selection; stale test also changes only transient context/selection."
+  ],
+  "pendingSourceSha256": {
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/ui/ai/BookCompletionSection.kt": "62442e8faead046881b5ad91da7ed937605a4a1c82fdd2edf5d6912ba9118825",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeBookCompletionUiDeviceTest.kt": "b7b6dc2cca924ef103b3efd947fe7f2a885a1195a370e66ccbc9d570451707cb"
+  },
+  "newSourceCompiled": false,
+  "newSourceDeviceVerified": false,
+  "deviceReleased": true,
+  "otherDevicesTouched": false,
+  "installedByThisAgent": false,
+  "gradleRunByThisAgent": false
+}

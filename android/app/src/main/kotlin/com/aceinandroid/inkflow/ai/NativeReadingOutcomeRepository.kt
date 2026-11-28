@@ -43,6 +43,58 @@ class NativeReadingOutcomeRepository(private val store: BookStore) {
         return result
     }
 
+    /**
+     * Historical projection, not the interactive candidate list. Keep original statuses so the
+     * existing next-action policy can distinguish pending work from completed or future states.
+     * Unknown difficulty/source types stay opaque in v22; never coerce them into a known action.
+     */
+    fun archive(bookId: Long, snapshot: ReadingContextSnapshot): List<ReadingOutcome> {
+        val db = store.readableDatabase
+        val book = ReadingSql.rows(db, "tb_books", "id = ? AND is_deleted = 0", arrayOf(bookId.toString()))
+            .singleOrNull() ?: return emptyList()
+        require(book.getString("title") == snapshot.bookTitle)
+        val boundary = minOf(book.getDouble("reading_percentage"), snapshot.readingProgress)
+        val result = mutableListOf<ReadingOutcome>()
+        ReadingSql.rows(db, "tb_reading_goals", "book_id = ?", arrayOf(bookId.toString())).forEach { row ->
+            result += ReadingOutcome(row.getString("id"), bookId, ReadingOutcomeKind.GOAL,
+                row.getString("title"), row.getString("status"), row.getLong("updated_at"))
+        }
+        ReadingSql.rows(db, "tb_reading_checkpoints", "book_id = ?", arrayOf(bookId.toString())).forEach { row ->
+            if (row.getDouble("progress") !in 0.0..boundary) return@forEach
+            val source = checkpointSource(bookId, row.getString("chapter_href"), snapshot) ?: return@forEach
+            result += ReadingOutcome(row.getString("id"), bookId, ReadingOutcomeKind.CHECKPOINT,
+                row.getString("chapter_title"), row.getString("status"), row.getLong("updated_at"), source)
+        }
+        ReadingSql.rows(db, "tb_reading_difficulties", "book_id = ?", arrayOf(bookId.toString())).forEach { row ->
+            if (CoachDifficultyType.entries.none { it.id == row.safeString("difficulty_type") }) return@forEach
+            val source = storedSource(bookId, row.safeString("chapter_href"), row.safeString("cfi"),
+                row.safeString("selected_text"), snapshot) ?: return@forEach
+            result += ReadingOutcome(row.getString("id"), bookId, ReadingOutcomeKind.DIFFICULTY,
+                row.getString("selected_text"), row.getString("status"), row.getLong("updated_at"), source)
+        }
+        ReadingSql.rows(db, "tb_reading_knowledge_cards", "book_id = ?", arrayOf(bookId.toString())).forEach { row ->
+            val card = validatedCard(bookId, row, snapshot) ?: return@forEach
+            result += ReadingOutcome(card.id, bookId, ReadingOutcomeKind.CARD, card.question,
+                row.getString("status"), card.updatedAt, card.sources.first(), card.nextReviewAt)
+        }
+        return result
+    }
+
+    /** A checkpoint represents a whole chapter; do not attach an unrelated earlier wiki quote. */
+    private fun checkpointSource(bookId: Long, href: String, snapshot: ReadingContextSnapshot): BookMaterialSource? = runCatching {
+        val book = store.all().single { it.id == bookId }
+        val document = BookParser.inspect(book.file, book.title)
+        val index = document.chapters.indexOfFirst { it.path == href }
+        require(index in 0..snapshot.chapterIndex)
+        val chapter = document.chapters[index]
+        val epub = if (book.format == "epub") BookParser.readEpubText(book.file, chapter) else null
+        val text = epub?.text ?: BookParser.readChapter(book.file, chapter)
+        val start = (text.length - 160).coerceAtLeast(0)
+        val cfi = if (epub != null) requireNotNull(epub.rangeCfiAt(requireNotNull(chapter.baseCfi), start, text.length))
+            else "native:chapter:$index:$start"
+        storedSource(bookId, href, cfi, text.substring(start), snapshot)
+    }.getOrNull()
+
     fun goals(bookId: Long): List<CoachGoal> = ReadingSql.rows(store.readableDatabase,
         "tb_reading_goals", "book_id = ?", arrayOf(bookId.toString())).mapNotNull { row ->
         if (row.safeString("status") !in setOf("active", "completed", "abandoned")) return@mapNotNull null
@@ -69,23 +121,27 @@ class NativeReadingOutcomeRepository(private val store: BookStore) {
         val book = store.all().singleOrNull { it.id == bookId } ?: return emptyList()
         require(book.title == snapshot.bookTitle)
         return ReadingSql.rows(db, "tb_reading_knowledge_cards", "book_id = ? AND status = 'active'", arrayOf(bookId.toString()))
-            .mapNotNull { row ->
-                if (row.getInt("review_stage") !in 1..5 || row.getLong("next_review_at") < 0 ||
-                    listOf("hard_count", "remembered_count", "mastered_count").any { row.getInt(it) < 0 }) return@mapNotNull null
-                val refs = ReadingSql.rows(db, "tb_reading_card_sources", "card_id = ?", arrayOf(row.getString("id")))
-                if (refs.isEmpty()) return@mapNotNull null
-                val memories = refs.map { ref ->
-                    ReadingSql.rows(db, "tb_reading_memory_sources", "id = ? AND book_id = ?",
-                        arrayOf(ref.getString("source_id"), bookId.toString())).singleOrNull() ?: return@mapNotNull null
-                }
-                if (memories.any { it.safeString("source_type") !in setOf("difficulty", "annotation", "readingNote") }) return@mapNotNull null
-                val safe = memories.map { memory -> storedSource(bookId, memory.safeString("chapter_href"),
-                    memory.safeString("cfi"), memory.safeString("text_snapshot"), snapshot) ?: return@mapNotNull null }
-                val aggregate = JSONObject().put("card", row).put("refs", ReadingSql.array(refs)).put("sources", ReadingSql.array(memories))
-                CoachCard(row.getString("id"), bookId, row.getString("question"), row.getString("answer"), row.getInt("review_stage"),
-                    row.getLong("next_review_at"), row.getInt("hard_count"), row.getInt("remembered_count"), row.getInt("mastered_count"),
-                    row.getLong("updated_at"), safe, ReadingSql.hash(aggregate))
-            }
+            .mapNotNull { row -> validatedCard(bookId, row, snapshot) }
+    }
+
+    /** Both projections require every linked source, including sources after the first, to be safe. */
+    private fun validatedCard(bookId: Long, row: JSONObject, snapshot: ReadingContextSnapshot): CoachCard? {
+        if (row.getInt("review_stage") !in 1..5 || row.getLong("next_review_at") < 0 ||
+            listOf("hard_count", "remembered_count", "mastered_count").any { row.getInt(it) < 0 }) return null
+        val db = store.readableDatabase
+        val refs = ReadingSql.rows(db, "tb_reading_card_sources", "card_id = ?", arrayOf(row.getString("id")))
+        if (refs.isEmpty()) return null
+        val memories = refs.map { ref ->
+            ReadingSql.rows(db, "tb_reading_memory_sources", "id = ? AND book_id = ?",
+                arrayOf(ref.getString("source_id"), bookId.toString())).singleOrNull() ?: return null
+        }
+        if (memories.any { it.safeString("source_type") !in setOf("difficulty", "annotation", "readingNote") }) return null
+        val safe = memories.map { memory -> storedSource(bookId, memory.safeString("chapter_href"),
+            memory.safeString("cfi"), memory.safeString("text_snapshot"), snapshot) ?: return null }
+        val aggregate = JSONObject().put("card", row).put("refs", ReadingSql.array(refs)).put("sources", ReadingSql.array(memories))
+        return CoachCard(row.getString("id"), bookId, row.getString("question"), row.getString("answer"), row.getInt("review_stage"),
+            row.getLong("next_review_at"), row.getInt("hard_count"), row.getInt("remembered_count"), row.getInt("mastered_count"),
+            row.getLong("updated_at"), safe, ReadingSql.hash(aggregate))
     }
 
     fun cardReviews(bookId: Long, cardId: String, snapshot: ReadingContextSnapshot): List<CoachCardReview> {

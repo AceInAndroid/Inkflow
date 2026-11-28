@@ -1,0 +1,93 @@
+{
+  "integration": 65,
+  "sdk": 34,
+  "serial": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 4
+  },
+  "total": 15,
+  "elapsedSeconds": 70.958,
+  "appSha256": "22de6575558f01c87e71848fbbf576be5691c2c4436c4350b5f5488d4bdef2a9",
+  "testSha256": "279b0f9e6d424ae98b233dfc58a31e2bfc2c5e6ab3e7f1f8b668d0764940649f",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "englishCompactControlsReachRealConfirmAndReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "koreanCompactControlsReachRealConfirmAndReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubCancelAndHandleUnfinishedFirstDoNotWriteOrResolveItems",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubReopenNeedsSeparateConfirmationAndHistoryUndoKeepsArchive",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "japaneseCompactControlsReachRealConfirmAndReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "chineseCompactControlsReachRealConfirmAndReopen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "bookSwitchClosesPreparedConfirmationWithoutWritingEitherBook",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubCompletionNeedsExplicitConfirmationAndExistingHistoryCanUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "exactSnapshotChangeClosesPreparedConfirmationWithoutWriting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "cancellationAfterWebViewAttachmentDestroysItsOnlyHost",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "actualWebViewPixelsMatchWidthThemeAndPrivatePngCache",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "nativePaginationReinsertsTableAndPreservesCanonicalAnchorsThroughReflow",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "rejectsResourcesAndMathWithoutMountingAWebView",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewDeviceTest",
+      "test": "cancellingPreviewOwnerClosesAttachedLoadingViewAndOwnedCache",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewDeviceTest",
+      "test": "localResourcesPaintAtNativeFragmentTargetAndRemoteRequestsStayBlocked",
+      "status": "passed"
+    }
+  ]
+}

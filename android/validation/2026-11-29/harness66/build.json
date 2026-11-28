@@ -1,0 +1,25 @@
+{
+  "revision": 66,
+  "productionIntegration": 65,
+  "productionChanged": false,
+  "command": ":app:assembleStandardDebugAndroidTest :app:assembleFullOcrDebugAndroidTest :app:lintStandardDebug :app:lintFullOcrDebug",
+  "build": "BUILD SUCCESSFUL in 10s",
+  "hostSelfTests": {
+    "passed": 4,
+    "failed": 0
+  },
+  "apks": {
+    "standard-app.apk": "11ae37f988eae4a6cf490e6f5409b3db80e4d37cbf08a00467bef7e78b848852",
+    "standard-test.apk": "43c4d1b92cf645b90aab859a33c09d1bce74226eb63009d814e15ffc4ac14c7c",
+    "fullOcr-app.apk": "22de6575558f01c87e71848fbbf576be5691c2c4436c4350b5f5488d4bdef2a9",
+    "fullOcr-test.apk": "badb64f30d1d37a399a231c31c0c3892fe3413b4d3104ee54d0795bb3a5b3a65"
+  },
+  "sources": {
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderStabilityAcceptanceTest.kt": "dc578c9e655ca5d774c994db15b8d0ad321b4d5bb67a4d16cfc6a97d1bcdb95e",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderStabilityRunner.kt": "4e8ad143afff0b46c883f0b02ce9995709c4bf21ff4dd826a8bab9b65c5f45fa",
+    "android/tools/run_reader_stability.py": "031373d295cbda2bbf73924c2a7ea09c3ab8f45476cf0a7b995565ea98c1dfd5"
+  },
+  "readingGatesUnchanged": true,
+  "keyboardPreparation": "one real non-paging TAB; actual keyboard mode, exact unchanged source/CFI and zero requests required before active time starts",
+  "formalTwoHourStatus": "running_not_passed"
+}

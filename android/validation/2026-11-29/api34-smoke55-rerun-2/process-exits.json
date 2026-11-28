@@ -1,0 +1,18 @@
+{
+  "exits": [
+    {
+      "pid": 5016,
+      "reason": 10,
+      "timestamp": 1795890074181
+    },
+    {
+      "pid": 4903,
+      "reason": 10,
+      "timestamp": 1795890055221
+    }
+  ],
+  "crashCount": 0,
+  "anrCount": 0,
+  "exitHistoryComplete": true,
+  "bootstrap": "reader-stability-bootstrap-cc20b47b-2d95-4415-ba13-1dbf20729581"
+}

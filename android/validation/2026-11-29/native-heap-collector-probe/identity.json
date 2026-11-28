@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "runId": "5c81a6f9-507c-47cd-95df-a5d5ab73bca7",
+  "sdkInt": 31,
+  "fingerprint": "Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys",
+  "abis": [
+    "arm64-v8a"
+  ],
+  "pid": 19847,
+  "processName": "com.aceinandroid.inkflow",
+  "runnerClass": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "targetPackage": "com.aceinandroid.inkflow",
+  "startedEpochMs": 1795886819459,
+  "startedElapsedRealtimeMs": 117671079,
+  "startedUptimeMs": 117671080,
+  "reuseBitmapBytes": 1048576,
+  "reuseMinimumIntervalMs": 40,
+  "samplingOnlyDurationMs": 20000,
+  "allocatorOptionsChanged": false,
+  "usesReaderOrModel": false,
+  "scudoEnvironment": {
+    "present": false
+  },
+  "gwpAsanEnvironment": {
+    "present": false
+  },
+  "effectiveAllocatorRuntimeConfig": "not_exposed_by_public_java_api",
+  "allocatedSizeFreeIndependence": "same_mallinfo_accounting_not_independent",
+  "serial": "emulator-5582",
+  "requestedDurationSeconds": 540,
+  "hostCaptureUtc": "2026-11-28T17:26:58.530728+00:00",
+  "gitRevision": "50168de0317dd9def44a249fd7b586181777df73",
+  "artifactHashes": {
+    "productionApk": {
+      "sha256": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+      "bytes": 34444080
+    },
+    "instrumentationApk": {
+      "sha256": "84f5e2bdaae7c3bb5236ec1d97126bb1ba6ef59b1447b6c225b5b1f03189e52a",
+      "bytes": 2645444
+    },
+    "probeSource": {
+      "sha256": "72f9aede8ddc8252f6c410382a13e17dbea8a396ea7b041f56dc282c66b343d5",
+      "bytes": 15539
+    },
+    "isolatedRunnerSource": {
+      "sha256": "e1a14c4bba1d3a881050e7575119a95cd08b8f0999b5b339e3ad1b85974bf092",
+      "bytes": 4765
+    }
+  },
+  "libcIdentity": {
+    "bytes": 1013240,
+    "sha256": "d2b993bd513436a26a298a0876ec8f81ce9996073884568bc37a069fbfd779f6",
+    "buildId": "ba489d4985c0cf173209da67405662f9"
+  },
+  "libcStaticMarkers": {
+    "binaryMarkersOnlyNotEffectiveConfiguration": true,
+    "markers": {
+      "Scudo": true,
+      "SCUDO_OPTIONS": true,
+      "GWP-ASan": true,
+      "GWP_ASAN_OPTIONS": false
+    }
+  },
+  "observedSystemProperties": {
+    "ro.build.fingerprint": "Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys",
+    "ro.build.version.security_patch": "2022-08-01",
+    "ro.debuggable": "1",
+    "ro.product.cpu.abi": "arm64-v8a",
+    "libc.debug.malloc.options": "",
+    "libc.debug.malloc.program": "",
+    "libc.debug.malloc.env_enabled": ""
+  },
+  "provenanceLimits": [
+    "Binary build ID and hash do not establish the exact Scudo source revision or patch status.",
+    "Static binary markers and empty observable options do not establish the complete effective allocator configuration."
+  ],
+  "scope": "isolated_synthetic_allocator_diagnostic_not_two_hour_reader_acceptance"
+}

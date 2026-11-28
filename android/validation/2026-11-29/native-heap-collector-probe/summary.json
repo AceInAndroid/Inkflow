@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "runId": "5c81a6f9-507c-47cd-95df-a5d5ab73bca7",
+  "claim": "diagnostic_raw_counter_reproduction_not_reader_acceptance",
+  "requestedDurationSeconds": 540,
+  "allocatedUnit": "bytes",
+  "memoryInfoUnit": "KiB",
+  "residentMetricsAreNotAllocatedBytes": true,
+  "controls": [
+    {
+      "name": "initial_8MiB",
+      "bufferBytes": 8388608,
+      "allocatedDeltaBytes": 8253616,
+      "nativePssDeltaKiB": 8219,
+      "nativePrivateDirtyDeltaKiB": 8220,
+      "pixelVerified": true,
+      "beforeSequence": 0,
+      "liveSequence": 1,
+      "releasedSequence": 2
+    },
+    {
+      "name": "final_64MiB",
+      "bufferBytes": 67108864,
+      "allocatedDeltaBytes": 23788400,
+      "nativePssDeltaKiB": 65576,
+      "nativePrivateDirtyDeltaKiB": 65576,
+      "pixelVerified": true,
+      "beforeSequence": 1007,
+      "liveSequence": 1008,
+      "releasedSequence": 1009
+    }
+  ],
+  "initialAllocatedPositiveCalibration": true,
+  "samplingOnlyFirstAllocatedBytes": 4655056,
+  "samplingOnlyLastAllocatedBytes": 4964640,
+  "finalResidentPositiveCalibration": true,
+  "zeroWhileVerifiedBufferLive": true,
+  "status": "reproduced",
+  "durationMs": 540172,
+  "finishedEpochMs": 1795887359631,
+  "sampleCount": 1010,
+  "reuseLoops": 11884,
+  "zeroLiveSamples": 357,
+  "firstZeroElapsedMs": 144877,
+  "minimumAllocatedBytes": 0,
+  "maximumAllocatedBytes": 23788400,
+  "cleanupFailureClass": null
+}

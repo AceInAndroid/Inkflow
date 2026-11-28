@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "runId": "96403ee2-91b9-488d-b6ac-30f318611807",
+  "sdkInt": 34,
+  "fingerprint": "Android\/sdk_phone64_arm64\/emu64a:14\/UE1A.230829.036.A1\/11228894:userdebug\/test-keys",
+  "abis": [
+    "arm64-v8a"
+  ],
+  "pid": 4228,
+  "processName": "com.aceinandroid.inkflow",
+  "runnerClass": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "targetPackage": "com.aceinandroid.inkflow",
+  "startedEpochMs": 1795889124097,
+  "startedElapsedRealtimeMs": 507628,
+  "startedUptimeMs": 507628,
+  "reuseBitmapBytes": 1048576,
+  "reuseMinimumIntervalMs": 40,
+  "samplingOnlyDurationMs": 20000,
+  "allocatorOptionsChanged": false,
+  "usesReaderOrModel": false,
+  "bootstrapRootName": "reader-stability-bootstrap-d6ff4f3c-7072-43d3-b275-503c6e31fbf1",
+  "loadedLibc": "\/apex\/com.android.runtime\/lib64\/bionic\/libc.so",
+  "scudoEnvironment": {
+    "present": false
+  },
+  "gwpAsanEnvironment": {
+    "present": false
+  },
+  "effectiveAllocatorRuntimeConfig": "not_exposed_by_public_java_api",
+  "allocatedSizeFreeIndependence": "same_mallinfo_accounting_not_independent",
+  "apiReference": "https:\/\/developer.android.com\/reference\/android\/os\/Debug",
+  "memoryInfoReference": "https:\/\/developer.android.com\/reference\/android\/os\/Debug.MemoryInfo"
+}

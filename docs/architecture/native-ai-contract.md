@@ -1,6 +1,6 @@
 # Inkflow native AI migration contract
 
-Updated 2026-11-27. The Flutter gateway cannot be called from the standalone
+Updated 2026-11-28. The Flutter gateway cannot be called from the standalone
 KMP/Android application. Native P0 first introduces the same reusable boundaries;
 features must extend these rather than instantiate another provider pipeline.
 
@@ -154,3 +154,22 @@ defines phone/wide-screen presentation, and the
 [reader interaction specification](../todo/inkflow-reader-interaction-spec.md)
 defines selection and source-return behavior. These specifications extend this
 contract; their approval is not implementation or acceptance evidence.
+
+## QueryBack source display boundary (2026-11-28)
+
+An excursion through a verified source can move the saved reading cursor backwards.
+`NativeBookSourceResolver.NavigationAuthorization` therefore captures the minimum of
+an existing validated reader snapshot and the actual `BookStore` cursor before the
+first jump. Its constructor is private; capture validates the persisted EPUB CFI or
+native offset and binds the capability to the book, canonical file, content hash
+and exact snapshot. Repeated source clicks can reuse that process-local capability
+to display sources that were already inside the original boundary. Every click
+still checks the exact quotation, chapter, offset, progress and unchanged content.
+
+The capability belongs only to ephemeral `QueryBackAiAnchor` navigation state. It
+is not persisted, backed up, synchronized, passed to an `AiRequest`, or used by the
+context assembler. New sends use the actual current reader snapshot and clear the
+excursion. A malformed source cannot erase the original return position. Book or
+content changes invalidate the capability. Explicit all-content viewing continues
+to require the separate existing `BookViewAuthorization`; source-return state does
+not grant access to unread content.

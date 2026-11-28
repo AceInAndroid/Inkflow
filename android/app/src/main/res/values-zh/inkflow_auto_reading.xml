@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_auto_start">开始自动阅读</string>
+    <string name="inkflow_auto_stop">停止自动阅读</string>
+    <string name="inkflow_auto_speed">阅读速度 · %1$.1f 倍</string>
+    <string name="inkflow_auto_pause_hint">按句推进。菜单、选区、AI、查词、朗读和离开前台会暂停；所有中断关闭后继续。手动翻页会停止。</string>
+</resources>

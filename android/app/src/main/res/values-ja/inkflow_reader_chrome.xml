@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_menu_contents">目次と検索</string>
+    <string name="inkflow_menu_notes">ノートと資料</string>
+    <string name="inkflow_menu_progress">読書の進捗</string>
+    <string name="inkflow_menu_display">明るさと配色</string>
+    <string name="inkflow_menu_typesetting">組版と改ページ</string>
+    <string name="inkflow_menu_materials">この本の資料</string>
+    <string name="inkflow_menu_chapter">章／ページ %1$d / %2$d</string>
+    <string name="inkflow_menu_chapter_position">この章の位置</string>
+    <string name="inkflow_menu_fixed_layout">原版のレイアウトでは組版を調整できません。</string>
+    <string name="inkflow_menu_animation">改ページのアニメーション</string>
+    <string name="inkflow_turn_none">なし</string>
+    <string name="inkflow_turn_slide">スライド</string>
+    <string name="inkflow_turn_cover">カバー</string>
+    <string name="inkflow_turn_eink">E-INK では静止表示を使います。通常画面のアニメーション設定は保持されます。</string>
+    <string name="inkflow_skin_sepia">セピア</string>
+    <string name="inkflow_skin_green">グリーン</string>
+    <string name="inkflow_bookmark_added">しおりを追加しました</string>
+    <string name="inkflow_bookmark_removed">しおりを削除しました</string>
+    <string name="inkflow_bookmark_failed">しおりを更新できません</string>
+    <string name="inkflow_quick_ai">AI</string>
+    <string name="inkflow_quick_listen">聴く</string>
+</resources>

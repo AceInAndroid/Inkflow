@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_questions_suggested">Questions to explore</string>
+    <string name="inkflow_questions_follow_up">Continue exploring</string>
+    <string name="inkflow_questions_general">What should I clarify about what I have read so far?</string>
+    <string name="inkflow_questions_passage">In the part I have read, what does “%1$s” mean?</string>
+    <string name="inkflow_questions_chapter">What are the key points in the part of “%1$s” I have already read?</string>
+    <string name="inkflow_questions_characters">What can the text I have read tell us about the characters and their motivations?</string>
+    <string name="inkflow_questions_background">Which background details in what I have read need clarification or verification?</string>
+    <string name="inkflow_questions_argument">What claims and supporting evidence appear in what I have read?</string>
+    <string name="inkflow_questions_language">Which wording or sentence structures in what I have read deserve a closer look?</string>
+    <string name="inkflow_questions_method">Using only what I have read, help me apply this reading method: %1$s</string>
+    <string name="inkflow_questions_answer_explanation">In your answer, can you explain “%1$s” more simply?</string>
+    <string name="inkflow_questions_evidence">Which points are supported by the text I have read, and which remain uncertain?</string>
+</resources>

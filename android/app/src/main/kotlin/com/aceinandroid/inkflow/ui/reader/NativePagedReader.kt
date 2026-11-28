@@ -269,12 +269,16 @@ fun NativePagedReaderCanvas(
     // rather than treating a reflow as a user turn to the viewport's starting character.
     onLayoutReflow: ((pageIndex: Int, anchorOffset: Int) -> Unit)? = null,
     onManualNavigation: () -> Unit = {},
+    onImageDialogVisibilityChanged: (Boolean) -> Unit = {},
     // Share the parent's chapter controller to opt into revision-checked edge expansion.
     selectionController: SelectionRangeController? = null,
     edgeSelectionEnabled: Boolean = false,
     interactionBookId: Long = 0L,
     gesturesEnabled: Boolean = true,
     onNarrationTap: ((TextSelectionRange) -> Unit)? = null,
+    pageTurnAnimation: ReaderPageTurnAnimation = ReaderPageTurnAnimation.NONE,
+    // Increment only for a hardware user turn within this chapter, before changing currentPage.
+    manualPageTurnToken: Int = 0,
 ) {
     val scriptFonts = rememberReaderScriptFonts(appearance, fontCacheIdentity)
     if (scriptFonts == null) {
@@ -291,11 +295,16 @@ fun NativePagedReaderCanvas(
     val liveTransientHighlight = rememberUpdatedState(transientHighlight)
     val annotationClick = rememberUpdatedState(onAnnotationClick)
     val highContrast = LocalEInkConfig.current.enabled
+    val systemMotionEnabled = rememberReaderPageMotionEnabled()
     val plainText = annotated.text
     val selectedState = rememberUpdatedState(selection)
     val selectedNow by selectedState
     val changeSelection by rememberUpdatedState(onSelectionChange)
     var viewingImage by remember(file, chapter) { mutableStateOf<Bitmap?>(null) }
+    val imageDialogVisibilityChanged by rememberUpdatedState(onImageDialogVisibilityChanged)
+    DisposableEffect(file, chapter) {
+        onDispose { imageDialogVisibilityChanged(false) }
+    }
     val baseStyle = TextStyle(
         fontSize = appearance.fontSize.sp,
         lineHeight = (appearance.fontSize * appearance.lineSpacing).sp,
@@ -327,11 +336,15 @@ fun NativePagedReaderCanvas(
             val widthPx = if (spreadEnabled) ((bodyWidthPx - gutterPx) / 2).toInt().coerceAtLeast(1)
                 else bodyWidthPx
             val heightPx = with(density) { maxHeight.toPx().coerceAtLeast(1f) }
-            val images = remember(epubText) { epubText?.images.orEmpty().filter {
-                it.offset in plainText.indices && plainText[it.offset] == '\uFFFC'
-            } }
-            val placeholders = remember(images, widthPx, heightPx, baseStyle, density, appearance.paragraphSpacing) {
-                images.map { image ->
+            val requestedFragments = rememberNativeInlineFragments(epubText, annotated, sourceIdentity, widthPx, appearance)
+            val requestedFragmentByOffset = remember(requestedFragments) { requestedFragments.associateBy { it.source.start } }
+            val requestedImages = remember(epubText, requestedFragments) {
+                (epubText?.images.orEmpty().filter {
+                    it.offset in plainText.indices && plainText[it.offset] == '\uFFFC'
+                } + requestedFragments.map { it.image }).sortedBy { it.offset }
+            }
+            val placeholders = remember(requestedImages, requestedFragments, widthPx, heightPx, baseStyle, density, appearance.paragraphSpacing) {
+                requestedImages.map { image ->
                     val imageSize = TextPaginationCore.fitImage(
                         image.width?.toFloat() ?: widthPx.toFloat(),
                         image.height?.toFloat() ?: widthPx * 0.75f,
@@ -342,21 +355,27 @@ fun NativePagedReaderCanvas(
                         with(density) { imageSize.width.toSp() },
                         with(density) { imageSize.height.toSp() },
                         PlaceholderVerticalAlign.AboveBaseline,
-                    ), image.offset, image.offset + 1)
+                    ), image.offset, requestedFragmentByOffset[image.offset]?.source?.end ?: (image.offset + 1))
                 }
             }
-            val measured = rememberNativeReaderLayout(
-                textMeasurer, annotated, baseStyle, placeholders, images, appearance, widthPx, heightPx,
+            val delivery = rememberNativeReaderLayout(
+                textMeasurer, annotated, baseStyle, placeholders, requestedImages, requestedFragments, appearance, widthPx, heightPx,
                 sourceIdentity, "${fontCacheIdentity.orEmpty()}|${scriptFonts.identity}",
                 if (spreadEnabled) READER_SPREAD_LAYOUT_MODE else layoutMode,
                 if (spreadEnabled) 2 else columnCount,
             )
-            if (measured == null) {
+            if (delivery == null) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(color = appearance.foreground)
                 }
                 return@BoxWithConstraints
             }
+            // Layout, placeholder order, and fragment pixels are one delivery. A retained
+            // layout must never be drawn or hit-tested against a newer request's images.
+            val measured = delivery.value
+            val images = delivery.images
+            val fragments = delivery.fragments
+            val fragmentByOffset = remember(fragments) { fragments.associateBy { it.source.start } }
             val layout = measured.layout
             val mixed = measured.pagination
             // Retained layouts keep their delivered pane geometry while a new request runs.
@@ -387,16 +406,55 @@ fun NativePagedReaderCanvas(
                     measured.fingerprint.viewportWidthPx.toFloat(),
                     if (columns == 2) READER_SPREAD_GUTTER_DP * measured.fingerprint.density else 0f)
             }
+            // Invalidate immediately on requested geometry/style changes, even while the cache
+            // retains the old delivered layout. Selection and external navigation never start turns.
+            val turnIdentity = remember(sourceIdentity, annotated, placeholders, measured.key, appearance, fontFamily,
+                scriptFonts.identity, bodyWidthPx, heightPx, spreadEnabled, layoutMode, columnCount,
+                density, LocalLayoutDirection.current, LocalConfiguration.current, LocalFontFamilyResolver.current,
+                fontCacheIdentity, selectedNow, highContrast, systemMotionEnabled,
+                gesturesEnabled, viewingImage, pageTurnAnimation) { Any() }
+            var pageTurn by remember(turnIdentity) { mutableStateOf<ReaderPageTurnRequest?>(null) }
+            val turnHistory = remember { ReaderPageTurnHistory() }
+            var finishedHardwareTurn by remember(turnIdentity) { mutableStateOf<ReaderPageTurnRequest?>(null) }
+            val hardwareTurn = remember(turnIdentity, manualPageTurnToken, pageIndex) {
+                readerHardwarePageTurn(turnHistory.acknowledged, turnIdentity, manualPageTurnToken,
+                    pageIndex, pageTurnAnimation)
+            }
+            val canAnimate = readerPageTurnEligible(pageTurnAnimation, highContrast, systemMotionEnabled,
+                selectedNow != null, gesturesEnabled && viewingImage == null)
+            val transition = if (canAnimate) readerPageTransitionForPage(pageTurn, pageIndex)
+                ?: hardwareTurn?.takeUnless { it === finishedHardwareTurn } else null
+            SideEffect {
+                turnHistory.acknowledged = ReaderPageTurnAcknowledgement(turnIdentity, manualPageTurnToken, pageIndex)
+                // A restore/jump supersedes an unacknowledged request, without changing progress.
+                pageTurn = readerPageTurnAfterCommit(pageTurn, pageIndex, canAnimate)
+            }
             fun turn(forward: Boolean) {
                 // Touch turns alone pause automatic following; layout delivery never does.
                 onManualNavigation()
-                if (forward) {
-                    if (pageIndex + 1 < pagination.pageCount) onPageChange(pageIndex + 1) else onNextChapter()
+                val nextPage = readerPageTurnTarget(pageIndex, pageTurn, forward)
+                if (nextPage in pagination.pages.indices) {
+                    pageTurn = ReaderPageTurnRequest(pageIndex, nextPage, pageTurnAnimation)
+                    onPageChange(nextPage)
                 } else {
-                    if (pageIndex > 0) onPageChange(pageIndex - 1) else onPreviousChapter()
+                    pageTurn = null
+                    if (forward) onNextChapter() else onPreviousChapter()
                 }
             }
+            fun fragmentAtPoint(point: Offset): NativeInlineFragment? = panes.firstNotNullOfOrNull { pane ->
+                images.mapIndexedNotNull { index, image ->
+                    val fragment = fragmentByOffset[image.offset] ?: return@mapIndexedNotNull null
+                    val rect = layout.placeholderRects.getOrNull(index) ?: return@mapIndexedNotNull null
+                    if (image.offset !in pane.page.slice.startOffset until pane.page.slice.endOffset) return@mapIndexedNotNull null
+                    val line = layout.getLineForOffset(image.offset)
+                    val item = pane.page.items.firstOrNull { it.lineIndex == line } ?: return@mapIndexedNotNull null
+                    val top = rect.top + item.top - layout.getLineTop(line) - pane.pageTop
+                    fragment.takeIf { point.x >= pane.left + rect.left && point.x < pane.left + rect.right &&
+                        point.y >= top && point.y < top + rect.height }
+                }.firstOrNull()
+            }
             val hitTest by rememberUpdatedState<(Offset) -> Int?>({ point ->
+                if (fragmentAtPoint(point) != null) null else
                 panes.firstNotNullOfOrNull { pane ->
                     pane.sourcePoint(layout, point)?.let { source ->
                         layout.getOffsetForPosition(source).coerceIn(pane.page.slice.startOffset,
@@ -405,7 +463,7 @@ fun NativePagedReaderCanvas(
                 }
             })
             val annotationAtPoint by rememberUpdatedState<(Offset) -> StoredAnnotation?>({ point ->
-                panes.firstNotNullOfOrNull { pane ->
+                if (fragmentAtPoint(point) != null) null else panes.firstNotNullOfOrNull { pane ->
                     pane.sourcePoint(layout, point)?.let { source ->
                         readerAnnotationAtPosition(layout, liveAnnotations.value, source)
                     }
@@ -439,11 +497,17 @@ fun NativePagedReaderCanvas(
                 session.policy(edgeSelectionEnabled && selectionController != null, highContrast)
             }
             val lifecycleOwner = LocalLifecycleOwner.current
+            val cancelPageTurn by rememberUpdatedState({
+                pageTurn = null
+                finishedHardwareTurn = hardwareTurn
+            })
             DisposableEffect(session, lifecycleOwner, gesturesEnabled, viewingImage != null) {
                 if (!gesturesEnabled || viewingImage != null) session.cancel()
                 val observer = LifecycleEventObserver { _, event ->
-                    if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY)
+                    if (event == Lifecycle.Event.ON_PAUSE || event == Lifecycle.Event.ON_STOP || event == Lifecycle.Event.ON_DESTROY) {
                         session.cancel()
+                        cancelPageTurn()
+                    }
                 }
                 lifecycleOwner.lifecycle.addObserver(observer)
                 onDispose { lifecycleOwner.lifecycle.removeObserver(observer); session.cancel() }
@@ -457,7 +521,7 @@ fun NativePagedReaderCanvas(
                         it.bookId == interactionBookId && offset != null && offset in it.range.start until it.range.end
                 }
                 val annotation = annotationAtPoint(point)
-                val image = panes.firstNotNullOfOrNull { pane ->
+                val image = fragmentAtPoint(point)?.bitmap ?: panes.firstNotNullOfOrNull { pane ->
                     images.mapIndexedNotNull { index, image ->
                         val rect = layout.placeholderRects.getOrNull(index) ?: return@mapIndexedNotNull null
                         if (image.offset !in pane.page.slice.startOffset until pane.page.slice.endOffset) return@mapIndexedNotNull null
@@ -471,7 +535,7 @@ fun NativePagedReaderCanvas(
                 ReaderCanvasGestureSession.Hit(offset, handle?.endpoint,
                     handleOffset = grab?.let { delta -> { moved -> handleOffsetAt(moved.readerOffset() - delta - Offset(0f, .5f)) } },
                     narration = narration?.takeIf { narratorTap != null }?.let { highlight -> { narratorTap?.invoke(highlight.range) } },
-                    image = image?.let { bitmap -> { viewingImage = bitmap } },
+                    image = image?.let { bitmap -> { imageDialogVisibilityChanged(true); viewingImage = bitmap } },
                     annotation = annotation?.let { mark -> { annotationClick.value(mark) } },
                     pageForward = when { point.x < bodyWidthPx * .28f -> false; point.x > bodyWidthPx * .72f -> true; else -> null })
             })
@@ -492,56 +556,81 @@ fun NativePagedReaderCanvas(
                 }
             }.readerCanvasGestureInput(session, gesturesEnabled && viewingImage == null,
                 { downHit(it) }, { hitTest(it) }, { point, endpoint -> edgeAt(point, endpoint) }), contentAlignment = AbsoluteAlignment.TopLeft) {
-                Box(Modifier.fillMaxSize().drawWithContent {
-                    if (bodyLayer != null && dragFocus != null) {
-                        bodyLayer.record { this@drawWithContent.drawContent() }
-                        drawLayer(bodyLayer)
-                    } else drawContent()
-                }) {
-                    panes.forEach { pane ->
-                        val slice = pane.page.slice
-                        Box(Modifier.absoluteOffset(x = with(density) { pane.left.toDp() })
-                            .width(with(density) { pane.width.toDp() }).fillMaxHeight().clipToBounds(),
-                            contentAlignment = AbsoluteAlignment.TopLeft) {
-                            ReaderAnnotationLayer(layout, pane.segments, liveAnnotations, highContrast, appearance.background,
-                                slice.startOffset, slice.endOffset, underlay = true)
-                            ReaderSelectionUnderlay(layout, pane.segments, selectedState, selectionColor)
-                            ReaderTextContent(layout, pane.segments)
-                            ReaderAnnotationLayer(layout, pane.segments, liveAnnotations, highContrast, appearance.background,
-                                slice.startOffset, slice.endOffset, underlay = false)
-                            images.forEachIndexed { index, image ->
-                                val rect = layout.placeholderRects.getOrNull(index)
-                                if (file != null && chapter != null && rect != null &&
-                                    image.offset in slice.startOffset until slice.endOffset) {
-                                    val imageLine = layout.getLineForOffset(image.offset)
-                                    val lineTop = pane.page.items.firstOrNull { it.lineIndex == imageLine }?.top ?: pane.pageTop
-                                    val imageTop = rect.top + lineTop - layout.getLineTop(imageLine) - pane.pageTop
-                                    val bitmap by produceState<Bitmap?>(null, file, chapter.path, image.href) {
-                                        value = withContext(Dispatchers.IO) { loadReaderImage(file, chapter, image.href) }
-                                    }
-                                    DisposableEffect(image.offset, bitmap) {
-                                        bitmap?.let { imageBitmaps[image.offset] = it }
-                                        onDispose { imageBitmaps.remove(image.offset) }
-                                    }
-                                    Box(Modifier.absoluteOffset(with(density) { rect.left.toDp() }, with(density) { imageTop.toDp() })
-                                        .size(with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() })
-                                        .semantics {
-                                            onClick {
-                                                session.cancel()
-                                                if (selectedNow != null) { changeSelection(null); true }
-                                                else bitmap?.let { viewingImage = it; true } ?: false
+                ReaderPageTransition(transition, onFinished = {
+                    if (pageTurn === transition) pageTurn = null
+                    if (hardwareTurn === transition) finishedHardwareTurn = transition
+                }) { outgoing ->
+                    Box(Modifier.fillMaxSize().drawWithContent {
+                        if (bodyLayer != null && dragFocus != null) {
+                            bodyLayer.record { this@drawWithContent.drawContent() }
+                            drawLayer(bodyLayer)
+                        } else drawContent()
+                    }) {
+                        val renderPanes = if (!outgoing) panes else remember(measured, transition!!.fromPage) {
+                            readerPagePanes(layout, mixed, transition.fromPage, columns,
+                                measured.fingerprint.viewportWidthPx.toFloat(),
+                                if (columns == 2) READER_SPREAD_GUTTER_DP * measured.fingerprint.density else 0f)
+                        }
+                        renderPanes.forEach { pane ->
+                            val slice = pane.page.slice
+                            Box(Modifier.absoluteOffset(x = with(density) { pane.left.toDp() })
+                                .width(with(density) { pane.width.toDp() }).fillMaxHeight().clipToBounds(),
+                                contentAlignment = AbsoluteAlignment.TopLeft) {
+                                ReaderAnnotationLayer(layout, pane.segments, liveAnnotations, highContrast, appearance.background,
+                                    slice.startOffset, slice.endOffset, underlay = true)
+                                ReaderSelectionUnderlay(layout, pane.segments, selectedState, selectionColor)
+                                ReaderTextContent(layout, pane.segments)
+                                ReaderAnnotationLayer(layout, pane.segments, liveAnnotations, highContrast, appearance.background,
+                                    slice.startOffset, slice.endOffset, underlay = false)
+                                images.forEachIndexed { index, image ->
+                                    val rect = layout.placeholderRects.getOrNull(index)
+                                    if (file != null && chapter != null && rect != null &&
+                                        image.offset in slice.startOffset until slice.endOffset) {
+                                        val imageLine = layout.getLineForOffset(image.offset)
+                                        val lineTop = pane.page.items.firstOrNull { it.lineIndex == imageLine }?.top ?: pane.pageTop
+                                        val imageTop = rect.top + lineTop - layout.getLineTop(imageLine) - pane.pageTop
+                                        val fragment = fragmentByOffset[image.offset]
+                                        val bitmap by produceState<Bitmap?>(fragment?.bitmap ?: if (outgoing) imageBitmaps[image.offset] else null,
+                                            file, chapter.path, image.href, fragment) {
+                                            value = fragment?.bitmap ?: withContext(Dispatchers.IO) { loadReaderImage(file, chapter, image.href) }
+                                        }
+                                        if (!outgoing) DisposableEffect(image.offset, bitmap) {
+                                            bitmap?.let { imageBitmaps[image.offset] = it }
+                                            onDispose { if (imageBitmaps[image.offset] === bitmap) imageBitmaps.remove(image.offset) }
+                                        }
+                                        Box(Modifier.absoluteOffset(with(density) { rect.left.toDp() }, with(density) { imageTop.toDp() })
+                                            .size(with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() })
+                                            .drawWithContent {
+                                                drawContent()
+                                                fragment?.source?.let { range ->
+                                                    val selected = selectedState.value?.normalized()
+                                                    val transient = liveTransientHighlight.value
+                                                    val marked = liveAnnotations.value.any { it.start < range.end && it.end > range.start }
+                                                    if (marked || selected != null && selected.start < range.end && selected.end > range.start ||
+                                                        transient != null && transient.range.start < range.end && transient.range.end > range.start) {
+                                                        drawRect(appearance.foreground,
+                                                            style = androidx.compose.ui.graphics.drawscope.Stroke(2.dp.toPx()))
+                                                    }
+                                                }
                                             }
-                                        }, contentAlignment = Alignment.Center) {
-                                        if (bitmap != null) Image(bitmap!!.asImageBitmap(), image.alt.ifBlank {
-                                            stringResource(R.string.migration_image)
-                                        }, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-                                        else Text(image.alt.ifBlank { stringResource(R.string.migration_image_unavailable) },
-                                            color = appearance.foreground)
+                                            .semantics {
+                                                onClick {
+                                                    session.cancel()
+                                                    if (selectedNow != null) { changeSelection(null); true }
+                                                    else bitmap?.let { imageDialogVisibilityChanged(true); viewingImage = it; true } ?: false
+                                                }
+                                            }, contentAlignment = Alignment.Center) {
+                                            if (bitmap != null) Image(bitmap!!.asImageBitmap(), image.alt.ifBlank {
+                                                stringResource(if (fragment != null) R.string.inkflow_table_image else R.string.migration_image)
+                                            }, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                                            else Text(image.alt.ifBlank { stringResource(R.string.migration_image_unavailable) },
+                                                color = appearance.foreground)
+                                        }
                                     }
                                 }
+                                ReaderTransientHighlightLayer(layout, pane.segments, liveTransientHighlight, highContrast,
+                                    appearance.background, slice.startOffset, slice.endOffset)
                             }
-                            ReaderTransientHighlightLayer(layout, pane.segments, liveTransientHighlight, highContrast,
-                                appearance.background, slice.startOffset, slice.endOffset)
                         }
                     }
                 }
@@ -559,7 +648,7 @@ fun NativePagedReaderCanvas(
                 style = MaterialTheme.typography.labelSmall)
         }
     }
-    viewingImage?.let { bitmap -> ImageViewerDialog(bitmap, onDismiss = { viewingImage = null }) }
+    viewingImage?.let { bitmap -> ImageViewerDialog(bitmap, onDismiss = { viewingImage = null; imageDialogVisibilityChanged(false) }) }
 }
 
 private data class ReaderRenderScriptFonts(val families: ReaderScriptFontFamilies, val identity: String)
@@ -578,7 +667,12 @@ private fun rememberReaderScriptFonts(appearance: ReaderAppearance, fileIdentity
 
 private class ReaderPageAnchorHolder(var value: ReaderVisiblePageAnchor? = null)
 
-private data class ReaderLayoutDelivery(val sourceIdentity: String, val value: NativeReaderLayout)
+private data class ReaderLayoutDelivery(
+    val sourceIdentity: String,
+    val value: NativeReaderLayout,
+    val images: List<com.aceinandroid.inkflow.EpubImage>,
+    val fragments: List<NativeInlineFragment>,
+)
 
 @Composable
 private fun rememberNativeReaderLayout(
@@ -587,6 +681,7 @@ private fun rememberNativeReaderLayout(
     style: TextStyle,
     placeholders: List<AnnotatedString.Range<Placeholder>>,
     images: List<com.aceinandroid.inkflow.EpubImage>,
+    fragments: List<NativeInlineFragment>,
     appearance: ReaderAppearance,
     widthPx: Int,
     heightPx: Float,
@@ -594,7 +689,7 @@ private fun rememberNativeReaderLayout(
     fontCacheIdentity: String?,
     layoutMode: String,
     columnCount: Int,
-): NativeReaderLayout? {
+): ReaderLayoutDelivery? {
     val context = LocalContext.current
     val density = LocalDensity.current
     val direction = LocalLayoutDirection.current
@@ -608,7 +703,7 @@ private fun rememberNativeReaderLayout(
     }
     // Neither the current page nor the selected range is a layout key. Hashing, reading disk
     // and pagination therefore do not run on the page-turn path.
-    val request = remember(annotated, style, placeholders, images, appearance, widthPx, heightPx,
+    val request = remember(annotated, style, placeholders, images, fragments, appearance, widthPx, heightPx,
         density, direction, resolver, locales, platform, sourceIdentity, fontCacheIdentity, layoutMode, columnCount) { Any() }
     var fontRevision by remember(request) { mutableIntStateOf(0) }
     val delivery by produceState<ReaderLayoutDelivery?>(null, request, fontRevision) {
@@ -638,7 +733,7 @@ private fun rememberNativeReaderLayout(
                 val key = paginationDigest { writeCacheString(fingerprint.canonicalForm()) }
                 NativeReaderLayout(key, layout, mixed, ReaderLayoutCacheOrigin.MEASURED, fingerprint)
             },
-            publish = { result -> value = ReaderLayoutDelivery(sourceIdentity, result) },
+            publish = { result -> value = ReaderLayoutDelivery(sourceIdentity, result, images, fragments) },
         )
     }
     // produceState retains its last delivery while its keyed producer restarts. Locale,
@@ -646,11 +741,11 @@ private fun rememberNativeReaderLayout(
     // until the replacement is ready. Never display another chapter or changed source text.
     val current = delivery?.takeIf {
         it.sourceIdentity == sourceIdentity && it.value.layout.layoutInput.text.text == annotated.text
-    }?.value
+    }
     // Resolve stale fonts without removing the currently readable fallback. Cache.obtain
     // rejects stale memory entries and the next delivery is swapped in atomically; the
     // caller maps its latest visible character offset into the replacement pagination.
-    val staleFonts = current?.layout?.multiParagraph?.intrinsics?.hasStaleResolvedFonts == true
+    val staleFonts = current?.value?.layout?.multiParagraph?.intrinsics?.hasStaleResolvedFonts == true
     LaunchedEffect(request, staleFonts) { if (staleFonts) fontRevision++ }
     return current
 }

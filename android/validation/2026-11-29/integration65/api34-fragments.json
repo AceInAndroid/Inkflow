@@ -1,0 +1,38 @@
+{
+  "integration": 65,
+  "sdk": 34,
+  "serial": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 4,
+  "elapsedSeconds": 8.401,
+  "appSha256": "22de6575558f01c87e71848fbbf576be5691c2c4436c4350b5f5488d4bdef2a9",
+  "testSha256": "279b0f9e6d424ae98b233dfc58a31e2bfc2c5e6ab3e7f1f8b668d0764940649f",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "cancellationAfterWebViewAttachmentDestroysItsOnlyHost",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "actualWebViewPixelsMatchWidthThemeAndPrivatePngCache",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "nativePaginationReinsertsTableAndPreservesCanonicalAnchorsThroughReflow",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "rejectsResourcesAndMathWithoutMountingAWebView",
+      "status": "passed"
+    }
+  ]
+}

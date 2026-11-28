@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "runId": "1dcb04f0-7206-47e8-9286-fdae39f4b348",
+  "sdkInt": 31,
+  "fingerprint": "Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys",
+  "abis": [
+    "arm64-v8a"
+  ],
+  "pid": 19764,
+  "processName": "com.aceinandroid.inkflow",
+  "runnerClass": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "targetPackage": "com.aceinandroid.inkflow",
+  "startedEpochMs": 1795886691968,
+  "startedElapsedRealtimeMs": 117543588,
+  "startedUptimeMs": 117543588,
+  "reuseBitmapBytes": 1048576,
+  "reuseMinimumIntervalMs": 40,
+  "samplingOnlyDurationMs": 20000,
+  "allocatorOptionsChanged": false,
+  "usesReaderOrModel": false,
+  "requestedDurationSeconds": 360,
+  "hostCaptureUtc": "2026-11-28T17:24:51.018347+00:00",
+  "artifactHashes": {
+    "productionApk": {
+      "sha256": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+      "bytes": 34444080
+    },
+    "instrumentationApk": {
+      "sha256": "484384800ec5b998c14e70c805d057a6e766c003fdd54d530588a0b333263027",
+      "bytes": 2643594
+    },
+    "probeSource": {
+      "sha256": "e970fea7204f10f0ec756f97d4ce8c920144f662378d84949f57cd52908be469",
+      "bytes": 13998
+    }
+  },
+  "outcome": "aborted_after_minimum_duration_requirement_changed_not_final_evidence",
+  "cleanupComplete": false
+}

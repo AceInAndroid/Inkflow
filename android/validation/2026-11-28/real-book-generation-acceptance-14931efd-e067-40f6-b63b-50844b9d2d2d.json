@@ -1,0 +1,17 @@
+{
+  "protocol": "anthropic",
+  "scope": "READ_BOUNDARY",
+  "taskstatus": "failed",
+  "requestCount": 5,
+  "completedRequestCount": 5,
+  "completedTransportAttempts": 5,
+  "inputTokens": 5,
+  "outputTokens": 4932,
+  "estimatedTokenRequests": 0,
+  "checkpointCount": 3,
+  "expectedCheckpointCount": 4,
+  "safeCount": 1,
+  "allCount": 1,
+  "stage": "generation_validation",
+  "exceptionCategory": "JSONException"
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_query_back_reading">Back to reading position</string>
+    <string name="inkflow_query_back_ai">Back to AI</string>
+    <string name="inkflow_query_back_dismiss">Dismiss source return</string>
+    <string name="inkflow_query_back_unavailable">This conversation is no longer available.</string>
+</resources>

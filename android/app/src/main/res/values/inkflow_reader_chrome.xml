@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_menu_contents">Contents &amp; search</string>
+    <string name="inkflow_menu_notes">Notes &amp; materials</string>
+    <string name="inkflow_menu_progress">Progress</string>
+    <string name="inkflow_menu_display">Brightness &amp; skin</string>
+    <string name="inkflow_menu_typesetting">Type &amp; pages</string>
+    <string name="inkflow_menu_materials">Book materials</string>
+    <string name="inkflow_menu_chapter">Chapter / page %1$d of %2$d</string>
+    <string name="inkflow_menu_chapter_position">Position in this chapter</string>
+    <string name="inkflow_menu_fixed_layout">This original layout has no adjustable typography.</string>
+    <string name="inkflow_menu_animation">Page-turn animation</string>
+    <string name="inkflow_turn_none">None</string>
+    <string name="inkflow_turn_slide">Slide</string>
+    <string name="inkflow_turn_cover">Cover</string>
+    <string name="inkflow_turn_eink">E-INK uses static pages. Your animation choice is retained for ordinary screens.</string>
+    <string name="inkflow_skin_sepia">Sepia</string>
+    <string name="inkflow_skin_green">Green</string>
+    <string name="inkflow_bookmark_added">Bookmark added</string>
+    <string name="inkflow_bookmark_removed">Bookmark removed</string>
+    <string name="inkflow_bookmark_failed">Could not update bookmark</string>
+    <string name="inkflow_quick_ai">AI</string>
+    <string name="inkflow_quick_listen">Listen</string>
+</resources>

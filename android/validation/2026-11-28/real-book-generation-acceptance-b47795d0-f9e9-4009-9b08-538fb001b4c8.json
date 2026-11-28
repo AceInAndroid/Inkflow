@@ -1,0 +1,15 @@
+{
+  "taskstatus": "completed",
+  "requestCount": 1,
+  "completedRequestCount": 1,
+  "completedTransportAttempts": 1,
+  "inputTokens": 354,
+  "outputTokens": 104,
+  "estimatedTokenRequests": 0,
+  "checkpointCount": 1,
+  "expectedCheckpointCount": 1,
+  "safeCount": 0,
+  "allCount": 0,
+  "stage": "visibility",
+  "exceptionCategory": "AssertionError"
+}

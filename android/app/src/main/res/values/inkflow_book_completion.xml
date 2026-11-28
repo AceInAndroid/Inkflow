@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_book_completion_title">Book completion</string>
+    <string name="inkflow_book_completion_local">Local only. Keeps verified material within your read range, with no model calls or reading-progress changes.</string>
+    <string name="inkflow_book_completion_loading">Loading local completion data…</string>
+    <string name="inkflow_book_completion_error">Could not load or prepare this archive. Refresh and try again.</string>
+    <string name="inkflow_book_completion_refresh">Refresh completion data</string>
+    <string name="inkflow_book_completion_completed">Book marked completed</string>
+    <string name="inkflow_book_completion_reopened">Book reopened · previous archive retained</string>
+    <string name="inkflow_book_completion_show">Show completion archive</string>
+    <string name="inkflow_book_completion_hide">Hide completion archive</string>
+    <string name="inkflow_book_completion_historical">These are statuses at archive time, not current outcomes. Finishing the book does not resolve them.</string>
+    <string name="inkflow_book_completion_date">Archived on %1$s</string>
+    <string name="inkflow_book_completion_summary_label">Your summary (optional)</string>
+    <string name="inkflow_book_completion_no_summary">No user summary saved.</string>
+    <string name="inkflow_book_completion_history_title">Outcomes retained at archive time</string>
+    <string name="inkflow_book_completion_no_items">No safe outcomes or materials to retain.</string>
+    <string name="inkflow_book_completion_history_item">%1$s — %2$s</string>
+    <string name="inkflow_book_completion_historical_plan">Suggested next step at archive time</string>
+    <string name="inkflow_book_completion_no_plan">No pending step recommended.</string>
+    <string name="inkflow_book_completion_start">Finish this book locally</string>
+    <string name="inkflow_book_completion_reopen">Reopen this book</string>
+    <string name="inkflow_book_completion_summary_hint">Optional, up to 10,000 characters. This is your own summary; nothing is generated.</string>
+    <string name="inkflow_book_completion_preview">Preview local archive</string>
+    <string name="inkflow_book_completion_cancel">Cancel</string>
+    <string name="inkflow_book_completion_preview_title">Confirm book completion</string>
+    <string name="inkflow_book_completion_confirm_explanation">Only verified read-range material will be retained. Unfinished goals, checkpoints, difficulties, cards and mysteries keep their statuses. No model is called and reading progress stays unchanged. You can undo this change from history.</string>
+    <string name="inkflow_book_completion_next_plan">Suggested next step</string>
+    <string name="inkflow_book_completion_confirm">Keep unfinished items and finish book</string>
+    <string name="inkflow_book_completion_process">Handle unfinished items first</string>
+    <string name="inkflow_book_completion_reopen_explanation">Reopen the book while keeping the previous archive and all outcome statuses. No model call or reading-progress change. You can undo this change from history.</string>
+    <string name="inkflow_book_completion_reopen_confirm">Confirm reopening</string>
+    <string name="inkflow_book_completion_counts">Goals: %1$d · Checkpoints: %2$d · Difficulties: %3$d · Cards: %4$d · Materials: %5$d</string>
+    <string name="inkflow_book_completion_status_active">Active at archive time</string>
+    <string name="inkflow_book_completion_status_pending">Pending at archive time</string>
+    <string name="inkflow_book_completion_status_unresolved">Unresolved at archive time</string>
+    <string name="inkflow_book_completion_status_completed">Completed at archive time</string>
+    <string name="inkflow_book_completion_status_resolved">Resolved at archive time</string>
+    <string name="inkflow_book_completion_status_mastered">Mastered at archive time</string>
+    <string name="inkflow_book_completion_status_abandoned">Abandoned at archive time</string>
+    <string name="inkflow_book_completion_status_unknown">Unrecognized status retained unchanged</string>
+    <string name="inkflow_book_completion_write_failed">The change could not be saved. Refresh and open a new preview before trying again.</string>
+</resources>

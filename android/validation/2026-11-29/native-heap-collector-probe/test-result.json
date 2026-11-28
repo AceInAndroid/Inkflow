@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "runId": "5c81a6f9-507c-47cd-95df-a5d5ab73bca7",
+  "runnerClass": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "testClass": "com.aceinandroid.inkflow.NativeHeapCollectorProbeTest",
+  "testMethod": "collectRawCountersThroughSamplingControlsAndBitmapReuse",
+  "testsRun": 1,
+  "testsPassed": 1,
+  "junitDurationSeconds": 540.181,
+  "instrumentationExitCode": 0,
+  "instrumentationResultCode": -1,
+  "diagnosticOutcome": "counter_zero_reproduced_with_positive_and_sampling_controls",
+  "acceptanceOutcome": "not_a_reader_acceptance_run",
+  "build": {
+    "result": "BUILD SUCCESSFUL",
+    "durationSeconds": 1,
+    "tasks": [
+      ":app:assembleStandardDebug",
+      ":app:assembleStandardDebugAndroidTest"
+    ]
+  },
+  "existingCollectorOrGateChanged": false,
+  "allocatorOptionsChanged": false,
+  "twoHourRunRestarted": false
+}

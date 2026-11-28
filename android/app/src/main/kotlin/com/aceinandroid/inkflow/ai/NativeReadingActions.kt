@@ -13,7 +13,7 @@ import java.util.UUID
 enum class NativeReadingUndoResult { UNDONE, ALREADY_UNDONE, CONFLICT, EXPIRED, MISSING, UNSUPPORTED }
 data class GeneratedBookMaterial(val kind: String, val title: String, val summary: String,
                                  val body: String, val evidence: ReadingEvidence, val relationship: BookRelationship? = null, val structure: ReadingStructureUnit? = null)
-data class ReadingActionRecord(val id: String, val targetId: String, val status: String, val createdAt: Long, val title: String = "")
+data class ReadingActionRecord(val id: String, val targetId: String, val status: String, val createdAt: Long, val title: String = "", val kind: String = "")
 
 /** The native P1 validated mutation boundary. Every write and its undo journal share a transaction. */
 class NativeReadingActions(private val store: BookStore, private val clock: () -> Long = System::currentTimeMillis) {
@@ -522,9 +522,120 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         }
     }
 
+    /** Freeze only the confirmed local preview. Live outcomes and reading progress stay untouched. */
+    fun completeBook(displayed: NativeBookCompletionPreview, userAuthorized: Boolean, deviceId: String): String {
+        require(userAuthorized && NativeIncrementalSyncPackage.validDevice(deviceId))
+        return ReadingSql.transaction(db) {
+            val repository = NativeBookCompletionRepository(store)
+            val draft = displayed.preview.draft
+            activeBook(draft.binding.bookId)
+            val fresh = repository.input(draft.binding.bookId, draft.binding.snapshot, draft.policyId)
+            val row = repository.raw(fresh.binding)
+            require(row?.let(ReadingSql::hash) == displayed.expectedRowHash) { "Completion record changed" }
+            val current = row?.let { repository.decode(it, fresh.binding) }
+            val id = BookCompletionPolicy.archiveId(fresh.binding.bookKey)
+            val scopes = completionScopes(id)
+            val wallTime = clock()
+            val mutationTime = coachTimestamp(scopes)
+            val change = BookCompletionPolicy.complete(displayed.preview, fresh, displayed.current, current, true, wallTime, mutationTime)
+            persistCompletion(change, scopes, deviceId, "complete", wallTime)
+        }
+    }
+
+    /** Reopen is a separate confirmed state change, never a reset of goals, cards or progress. */
+    fun reopenBook(bookId: Long, displayed: BookCompletionArchive, snapshot: ReadingContextSnapshot,
+                   userAuthorized: Boolean, deviceId: String): String {
+        require(userAuthorized && NativeIncrementalSyncPackage.validDevice(deviceId))
+        return ReadingSql.transaction(db) {
+            activeBook(bookId)
+            val repository = NativeBookCompletionRepository(store)
+            val binding = repository.binding(bookId, snapshot)
+            val row = requireNotNull(repository.raw(binding))
+            val current = repository.decode(row, binding)
+            val scopes = completionScopes(current.id)
+            val now = coachTimestamp(scopes)
+            val change = BookCompletionPolicy.reopen(displayed, current, binding, true, now)
+            persistCompletion(change, scopes, deviceId, "reopen", clock())
+        }
+    }
+
+    private fun completionScopes(id: String) = listOf(Scope("tb_reading_artifacts", "id", id),
+        Scope("tb_reading_sync_tombstones", "entity_id", id, restore = false))
+
+    private fun completionValues(archive: BookCompletionArchive) = ContentValues().apply {
+        val binding = archive.draft.binding
+        val source = binding.anchor
+        put("id", archive.id); put("book_id", binding.bookId); put("module_id", BookCompletionPolicy.MODULE_ID)
+        put("artifact_kind", BookCompletionPolicy.KIND); put("schema_version", BookCompletionPolicy.SCHEMA_VERSION)
+        put("payload_json", BookCompletionCodec.encode(archive)); put("epistemic_status", "userReflection"); put("status", "active")
+        put("source_start_cfi", source.cfi); put("source_end_cfi", source.cfi); put("source_text_snapshot", source.text)
+        put("chapter_href", source.chapterHref); put("chapter_title", source.chapterTitle)
+        put("source_progress", source.progress); put("visible_from_progress", binding.snapshot.readingProgress)
+        put("discovered_at_cfi", source.cfi)
+        put("created_by", "user"); put("updated_at", archive.updatedAt)
+        put("ingested_at", archive.completedAt); put("ingestion_mode", "live")
+    }
+
+    private fun persistCompletion(change: BookCompletionChange, scopes: List<Scope>, device: String, kind: String, now: Long): String {
+        val value = requireNotNull(change.after)
+        val before = snapshot(scopes)
+        val values = completionValues(value)
+        val previousRows = before.getJSONArray("scopes").getJSONObject(0).getJSONArray("rows")
+        if (previousRows.length() > 0) values.put("visible_from_progress", maxOf(
+            previousRows.getJSONObject(0).getDouble("visible_from_progress"), value.draft.binding.snapshot.readingProgress))
+        if (change.before == null) db.insertOrThrow("tb_reading_artifacts", null, values.apply { put("created_at", now) })
+        else check(db.update("tb_reading_artifacts", values, "id = ? AND book_id = ?",
+            arrayOf(value.id, value.draft.binding.bookId.toString())) == 1)
+        val metadata = JSONObject().put("version", 1).put("kind", kind).put("deviceId", device)
+        before.put("completionAction", metadata)
+        val after = snapshot(scopes).put("completionAction", metadata)
+        return journal("artifact", value.id, value.draft.binding.bookId, before, after, "completion.$kind", now)
+    }
+
+    private fun undoBookCompletion(action: JSONObject, before: JSONObject, after: JSONObject): NativeReadingUndoResult {
+        val metadata = after.optJSONObject("completionAction") ?: return NativeReadingUndoResult.UNSUPPORTED
+        val kind = metadata.optString("kind")
+        if (metadata.optInt("version") != 1 || kind !in setOf("complete", "reopen") ||
+            action.getString("session_id") != "native.reading:completion.$kind" ||
+            !NativeIncrementalSyncPackage.validDevice(metadata.optString("deviceId"))) return NativeReadingUndoResult.UNSUPPORTED
+        val scopes = decodeScopes(after)
+        if (scopes != completionScopes(action.getString("target_id")) || decodeScopes(before) != scopes)
+            return NativeReadingUndoResult.UNSUPPORTED
+        val actual = snapshot(scopes).put("completionAction", metadata)
+        if (action.getString("status") != "applied" || ReadingSql.hash(actual) != action.getString("after_hash")) {
+            db.update("tb_agent_actions", ContentValues().apply { put("status", "conflict") }, "id = ?", arrayOf(action.getString("id")))
+            return NativeReadingUndoResult.CONFLICT
+        }
+        val repository = NativeBookCompletionRepository(store)
+        val afterRow = after.getJSONArray("scopes").getJSONObject(0).getJSONArray("rows").getJSONObject(0)
+        val untrusted = runCatching { BookCompletionCodec.decode(afterRow.getString("payload_json"), action.getLong("book_id")) }
+            .getOrNull() ?: return NativeReadingUndoResult.UNSUPPORTED
+        val checked = runCatching {
+            val binding = repository.persistedBinding(action.getLong("book_id"))
+            val current = repository.decode(requireNotNull(repository.raw(binding)), binding)
+            val rows = before.getJSONArray("scopes").getJSONObject(0).getJSONArray("rows")
+            val previous = if (rows.length() == 0) null else repository.decode(rows.getJSONObject(0), binding)
+            val now = coachTimestamp(scopes)
+            BookCompletionPolicy.undo(BookCompletionChange(previous, untrusted), current, binding, true, now) to now
+        }.getOrNull() ?: return NativeReadingUndoResult.CONFLICT
+        val restored = checked.first.after
+        if (restored == null) {
+            check(db.delete("tb_reading_artifacts", "id = ? AND book_id = ?", arrayOf(untrusted.id, action.getLong("book_id").toString())) == 1)
+            db.insertWithOnConflict("tb_reading_sync_tombstones", null, ContentValues().apply {
+                put("entity_type", "artifact"); put("entity_id", untrusted.id); put("book_id", action.getLong("book_id"))
+                put("device_id", metadata.getString("deviceId")); put("deleted_at", checked.second)
+            }, android.database.sqlite.SQLiteDatabase.CONFLICT_REPLACE).also { check(it != -1L) }
+        } else check(db.update("tb_reading_artifacts", completionValues(restored).apply {
+            put("visible_from_progress", maxOf(afterRow.getDouble("visible_from_progress"), restored.draft.binding.snapshot.readingProgress))
+        }, "id = ? AND book_id = ?", arrayOf(restored.id, action.getLong("book_id").toString())) == 1)
+        db.update("tb_agent_actions", ContentValues().apply { put("status", "undone"); put("undone_at", clock()) },
+            "id = ?", arrayOf(action.getString("id")))
+        return NativeReadingUndoResult.UNDONE
+    }
+
     fun history(bookId: Long): List<ReadingActionRecord> = ReadingSql.rows(db, "tb_agent_actions",
         "book_id = ? AND session_id LIKE 'native.reading:%' AND expires_at >= ?", arrayOf(bookId.toString(), clock().toString()))
-        .map { ReadingActionRecord(it.getString("id"), it.getString("target_id"), it.getString("status"), it.getLong("created_at"), actionTitle(it.safeString("after_snapshot"))) }
+        .map { ReadingActionRecord(it.getString("id"), it.getString("target_id"), it.getString("status"), it.getLong("created_at"), actionTitle(it.safeString("after_snapshot")), it.safeString("session_id").removePrefix("native.reading:")) }
         .sortedByDescending { it.createdAt }
 
     fun undo(actionId: String): NativeReadingUndoResult = ReadingSql.transaction(db) {
@@ -535,6 +646,8 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         if (clock() >= action.getLong("expires_at")) return@transaction NativeReadingUndoResult.EXPIRED
         val before = JSONObject(action.getString("before_snapshot"))
         val after = JSONObject(action.getString("after_snapshot"))
+        if (action.getString("session_id").startsWith("native.reading:completion."))
+            return@transaction undoBookCompletion(action, before, after)
         val coach = after.optJSONObject("coachAction")
         if (action.getString("session_id").startsWith("native.reading:coach.") && coach == null)
             return@transaction NativeReadingUndoResult.UNSUPPORTED

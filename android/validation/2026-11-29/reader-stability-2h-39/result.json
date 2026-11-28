@@ -1,0 +1,21 @@
+{
+  "status": "failed",
+  "meetsTwoHourGate": false,
+  "runId": "0927cd4e-e354-4179-8168-9810106287dc",
+  "exceptionCategory": "EvidenceFailure",
+  "failureCode": "invalid_memory_or_requests",
+  "exitEvidenceAvailable": true,
+  "crashCount": 0,
+  "anrCount": 0,
+  "ownedFixtureCleaned": true,
+  "forceStopBoundaries": [
+    {
+      "forceStopSucceeded": true,
+      "pidAbsent": true
+    }
+  ],
+  "installedApkSha256": [
+    "411cb8ca38351ab15a8e8436cfadb9b871679bb52c57f44d0b124d7903c2cb1c",
+    "d0da261fcf40b57be23e292c703bfc3b578040198765b012099269d505822d54"
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "device": "emulator-5582",
+  "api": 31,
+  "baseIntegration": 55,
+  "terminal": true,
+  "count": 34,
+  "counts": {
+    "passed": 32,
+    "skipped": 2
+  },
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsBackupExcludesDeviceLocalLanguageInManualAndAutomaticModes",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "firstPlatformInitializationMigratesExistingPre33ManualPreference",
+      "code": -4,
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsLanguagePickerKeepsSettingsOpenAcrossSwitchesAndRecreation",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "fourLanguagesUpdateExistingContextsAndSurviveRefresh",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "alreadyOpenDialogRefreshesWithTheEffectiveLanguage",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "switchingLanguageMidChapterPreservesReaderAndStillAllowsPaging",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "externalApplicationLocalesBecomeManualAndClearingRestoresAutomatic",
+      "code": -4,
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "volumeDownMovesFromChapterToVisibleText",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "readerConsumesVolumeKeysOnlyWhenEnabled",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "volumeUpOpensPreviousChapterAtItsEnd",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.AutomaticReadingDeviceTest",
+      "test": "accessibilityImageDialogPausesAutomaticReadingAndDismissalResumesIt",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "annotationHitTestingResolvesStoredIdAndRejectsPaddingAndPreview",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "changingAnnotationTypeColorOrNoteReusesActualLayoutAndPagination",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "einkUsesOpaqueMonochromeForAllThreeStylesAndKeepsTextAreaClear",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "wrapBidiSurrogateAndImageRangesAreClippedToVisibleLines",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "fallbackBlockCoordinatesProduceTheSameWaveAsPagedCoordinates",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "wavyPaintsCurvedPixelsAndPreservesUtf16Layout",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "memoryHitRetainsRealTextLayoutWithoutMeasuringOrPaginatingAgain",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "diskHitMeasuresRealTextButDoesNotRunPageBreaking",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "cacheWriteIsScheduledAfterReturningUsableLayout",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "changedRealGeometryDiscardsStoredBreaksEvenWithTheSameFingerprint",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "transientRangeCrossingTwoPanesPaintsOnlyVisibleRealPages",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "oddLeafCountHasNoRightPaneToDrawOrHitOnLastSpread",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "rightPaneTapResolvesItsAnnotationAndGutterDoesNotHitText",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "spreadFingerprintSeparatesGeometryAndTransientChangesRetainRealCachedLayout",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "streamedBlockUsesGlobalRangeAndKeepsBidiSurrogateGeometry",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "transientRangeIsFaintAndClearsCompletelyWhenRemoved",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "halfWidthReflowsRealTextAndTwoLeavesCoverOneNavigationViewport",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "einkTransientUsesStaticMonochromeOutlineAndLeavesGlyphInteriorClear",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderMenuDeviceTest",
+      "test": "allFiveSectionsNativeBookmarkAndMaterialsUseNoModel",
+      "code": 0,
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderMenuDeviceTest",
+      "test": "originalPreviewMenuReturnsToExactNativeAnchorWithoutModelRequest",
+      "code": 0,
+      "status": "passed"
+    }
+  ],
+  "appSha256": "db3f40286f5abb9371b081405dc702689cf0c90155af855717debfd54df04c64",
+  "testSha256": "61c7466f6e46e310abbeeab0b1b2aeef8fde4274a6a91463c8852c2c856d4ae4",
+  "queryBackSourceSha256": "67ee888e612136051bc82c3d0988bb3d6ee0edbf1acbd80faa7520cdc019d81b",
+  "productionChanged": false,
+  "rootCause": "API31 accessibility nodes retained stale children/text/bounds after real scrolling. Refresh every node before reading children and coordinates. Existing exact source/draft/CFI/model assertions unchanged.",
+  "scope": "Ordered34 regression after fixture fix, not a replacement for the original full323 failure."
+}

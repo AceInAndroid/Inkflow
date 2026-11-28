@@ -11,6 +11,12 @@ import android.os.SystemClock
 import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.ui.platform.ViewRootForTest
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.core.view.ViewCompat
@@ -46,6 +52,7 @@ class NativeAppLanguageTest {
     private val context get() = instrumentation.targetContext
     private val preferences get() = context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
     private lateinit var localized: NativeLocaleContext
+    private var freshTreeRecoveries = 0
     private var originalChoice: String? = null
     private var offlineLease: SyncGate.Lease? = null
     private var originalRegistry: com.aceinandroid.inkflow.core.ai.AiProviderRegistry? = null
@@ -275,7 +282,8 @@ class NativeAppLanguageTest {
             assertEquals("Fixture must have three chapters", 3, document.chapters.size)
             val chapterIndex = 1
             val chapter = document.chapters[chapterIndex]
-            val chapterLength = BookParser.readChapter(book.file, chapter).length
+            val chapterText = BookParser.readChapter(book.file, chapter)
+            val chapterLength = chapterText.length
             val middleOffset = chapterLength / 2
             store.saveTextPosition(book.id, chapterIndex, middleOffset,
                 (chapterIndex + middleOffset.toDouble() / chapterLength) / document.chapters.size)
@@ -288,6 +296,7 @@ class NativeAppLanguageTest {
                     val page = readerDescription(chapter.title)?.substringAfter(", ")?.substringBefore("/")?.toIntOrNull()
                     page != null && page > 1 && NativeSyncIntegration.gate.state().activity == SyncGate.Activity.ACTIVE_READING
                 }
+                captureReaderEvidence("middle-chapter")
                 // Persist an actual page turn before comparing offsets, rather than the requested resume offset.
                 val resumedOffset = store.textOffset(book.id, chapterIndex)
                 val resumedPage = readerDescription(chapter.title)?.substringAfter(", ")?.substringBefore("/")?.toInt()
@@ -302,6 +311,8 @@ class NativeAppLanguageTest {
                 val pageBefore = requireNotNull(readerDescription(chapter.title))
                 assertEquals(chapterIndex, before.position)
                 assertTrue("Fixture must remain mid-book", before.progress in 0.4..0.65)
+                val anchorBefore = requireVisibleSourceAnchor(scenario, chapter.title, chapterText, offsetBefore)
+                captureReaderEvidence("before-language-switch", "anchor=$offsetBefore visible=$anchorBefore")
 
                 listOf(AppLanguage.KOREAN, AppLanguage.JAPANESE).forEach { language ->
                     if (automaticEnvironment) {
@@ -316,7 +327,15 @@ class NativeAppLanguageTest {
                     }
                     waitUntil("reader remains visible after ${language.tag}") { readerDescription(chapter.title) != null }
                     scenario.onActivity { assertSame("Language switch recreated the reader activity", initialActivity, it) }
-                    assertEquals("Visible reader page changed", pageBefore, readerDescription(chapter.title))
+                    println("Language reader ${language.tag}: before=$pageBefore after=${readerDescription(chapter.title)} " +
+                        "offsetBefore=$offsetBefore offsetAfter=${store.textOffset(book.id, chapterIndex)}")
+                    // A page number belongs to a layout, not the source location. Translated
+                    // chrome/font metrics can repaginate. Preserve the exact UTF-16 anchor and
+                    // independently locate it inside the actual visible Text slice (EditableText
+                    // exposes the whole chapter and cannot prove that the anchor is on screen).
+                    val visible = requireVisibleSourceAnchor(scenario, chapter.title, chapterText, offsetBefore)
+                    println("Language source anchor ${language.tag}: anchor=$offsetBefore visible=$visible")
+                    captureReaderEvidence("after-${language.tag}", "anchor=$offsetBefore visible=$visible before=$anchorBefore")
                     assertEquals("Language switch lost the exact offset", offsetBefore, store.textOffset(book.id, chapterIndex))
                     val after = store.all().single { it.id == book.id }
                     assertEquals("Language switch changed chapter", before.position, after.position)
@@ -501,7 +520,91 @@ class NativeAppLanguageTest {
             for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
             return null
         }
-        return find(instrumentation.uiAutomation.rootInActiveWindow)
+        val automation = instrumentation.uiAutomation
+        val cached = find(automation.rootInActiveWindow)
+        if (Build.VERSION.SDK_INT < 34) return cached
+        automation.clearCache()
+        val fresh = find(automation.rootInActiveWindow)
+        if (cached == null && fresh != null) {
+            freshTreeRecoveries++
+            // Do not log the predicate, node text or labels: other tests visit provider settings.
+            println("Language accessibility fresh tree recovered missing match #$freshTreeRecoveries")
+        }
+        return fresh
+    }
+
+    private data class SourcePage(val description: String, val start: Int, val end: Int)
+
+    private fun requireVisibleSourceAnchor(
+        scenario: ActivityScenario<MainActivity>, chapter: String, source: String, anchor: Int,
+    ): SourcePage {
+        var page: SourcePage? = null
+        waitUntil("visible source slice contains exact anchor $anchor in $chapter") {
+            scenario.onActivity { page = sourcePage(it.window.decorView, chapter, source) }
+            page?.let { anchor in it.start until it.end } == true
+        }
+        return requireNotNull(page)
+    }
+
+    // Read Compose's real visible slice on main; accessibility EditableText is the full chapter.
+    // Same native semantics boundary used by NativeReaderPerformanceTest and stability acceptance.
+    @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+    private fun sourcePage(view: View, chapter: String, source: String): SourcePage? {
+        if (view is ViewRootForTest && view.isShown && !view.hasPendingMeasureOrLayout) {
+            fun visit(node: SemanticsNode): SourcePage? {
+                val description = node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
+                    .firstOrNull { it.startsWith("$chapter, ") }
+                val excerpt = node.config.getOrNull(SemanticsProperties.Text)?.singleOrNull()?.text
+                if (description != null && !excerpt.isNullOrBlank() &&
+                    node.boundsInWindow.width > 0 && node.boundsInWindow.height > 0) {
+                    val numbers = description.removePrefix("$chapter, ").split('/')
+                    val page = numbers.getOrNull(0)?.toIntOrNull()
+                    val total = numbers.getOrNull(1)?.toIntOrNull()
+                    val start = source.indexOf(excerpt)
+                    if (page != null && total != null && page in 1..total &&
+                        start >= 0 && source.lastIndexOf(excerpt) == start) {
+                        return SourcePage(description, start, start + excerpt.length)
+                    }
+                }
+                return node.children.firstNotNullOfOrNull(::visit)
+            }
+            visit(view.semanticsOwner.unmergedRootSemanticsNode)?.let { return it }
+        }
+        if (view is ViewGroup) for (index in 0 until view.childCount) {
+            sourcePage(view.getChildAt(index), chapter, source)?.let { return it }
+        }
+        return null
+    }
+
+    private fun captureReaderEvidence(stage: String, details: String = "") {
+        // Canvas may still draw the outgoing page after semantics report the new layout.
+        // Settle only the evidence capture; source-anchor assertions remain independent.
+        SystemClock.sleep(500)
+        instrumentation.waitForIdleSync()
+        runCatching { instrumentation.uiAutomation.waitForIdle(150, 1500) }
+        val directory = File(context.getExternalFilesDir(null), "reader-input-evidence").apply { mkdirs() }
+        instrumentation.uiAutomation.takeScreenshot()?.let { bitmap ->
+            File(directory, "language-$stage.png").outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+            bitmap.recycle()
+        }
+        File(directory, "language-$stage.txt").writeText(buildString {
+            appendLine("freshTreeRecoveries=$freshTreeRecoveries; ${safeUiState()}")
+            appendLine(details)
+            fun pages(node: AccessibilityNodeInfo?) {
+                if (node == null) return
+                val description = node.contentDescription?.toString().orEmpty()
+                val bounds = Rect().also(node::getBoundsInScreen)
+                if (Regex(".+, \\d+/\\d+").matches(description)) {
+                    appendLine("$description bounds=$bounds textLength=${node.text?.length}")
+                }
+                val menuLabels = com.aceinandroid.inkflow.ui.reader.ReaderMenuSection.entries.map { localized.getString(it.label) }
+                if (node.text?.toString() in menuLabels) appendLine("menu=${node.text} bounds=$bounds")
+                for (index in 0 until node.childCount) pages(node.getChild(index))
+            }
+            pages(instrumentation.uiAutomation.rootInActiveWindow)
+        })
     }
 
     // Never dump arbitrary node text: Settings may contain provider credentials.
@@ -537,6 +640,7 @@ class NativeAppLanguageTest {
             if (condition()) return
             SystemClock.sleep(100)
         }
+        if (description.contains("reader") || description.contains("page turn")) captureReaderEvidence("timeout")
         throw AssertionError("Timed out waiting for $description; ${safeUiState()}")
     }
 

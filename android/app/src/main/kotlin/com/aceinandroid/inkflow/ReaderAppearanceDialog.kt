@@ -5,6 +5,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,7 +56,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ReaderAppearanceDialog(
     appearance: ReaderAppearance,
@@ -230,11 +232,14 @@ fun ReaderAppearanceDialog(
                     onImport = { fontImportTarget = "latin"; picker.launch(arrayOf("*/*")) })
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 Text(stringResource(R.string.reader_theme))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     ReaderPalette.entries.forEach { palette ->
                         val label = when (palette) {
                             ReaderPalette.LIGHT -> R.string.theme_light
                             ReaderPalette.WARM -> R.string.theme_warm
+                            ReaderPalette.SEPIA -> R.string.inkflow_skin_sepia
+                            ReaderPalette.GREEN -> R.string.inkflow_skin_green
                             ReaderPalette.DARK -> R.string.theme_dark
                             ReaderPalette.CUSTOM -> R.string.theme_custom
                         }

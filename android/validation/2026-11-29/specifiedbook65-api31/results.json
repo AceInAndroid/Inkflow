@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "device": "emulator-5582",
+  "api": 31,
+  "integration": 65,
+  "flavor": "standard",
+  "installed": {
+    "standard-app.apk": {
+      "sha256": "11ae37f988eae4a6cf490e6f5409b3db80e4d37cbf08a00467bef7e78b848852",
+      "matchesIntegration65": true
+    },
+    "standard-test.apk": {
+      "sha256": "4be30b5ade169a76f43f6ebee69307f3ecef10ece0a5dc54b9edb676cb2b0d37",
+      "matchesIntegration65": true
+    }
+  },
+  "source": {
+    "bytes": 651242,
+    "sha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+    "downloadsUniqueMatch": true,
+    "privateCacheHashVerified": true
+  },
+  "runner": "androidx.test.runner.AndroidJUnitRunner",
+  "class": "com.aceinandroid.inkflow.NativeSpecifiedBookTransferTest",
+  "test": "specifiedEpubTransfersWithoutByteChangesAndSupportsSearchAndCfi",
+  "arguments": {
+    "exerciseSpecifiedBook": true,
+    "receiveFromHost": true,
+    "exerciseSpecifiedBookUi": true,
+    "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76"
+  },
+  "transport": "host HTTP via adb forward and scoped device TCP relay to WiFi-bound WirelessTransferServer",
+  "physicalWifiVerified": false,
+  "uploads": [
+    {
+      "attempt": 1,
+      "httpStatus": 201,
+      "bytes": 651242,
+      "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76"
+    },
+    {
+      "attempt": 2,
+      "httpStatus": 201,
+      "bytes": 651242,
+      "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76"
+    }
+  ],
+  "passed": true,
+  "failure": null,
+  "assertions": {
+    "duplicateIdentitySingleActiveEntry": true,
+    "spineAndToc": true,
+    "realSourceSearch": true,
+    "exactCfiRoundTrip": true,
+    "actualNativePagedReaderSourceSemantics": true,
+    "exactCfiUnchangedOpenClose": true,
+    "modelUsageStateUnchangedOpenClose": true,
+    "readerEnginePreferenceRestored": true,
+    "existingLibraryStateUnchanged": true,
+    "newFixtureRemoved": true,
+    "privateScreenshotPresentNotExported": true,
+    "privateEndpointRemoved": true,
+    "testRemovedPrivateCacheInput": true
+  },
+  "zeroUsageEvidence": "Existing instrumentation compares token_usage, usage_journal_v2, legacy_usage_snapshot and usage_accounting_incomplete before/open/close; no host credential read.",
+  "limitations": [
+    "Transport uses adb forward plus a device-local TCP relay; physical WiFi was not exercised.",
+    "No independent request counter/canary is installed by this frozen test; zero usage state change is proven, not an independent network trace.",
+    "CFI and visible source text are asserted in instrumentation and are not exported in safe reports."
+  ],
+  "historicalTransportAttempt": {
+    "report": "/tmp/inkflow-specifiedbook65-api31/attempt1-adb-forward/results.json",
+    "passed": false,
+    "http201Count": 0,
+    "category": "loopback_forward_cannot_reach_wifi_bound_listener",
+    "status": "failed_transport_attempt_preserved",
+    "finalInstrumentationOutputCaptured": false
+  },
+  "instrumentationSeconds": 3.465,
+  "hostElapsedSeconds": 4.859,
+  "release": {
+    "instrumentationExited": true,
+    "targetProcessRunning": false,
+    "pidofExitCode": 1,
+    "adbForwardRemoved": true,
+    "deviceRelayStopped": true
+  },
+  "instrumentation": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 3.465,
+    "terminalStatus": {
+      "class": "com.aceinandroid.inkflow.NativeSpecifiedBookTransferTest",
+      "test": "specifiedEpubTransfersWithoutByteChangesAndSupportsSearchAndCfi",
+      "statusCode": 0
+    },
+    "finalSummary": "OK (1 test)",
+    "completionCode": -1
+  },
+  "assertionEvidence": {
+    "basis": "Successful terminal instrumentation status for the exact method plus OK (1 test), completion -1, recorded opt-in/host/UI arguments and the frozen test assertion chain. Screenshot presence is not used to infer product assertions.",
+    "frozenSource": "/Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeSpecifiedBookTransferTest.kt",
+    "sourceSha256": "190562da7b405437aa37279e17117f8db6141feb70e7c3662d9b274aa4eb725a",
+    "sourceAssertionLines": {
+      "privateSourceHashMatchesExpected": [
+        54
+      ],
+      "twoHostImportEvents": [
+        67
+      ],
+      "duplicateIdentitySingleActiveEntry": [
+        83,
+        84
+      ],
+      "spineAndToc": [
+        88,
+        89
+      ],
+      "realSourceSearch": [
+        102,
+        104
+      ],
+      "exactCfiRoundTrip": [
+        98,
+        99
+      ],
+      "newFixtureRequiredForUi": [
+        106
+      ],
+      "actualNativePagedReaderSourceSemantics": [
+        137,
+        138,
+        147,
+        153,
+        159
+      ],
+      "exactCfiUnchangedOpenClose": [
+        164,
+        165,
+        181
+      ],
+      "modelUsageStateUnchangedOpenClose": [
+        166,
+        183
+      ],
+      "readerEnginePreferenceRestored": [
+        190,
+        191
+      ]
+    },
+    "uiBranchGuards": {
+      "exerciseSpecifiedBookUiArgument": true,
+      "newFixtureRequiredByAssertion": true,
+      "hostBaselineActiveBookCount": 0
+    },
+    "scopeOfTocAndSearch": "Real parser TOC and real-source search are asserted; this test does not navigate a TOC/search UI."
+  },
+  "reportCorrection": {
+    "path": "/tmp/inkflow-specifiedbook65-api31/report-correction.json",
+    "initialReport": "/tmp/inkflow-specifiedbook65-api31/host-report-parser-initial.json",
+    "newDeviceRun": false
+  },
+  "deviceReleased": true
+}

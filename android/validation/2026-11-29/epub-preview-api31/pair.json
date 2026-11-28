@@ -1,0 +1,11 @@
+{
+  "app": {
+    "sha256": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+    "bytes": 34444080
+  },
+  "test": {
+    "sha256": "808699c4014bc36c942add8392eecaf76e2f4f3ce1c4d8dae5f7a3931b7e8289",
+    "bytes": 2633710
+  },
+  "fragmentTestSourceSha256": "2b11a65d5afe453285461c40a288a18ba1345edb1742ca2afa6bdbbe3b6ff404"
+}

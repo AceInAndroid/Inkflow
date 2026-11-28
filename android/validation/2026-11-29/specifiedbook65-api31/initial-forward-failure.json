@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "device": "emulator-5582",
+  "api": 31,
+  "integration": 65,
+  "flavor": "standard",
+  "installed": {
+    "standard-app.apk": {
+      "sha256": "11ae37f988eae4a6cf490e6f5409b3db80e4d37cbf08a00467bef7e78b848852",
+      "matchesIntegration65": true
+    },
+    "standard-test.apk": {
+      "sha256": "4be30b5ade169a76f43f6ebee69307f3ecef10ece0a5dc54b9edb676cb2b0d37",
+      "matchesIntegration65": true
+    }
+  },
+  "source": {
+    "bytes": 651242,
+    "sha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+    "downloadsUniqueMatch": true,
+    "privateCacheHashVerified": true
+  },
+  "runner": "androidx.test.runner.AndroidJUnitRunner",
+  "class": "com.aceinandroid.inkflow.NativeSpecifiedBookTransferTest",
+  "test": "specifiedEpubTransfersWithoutByteChangesAndSupportsSearchAndCfi",
+  "arguments": {
+    "exerciseSpecifiedBook": true,
+    "receiveFromHost": true,
+    "exerciseSpecifiedBookUi": true,
+    "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76"
+  },
+  "transport": "host HTTP via adb forward to Android WirelessTransferServer",
+  "physicalWifiVerified": false,
+  "uploads": [],
+  "passed": false,
+  "failure": {
+    "phase": "host_http_upload_1",
+    "exceptionClass": "RemoteDisconnected",
+    "instrumentationStillRunning": true
+  },
+  "assertions": {
+    "duplicateIdentitySingleActiveEntry": false,
+    "spineAndToc": false,
+    "realSourceSearch": false,
+    "exactCfiRoundTrip": false,
+    "actualNativePagedReaderSourceSemantics": false,
+    "exactCfiUnchangedOpenClose": false,
+    "modelUsageStateUnchangedOpenClose": false,
+    "readerEnginePreferenceRestored": false,
+    "existingLibraryStateUnchanged": true,
+    "newFixtureRemoved": true,
+    "privateScreenshotPresentNotExported": true,
+    "privateEndpointRemoved": false,
+    "testRemovedPrivateCacheInput": false
+  },
+  "zeroUsageEvidence": "Existing instrumentation compares token_usage, usage_journal_v2, legacy_usage_snapshot and usage_accounting_incomplete before/open/close; no host credential read.",
+  "limitations": [
+    "Transport uses adb forward; physical WiFi was not exercised.",
+    "No independent request counter/canary is installed by this frozen test; zero usage state change is proven, not an independent network trace.",
+    "CFI and visible source text are asserted in instrumentation and are not exported in safe reports."
+  ],
+  "instrumentationSeconds": null,
+  "hostElapsedSeconds": 6.298,
+  "release": {
+    "instrumentationExited": false,
+    "targetProcessRunning": true,
+    "pidofExitCode": 0,
+    "adbForwardRemoved": true
+  }
+}

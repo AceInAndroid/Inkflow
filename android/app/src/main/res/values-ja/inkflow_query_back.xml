@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_query_back_reading">元の読書位置へ</string>
+    <string name="inkflow_query_back_ai">AI に戻る</string>
+    <string name="inkflow_query_back_dismiss">引用元からの復帰を閉じる</string>
+    <string name="inkflow_query_back_unavailable">この会話は利用できなくなりました。</string>
+</resources>

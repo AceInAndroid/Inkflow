@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "device": "emulator-5582",
+  "api": 31,
+  "integration": 65,
+  "installed": {
+    "standard-app.apk": {
+      "sha256": "11ae37f988eae4a6cf490e6f5409b3db80e4d37cbf08a00467bef7e78b848852",
+      "matchesIntegration65": true
+    },
+    "standard-test.apk": {
+      "sha256": "4be30b5ade169a76f43f6ebee69307f3ecef10ece0a5dc54b9edb676cb2b0d37",
+      "matchesIntegration65": true
+    }
+  },
+  "sourceSha256Before": {
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/ui/ai/BookHubContent.kt": "377a9becef44c260618092c9899236c17576f05ddadd4aff3558a2a19e12e964",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/ui/ai/BookCompletionSection.kt": "582722911e14a4fec2771519ae82870c0d22b77bd5497394edd88bb69875d1cd",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeBookCompletionUiDeviceTest.kt": "08edf8832ef8737e417a44cf28d8a91d06361c658ae071ad5cf2d2c8bd1d2e64"
+  },
+  "runner": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "optIn": {
+    "exerciseBookCompletionUi": true
+  },
+  "historicalFailureReport": "/tmp/inkflow-c3-ui-build60/results.json"
+}

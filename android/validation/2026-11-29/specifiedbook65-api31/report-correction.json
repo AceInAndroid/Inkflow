@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "type": "offline_host_report_parser_correction",
+  "newDeviceRun": false,
+  "initialReport": "/tmp/inkflow-specifiedbook65-api31/host-report-parser-initial.json",
+  "initialReportSha256": "7c6f046c5a3ddbf9df3ec50b33dbb210db151be58e65b7f6bcd1651411dde66f",
+  "initialReportPassed": false,
+  "initialReportFailure": null,
+  "initialProductFlagsMeaning": "False flags were generated from absent recognized summary strings; they were not device product assertion failures.",
+  "diagnosis": "Host parser required direct println summary lines. The safe filtered instrumentation output contains the exact successful method terminal status and OK (1 test), but no recognized direct println summaries. The original unfiltered stream was not retained, so its exact println wrapping cannot be reconstructed.",
+  "correctionRule": "Infer guarded assertions only from exact class/method status 0 + OK (1 test) + completion -1 + recorded explicit arguments + verified source assert chain. Keep screenshot file observation independent.",
+  "checks": {
+    "oneExactMethodTerminalStatusZero": true,
+    "okOneTest": true,
+    "completionMinusOne": true,
+    "allThreeOptInsTrue": true,
+    "twoHttp201Responses": true,
+    "sourceHashMatches": true,
+    "assertionChainsMappedToFrozenSource": true
+  },
+  "correctedPassed": true,
+  "deviceOperationsDuringCorrection": 0,
+  "sourceEdits": 0,
+  "safeInstrumentationSha256": "f485899a5e9bb5b28c8deff552468a9c85857fb89373b286ed2fd96fc1acd81d"
+}

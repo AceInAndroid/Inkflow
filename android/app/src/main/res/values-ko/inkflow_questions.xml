@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_questions_suggested">이렇게 질문해 보세요</string>
+    <string name="inkflow_questions_follow_up">더 알아보기</string>
+    <string name="inkflow_questions_general">지금까지 읽은 내용에서 더 명확히 이해할 점은 무엇인가요?</string>
+    <string name="inkflow_questions_passage">읽은 내용에서 “%1$s”은 무슨 뜻인가요?</string>
+    <string name="inkflow_questions_chapter">“%1$s”에서 이미 읽은 부분의 핵심은 무엇인가요?</string>
+    <string name="inkflow_questions_characters">읽은 본문으로 인물과 그 동기에 대해 무엇을 알 수 있나요?</string>
+    <string name="inkflow_questions_background">읽은 내용의 배경 중 설명하거나 확인해야 할 점은 무엇인가요?</string>
+    <string name="inkflow_questions_argument">읽은 내용에는 어떤 주장과 이를 뒷받침하는 근거가 있나요?</string>
+    <string name="inkflow_questions_language">읽은 내용에서 자세히 살펴볼 표현이나 문장 구조는 무엇인가요?</string>
+    <string name="inkflow_questions_method">읽은 내용만으로 다음 독서 방법을 적용하도록 도와주세요: %1$s</string>
+    <string name="inkflow_questions_answer_explanation">방금 답변의 “%1$s”을 더 쉽게 설명해 주실 수 있나요?</string>
+    <string name="inkflow_questions_evidence">어떤 내용이 읽은 본문으로 뒷받침되며, 어떤 점이 아직 불확실한가요?</string>
+</resources>
