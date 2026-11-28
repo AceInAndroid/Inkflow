@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-29",
+  "coreJvm": {
+    "tests": 332,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "profileRuleTests": 14,
+    "profileCodecTests": 10
+  },
+  "kotlinNative": {
+    "command": "./gradlew -PenableIos=true :core:compileKotlinIosSimulatorArm64 :core:compileKotlinIosArm64",
+    "result": "BUILD SUCCESSFUL in 13s"
+  },
+  "scope": "Pure unconnected profile foundation and attempt-observer common code compile; not iOS framework link or XCTest runtime validation. No production profile capture/adoption/persistence/UI/sync enabled."
+}
