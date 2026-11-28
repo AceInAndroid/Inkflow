@@ -1,0 +1,226 @@
+{
+  "integration": 84,
+  "harnessNote": null,
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 15,
+    "failed": 22,
+    "skipped": 0
+  },
+  "total": 37,
+  "elapsedSeconds": 2.903,
+  "appSha256": "418f6dca5dfcfeeec5325b5d71f26b60677c2e206fcbc0b99877ed82f8cd99b9",
+  "testSha256": "65f517fd5edfa29c42a42bc4f9871f566ffc27bf6cae10938bc0c8d9bac809f5",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "corruptDatabaseNeverReachesCallbackAndLeavesNoFailedCopy",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "refusesClosedSourceWithCommittedResidualWalWithoutTouchingAnySourceFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsNonemptyRollbackJournalButAllowsEmptySourceCompanions",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsVersion22WithoutTheExistingBackupCoreTables",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "permitsMissingPrivacyTablesInMinimalV22FixturesWithoutCreatingThem",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "readLockReleasesAfterCopyFailureWithoutChangingSourceBytes",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsUnsupportedVersionsBeforeCallingTransportAndCleansFailedCopy",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsUnknownProfileStatusesRatherThanGuessingPortableDecisions",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "exportsOnlyDecisionsPreservingOpaqueValuesUnknownKeysExpiryAndTimestamps",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "callbackGetsAClosedDatabaseAndItsOwnExceptionSurvivesCleanup",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsProfileActionWithoutAnIdentityRatherThanLeavingItsSessionBehind",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "removesWholeProfileActionsOnBothSnapshotSidesAndAllStatusesWithoutRewritingOtherActions",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "persistedWalModeWithoutSidecarsIsRejectedBeforeOpeningSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsAmbiguousOrFutureActionSnapshotsOnEitherSide",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "sourceReadLockBlocksIndependentWriterAndCopiesOneAtomicState",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativePortableDatabaseSnapshotTest",
+      "test": "rejectsChangedPrivacyColumnsViewsAndTriggers",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "movingGroupRejectsCyclesAndUnavailableParents",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "nativeExportRestoresBooksAndPreservedPreferences",
+      "status": "failed",
+      "failureCategory": "java.io.IOException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavPublishesDatabaseLastAndRejectsRemoteChanges",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresFlutterStyleArchiveWithoutKeepingOldBookFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "groupsRoundTripAndDeletedGroupMovesBooksToParent",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresArchiveWithUncheckpointedWal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "nativeAndFlutterStyleArchivesPreserveEditedWorkspaceNotes",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "flutterSettingsRestoreValidValuesAndIgnoreUnmappedFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "incompatibleProfileSchemaFailsBeforeZipReplacementOrWebDavPublication",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavWithoutEtagFallsBackToMetadataCheck",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "zipAndFullWebDavExportPortableProfileDecisionsWithoutChangingLocalEvidence",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "vocabularyReviewAndBackupRoundTripUseFlutterColumns",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavRejectsDatabaseChangeBetweenStatusCheckAndPut",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteReadOnlyDatabaseException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "invalidPreferencesLeaveCurrentLibraryAndPreferencesIntact",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "invalidArchivesLeaveCurrentLibraryIntact",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "vocabularyEnrichmentFillsOnlyMissingFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "unknownAnimationCompatibilityStillRejectsWrongTypesAndInvalidAutoReadSpeed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavDownloadValidatesFilesBeforeReplacingAndPreservesLocalRules",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresArchiveFromFlutterZipEncoder",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "interruptedReplacementRestoresPreviousFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "unknownPageAnimationRoundTripsWithoutOverwritingItsNameWithTheRuntimeFallback",
+      "status": "passed"
+    }
+  ]
+}

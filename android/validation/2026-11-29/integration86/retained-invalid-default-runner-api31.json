@@ -1,0 +1,13 @@
+{
+  "integration": 86,
+  "sdk": 31,
+  "flavor": "standard",
+  "status": "incomplete_invalid_runner",
+  "expectedTests": 396,
+  "terminalTestStatuses": 3,
+  "runner": "NativeReaderStabilityRunner",
+  "cause": "Dedicated isolated UI runner used for unrestricted default suite; requires explicit ReaderStabilityMount and is incompatible with ordinary app UI tests. No full-suite pass inferred.",
+  "retryRunner": "androidx.test.runner.AndroidJUnitRunner",
+  "appSha256": "5e393d4d5dcebf22dc3b6f05f37188eeb51287d042d3767f3ec94f1736f8ed2b",
+  "testSha256": "e826015beb483a13302f4396af7bce581748d9befb2c3b2330fd7da677497c8f"
+}

@@ -458,6 +458,115 @@ class NativeBackupManagerTest {
         assertFalse(File(context.filesDir, ".native-restore-marker").exists())
     }
 
+    @Test fun zipAndFullWebDavExportPortableProfileDecisionsWithoutChangingLocalEvidence() = withSandbox { root ->
+        val context = SandboxContext(root, "profile-portable-source")
+        val store = BookStore(context)
+        addBook(context, store, "Portable profile book", "profile-book.txt")
+        val privateCandidate = "candidate-private-transport-sentinel"
+        val privateWitness = "profile-session-private-transport-sentinel"
+        val privateAction = "profile-action-private-transport-sentinel"
+        val opaqueValue = """{"futureShape":{"version":7,"method":"opaque"}}"""
+        val db = store.writableDatabase
+        for ((key, status) in listOf("passiveCandidate" to "candidate", "future.confirmed.key" to "confirmed", "learningGoal" to "rejected")) {
+            db.insertOrThrow("tb_reader_profile_items", null, ContentValues().apply {
+                put("profile_key", key); put("status", status)
+                put("value_json", if (status == "candidate") JSONObject().put("private", privateCandidate).toString() else opaqueValue)
+                put("confidence", 0.5); put("evidence_count", 1)
+                put("evidence_sessions_json", org.json.JSONArray().put(privateWitness).toString())
+                if (status == "rejected") put("rejected_until", 9000L)
+                put("created_at", 100L); put("updated_at", 200L)
+            })
+        }
+        for ((id, type) in listOf(privateAction to "profile", "retained-unrelated-action" to "artifact")) {
+            db.insertOrThrow("tb_agent_actions", null, ContentValues().apply {
+                put("id", id); put("action_type", type); put("target_id", "learningGoal")
+                put("before_snapshot", if (type == "profile") JSONObject().put("profile_key", "learningGoal")
+                    .put("evidence_sessions_json", privateWitness).toString() else """{"futureMetadata":"preserved"}""")
+                put("after_hash", "unchanged-$id"); put("status", "applied")
+                put("session_id", if (type == "profile") privateWitness else "retained-session")
+                put("created_at", 100L); put("expires_at", 9999L)
+            })
+        }
+        fun assertPortable(file: File) {
+            val bytes = file.readBytes().toString(Charsets.ISO_8859_1)
+            for (sentinel in listOf(privateCandidate, privateWitness, privateAction))
+                assertFalse("private_profile_bytes_exported", bytes.contains(sentinel))
+            SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READONLY).use { portable ->
+                portable.rawQuery("SELECT * FROM tb_reader_profile_items ORDER BY profile_key", null).use { rows ->
+                    assertEquals(2, rows.count)
+                    while (rows.moveToNext()) {
+                        assertEquals(opaqueValue, rows.getString(rows.getColumnIndexOrThrow("value_json")))
+                        assertEquals("[]", rows.getString(rows.getColumnIndexOrThrow("evidence_sessions_json")))
+                        assertEquals(0, rows.getInt(rows.getColumnIndexOrThrow("evidence_count")))
+                        val status = rows.getString(rows.getColumnIndexOrThrow("status"))
+                        assertEquals(if (status == "confirmed") 1.0 else 0.0,
+                            rows.getDouble(rows.getColumnIndexOrThrow("confidence")), 0.0)
+                        assertEquals(200L, rows.getLong(rows.getColumnIndexOrThrow("updated_at")))
+                        if (status == "rejected") assertEquals(9000L, rows.getLong(rows.getColumnIndexOrThrow("rejected_until")))
+                    }
+                }
+                portable.rawQuery("SELECT id, before_snapshot, after_hash FROM tb_agent_actions", null).use { rows ->
+                    assertEquals(1, rows.count); assertTrue(rows.moveToFirst())
+                    assertEquals("retained-unrelated-action", rows.getString(0))
+                    assertEquals("""{"futureMetadata":"preserved"}""", rows.getString(1))
+                    assertEquals("unchanged-retained-unrelated-action", rows.getString(2))
+                }
+            }
+        }
+        fun assertLocalEvidence() {
+            store.readableDatabase.rawQuery("SELECT evidence_sessions_json FROM tb_reader_profile_items", null).use { rows ->
+                assertEquals(3, rows.count)
+                while (rows.moveToNext()) assertTrue(rows.getString(0).contains(privateWitness))
+            }
+            store.readableDatabase.rawQuery("SELECT id FROM tb_agent_actions WHERE action_type = 'profile'", null).use { rows ->
+                assertEquals(1, rows.count); assertTrue(rows.moveToFirst()); assertEquals(privateAction, rows.getString(0))
+            }
+        }
+        val archive = File(root, "profile-portable.zip")
+        NativeBackupManager(context).export(Uri.fromFile(archive), store)
+        val zippedDb = File(root, "zipped-profile.db")
+        ZipFile(archive).use { zip ->
+            zip.getInputStream(zip.getEntry("databases/app_database.db")).use { input ->
+                zippedDb.outputStream().use { input.copyTo(it) }
+            }
+        }
+        assertPortable(zippedDb)
+        assertLocalEvidence()
+        val restoredContext = SandboxContext(root, "profile-portable-restored")
+        val restoredStore = BookStore(restoredContext)
+        NativeBackupManager(restoredContext).restore(Uri.fromFile(archive), restoredStore)
+        assertEquals("Portable profile book", restoredStore.all().single().title)
+        restoredStore.close()
+        assertPortable(restoredContext.getDatabasePath("app_database.db"))
+        val remote = FakeWebDavClient()
+        val sync = NativeWebDavSync(context, remote)
+        sync.upload(store, sync.status())
+        assertEquals("inkflow/database22.db", remote.uploads.last())
+        assertTrue(remote.uploads.indexOf("inkflow/data/file/profile-book.txt") < remote.uploads.lastIndex)
+        val webDavDb = File(root, "webdav-profile.db").apply { writeBytes(remote.files.getValue("inkflow/database22.db")) }
+        assertPortable(webDavDb)
+        assertLocalEvidence()
+        store.close()
+    }
+
+    @Test fun incompatibleProfileSchemaFailsBeforeZipReplacementOrWebDavPublication() = withSandbox { root ->
+        val context = SandboxContext(root, "profile-portable-invalid")
+        val store = BookStore(context)
+        addBook(context, store, "Existing profile book", "existing-profile.txt")
+        store.writableDatabase.execSQL("DROP TABLE tb_reader_profile_items")
+        store.writableDatabase.execSQL("CREATE TABLE tb_reader_profile_items (profile_key TEXT PRIMARY KEY)")
+        val destination = File(root, "existing-backup.zip").apply { writeText("existing destination") }
+        assertThrows(IOException::class.java) { NativeBackupManager(context).export(Uri.fromFile(destination), store) }
+        assertEquals("existing destination", destination.readText())
+        val remote = FakeWebDavClient()
+        val sync = NativeWebDavSync(context, remote)
+        assertThrows(IOException::class.java) { sync.upload(store, sync.status()) }
+        assertTrue(remote.uploads.isEmpty())
+        assertTrue(remote.files.isEmpty())
+        assertEquals("Existing profile book", store.all().single().title)
+        store.close()
+    }
+
     @Test fun webDavPublishesDatabaseLastAndRejectsRemoteChanges() = withSandbox { root ->
         val context = SandboxContext(root, "webdav-source")
         val store = BookStore(context)

@@ -165,3 +165,34 @@ rule tests and10 profile codec tests. This validates the pure foundation only;
 no native persistence, session capture, prompt adoption, backup/sync filtering or
 user-facing feature has been enabled. The absence of these gates remains an
 implementation gap, not a device/service acceptance pass.
+
+
+## Native outbound snapshot adapter (2026-11-29, integration86)
+
+`NativePortableDatabaseSnapshot` now filters the private copy consumed by native
+ZIP and existing full WebDAV export. Only confirmed/rejected profile rows leave,
+without evidence counts/session IDs; confidence is portable1/0 and values/expiry/
+timestamps remain opaque. Candidate rows and whole profile action records,
+including session IDs and both snapshots, are excluded and deleted bytes compacted.
+Unrelated journal records and source data remain unchanged. No local envelope,
+new record type, database table/version or backup version was introduced.
+
+The source helper uses SQLite single-writer reservation while copying, including
+WAL mode, with source locale initialization disabled and journal family preserved.
+Android needs a writable handle for that lock; no source data/schema SQL mutation
+or explicit checkpoint is issued. Residual nonempty WAL/rollback journals fail
+closed before publication. If a writer commits between preflight and reservation,
+closing the last writable connection may implicitly checkpoint its committed
+frames; no committed data is discarded, and byte identity under concurrent
+external commits is not promised. The sanitized copy is closed before transport and cleaned on every exit;
+privacy-layout/JSON ambiguity fails before publication. Integration86 passed17
+snapshot plus21 backup/transport component tests on API31 and34, source-byte and
+rollback/WAL concurrent-writer contracts included. Exact evidence and retained
+platform failures are in the [November29 report](../../android/IMPLEMENTATION_2026-11-29.md).
+
+This closes only native outbound full-snapshot leakage. Flutter full snapshots,
+incoming legacy data and merge/default semantics, global delta, authentic session
+capture, global authorized actions, context/adoption audit and UI remain separate
+unimplemented gates. Collection/adoption remain disabled. The earlier foundation
+status and no-caller statement continue to apply to `ReaderProfileRules`/codec;
+they are not the implementation status of the new outbound-only adapter.

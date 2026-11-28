@@ -1,0 +1,9 @@
+{
+  "integration": 82,
+  "status": "compile_failed",
+  "cause": "KTX transaction import omitted sqlite package segment",
+  "affectedFlavors": ["standard", "fullOcr"],
+  "deviceTestsExecuted": false,
+  "productionBehaviorChanged": false,
+  "correction": "Use androidx.core.database.sqlite.transaction from existing dependency"
+}

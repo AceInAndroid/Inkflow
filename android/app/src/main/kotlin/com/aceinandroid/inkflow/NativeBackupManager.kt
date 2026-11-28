@@ -27,27 +27,29 @@ class NativeBackupManager(context: Context) {
         store.close()
         if (!database.isFile) throw IOException("Library database is missing")
         val nativeSettings = NativeSettingsBackup.capture(appContext)
-        val output = appContext.contentResolver.openOutputStream(uri, "w")
-            ?: throw IOException("Cannot create backup")
-        ZipOutputStream(output.buffered()).use { zip ->
-            zip.addFile("databases/app_database.db", database)
-            for (directoryName in directories) {
-                val directory = File(appContext.filesDir, directoryName)
-                if (!directory.isDirectory) continue
-                directory.walkTopDown().filter(File::isFile).forEach { file ->
-                    val path = file.relativeTo(appContext.filesDir).path.replace(File.separatorChar, '/')
-                    zip.addFile(path, file)
+        NativePortableDatabaseSnapshot.withSnapshot(database, appContext.cacheDir) { portableDatabase ->
+            val output = appContext.contentResolver.openOutputStream(uri, "w")
+                ?: throw IOException("Cannot create backup")
+            ZipOutputStream(output.buffered()).use { zip ->
+                zip.addFile("databases/app_database.db", portableDatabase)
+                for (directoryName in directories) {
+                    val directory = File(appContext.filesDir, directoryName)
+                    if (!directory.isDirectory) continue
+                    directory.walkTopDown().filter(File::isFile).forEach { file ->
+                        val path = file.relativeTo(appContext.filesDir).path.replace(File.separatorChar, '/')
+                        zip.addFile(path, file)
+                    }
                 }
+                if (flutterPreferences.isFile) {
+                    val legacy = NativeLegacyPreferenceFilter.portable(JSONObject(flutterPreferences.readText(Charsets.UTF_8)))
+                    zip.addBytes("anx_shared_prefs.json", legacy.toString().toByteArray(Charsets.UTF_8))
+                }
+                zip.addBytes(NativeSettingsBackup.ENTRY, nativeSettings.toString().toByteArray(Charsets.UTF_8))
+                zip.putNextEntry(ZipEntry("native/fonts/"))
+                zip.closeEntry()
+                File(appContext.filesDir, "fonts").listFiles()?.filter { it.isFile && nativeFontName.matches(it.name) }
+                    ?.forEach { zip.addFile("native/fonts/${it.name}", it) }
             }
-            if (flutterPreferences.isFile) {
-                val legacy = NativeLegacyPreferenceFilter.portable(JSONObject(flutterPreferences.readText(Charsets.UTF_8)))
-                zip.addBytes("anx_shared_prefs.json", legacy.toString().toByteArray(Charsets.UTF_8))
-            }
-            zip.addBytes(NativeSettingsBackup.ENTRY, nativeSettings.toString().toByteArray(Charsets.UTF_8))
-            zip.putNextEntry(ZipEntry("native/fonts/"))
-            zip.closeEntry()
-            File(appContext.filesDir, "fonts").listFiles()?.filter { it.isFile && nativeFontName.matches(it.name) }
-                ?.forEach { zip.addFile("native/fonts/${it.name}", it) }
         }
     }
 

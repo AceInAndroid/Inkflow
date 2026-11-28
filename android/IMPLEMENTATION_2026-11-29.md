@@ -231,3 +231,71 @@ Installable production80 APKs are under `build/deliverables/integration80/`.
 The next portable-profile batch is excluded from these production APKs and this
 scope acceptance claim. Full default instrumentation of production80, the wider
 UI matrix, physical devices, novel closure and whole milestones remain open.
+
+## C5 native outbound portable database boundary
+
+Native ZIP export and the existing full-library WebDAV upload now share a closed,
+private v22 database projection. Candidates are removed; confirmed/rejected rows
+retain opaque keys/values, rejection expiry and decision timestamps but carry zero
+session witnesses/evidence count, normalized confidence1/0. Whole profile action
+records are removed, including originating session IDs and before/after snapshots;
+native scopes and direct profile keys are inspected on both sides. Other actions
+remain byte-for-byte unchanged. Strict bounded JSON, privacy-layout/trigger checks
+and unknown native-layout rejection fail before opening a ZIP destination or any
+WebDAV publication. Missing privacy tables remain compatible with minimal existing
+v22 fixtures. The private copy is securely deleted/compacted and integrity checked;
+all temporary snapshot files are removed even on callback failure.
+
+An independent worker's SQLite connection exposed a preexisting raw-copy race.
+The helper now reserves SQLite's single writer across copying in rollback and WAL
+modes. Android requires a writable handle for that reservation; it executes no
+source data/schema writes or explicit checkpoint, preserves the journal family,
+disables source locale-metadata initialization, and has a nondeleting corruption
+handler. Nonempty source WAL/rollback journals fail before opening the source and
+again after acquiring the reservation, rather than guessing at committed state.
+With no intervening external commit, source-byte preservation, failure unlock,
+WAL behavior, absent locale metadata and an independent atomic two-table writer
+blocked during copying are verified on both APIs. This is an
+outbound database fix, not activation of profile collection or prompt adoption.
+
+Read-only review found no remaining copy-consistency blocker. One host-probed
+limitation is explicit: if another writer commits WAL frames between preflight
+and lock acquisition, export rejects them before publication, but closing the
+last writable connection may let SQLite implicitly checkpoint those committed
+frames. No committed data is discarded; source-byte identity under concurrent
+external writes and absence of implicit checkpoints are not promised.
+
+Validation and retained failures:
+
+- Frozen86: core **332/332**, standard JVM **303/303**, fullOcr JVM **303/303**;
+  both app/test APKs and strict lint pass, with zero errors/MissingTranslation,
+  136 existing warnings/five hints per flavor. Production APKs match frozen85;
+  only the stronger test harness changed. Four-language resource parity is904.
+- Final86 **38/38** component/transport tests passed on API31 standard in
+  **9.913s** and API34 fullOcr in **11.801s**. This includes17 direct snapshot
+  tests and21 existing/new backup-manager tests: SQL and exported-byte sentinel
+  removal; opaque decisions and local evidence preservation; ZIP restore and
+  fake-WebDAV file-before-database publication; incompatible schema rejection
+  before destination replacement/publication; both rollback/WAL concurrency.
+  [API31](validation/2026-11-29/portable-profile/final86-api31.json),
+  [API34](validation/2026-11-29/portable-profile/final86-api34.json),
+  [build/source/APK provenance](validation/2026-11-29/integration86/build.json).
+- Earlier83's API31 **34/34** pass preceded writer-reservation repair and does not
+  prove concurrency. An invalid KTX import caused the retained82 compile failure.
+  The first readonly-lock attempt84 failed API31 **22/37**, while rejecting a
+  legitimate persisted-WAL source caused API34 **1/37** failure. These failures
+  drove the platform-correct writable reservation; they are retained in the
+  [portable-profile evidence directory](validation/2026-11-29/portable-profile/).
+- The initial unrestricted default-suite launch incorrectly used the dedicated
+  isolated UI runner. It stopped at three terminal tests on each API and is
+  recorded as an invalid/incomplete harness run, never a production or suite pass.
+  The normal AndroidJUnitRunner rerun is reported separately when complete.
+
+Installable APKs: `build/deliverables/integration86/`. This does not complete C5:
+Flutter outbound integration, incoming legacy evidence stripping/decision merging,
+global incremental decisions/default tombstones, authentic session capture,
+authorized global undo/default actions, typed confirmed-only context and UI remain
+gates. API24–30 reservation behavior, physical WebDAV and the broad UI matrix are
+uncovered; API31/34 component passes do not stand in for them. Backup version and
+SQLite version remain unchanged. Evidence-free portable rows are never decoded
+as witness-bearing local ReaderProfile records.
