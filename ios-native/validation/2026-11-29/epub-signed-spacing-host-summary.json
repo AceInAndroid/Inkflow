@@ -1,0 +1,65 @@
+{
+  "sources": {
+    "ios-native/InkflowNative/AppPreferences.swift": {
+      "sha256": "9fee12c52b8bcaefd4f8aa8000820064c7f8a9f7bf8bfc52abb97ca2712802d9",
+      "harnessSHA256": "9fee12c52b8bcaefd4f8aa8000820064c7f8a9f7bf8bfc52abb97ca2712802d9"
+    },
+    "ios-native/InkflowNative/InterfaceStrings.swift": {
+      "sha256": "50d247c53ffefd0e66a2831922ceab40e7d2393318c9c3557c68370fe78460be",
+      "harnessSHA256": "50d247c53ffefd0e66a2831922ceab40e7d2393318c9c3557c68370fe78460be"
+    },
+    "ios-native/InkflowNative/LibraryStore.swift": {
+      "sha256": "bdfacc997cb603fafef7e70250e06ca1f2a40d99bcafa46ec078cf5fdd599f5d",
+      "harnessSHA256": "bdfacc997cb603fafef7e70250e06ca1f2a40d99bcafa46ec078cf5fdd599f5d"
+    },
+    "ios-native/InkflowNative/ReadingLocation.swift": {
+      "sha256": "52429d319811a34128a2fc974b603ee3559c77cf20af4aa91bb73974a89c46ed",
+      "harnessSHA256": "52429d319811a34128a2fc974b603ee3559c77cf20af4aa91bb73974a89c46ed"
+    },
+    "ios-native/InkflowNative/EpubModels.swift": {
+      "sha256": "cc6ac554c60e0250b10047254f02bac214fd1fb06d82c72e75b1fc4328d970ba",
+      "harnessSHA256": "cc6ac554c60e0250b10047254f02bac214fd1fb06d82c72e75b1fc4328d970ba"
+    },
+    "ios-native/InkflowNative/EpubXML.swift": {
+      "sha256": "548be596ebfc7a4024b5d5e33ae759c611eff90e6ac0428aa85ed357ffd62c6b",
+      "harnessSHA256": "548be596ebfc7a4024b5d5e33ae759c611eff90e6ac0428aa85ed357ffd62c6b"
+    },
+    "ios-native/InkflowNative/EpubArchive.swift": {
+      "sha256": "037b81166c7b69221aa1b078edb589bc5c53075bd4897ad1488cccd9d3d386ac",
+      "harnessSHA256": "037b81166c7b69221aa1b078edb589bc5c53075bd4897ad1488cccd9d3d386ac"
+    },
+    "ios-native/InkflowNative/EpubRaster.swift": {
+      "sha256": "eac3c2e5fbb701f48276ca6524127909a8b3277feffee00c793a6d9bba00e2ee",
+      "harnessSHA256": "eac3c2e5fbb701f48276ca6524127909a8b3277feffee00c793a6d9bba00e2ee"
+    },
+    "ios-native/InkflowNative/EpubSearch.swift": {
+      "sha256": "666ead40b3ca32041584a5396357438cf342a3ec54ca21f0705dd297bdb2d18a",
+      "harnessSHA256": "666ead40b3ca32041584a5396357438cf342a3ec54ca21f0705dd297bdb2d18a"
+    }
+  },
+  "privateSource": {
+    "bytes": 651242,
+    "sha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76"
+  },
+  "privateSourceUnchanged": true,
+  "harnessMatchesProduction": 9,
+  "foundationPassed": 67,
+  "privatePassed": 2,
+  "iosXcodeOrRuntimeRun": false,
+  "date": "2026-11-29",
+  "validation": "Foundation XCTest and private-host LibraryStore import/open/persist/deduplicate only",
+  "foundationFailures": 0,
+  "privateFailures": 0,
+  "spineChapters": 66,
+  "illustrationOccurrences": 16,
+  "privatePersistence": {
+    "importedEmpty": true,
+    "openedCanonicalAndRasters": true,
+    "savedAndReloadedAnchor": true,
+    "duplicateStable": true,
+    "populatedSentinelPreserved": true,
+    "stagingClean": true,
+    "sourceHashUnchanged": true,
+    "processStateReconstructionOnly": true
+  }
+}

@@ -129,8 +129,13 @@ enum EpubCSS {
                 for token in values {
                     try Task.checkCancellation()
                     if property.hasPrefix("margin") && token == "auto" { continue }
-                    guard token.utf8.count <= 64, matches(token, "^[0-9]*\\.?[0-9]+(em|rem|px|pt|pc|cm|mm|in|%)?$"),
-                          let number = Double(token.prefix { $0.isNumber || $0 == "." }), number.isFinite, number >= 0,
+                    // Native layout ignores publisher spacing; signed margins/indent do not
+                    // remove canonical text or rasters. Padding remains nonnegative.
+                    let signed = property.hasPrefix("margin") || property == "text-indent"
+                    let sign = signed ? "[+-]?" : ""
+                    guard token.utf8.count <= 64, matches(token, "^\(sign)[0-9]*\\.?[0-9]+(em|rem|px|pt|pc|cm|mm|in|%)?$"),
+                          let number = Double(token.prefix { $0.isNumber || $0 == "." || $0 == "+" || $0 == "-" }),
+                          number.isFinite, signed || number >= 0,
                           number == 0 || token.last?.isLetter == true || token.last == "%" else { throw EpubError.unsupported }
                 }
             } else if page { throw EpubError.unsupported }

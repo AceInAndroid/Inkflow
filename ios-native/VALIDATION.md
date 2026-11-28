@@ -1128,3 +1128,174 @@ Logs used during this session are under `/tmp`: `inkflow-p3-gradle-help.log`,
 `inkflow-p3-ios-configure.log`, `inkflow-p3-core-tests.log`,
 `inkflow-native-swift-final.log`, `inkflow-native-shared-swift-typecheck.log`,
 `inkflow-native-ios-build.log`, and `inkflow-p3-native-check/compile.log`.
+
+---
+
+# Signed EPUB presentation spacing compatibility — 2026-11-29
+
+This appended record is the fresh status for this bounded compatibility slice.
+The earlier Naval `unsupportedEPUB` / negative-margin refusals above remain
+historical evidence for their source snapshots; **the current private book now
+accepts**. Earlier simulator and SharedCore test counts are not fresh validation
+of this change. This does not establish full M7 parity.
+
+## Acceptance boundary and canonical-content rationale
+
+- `EpubCSS` permits an optional ASCII `+` or `-` only on the existing `margin`
+  shorthand/sides and `text-indent` numeric lengths, including supported `@page`
+  rules. Existing units, zero-only unitless numbers, margin-only `auto`, one/four
+  token arity, 64-byte token cap, finite-number check and cancellation remain.
+- These properties are validated presentation metadata, then discarded. The
+  simplified native reader lays out canonical text and decoded rasters with its
+  own font/container geometry; publisher spacing never enters TextKit or the
+  canonical projection. Accepting a sign therefore neither removes nor invents
+  canonical characters, image markers, fragment offsets or raster identities.
+  This preserves the canonical input used by reading context/Evidence. It is
+  not a claim of publisher-layout or off-screen-position fidelity.
+- Negative padding and sizes, malformed/exponential/nonfinite lengths, unknown
+  properties, positioning/transforms, functions/URLs, variables, `!important`,
+  executable/generated CSS and unsupported selectors still reject. Existing
+  explicit visibility exclusions/refusals, equal-color checks, raster/SVG
+  integrity checks, network/script refusal and ZIP limits are unchanged.
+  Projection remains v2; archive/chapter identities, Evidence authorization,
+  spoiler boundaries and provider/shared-framework code are unchanged.
+- Two new synthetic methods compare inline/embedded/linked signed-spacing
+  publications with an unstyled text/raster baseline (including a hidden-text
+  canary, Unicode, fragments and anchor restoration), and prove signed spacing
+  cannot excuse unsafe declarations. Existing length/root/`@page` regressions
+  now distinguish signed margins/indent from forbidden negative padding. The
+  actual ZIP import/deduplication/repair/persistence test now includes signed
+  inline indent and linked element/page margins.
+
+## Exact fresh host verification
+
+Apple Swift 6.3, arm64 macOS host. No dependency or package-lock change. Changes
+are limited to `InkflowNative/EpubXML.swift`, `InkflowNativeTests/EpubTests.swift`
+and this validation record; no commits were made.
+
+| Check | Actual result / retained evidence |
+| --- | --- |
+| Foundation | **67/67 passed, 0 failures**, including both new methods and signed-spacing ZIP persistence; `bash ios-native/scripts/test_foundation.sh`; `/tmp/inkflow-naval-spacing-29-foundation.log`. |
+| Private full publication + actual LibraryStore import/open/persistence | **2/2 passed, 0 failures**; **66 spine chapters, 16 illustration occurrences**; `/tmp/inkflow-naval-spacing-29-private.log`. |
+| Private input integrity | Unique authorized Downloads prefix; **651242 bytes**, SHA-256 unchanged against the pre-edit manifest; no publication text, archive, image, model output or keys added to repository/logs. |
+| Production source identity | **9/9** host-harness source files byte-identical to current production sources; `/tmp/inkflow-naval-spacing-29-source-manifest.json`. |
+| Diff hygiene | `git diff --check` passed for all three owned paths; no unrelated changes reverted. |
+
+Private tests use the production archive/CSS/raster/LibraryStore/session paths:
+full publication parsing, import into an empty library, canonical/raster open,
+saving an image anchor, rebuilding LibraryStore and reader session from disk,
+reopening with exact canonical/fragment/raster identities, duplicate import, and
+successful import/open in a populated library with its synthetic TXT sentinel
+preserved. Staging is clean afterward; source SHA-256 is unchanged. Temporary
+import libraries are removed. This is **process-state reconstruction, not an
+actual app process-kill/relaunch or a rendered iOS UI open**.
+
+The fixture-free temporary harness location is recorded in
+`/tmp/inkflow-naval-spacing-29-harness-path.txt`; run it with:
+
+```sh
+xcrun swift test --package-path "$(cat /tmp/inkflow-naval-spacing-29-harness-path.txt)" \
+  --force-resolved-versions --jobs 2
+```
+
+Pre-edit hashes are in `/tmp/inkflow-naval-spacing-29-before-manifest.json`;
+post-validation integrity/source hashes are in
+`/tmp/inkflow-naval-spacing-29-final-manifest.json`.
+
+## Explicit validation gaps / parent handoff
+
+Per the active Android resource-coordination gate, **no iOS simulator was booted
+or used and no Xcode build was started for this slice**. Source-only iOS compile,
+SharedCore iPhone/iPad runtime tests and rendered private-book UI validation are
+left to the parent after that gate finishes. Foundation/private-host results
+above are fresh; prior iOS and unchanged shared-core suite counts are historical,
+not rerun here. No Android/Gradle/adb commands, dependencies, framework refreshes
+or provider calls were introduced. Broad CSS cascade/inheritance/contrast,
+publisher-layout fidelity, physical hardware and full M7 acceptance remain out
+of scope.
+
+## Fresh compile/runtime addendum after resource gate — 2026-11-29
+
+The parent lifted the Android resource gate after its terminal pass. This
+addendum supersedes only the compile/simulator deferral immediately above;
+all prior host evidence and historical refusal records remain preserved.
+`EpubXML.swift` and `EpubTests.swift` are unchanged from the passing host snapshot.
+The parent independently retained the safe host hashes/counts in
+[epub-signed-spacing-host-summary.json](validation/2026-11-29/epub-signed-spacing-host-summary.json).
+Its `iosXcodeOrRuntimeRun: false` describes the earlier host-only stage; the
+fresh iOS results below are separate evidence.
+
+Xcode 26.4 (17E192), Swift 6.3; existing iOS 26.4 simulators only. Reused
+`/tmp/inkflow-epub-images-29-derived`, locked `/tmp/inkflow-epub-28-packages`, and
+the real existing `android/core/build/XCFrameworks/debug/InkflowCore.xcframework`.
+No framework refresh, dependency change, Android command, simulator creation,
+user-data reset/deletion, private-book simulator seeding or commit occurred.
+
+| Fresh check | Actual result / retained evidence |
+| --- | --- |
+| Source-only app + XCTest compile/link | **TEST BUILD SUCCEEDED**, exit 0; `/tmp/inkflow-naval-spacing-29-source.log`. |
+| SharedCore iPhone 17 build + runtime XCTest | **88/88 passed**, 0 failed/skipped/expected failures, **TEST SUCCEEDED**, exit 0; `/tmp/inkflow-naval-spacing-29-iphone.log`, `/tmp/inkflow-naval-spacing-29-iphone.xcresult`. |
+| SharedCore iPad (A16) build + runtime XCTest | **88/88 passed**, 0 failed/skipped/expected failures, **TEST SUCCEEDED**, exit 0; `/tmp/inkflow-naval-spacing-29-ipad.log`, `/tmp/inkflow-naval-spacing-29-ipad.xcresult`. |
+| Private-host follow-up recheck | **2/2 passed**, 0 failures; still 66 chapters / 16 illustration occurrences, successful import/open/anchor persistence/deduplication and populated-library preservation; `/tmp/inkflow-naval-spacing-29-private-runtime-followup.log`. |
+| Runtime input/data integrity | **28/28** Swift/project/package source hashes and real framework SHA-256 unchanged on each device; existing simulator Documents and app-owned preference hashes unchanged. Both simulators returned to **Shutdown**. Per-device manifests: `/tmp/inkflow-naval-spacing-29-{iphone,ipad}-preservation.json`. |
+| Final source/private integrity | **9/9** private harness sources still match production; original private source still **651242 bytes**, SHA-256 unchanged; `/tmp/inkflow-naval-spacing-29-runtime-final-manifest.json`. |
+
+Both runtime suites include the new signed-spacing equivalence/unsafe-CSS
+regressions, signed-spacing actual ZIP import/persistence, native TextKit
+cross-chapter callback/reflow/anchor restoration, the EPUB hidden-context
+SharedCore regression and all four `SharedCoreBridgeTests`. The Foundation
+**67/67** record remains applicable to these unchanged sources. AppIntents
+metadata extraction warnings were the only build warnings; ImageIO PNG errors
+came from intentional malformed-raster rejection fixtures, whose tests passed.
+
+Exact source-only command:
+
+```sh
+INKFLOW_PACKAGES_DIR=/tmp/inkflow-epub-28-packages \
+  bash ios-native/scripts/check_swift.sh /tmp/inkflow-epub-images-29-derived source-only
+```
+
+Exact runtime command (run sequentially for each device):
+
+```sh
+xcodebuild -project ios-native/InkflowNative.xcodeproj \
+  -scheme InkflowNativeSharedCore -configuration SharedCore \
+  -destination 'platform=iOS Simulator,id=75AD4C60-8B3A-466B-8F5E-6C6DA798E70E' \
+  -derivedDataPath /tmp/inkflow-epub-images-29-derived \
+  -clonedSourcePackagesDirPath /tmp/inkflow-epub-28-packages \
+  -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
+  -resultBundlePath /tmp/inkflow-naval-spacing-29-iphone.xcresult \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build test
+```
+
+The iPad substituted destination `22439CA5-0334-4DA2-962E-EB544555CA17` and
+`/tmp/inkflow-naval-spacing-29-ipad.xcresult`. Scalar summaries exported with
+`xcrun xcresulttool get test-results summary --path <bundle>` are
+`/tmp/inkflow-naval-spacing-29-iphone-summary.json` and
+`/tmp/inkflow-naval-spacing-29-ipad-summary.json`. All three owned paths pass
+`git diff --check`; production/harness and private-source hashes match the
+parent's independently retained host summary.
+
+**Remaining gap:** the existing scripts provide compile/unit-runtime checks and
+a macOS private-host harness, but no isolated private-book UI import harness.
+The app uses its normal library/file-importer path. No private source was seeded
+into simulator app storage, and no actual-book rendered UI smoke or process-kill
+relaunch is claimed. Fresh runtime evidence is synthetic XCTest, including native
+UIKit/TextKit behavior; private-book import/open/persistence remains host
+process-state reconstruction. Full M7, publisher-layout fidelity and physical
+hardware acceptance remain outside this bounded slice. Verification stops here;
+parent owns integration and any further acceptance.
+
+
+## Durable runtime summary links — 2026-11-29
+
+The parent independently reviewed the terminal Xcode logs and both result
+bundles, then retained the safe scalar XCTest summaries:
+
+- [Signed-spacing iPhone summary](validation/2026-11-29/epub-signed-spacing-iphone-summary.json): **88/88 passed**, zero failures/skips/expected failures.
+- [Signed-spacing iPad summary](validation/2026-11-29/epub-signed-spacing-ipad-summary.json): **88/88 passed**, zero failures/skips/expected failures.
+
+These durable summaries supplement the runtime evidence above. This final
+change only adds documentation links; no source/test changes or further test
+runs occurred. The private-book rendered-UI gap remains as stated. Parent owns
+commit/push; the bounded compatibility and verification work is complete.

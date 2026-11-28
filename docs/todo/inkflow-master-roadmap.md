@@ -62,7 +62,7 @@
 | 中英日韩界面 | integration24 新增页面四语资源检查及紧凑截图审查通过；宽屏有分项回归，完整视觉矩阵及母语全文审校仍缺 | [多语言报告](../../android/LOCALIZATION.md)；未完成母语全文审校 |
 | 三 Tab、四首页、录屏级 UI、六 Agent/双格式 Skill | 三 Tab/四首页已接入，四语 × 四风格及书架动作有设备回归；六 Agent 中五个可用、教练禁用，完整工具/UI 验收仍缺 | 专项规范中的代码映射；不得把十 Skill 当六 Agent 已完成 |
 | 偏好备份 | v5 往返、v1–v4 恢复、旧 Skill 回退与本机偏好隔离已有 10 项设备回归；完整设置矩阵仍待验收 | [NativeSettingsBackup.kt](../../android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeSettingsBackup.kt) |
-| iOS/iPadOS | 原生骨架及编译检查已有；运行时/XCFramework 真链接和全功能验收未完成 | [iOS 验证](../../ios-native/VALIDATION.md) |
+| iOS/iPadOS | 原生骨架、SharedCore真链接及iPhone/iPad模拟器88项运行测试已有；实书UI及全功能对齐未完成 | [iOS 验证](../../ios-native/VALIDATION.md) |
 
 ## 五条主线与编号任务
 
@@ -95,7 +95,7 @@
 | C3 | 完成归档、可执行下一行动、悬念→线索→揭示闭环 | C2、统一 Artifact；v0.5 | 归档 core/v22 动作与明确预览/确认/重开 UI 已接入；integration65 两 API 动作14项、投影6项及四语紧凑UI9项通过，完整顺序回归均无失败；含异本地ID增量传输/ZIP恢复/撤销；下一行动跨入口执行已接入，final78对应两API各9项真实UI通过、零模型调用；API31完整回归325通过/49跳过/0失败；悬念闭环仍未完成 |
 | C4 | Token 按能力/书/模型归因、本机健康度；真实/估算分开 | gateway usage；v0.5 | 成功请求日志及八维归因已有分项测试；本机失败/取消/未结束/重试观测和已暴露 HTTP 状态已接入，73双API组件各44项通过；77 API34完整回归329通过/45跳过/0失败，真实两协议诊断通过；失败 token、价格及完整 UI 验收仍缺 |
 | C5 | 三会话证据后偏好候选、用户确认才生效、跨设备 confirmed/rejected | C2、既有 Profile 边界；v0.6 | 纯 core 规则/codec 24项通过，未启用采集/上下文；原生 ZIP/fullWebDAV 出站证据与动作清理已接入，86双API各38项通过（含 rollback/WAL 写入隔离）；Flutter、入站合并、global delta、稳定会话、全局授权动作及 UI 仍缺 |
-| C6 | SwiftUI 三 Tab/四首页、iPad 双页/AI、Skill/备份对齐及运行验收 | 核心契约、v0.3–v0.6；v1.0 | 三 Tab/四首页/四语及 TXT/PDF 已有基础；SharedCore 已在 iPhone/iPad 真链接；EPUB 原生文本/图片与可取消搜索分项分别在两模拟器通过86项 XCTest，指定实书仍超出当前安全 EPUB 子集；实书与完整功能对齐仍未完成 |
+| C6 | SwiftUI 三 Tab/四首页、iPad 双页/AI、Skill/备份对齐及运行验收 | 核心契约、v0.3–v0.6；v1.0 | 三 Tab/四首页/四语及 TXT/PDF 已有基础；SharedCore 已在 iPhone/iPad 真链接；EPUB 原生文本/图片、可取消搜索及有限有符号出版间距分别在两模拟器通过88项 XCTest；指定实书主机导入/打开/锚点恢复2项通过（66章/16处插图），实书UI/进程终止恢复与完整功能对齐仍未完成 |
 
 ## R1–R8 保留与阶段对照
 

@@ -66,25 +66,71 @@ final class EpubTests: XCTestCase {
 
     func testHTMLRootVisibilityAndUnsafeStylesFailClosedBeforeBodyProjection() throws {
         for attributes in ["hidden=\"hidden\"", "aria-hidden=\"true\"", "style=\"display:none\"",
-                           "style=\"visibility:hidden\"", "style=\"opacity:0\"", "style=\"margin-left:-99999px\""] {
+                           "style=\"visibility:hidden\"", "style=\"opacity:0\"", "style=\"padding-left:-1px\""] {
             let xml = html("<p>Must not become visible context</p>").replacingOccurrences(of: "<html ", with: "<html \(attributes) ")
             assertEpubError(.unsupported) { _ = try self.parse(self.fixture(extras: ["OPS/one.xhtml": xml])) }
         }
-        let safe = html("<p id=\"start\">Visible</p>").replacingOccurrences(of: "<html ", with: "<html style=\"margin:0 auto; padding:1em\" ")
+        let safe = html("<p id=\"start\">Visible</p>").replacingOccurrences(of: "<html ", with: "<html style=\"margin:-2pt auto; text-indent:-.5em; padding:1em\" ")
         XCTAssertEqual(try parse(fixture(extras: ["OPS/one.xhtml": safe])).chapters[0].text, "Visible")
     }
 
-    func testSpacingRequiresFiniteNonnegativeVerifiableLengthsEverywhere() throws {
-        for declaration in ["margin-left:-99999px", "margin:1em -2px", "padding:-0.1em", "padding:calc(1em - 2em)",
+    func testSpacingRequiresFiniteVerifiableLengthsAndNonnegativePaddingEverywhere() throws {
+        for declaration in ["padding-left:-99999px", "padding:1em -2px", "padding:-0.1em", "padding:calc(1em - 2em)",
                             "margin-left:var(--offset)", "margin:NaNpx", "margin:infinity", "padding:auto", "margin:4junk",
-                            "margin:2", "padding:1em 2em 3em 4em 5em", "margin:1e999px"] {
+                            "margin:2", "padding:1em 2em 3em 4em 5em", "margin:1e999px",
+                            "margin:-2", "margin:+2", "margin:--2px", "margin:+-2px", "margin:-NaNpx",
+                            "text-indent:-Infinity", "text-indent:-1e999px", "text-indent:auto", "text-indent:-1em 2em",
+                            "margin:0 -1em auto 2pt 3px", "margin:-" + String(repeating: "9", count: 64) + "px"] {
             assertEpubError(.unsupported) { _ = try EpubCSS.declarations(declaration, inline: true) }
             assertEpubError(.unsupported) { try EpubCSS.stylesheet("p{\(declaration)}") }
             assertEpubError(.unsupported) { try EpubCSS.stylesheet("@page{\(declaration)}") }
         }
-        for css in ["margin:0 auto 2em", "padding:0.25em 0 5pt 10%", "margin-left:2em"] {
+        for css in ["margin:0 auto 2em", "padding:0.25em 0 5pt 10%", "margin-left:2em",
+                    "margin:-.5em +2pt auto -10%", "margin-top:-1rem", "margin-bottom:+2pc",
+                    "margin-left:-3cm", "margin-right:+4mm", "margin:-1in -2px", "margin:-0 +0",
+                    "text-indent:-99999px", "text-indent:+.5em", "text-indent:-0"] {
             XCTAssertFalse(try EpubCSS.declarations(css, inline: true))
             XCTAssertNoThrow(try EpubCSS.stylesheet("p{\(css)} @page{\(css)}"))
+        }
+    }
+
+    func testSignedSpacingPreservesCanonicalTextFragmentsAndRastersAcrossStyleSources() throws {
+        let body = "<p id=\"start\">Original 👩‍💻 é 中文.</p><img id=\"art\" src=\"art.png\" alt=\"Illustration\"/><p id=\"end\">End.</p><p style=\"display:none\">Hidden canary</p>"
+        let image = try png()
+        let baseline = try parse(fixture(body: body, binary: ["OPS/art.png": image])).chapters[0]
+        let spacing = "margin:-99999px +2pt auto -10%; text-indent:-.5em"
+        for route in ["inline", "embedded", "linked"] {
+            let styledBody = route == "inline" ? body.replacingOccurrences(of: "<p id=\"start\"", with: "<p style=\"\(spacing)\" id=\"start\"") : body
+            let head = route == "embedded" ? "<style>p,img{\(spacing)} @page{margin:-2pt +3pt}</style>" :
+                (route == "linked" ? "<link rel=\"stylesheet\" href=\"spacing.css\"/>" : "")
+            let extras = route == "linked" ? ["OPS/spacing.css": "p,img{\(spacing)} @page :left{margin:-2pt +3pt}"] : [:]
+            let value = try parse(fixture(body: styledBody, head: head, extras: extras, binary: ["OPS/art.png": image]))
+            let chapter = value.chapters[0]
+            XCTAssertEqual(chapter.text, baseline.text, route)
+            XCTAssertFalse(chapter.text.contains("Hidden canary"), route)
+            XCTAssertEqual(chapter.fragments, baseline.fragments, route)
+            XCTAssertEqual(chapter.illustrations.map(\.offset), baseline.illustrations.map(\.offset), route)
+            XCTAssertEqual(chapter.illustrations.map(\.raster.hash), baseline.illustrations.map(\.raster.hash), route)
+            XCTAssertEqual(chapter.illustrations.map(\.raster.path), baseline.illustrations.map(\.raster.path), route)
+            let position = value.position(chapter: 0, offset: try XCTUnwrap(chapter.fragments["end"]))
+            XCTAssertEqual(try value.restore(position).offset, baseline.fragments["end"], route)
+        }
+    }
+
+    func testSignedSpacingCannotBypassOtherCSSValidation() throws {
+        for unsafe in ["padding:-1px", "padding-right:-1em", "width:-1px", "height:-1px", "font-size:-1em", "line-height:-1",
+                       "position:absolute", "left:-99999px", "transform:translateX(-1px)", "unknown-property:1",
+                       "background:url(https://example.invalid/art.png)", "behavior:execute", "text-indent:calc(-1em)",
+                       "margin:var(--offset)", "margin:1em !important", "opacity:0", "color:white;background:white"] {
+            let css = "margin:-1em;text-indent:+2pt;\(unsafe)"
+            assertEpubError(.unsupported) { _ = try EpubCSS.declarations(css, inline: true) }
+            assertEpubError(.unsupported) { _ = try self.parse(self.fixture(head: "<style>p{\(css)}</style>")) }
+            assertEpubError(.unsupported) { _ = try self.parse(self.fixture(head: "<link rel=\"stylesheet\" href=\"spacing.css\"/>", extras: ["OPS/spacing.css": "p{\(css)}"])) }
+        }
+        for hidden in ["display:none", "visibility:hidden"] {
+            let css = "margin:-1em;text-indent:-2pt;\(hidden)"
+            XCTAssertTrue(try EpubCSS.declarations(css, inline: true))
+            assertEpubError(.unsupported) { try EpubCSS.stylesheet("p{\(css)}") }
         }
     }
 
@@ -250,11 +296,11 @@ final class EpubTests: XCTestCase {
         assertEpubError(.unsupported) { _ = try self.parse(self.fixture(body: "<p id=\"start\">Visible</p><div style=\"visibility:hidden\"><span style=\"visibility:visible\">Required</span></div>")) }
     }
 
-    func testPageCSSOnlyAllowsNonnegativeSpacingAndCannotIntroduceHiddenOrGeneratedContent() throws {
-        let css = "@page { margin:0 5pt; padding:1em; } p { display:block; font-size:1.2em; width:80%; color:#916b23; line-height:1.618em; }"
+    func testPageCSSOnlyAllowsValidatedSpacingAndCannotIntroduceHiddenOrGeneratedContent() throws {
+        let css = "@page { margin:-2em +5pt; padding:1em; } p { display:block; font-size:1.2em; width:80%; color:#916b23; line-height:1.618em; }"
         let value = try parse(fixture(head: "<style>\(css)</style>"))
         XCTAssertTrue(value.chapters[0].text.contains("Visible"))
-        for css in ["@page { content:'required'; }", "@page { @top-left { content:'required'; } }", "@page { margin:-2em; }",
+        for css in ["@page { content:'required'; }", "@page { @top-left { content:'required'; } }", "@page { padding:-2em; }",
                     "@page { size:0; }", "@media screen { p{display:none} }", "p { color:transparent }", "p { clip:rect(0,0,0,0) }"] {
             assertEpubError(.unsupported) { try EpubCSS.stylesheet(css) }
         }
@@ -443,8 +489,9 @@ final class EpubTests: XCTestCase {
         XCTAssertFalse(try session.completeLoad(publication, position: nil, token: currentLoad))
     }
     @MainActor func testAsyncImportPersistsRestoresRepairsAndDeduplicatesConcurrently() async throws {
-        let file = try fixture(body: "<p id=\"start\">Original 👩‍💻 text.</p><img src=\"art.png\" alt=\"Illustration\"/>",
-                               repeatSpine: true, binary: ["OPS/art.png": png()])
+        let file = try fixture(body: "<p id=\"start\" style=\"text-indent:-.5em\">Original 👩‍💻 text.</p><img src=\"art.png\" alt=\"Illustration\"/>",
+                               repeatSpine: true, head: "<link rel=\"stylesheet\" href=\"spacing.css\"/>",
+                               extras: ["OPS/spacing.css": "p{margin:-2pt +1em} @page{margin:-1pt 0}"], binary: ["OPS/art.png": png()])
         let target = directory.appendingPathComponent("library")
         let store = LibraryStore(directory: target)
         async let first = store.importFilesAsync([file])
