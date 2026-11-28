@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-29",
+  "build": 46,
+  "serial": "emulator-5580",
+  "api": 34,
+  "runId": "2e6c78a0-9e6e-4cb0-beab-2207ad013d6e",
+  "protocol": "openai",
+  "scope": "WHOLE_BOOK",
+  "result": "passed_after_explicit_resume",
+  "uninterrupted": false,
+  "production65Validated": false,
+  "instrumentation": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 1798.131,
+    "terminalStatus": {
+      "test": "explicitlyAuthorizedRealBookCompletesWithSafeAndGrantedViews",
+      "statusCode": 0
+    },
+    "finalSummary": "OK (1 test)",
+    "completionCode": -1,
+    "sourceLog": "/tmp/inkflow-generation46-whole-resume45.log",
+    "sourceLogSha256": "b5832868b2f4caa709f637e405f13372f92a7589ac35847ed1b15c6cd893b064",
+    "hostSessionExitCodeReportedByParent": 0,
+    "hostSessionIdReportedByParent": 31114
+  },
+  "safeReport": {
+    "file": "final-safe.json",
+    "sha256": "d2f865668277e1efe39bbaa9dc8df44faf3f0138631f17bb98eac307462b3454",
+    "fieldsVerified": true
+  },
+  "completion": {
+    "initialCheckpointCount": 45,
+    "checkpointCount": 63,
+    "expectedCheckpointCount": 63,
+    "checkpointIntegrityVerified": true,
+    "taskstatus": "completed",
+    "resumed": true,
+    "fixturePreserved": false,
+    "resumeAvailable": false
+  },
+  "retainedMaterialCounts": {
+    "safe": 13,
+    "explicitlyGrantedAll": 629,
+    "semanticQualityIndependentlyReviewed": false
+  },
+  "thisAttemptUsage": {
+    "requestCount": 18,
+    "completedRequestCount": 18,
+    "completedTransportAttempts": 18,
+    "inputTokens": 57126,
+    "outputTokens": 105113,
+    "estimatedTokenRequests": 0,
+    "usageScope": "THIS_ATTEMPT"
+  },
+  "installedApks": {
+    "app.apk": {
+      "sha256": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+      "matchesFrozenBuild46": true,
+      "frozenHostApkHashMatches": true
+    },
+    "test.apk": {
+      "sha256": "cf4749219678e8cea5e05b84623afcf1dc3828e4390ac50e466f07e90a830f5c",
+      "matchesFrozenBuild46": true,
+      "frozenHostApkHashMatches": true
+    }
+  },
+  "frozenApkProvenance": "/tmp/inkflow-generation46-apks/run.json",
+  "sourceAssertionReview": {
+    "file": "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeRealBookGenerationAcceptanceTest.kt",
+    "reviewedSourceSha256": "dd8f1622ee5c017206476e748565ed96781fc060afcf07e38b72659144b9eafe",
+    "lineReferences": {
+      "resumeInputProviderIdentityBinding": [
+        188,
+        239,
+        230
+      ],
+      "noReimportOnResume": [
+        195
+      ],
+      "wholeBookUncapped": [
+        279
+      ],
+      "authorizedScopeSeparateFromReadingCursor": [
+        286,
+        305
+      ],
+      "committedChunksNeverGatewayAgain": [
+        215,
+        343
+      ],
+      "initialCheckpointPrefixUnchanged": [
+        528,
+        342
+      ],
+      "completedAndAllExpectedChunks": [
+        339,
+        531
+      ],
+      "realGatewaySchemaEvidenceSingleRepair": [
+        225,
+        221
+      ],
+      "safeGrantedViewAndSourceChecks": [
+        480,
+        485,
+        501,
+        515,
+        516
+      ],
+      "unchangedReadingAnchor": [
+        354,
+        366
+      ],
+      "reopenPersistenceWithoutModelRequests": [
+        363,
+        352,
+        367
+      ],
+      "inputFilesRetainedByHarness": [
+        165,
+        355
+      ],
+      "safeCleanupReport": [
+        409
+      ]
+    },
+    "originalFrozenApkProvenanceContainsSourceHash": false
+  },
+  "retainedHistoricalEvidence": {
+    "retained-failure.json": {
+      "sha256": "0942fe78dfec83c6f7309f7a6a415b4edafdc9d108c2d7074b6e34944e6eccaa",
+      "unchanged": true
+    },
+    "resume-observed.json": {
+      "sha256": "e842c4b5aea4c159a0078c7d3423661742ae2ac059d0b36cc3779c2ceaf25ccf",
+      "unchanged": true
+    }
+  },
+  "verificationBoundaries": {
+    "onlyNamedSafeDeviceReportRead": true,
+    "privateConfigRead": false,
+    "privateManifestRead": false,
+    "installationOrTestsRun": false,
+    "forceStop": false,
+    "otherDevicesTouched": false
+  },
+  "gaps": [
+    "This is build46 OpenAI-compatible WHOLE_BOOK completion after an earlier failed attempt; it is not uninterrupted generation, Anthropic WHOLE_BOOK or production65 generation evidence.",
+    "13 safe / 629 authorized-all are retained projection counts, not a semantic-quality score or an independent factual-quality audit.",
+    "Request/token counters are THIS_ATTEMPT only; the earlier retained failure has its own counters and is not erased or silently included.",
+    "Original build46 APK provenance records APK hashes but no source snapshot hash; assertion references record the inspected frozen-in-session source separately.",
+    "No secret-bearing manifest/config or generated body/source excerpts were fetched; input retention and fixture cleanup are substantiated by the successful harness/assertions and safe report, not by separate private-directory inspection."
+  ]
+}

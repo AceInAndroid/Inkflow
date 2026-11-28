@@ -11,8 +11,9 @@
 [Native P1](native-reading-p1.md)，验收以
 [持续阅读与生成报告](../../android/CONTINUED_TEST_2026-11-26.md)、
 [四语报告](../../android/LOCALIZATION.md)为基线。
-GenerationAuthorization 已由主线程初步实现，**待测试**；scope 扩展、v5 兼容与整阶段交付
-须分别验证。默认展示已读与本书本次“查看全部”授权必须隔离。
+GenerationAuthorization 已接入原生请求、上下文和持久任务；范围契约、v5 兼容及
+build46 全书显式恢复的分项证据见[实施记录](../../android/IMPLEMENTATION_2026-11-28.md)。
+默认已读与本书本次“查看全部”授权仍隔离，不能由这些分项放行整阶段。
 当前同步为 WebDAV、自托管 HTTPS 进度与本地 ZIP；新功能不得另起同步/剧透链路。
 
 原生 Android/KMP 迁移同时遵循 [Native AI Contract](native-ai-contract.md)，实施范围见

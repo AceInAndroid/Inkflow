@@ -8,7 +8,37 @@
     "app.apk": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
     "test.apk": "cf4749219678e8cea5e05b84623afcf1dc3828e4390ac50e466f07e90a830f5c"
   },
-  "status": "resumed_in_progress_not_full_book_pass",
+  "status": "completed_after_explicit_resume_not_uninterrupted",
   "sameTaskSameProviderSameScope": true,
-  "initialCheckpointCount": 45
+  "initialCheckpointCount": 45,
+  "previousObservationStatus": "resumed_in_progress_not_full_book_pass",
+  "finalVerification": {
+    "date": "2026-11-29",
+    "installedApks": {
+      "app.apk": {
+        "sha256": "a8a219b5b87dfe7a7198c464b90394986e94ab2238ec27da3de20229f37c7a7f",
+        "matchesFrozenBuild46": true,
+        "frozenHostApkHashMatches": true
+      },
+      "test.apk": {
+        "sha256": "cf4749219678e8cea5e05b84623afcf1dc3828e4390ac50e466f07e90a830f5c",
+        "matchesFrozenBuild46": true,
+        "frozenHostApkHashMatches": true
+      }
+    },
+    "terminalSummary": "terminal-summary.json",
+    "finalSafeReport": "final-safe.json",
+    "finalSafeReportSha256": "d2f865668277e1efe39bbaa9dc8df44faf3f0138631f17bb98eac307462b3454",
+    "resumed": true,
+    "initialCheckpointCount": 45,
+    "finalCheckpointCount": 63,
+    "expectedCheckpointCount": 63,
+    "safeCount": 13,
+    "allCount": 629,
+    "usageScope": "THIS_ATTEMPT",
+    "fixturePreserved": false,
+    "productionBuildAttribution": 46,
+    "notProduction65": true,
+    "retainedHistoricalFilesUnchanged": true
+  }
 }

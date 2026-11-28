@@ -416,3 +416,49 @@ terminal test status, OK1 marker and frozen assertion chain, not screenshot
 existence. The screenshot contains source text and stays in device-private
 storage. This test proves unchanged accounted usage, not an independent network
 canary trace. No AI credentials were read by this transfer test.
+
+
+## Final OpenAI whole-book completion after resume — build46 / API34
+
+The earlier in-progress observation above is now superseded by final completion,
+while its failure/resume evidence remains retained. On emulator-5580 the frozen
+build46 standard app/test pair completed the explicitly resumed OpenAI-compatible
+WHOLE_BOOK task: **1/1 passed, 1798.131s** for this final attempt. The terminal
+method status is0, summary is `OK (1 test)`, and instrumentation completion is-1.
+The parent reported host session31114 exit0. At verification time both installed APK hashes
+were independently read and matched the frozen build46 APK files and original
+provenance; this is **build46 evidence, not production65 generation acceptance**.
+[Final terminal/provenance evidence](validation/2026-11-29/real-generation46-resume45/terminal-summary.json).
+
+The only app-private content fetched for this verification was the named safe
+report. It records completed **63/63 checkpoints**, **45 initial checkpoints**,
+`checkpointIntegrityVerified=true`, `resumed=true`, and
+`fixturePreserved=false` / `resumeAvailable=false`. The frozen test's successful
+assertion chain verifies uncapped eligible WHOLE_BOOK chunks, frozen task/source/
+provider/scope and captured reading boundary, an unchanged initial checkpoint
+prefix, gateway calls only for pending chunk identities, all expected checkpoints,
+nonempty source-backed materials, conservative safe visibility and an explicit
+same-book grant. It also verifies the original reading anchor/text offset and
+completed checkpoint persistence after reopening the fixture store, with no extra
+model calls for those views/reopen checks. The original build46 APK provenance
+contains APK hashes but no source-snapshot hash; the inspected source hash/line
+references are recorded separately rather than inventing a historical source hash.
+[Final safe report](validation/2026-11-29/real-generation46-resume45/final-safe.json).
+
+The retained projections contain **13 safe / 629 explicitly authorized-all**
+materials; safe is a subset, not an additional13. These are retained visibility
+counts, not an independently reviewed semantic-quality claim. **THIS_ATTEMPT**
+usage is18 requests,57126 input tokens and105113 output tokens, covering the18
+remaining checkpoints; it is not cumulative usage for all attempts. Production
+schema/Evidence validation and the bounded single-correction path remain in use.
+The earlier45-checkpoint AiTransportFailure and in-progress47-checkpoint observation
+are preserved byte-for-byte in
+[retained-failure.json](validation/2026-11-29/real-generation46-resume45/retained-failure.json)
+and
+[resume-observed.json](validation/2026-11-29/real-generation46-resume45/resume-observed.json).
+
+This proves **OpenAI-compatible whole-book completion after explicit recovery**,
+not uninterrupted success, Anthropic whole-book completion, or an independent
+content-quality audit. No private config, secret-bearing manifest, generated text,
+model output or headers were exported. Verification performed no install,
+force-stop or test execution and did not access emulator-5584 or any other device.
