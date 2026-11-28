@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-29",
+  "scope": "Flutter outbound private v22 snapshot used by ZIP and full WebDAV",
+  "toolchain": {
+    "Flutter": "3.35.6",
+    "Dart": "3.9.2"
+  },
+  "checks": [
+    {
+      "command": "flutter test --no-pub test/service/database_portability_test.dart test/dao/database_migration_test.dart --reporter expanded",
+      "passed": 81,
+      "failed": 0
+    },
+    {
+      "command": "flutter analyze --no-pub lib/service/database_portability.dart lib/dao/database.dart lib/page/settings_page/sync.dart test/service/database_portability_test.dart",
+      "issues": 0
+    },
+    {
+      "command": "flutter test --no-pub test/config/prefs_backup_credentials_test.dart test/config/prefs_backup_test.dart test/service/sync/reading_agent_sync_service_test.dart --reporter expanded",
+      "passed": 16,
+      "failed": 0
+    }
+  ],
+  "sources": {
+    "lib/service/database_portability.dart": "fa4e22627ea559696c60c0d28f6a706a42edfe0d172bc655f8389e8ebc7bb0d7",
+    "lib/dao/database.dart": "2d2b04b8442c87986c4d5a7727d902e10bb4850ec980a98c7772ba0fb6f97fe3",
+    "lib/page/settings_page/sync.dart": "035964b94e7ada4170e9ee977a4fef8e44726e154530c36ed73d541979e2dea2",
+    "test/service/database_portability_test.dart": "dd8b8b3cfd6eab76c41216a81c4afef924608875291be4884144fd271c23530f"
+  },
+  "compatibilityGap": "SQLite <3.27 exports fail closed; no unsafe checkpoint/raw-copy fallback. Some Android <=28 environments affected.",
+  "notCovered": [
+    "Flutter on-device SQLite/ZIP UI",
+    "physical WebDAV",
+    "localized failure-toast widget rendering",
+    "incoming Flutter profile merging"
+  ],
+  "newDependencies": false,
+  "independentReview": {
+    "actionableFindings": 0,
+    "repeatedTargetedTestsPassed": 66,
+    "failed": 0,
+    "limitations": [
+      "Writer checks do not deterministically force overlap during VACUUM INTO",
+      "Simultaneous exports and widget cancellation/save-failure/cleanup-I/O paths untested"
+    ]
+  }
+}

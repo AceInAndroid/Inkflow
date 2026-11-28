@@ -114,6 +114,13 @@ The earlier failed2h39 and corrected harness attempts remain recorded. Physical
 multi-hour reading, TTS/Bluetooth/E-INK/foldable and current-build long reading
 remain uncovered; this emulator result does not complete M4/M6 or full-book AI.
 
+Current86 was separately smoke-tested on API34: **121.196 seconds** active
+reading, **83 turns**, four background restores and one exact process restore;
+zero model requests/crashes/ANRs, unchanged usage, owned-fixture cleanup passed.
+Both installed hashes match86. The host correctly reports
+`smoke_passed_below_2h` / `meetsTwoHourGate=false`; this is not an extension of
+the65/66 formal run. [Result](validation/2026-11-29/reader-stability-smoke86/result.json).
+
 ## C3 next-action integration — component and actual UI validation
 
 The live Hub/Practice projection now opens the exact current card or goal, keeps
@@ -326,3 +333,31 @@ gates. API24–30 reservation behavior, physical WebDAV and the broad UI matrix 
 uncovered; API31/34 component passes do not stand in for them. Backup version and
 SQLite version remain unchanged. Evidence-free portable rows are never decoded
 as witness-bearing local ReaderProfile records.
+
+
+## Flutter outbound portable database boundary
+
+The legacy Flutter full-WebDAV producer and ZIP export now share
+`DatabasePortability.createSnapshot`. It uses SQLite `VACUUM INTO` for a consistent
+private copy, validates the v22 privacy layouts and bounded strict action JSON,
+removes candidates and whole profile actions, clears decision witnesses, preserves
+opaque confirmed/rejected values/keys/clocks/expiry, and compacts deleted bytes.
+The snapshot is closed before either transport uses it. ZIP admits exactly one
+`databases/app_database.db`; live database directories, WAL and SHM are excluded.
+Encoder failures remove partial archives; the export owner cleans snapshots and
+uses the existing localized failure toast. No new dependency or schema/version.
+
+Fresh Flutter3.35.6 / Dart3.9.2 validation: **81/81** targeted+database-migration
+checks; **16/16** retained preference-credential/allowlist and incremental-sync
+checks; focused analysis of all four changed files reports **no issues**.
+Independent read-only review found no concrete actionable issue and separately
+reran the **66/66** portability tests (a repeat, not66 additional distinct tests).
+[Sources, commands, results and gaps](validation/2026-11-29/portable-profile/flutter-outbound.json).
+
+Compatibility is explicit: SQLite **<3.27 cannot export** through these two
+Flutter paths, affecting some Android<=28 environments. Export fails closed;
+there is no checkpoint-then-raw-copy fallback. Host FFI does not validate every
+platform driver; real Flutter-device/WebDAV and toast widget behavior remain
+uncovered. Writer tests check consistency without deterministically forcing
+write overlap during VACUUM; simultaneous exports and cleanup-I/O failures are
+not proven. Incoming Flutter merge/default semantics remain separate C5 gates.

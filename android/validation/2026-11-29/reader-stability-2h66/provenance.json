@@ -10,5 +10,11 @@
   "command": "python3 android/tools/run_reader_stability.py --adb <SDK>/platform-tools/adb --serial emulator-5584 --duration 7200 --stages 2 --background-every 60 --turn-interval-ms 1000 --max-pss-mib 1024 --output <private-temp>",
   "notCurrentIntegration86Acceptance": true,
   "forwardChapterCrossings": 240,
-  "backwardChapterCrossings": 236
+  "backwardChapterCrossings": 236,
+  "privateSource": {
+    "bytes": 651242,
+    "sha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+    "originalAndDeviceCacheMatch": true,
+    "verifiedAfterRun": true
+  }
 }

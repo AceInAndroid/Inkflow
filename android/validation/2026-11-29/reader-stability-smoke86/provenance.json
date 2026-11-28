@@ -1,0 +1,15 @@
+{
+  "applicationIntegration": 86,
+  "testHarness": 86,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "realPrivateEpub": true,
+  "twoHourAcceptance": false,
+  "privateSource": {
+    "bytes": 651242,
+    "sha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+    "originalAndDeviceCacheMatch": true,
+    "verifiedAfterRun": true
+  }
+}

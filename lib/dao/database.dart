@@ -8,6 +8,7 @@ import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/models/book.dart';
 import 'package:anx_reader/models/reading_agent.dart';
 import 'package:anx_reader/service/book.dart';
+import 'package:anx_reader/service/database_portability.dart';
 import 'package:anx_reader/utils/get_path/get_base_path.dart';
 import 'package:anx_reader/utils/get_path/databases_path.dart';
 import 'package:anx_reader/utils/log/common.dart';
@@ -712,55 +713,15 @@ class DBHelper {
     }
   }
 
-  /// Create a snapshot of the database for upload using VACUUM INTO
-  /// This avoids closing the database or locking it for long periods
+  /// Both full WebDAV and ZIP export use this closed, sanitized private copy.
+  /// The transport must delete the returned file in a finally block.
   static Future<String> prepareUploadSnapshot() async {
-    try {
-      final db = await DBHelper().database;
-      final cacheDir = await getAnxCacheDir();
-      final timestamp = DateTime.now().millisecondsSinceEpoch;
-      final snapshotPath = join(cacheDir.path, 'snapshot_aaaa_$timestamp.db');
-
-      // Ensure any existing file is removed
-      final snapshotFile = File(snapshotPath);
-      if (snapshotFile.existsSync()) {
-        await snapshotFile.delete();
-      }
-
-      // VACUUM INTO creates a transactionally consistent copy
-      // It works even if the DB is in WAL mode and open
-      try {
-        // Use string interpolation instead of binding for VACUUM INTO
-        // as some SQLite wrappers/versions don't support bindings in VACUUM statements
-        final escapedPath = snapshotPath.replaceAll("'", "''");
-        await db.execute("VACUUM INTO '$escapedPath'");
-      } catch (e) {
-        AnxLog.warning('Database: VACUUM INTO failed ($e)');
-
-        // Fallback strategy for platforms with older SQLite versions
-        // (SQLite 3.27.0+ required for VACUUM INTO support)
-        AnxLog.info('Database: Using fallback strategy (Checkpoint+Copy)');
-
-        // 1. Force Checkpoint to ensure all WAL data is written to main DB file
-        await db.rawQuery('PRAGMA wal_checkpoint(TRUNCATE)');
-
-        // 2. Copy file manually
-        final databasePath = await getAnxDataBasesPath();
-        final dbPath = join(databasePath, 'app_database.db');
-        await File(dbPath).copy(snapshotPath);
-      }
-
-      AnxLog.info('Database: Created snapshot at $snapshotPath');
-
-      // Ensure the snapshot has a clean header (Legacy mode)
-      // This guarantees the uploaded file is compatible with all platforms
-      await fixDatabaseHeader(snapshotPath);
-
-      return snapshotPath;
-    } catch (e) {
-      AnxLog.severe('Database: Failed to create snapshot: $e');
-      rethrow;
-    }
+    final snapshot = await DatabasePortability.createSnapshot(
+      source: await DBHelper().database,
+      factory: databaseFactory,
+      cacheDirectory: await getAnxCacheDir(),
+    );
+    return snapshot.path;
   }
 
   /// Directly patch the database file header to switch from WAL mode to Legacy mode
