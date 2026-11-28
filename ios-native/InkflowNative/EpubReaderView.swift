@@ -10,6 +10,7 @@ struct EpubReaderView: View {
     @State private var fontSize: Double
     @State private var failure: LibraryFailure?
     @State private var loadRequest = UUID()
+    @State private var choosingSearch = false
     @State private var choosingChapter = false
     @State private var choosingPage = false
     @State private var pageInput = ""
@@ -52,7 +53,7 @@ struct EpubReaderView: View {
                         visibleStart = range.location; visibleEnd = NSMaxRange(range)
                         pageIndex = index; pageCount = count; speech.stop()
                         let progress = (Double(display.index) + Double(visibleEnd) / Double(max(1, display.text.utf16.count))) / Double(publication.chapters.count)
-                        library.updateEPUBPosition(id: book.id, position: position, progress: progress)
+                        if !choosingSearch { library.updateEPUBPosition(id: book.id, position: position, progress: progress) }
                     }, onSelection: { if session.accepts(display.id) { selection = $0 } }, requestedPage: requestedPage, illustrations: display.illustrations)
                     .id(display.id)
             } else { ProgressView(InterfaceText.opening.text(language)) }
@@ -98,8 +99,20 @@ struct EpubReaderView: View {
         }
         .toolbar {
             ToolbarItemGroup(placement: .primaryAction) {
+                Button(InterfaceText.searchThisBook.text(language), systemImage: "magnifyingglass") { speech.stop(); choosingSearch = true }.disabled(session.publication == nil)
                 Button(InterfaceText.chapters.text(language), systemImage: "list.bullet") { choosingChapter = true }.disabled(session.publication == nil)
                 Button(InterfaceText.jumpToPage.text(language), systemImage: "number.square") { pageInput = String(pageIndex + 1); choosingPage = true }.disabled(pageCount == 0)
+            }
+        }
+        .sheet(isPresented: $choosingSearch) {
+            if let publication = session.publication {
+                EpubSearchSheet(publication: publication) { hit in
+                    guard let current = session.publication,
+                          let target = try? EpubSearch.destination(hit, in: current) else { return false }
+                    go(target.index, offset: target.offset)
+                    choosingSearch = false
+                    return true
+                }
             }
         }
         .sheet(isPresented: $choosingChapter) {
@@ -154,5 +167,87 @@ struct EpubReaderView: View {
             library.updateEPUBPosition(id: book.id, position: position,
                 progress: (Double(index) + Double(position.utf16Offset) / Double(max(1, display.text.utf16.count))) / Double(publication.chapters.count))
         }
+    }
+}
+
+/// Search presentation reads an immutable validated publication; only an accepted result invokes navigation.
+private struct EpubSearchSheet: View {
+    let publication: EpubPublication
+    let choose: (EpubSearchHit) -> Bool
+    @Environment(\.interfaceLanguage) private var language
+    @Environment(\.dismiss) private var dismiss
+    @StateObject private var search = EpubSearchSession()
+    @State private var staleResult = false
+    @FocusState private var enteringQuery: Bool
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: 12) {
+                HStack {
+                    TextField(InterfaceText.bookSearchPrompt.text(language), text: $search.query)
+                        .textFieldStyle(.roundedBorder).focused($enteringQuery)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
+                        .submitLabel(.search).onSubmit { submit() }
+                    Button(InterfaceText.searchThisBook.text(language)) { submit() }
+                        .disabled(!EpubSearch.validQuery(search.query))
+                }.padding(.horizontal)
+                Text(InterfaceText.bookSearchHelp.text(language)).font(.caption).foregroundStyle(.secondary)
+                    .padding(.horizontal).frame(maxWidth: .infinity, alignment: .leading)
+                switch search.phase {
+                case .idle:
+                    Spacer()
+                case .searching:
+                    ProgressView(InterfaceText.searchingBook.text(language))
+                    Button(InterfaceText.stopSearch.text(language)) { search.cancel() }
+                    Spacer()
+                case .invalidQuery:
+                    Text(InterfaceText.invalidBookQuery.text(language)).foregroundStyle(.secondary)
+                    Spacer()
+                case .failed:
+                    Text(InterfaceText.bookSearchFailed.text(language)).foregroundStyle(.secondary)
+                    Spacer()
+                case .results(let response):
+                    Text("\(InterfaceText.bookSearchResults.text(language)): \(response.hits.count)")
+                        .font(.caption).foregroundStyle(.secondary)
+                    if response.hits.isEmpty && response.stop == .complete {
+                        ContentUnavailableView(InterfaceText.noBookMatches.text(language), systemImage: "magnifyingglass")
+                    }
+                    List {
+                        ForEach(response.hits) { hit in
+                            Button {
+                                guard search.accepts(hit) else { return }
+                                enteringQuery = false
+                                if !choose(hit) { staleResult = true }
+                            } label: {
+                                VStack(alignment: .leading, spacing: 6) {
+                                    Text("\(InterfaceText.chapters.text(language)) \(hit.position.spineOrdinal + 1) · \(hit.chapterTitle)")
+                                        .font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                                    Text(hit.snippet).font(.body).foregroundStyle(.primary).lineLimit(4)
+                                }.frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                        }
+                        if response.stop != .complete {
+                            Text((response.stop == .resultLimit ? InterfaceText.bookSearchLimit : .bookSearchScanLimit).text(language))
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .navigationTitle(InterfaceText.searchThisBook.text(language)).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(InterfaceText.cancel.text(language)) { search.cancel(); dismiss() }
+                }
+            }
+            .alert(InterfaceText.epubChanged.text(language), isPresented: $staleResult) {
+                Button(InterfaceText.ok.text(language), role: .cancel) { }
+            }
+            .onAppear { enteringQuery = true }
+            .onDisappear { search.cancel() }
+        }
+    }
+    private func submit() {
+        enteringQuery = false
+        search.submit(publication)
     }
 }

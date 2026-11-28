@@ -12,11 +12,24 @@ enum InterfaceText: CaseIterable {
     case unsupported, tooLarge, invalidText, invalidPDF, loadLibraryError
     case saveLibraryError, damagedIndex, missingBook, importResults, imported, alreadyImported, restoredFile, importFailed, dismissResults
     case invalidEPUB, unsupportedEPUB, epubLimit, epubIntegrity, epubChanged, simplifiedEPUB, chapters
+    case searchThisBook, bookSearchPrompt, bookSearchHelp, searchingBook, noBookMatches, bookSearchLimit, bookSearchScanLimit
+    case invalidBookQuery, bookSearchResults, stopSearch, bookSearchFailed
     case jumpToPage, pageNumber, page, retry, defaultQuestion
 
     func text(_ language: InterfaceLanguage) -> String {
         let values: (String, String, String, String)
         switch self {
+        case .searchThisBook: values = ("Search this book", "搜索本书", "この本を検索", "이 책 검색")
+        case .bookSearchPrompt: values = ("Exact text in this book", "输入本书原文", "この本の原文を入力", "이 책의 원문 입력")
+        case .bookSearchHelp: values = ("Local text only. Case-sensitive exact match, 1–256 UTF-16 units; up to 200 results. Searching does not move your reading position.", "仅搜索本书本地文本，区分大小写、按原文精确匹配，限 1–256 个 UTF-16 单位；最多显示 200 项。搜索不会移动阅读位置。", "本のローカル本文のみ。大文字・小文字を区別する原文の完全一致（1〜256 UTF-16 単位）、最大200件。検索で読書位置は移動しません。", "책의 로컬 본문만 검색합니다. 대소문자를 구분하는 원문 일치(1–256 UTF-16 단위), 최대 200건. 검색은 읽기 위치를 옮기지 않습니다.")
+        case .searchingBook: values = ("Searching local chapters…", "正在搜索本地章节…", "ローカルの章を検索中…", "로컬 장 검색 중…")
+        case .noBookMatches: values = ("No matching text", "未找到匹配原文", "一致する本文がありません", "일치하는 본문 없음")
+        case .bookSearchLimit: values = ("Showing the first 200 matches. Refine your search to find other passages.", "已显示前 200 项匹配。请缩小搜索范围以查找其他段落。", "最初の200件を表示しています。他の箇所を探すには検索語を絞ってください。", "처음 200건을 표시합니다. 다른 구절을 찾으려면 검색어를 구체화하세요.")
+        case .bookSearchScanLimit: values = ("Local search reached its scan limit. Results cover only the scanned text.", "本地搜索已达到扫描上限，结果仅覆盖已扫描文本。", "ローカル検索の走査上限に達しました。結果は走査済みの本文のみです。", "로컬 검색 스캔 한도에 도달했습니다. 결과는 스캔한 본문만 포함합니다.")
+        case .invalidBookQuery: values = ("Enter 1–256 UTF-16 units of text, not only whitespace or an image marker.", "请输入 1–256 个 UTF-16 单位的文本，不能仅为空白或包含图片占位符。", "空白のみや画像マーカーではなく、1〜256 UTF-16 単位の本文を入力してください。", "공백만 입력하거나 이미지 표시를 포함하지 않고 1–256 UTF-16 단위의 본문을 입력하세요.")
+        case .bookSearchResults: values = ("Matches", "匹配结果", "検索結果", "검색 결과")
+        case .stopSearch: values = ("Stop search", "停止搜索", "検索を停止", "검색 중지")
+        case .bookSearchFailed: values = ("Local search could not finish. Try again.", "本地搜索未能完成，请重试。", "ローカル検索を完了できませんでした。再試行してください。", "로컬 검색을 완료하지 못했습니다. 다시 시도하세요.")
         case .invalidEPUB: values = ("Invalid EPUB package or missing required resource.", "EPUB 包无效或缺少必需资源。", "EPUB パッケージが無効か、必要なリソースがありません。", "EPUB 패키지가 잘못되었거나 필수 리소스가 없습니다.")
         case .unsupportedEPUB: values = ("This EPUB requires unsupported content, encryption, layout or styles. Nothing was silently omitted.", "此 EPUB 包含尚不支持的正文、加密、版式或样式，未静默省略内容。", "この EPUB の本文、暗号化、レイアウト、スタイルは未対応です。内容は黙って省略されません。", "이 EPUB의 본문, 암호화, 레이아웃 또는 스타일은 지원되지 않습니다. 내용을 임의로 생략하지 않습니다.")
         case .epubLimit: values = ("EPUB exceeds a resource or expansion limit.", "EPUB 超出资源或解压限制。", "EPUB がリソースまたは展開上限を超えています。", "EPUB가 리소스 또는 압축 해제 한도를 초과합니다.")

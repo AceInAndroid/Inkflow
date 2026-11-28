@@ -10,8 +10,10 @@ illustrations, image-only SVG wrappers and conservative publisher CSS support;
 it also fixes root visibility, unsafe spacing and repeated-spine work bounds.
 Final review hardening adds cancellable forward CSS scanning, explicit SVG
 viewport proof and fail-closed equal foreground/background declarations.
-Fresh verification: **57/57 host XCTest and 77/77 SharedCore XCTest on each of
-iPhone 17 / iPad (A16)**, with real source-only/SharedCore compile/link. Exact
+The local-search slice adds explicit, cancellable whole-book search and canonical
+result navigation without changing parser/CSS support. Fresh verification:
+**65/65 host XCTest and 86/86 SharedCore XCTest on each of iPhone 17 / iPad (A16)**,
+with real source-only/SharedCore compile/link. Exact
 commands, logs and remaining gaps are in `VALIDATION.md`. Full M7 parity is not
 claimed.
 
@@ -191,6 +193,46 @@ structure diagnostics, but **full import remains unsupported because its linked
 CSS contains negative margins**. No book text, image or archive is in the repo.
 Broad real-book compatibility, rich rendering and EPUB CFI remain M7 work.
 
+## EPUB whole-book local search
+
+The EPUB reader's **Search this book** sheet searches the immutable, validated
+`EpubPublication` canonical text. Typing only edits input; Search/Return explicitly
+starts a cancellable detached worker. Opening, editing, stopping or dismissing the
+sheet does not navigate or persist a reading position. Selecting a current result
+rechecks its source identity and exact match, then uses the existing canonical
+chapter/offset navigation and LibraryStore persistence.
+
+Search is literal and case-sensitive, with no Unicode normalization, regex,
+stemming or cross-chapter matching. Only whole grapheme matches become anchors:
+ZWJ emoji, combining sequences and CRLF cannot yield a partial-character target.
+Repeated spine paths remain separate occurrences in book order. Results carry
+projection v2, archive/chapter hashes, occurrence identity and UTF-16 offset;
+stale/forged identities or ranges are refused. No projection or TXT/PDF anchor
+schema changed. Queries/results are transient; only an explicit selection saves
+its position through the existing reader route.
+
+Limits: 1–256 UTF-16 units per query (not whitespace-only or containing the image
+marker), 200 results, and 64 Mi UTF-16 units scanned per submitted search. A
+visible notice distinguishes a result cap from a scan cap. Titles are bounded to
+128 units and snippets to the query plus up to 48 units on either side (352 max),
+rounded inward to full graphemes. Snippets use only this book's local projected
+text; image markers display as spaces and there is no OCR. Matching supports
+overlapping results and never combines the end of one chapter with the next.
+
+Four-language UI uses semantic system fonts/colors. Search makes no I/O, network
+or AI/model call and does not reread the archive. Generation tokens and current
+result membership reject cancelled or superseded completions and stale row
+callbacks. The existing parser/CSS support is unchanged; Naval's negative
+margins still produce an explicit unsupported error.
+
+`EpubSearchTests` adds eight host regressions and a UIKit/TextKit regression:
+literal/case/overlap/CJK matching, repeated occurrences, Unicode/chapter end,
+resource bounds, forged/stale results, real cancellation, adversarial completion
+ordering, actual ZIP import/index reload and native pagination after a font
+change. The reload test reconstructs LibraryStore/reader state from disk; it is
+not an app process-kill test. Full SwiftUI taps, keyboard/dismissal behavior,
+VoiceOver and physical-device search acceptance remain unverified.
+
 ## TXT pagination and reading positions
 
 `TextPageLayout` measures plain-text lines with `NSTextContentStorage`,
@@ -344,21 +386,24 @@ per-book font restoration and an actual three-page PDF loaded through PDFKit on
 the macOS host. Pure location tests validate page input, extreme bounds and
 composed-character UTF-16 anchors. A further iOS-only coordinator test covers
 explicit TXT jumps, stale queued callbacks and subsequent reflow; it has executed
-on both simulator models above. Run the 25 Foundation-compatible tests against the real
-Foundation/Combine/library sources on the macOS host even without an iOS runtime:
+on both simulator models above. Run the current 65 Foundation-compatible tests
+against the real Foundation/Combine/library/EPUB sources on the macOS host even
+without an iOS runtime:
 
 ```sh
 ios-native/scripts/test_foundation.sh
 ```
 
-This builds an isolated temporary Swift package without external dependencies;
-it does not execute SwiftUI, UIKit pagination, PDF rendering or speech. The iOS
-test target contains 37 source-only-compatible methods plus four
-`SharedCoreBridgeTests` methods enabled when the real InkflowCore module is
-available. Those four execute the actual Kotlin registry, precise reading/spoiler
-boundary, authorization/unknown-identifier rejection and UTF-16 validation, plus
-the Swift bridge's local-preparation display. They neither configure a provider
-nor call the gateway's execution method. All 41 passed on each simulator.
+This builds an isolated temporary Swift package using the exact locked
+ZIPFoundation 0.9.21 dependency; it does not execute SwiftUI, UIKit pagination,
+PDF rendering or speech. The iOS test target now contains 82 source-only-compatible
+methods plus four `SharedCoreBridgeTests` methods enabled when the real InkflowCore
+module is available. Those four execute the actual Kotlin registry, precise
+reading/spoiler boundary, authorization/unknown-identifier rejection and UTF-16
+validation, plus the Swift bridge's local-preparation display. They neither
+configure a provider nor call the gateway's execution method. The earlier 41-test
+foundation record and 77-test EPUB record are historical snapshots; see
+`VALIDATION.md` for the fresh search-slice evidence.
 
 The checked-in Xcode project and shared schemes are maintained with xcodeproj 1.27:
 

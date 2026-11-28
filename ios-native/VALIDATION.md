@@ -1,6 +1,141 @@
+# EPUB whole-book local search — 2026-11-29
+
+This is the current search-slice source/test snapshot on top of EPUB batch
+`aeed9a6d`. All previous 41/57/73/77-test records below describe earlier snapshots.
+The bounded local-search increment does not establish full M7 parity or broaden
+EPUB/CSS acceptance. Naval negative margins remain unsupported; no private book
+text, archive, image or model output was added or used as a search fixture.
+
+## Implemented behavior and regression evidence
+
+- `EpubSearch.swift` searches the validated immutable `EpubPublication` canonical
+  text on a detached cancellable worker. Explicit Search/Return submits; typing,
+  opening, stopping and dismissing do not navigate. Search has no I/O/network/model
+  dependency and never reparses archives. Main-actor state only publishes results.
+- Literal case-sensitive UTF-16 KMP supports overlaps, with no regex, Unicode
+  normalization or cross-chapter matching. A per-chapter grapheme boundary table
+  prevents partial ZWJ emoji, combining sequences and CRLF anchors without repeated
+  whole-cluster scans for every candidate. Cancellation checks occur per chapter,
+  during boundary construction and about every 1024 scanned units.
+- Queries are 1–256 UTF-16 units, not whitespace-only and without U+FFFC. Results
+  stop at 200 hits or 64 Mi UTF-16 scanned units and disclose which cap was reached.
+  Snippets contain only local canonical text, at most 352 units (query plus up to
+  48 units each side), rounded inward to whole graphemes. Image markers display
+  as spaces; no OCR. Displayed chapter titles are at most 128 units.
+- Hits retain projection v2, archive/chapter hashes, spine occurrence identity and
+  exact UTF-16 offset/length. Duplicate paths in repeated spine occurrences yield
+  distinct stable results. Selection rechecks the current published result and
+  exact source identity/text before using the existing `go` / canonical reader
+  anchor route. Changed/stale/forged results reject; version/hash schemas and all
+  TXT/PDF anchors remain unchanged.
+- Generation and cancellation gates suppress late worker completions even if an
+  injected worker ignores cancellation. Row callbacks reject superseded results.
+  The sheet suppresses passive page callbacks from persisting position while it
+  is open. Queries/results remain transient; only explicit selection saves via
+  the existing LibraryStore position boundary. Four-language UI uses semantic
+  system fonts/colors. Shared bridge and provider-call boundaries are unchanged.
+- Eight new host test methods cover literal/case/overlap/CJK, chapter boundaries,
+  repeated occurrences/stable identity, full Unicode graphemes/chapter end,
+  budgets, adversarial combining clusters, stale/forged targets, real detached
+  cancellation, out-of-order completion and actual ZIP import/index persistence.
+  One new UIKit method runs the actual TextKit coordinator at two font sizes and
+  verifies the selected canonical chapter-end anchor through repagination.
+
+The real-import test uses only an original tiny ZIPFoundation EPUB fixture,
+including a hidden-text canary and repeated spine. It verifies no index write
+while searching/cancelling, selects the second occurrence, flushes, and reconstructs
+LibraryStore and reader state from disk. This is **process-state reconstruction,
+not an actual app process-kill/relaunch**. The first iPhone run exposed a test-only
+JSON key-order assertion (85/86); comparing decoded persisted fields after flush
+fixed that assertion. The fresh final run below includes this fix and the current
+result-membership gate. Its initial failed bundle remains in `/tmp` for diagnosis.
+
+## Exact fresh verification
+
+Xcode 26.4 (17E192), Swift 6.3, arm64; installed iOS 26.4 (23E244).
+Reused `android/core/build/XCFrameworks/debug/InkflowCore.xcframework`, existing
+`/tmp/inkflow-epub-images-29-derived` DerivedData and locked
+`/tmp/inkflow-epub-28-packages` checkout. No framework refresh, Gradle/Android
+operation, runtime download or deletion of user data/caches occurred. Only the
+original dedicated iPhone/iPad simulators ran, sequentially; both are Shutdown.
+Final observed free disk space: approximately 17 GiB.
+
+| Check | Actual result / retained evidence |
+| --- | --- |
+| Foundation | **65/65 passed, 0 failed**; `/tmp/inkflow-search-29-foundation-verified.log`. |
+| Source-only app + XCTest compile/link | **TEST BUILD SUCCEEDED**, no runtime execution; `/tmp/inkflow-search-29-source-verified.log`. |
+| SharedCore iPhone 17 build + test | **86/86 passed, 0 failed/skipped/expected failures; TEST SUCCEEDED**; `/tmp/inkflow-search-29-iphone-verified.log`, `/tmp/inkflow-search-29-iphone-verified.xcresult`. |
+| SharedCore iPad (A16) build + test | **86/86 passed, 0 failed/skipped/expected failures; TEST SUCCEEDED**; `/tmp/inkflow-search-29-ipad-verified.log`, `/tmp/inkflow-search-29-ipad-verified.xcresult`. |
+
+Both actual suites include all nine new search methods and four real Kotlin
+SharedCore bridge tests. Scalar exports are `/tmp/inkflow-search-29-iphone-summary.json`
+and `/tmp/inkflow-search-29-ipad-summary.json`, each reporting 86 total/passed and
+zero failures/skips/expected failures. These results are fresh runtime XCTest
+execution, not source-check-only evidence. Build warnings concern skipped
+AppIntents metadata extraction; malformed-raster diagnostics come from existing
+intentional rejection fixtures.
+
+Commands (from the repository root):
+
+```sh
+bash ios-native/scripts/test_foundation.sh
+INKFLOW_PACKAGES_DIR=/tmp/inkflow-epub-28-packages \
+  bash ios-native/scripts/check_swift.sh /tmp/inkflow-epub-images-29-derived source-only
+xcodebuild -project ios-native/InkflowNative.xcodeproj \
+  -scheme InkflowNativeSharedCore -configuration SharedCore \
+  -destination 'platform=iOS Simulator,id=75AD4C60-8B3A-466B-8F5E-6C6DA798E70E' \
+  -derivedDataPath /tmp/inkflow-epub-images-29-derived \
+  -clonedSourcePackagesDirPath /tmp/inkflow-epub-28-packages \
+  -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
+  -resultBundlePath /tmp/inkflow-search-29-iphone-verified.xcresult \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build test
+xcrun xcresulttool get test-results summary \
+  --path /tmp/inkflow-search-29-iphone-verified.xcresult
+```
+
+The iPad invocation substituted destination
+`22439CA5-0334-4DA2-962E-EB544555CA17` and result bundle
+`/tmp/inkflow-search-29-ipad-verified.xcresult`. Logs and result bundles remain
+outside the repository. `ruby ios-native/scripts/generate_project.rb` registered
+the new source/test; the generator and source-check script needed no logic edits.
+The Foundation script registers both new files in its isolated package.
+
+## Search-slice write set and remaining scope
+
+Exactly eight paths; parent owns review, staging, commit and push:
+
+```text
+ios-native/InkflowNative/EpubSearch.swift
+ios-native/InkflowNativeTests/EpubSearchTests.swift
+ios-native/InkflowNative/EpubReaderView.swift
+ios-native/InkflowNative/InterfaceStrings.swift
+ios-native/InkflowNative.xcodeproj/project.pbxproj
+ios-native/scripts/test_foundation.sh
+ios-native/README.md
+ios-native/VALIDATION.md
+```
+
+Final hygiene: `git diff --check -- ios-native` passed; the generator was
+idempotent. Exactly these eight UTF-8 text paths are modified/new, with no trailing
+whitespace, NUL or private-key/token markers, no temporary build/book artifacts
+and zero iOS paths staged. Final source hashes are retained outside the repository
+in `/tmp/inkflow-search-29-final-source-manifest.json`.
+
+No dependency, package-lock, third-party-license or shared framework change.
+Search does not implement case-insensitive/fuzzy search, cross-chapter phrases,
+OCR, durable search history, an asynchronous on-disk index, or matches beyond its
+explicit caps. Full SwiftUI search taps/keyboard/dismissal/VoiceOver/rotation matrix,
+actual process-kill/relaunch, large-book performance profiling and physical
+hardware remain unverified. EPUB CSS inheritance/cascade/contrast and unsupported
+content boundaries below remain in force; this is no broader EPUB acceptance or
+full M7 claim.
+
+---
+
 # Final EPUB review P2 hardening — 2026-11-29
 
-This is the current source/test snapshot. The 73-test illustration record below
+This is the historical adapter-hardening snapshot committed in aeed9a6d. The
+current search-slice evidence is above; the 73-test illustration record below
 and all preceding bundles remain historical evidence for their earlier snapshots.
 No EPUB/CSS format support was broadened to bypass these review findings.
 
