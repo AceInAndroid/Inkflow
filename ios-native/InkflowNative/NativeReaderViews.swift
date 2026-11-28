@@ -11,6 +11,7 @@ struct TextKitReader: UIViewRepresentable {
     var onPage: (NSRange, Int, Int, Int) -> Void
     var onSelection: (NSRange) -> Void
     var requestedPage: ReaderPageRequest? = nil
+    var illustrations: [EpubIllustration] = []
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
     func makeUIView(context: Context) -> PagedTextView {
@@ -38,6 +39,8 @@ struct TextKitReader: UIViewRepresentable {
     final class Coordinator: NSObject, UITextViewDelegate {
         var parent: TextKitReader
         private var source = ""
+        private var imageIdentity: [String] = []
+        private var attributed = NSAttributedString(string: "")
         private var size = CGSize.zero
         private var font: UIFont?
         private var layout = TextPageLayout(ranges: [])
@@ -60,12 +63,15 @@ struct TextKitReader: UIViewRepresentable {
             defer { updating = false }
             let nextFont = UIFontMetrics(forTextStyle: .body).scaledFont(
                 for: .systemFont(ofSize: parent.fontSize), compatibleWith: view.traitCollection)
-            let changed = source != parent.text || size != available || font != nextFont
+            let nextImages = parent.illustrations.map { "\($0.offset):\($0.raster.path):\($0.raster.hash)" }
+            let changed = source != parent.text || imageIdentity != nextImages || size != available || font != nextFont
             if changed {
-                if source != parent.text { anchor = parent.initialOffset }
+                if source != parent.text || imageIdentity != nextImages { anchor = parent.initialOffset }
                 source = parent.text; size = available; font = nextFont
                 anchor = TextPageLayout.clusterBoundary(atOrBefore: anchor, in: source as NSString)
-                layout = TextPageLayout.paginate(source, size: size, font: nextFont)
+                imageIdentity = nextImages
+                attributed = EpubAttributedText.make(source, illustrations: parent.illustrations, size: size, font: nextFont)
+                layout = TextPageLayout.paginate(attributed, size: size)
                 index = layout.pageIndex(containing: anchor)
             }
             let turn = parent.pageTurn - lastTurn
@@ -83,7 +89,7 @@ struct TextKitReader: UIViewRepresentable {
             guard changed || turn != 0 || requestChanged, !layout.ranges.isEmpty else { return }
             let range = layout.ranges[index]
             view.font = nextFont
-            view.text = (source as NSString).substring(with: range)
+            view.attributedText = attributed.attributedSubstring(from: range)
             view.selectedRange = NSRange(location: 0, length: 0)
             view.setContentOffset(.zero, animated: false)
             revision += 1

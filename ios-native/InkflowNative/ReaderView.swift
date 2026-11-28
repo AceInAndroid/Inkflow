@@ -40,6 +40,13 @@ struct ReaderView: View {
     }
     var body: some View {
         Group {
+            if book.format == .epub { EpubReaderView(book: book) }
+            else { existingReader }
+        }
+    }
+
+    private var existingReader: some View {
+        Group {
             if let loadError {
                 ContentUnavailableView {
                     Label(InterfaceText.openError.text(language), systemImage: "exclamationmark.triangle")
@@ -132,18 +139,18 @@ struct ReaderView: View {
                 let loaded = try library.loadText(for: book)
                 initialTextOffset = ReadingLocation.textOffset(saved.textOffset, in: loaded as NSString)
                 text = loaded
-            } else {
+            } else if book.format == .pdf {
                 let document = try library.loadPDF(for: book)
                 page = ReadingLocation.pageIndex(saved.pdfPage, count: document.pageCount)
                 pdf = document
-            }
+            } else { throw LibraryError.unsupported }
             library.markOpened(id: book.id)
         } catch { loadError = LibraryFailure(operation: .openError, cause: error) }
     }
 
 }
 
-private struct ContextPreparationView: View {
+struct ContextPreparationView: View {
     let context: CapturedReadingContext
     private let bridge = SharedCoreBridge()
     @Environment(\.interfaceLanguage) private var language

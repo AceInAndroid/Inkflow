@@ -11,11 +11,19 @@ enum InterfaceText: CaseIterable {
     case capturedPosition, visibleOffset, localPreparation, readingMethod, skill, question, prepare, sourceOnly, bridgeUnavailable, prepared, readingContext
     case unsupported, tooLarge, invalidText, invalidPDF, loadLibraryError
     case saveLibraryError, damagedIndex, missingBook, importResults, imported, alreadyImported, restoredFile, importFailed, dismissResults
+    case invalidEPUB, unsupportedEPUB, epubLimit, epubIntegrity, epubChanged, simplifiedEPUB, chapters
     case jumpToPage, pageNumber, page, retry, defaultQuestion
 
     func text(_ language: InterfaceLanguage) -> String {
         let values: (String, String, String, String)
         switch self {
+        case .invalidEPUB: values = ("Invalid EPUB package or missing required resource.", "EPUB 包无效或缺少必需资源。", "EPUB パッケージが無効か、必要なリソースがありません。", "EPUB 패키지가 잘못되었거나 필수 리소스가 없습니다.")
+        case .unsupportedEPUB: values = ("This EPUB requires unsupported content, encryption, layout or styles. Nothing was silently omitted.", "此 EPUB 包含尚不支持的正文、加密、版式或样式，未静默省略内容。", "この EPUB の本文、暗号化、レイアウト、スタイルは未対応です。内容は黙って省略されません。", "이 EPUB의 본문, 암호화, 레이아웃 또는 스타일은 지원되지 않습니다. 내용을 임의로 생략하지 않습니다.")
+        case .epubLimit: values = ("EPUB exceeds a resource or expansion limit.", "EPUB 超出资源或解压限制。", "EPUB がリソースまたは展開上限を超えています。", "EPUB가 리소스 또는 압축 해제 한도를 초과합니다.")
+        case .epubIntegrity: values = ("EPUB resource checksum or length verification failed.", "EPUB 资源校验和或长度验证失败。", "EPUB リソースのチェックサムまたは長さの検証に失敗しました。", "EPUB 리소스 체크섬 또는 길이 검증에 실패했습니다.")
+        case .epubChanged: values = ("The EPUB or text projection changed. The saved position cannot be restored safely.", "EPUB 或文本投影已变更，无法安全恢复原位置。", "EPUB またはテキスト変換が変わったため、保存位置を安全に復元できません。", "EPUB 또는 텍스트 변환이 변경되어 저장 위치를 안전하게 복원할 수 없습니다.")
+        case .simplifiedEPUB: values = ("Simplified reading · native text and images; publisher layout/colors are replaced. Images are not interpreted for speech/context.", "简化阅读 · 原生文字与图片；替换出版排版及配色。图片不转写为朗读或上下文。", "簡易表示 · 端末の文字・画像表示に置換します。組版・配色は簡略化し、画像は読み上げ・文脈に変換しません。", "간소화 읽기 · 기기 텍스트·이미지를 사용하며 출판 레이아웃·색상을 대체합니다. 이미지는 음성·문맥으로 변환하지 않습니다.")
+        case .chapters: values = ("Chapters", "目录", "目次", "목차")
         case .home: values = ("Home", "首页", "ホーム", "홈")
         case .library: values = ("Library", "书架", "ライブラリ", "서재")
         case .me: values = ("Me", "我的", "マイページ", "내 정보")
@@ -63,7 +71,7 @@ enum InterfaceText: CaseIterable {
         case .search: values = ("Search books", "搜索书籍", "本を検索", "도서 검색")
         case .localOnly: values = ("Stored on this device", "仅存于此设备", "この端末に保存", "이 기기에 저장됨")
         case .about: values = ("About", "关于", "このアプリについて", "앱 정보")
-        case .foundation: values = ("iOS foundation · TXT, PDF and on-device speech. EPUB, sync, notes and AI sending are not available yet.", "iOS 基础版 · TXT、PDF 和本机朗读。EPUB、同步、笔记和 AI 发送尚未提供。", "iOS 基盤版 · TXT、PDF、端末での読み上げに対応。EPUB、同期、ノート、AI 送信は未対応です。", "iOS 기반 버전 · TXT, PDF, 기기 내 읽어주기를 지원합니다. EPUB, 동기화, 노트, AI 전송은 아직 지원하지 않습니다.")
+        case .foundation: values = ("iOS foundation · TXT, PDF, limited text EPUB and on-device speech. Sync, notes and AI sending are not available yet.", "iOS 基础版 · TXT、PDF、受限文本 EPUB 和本机朗读。同步、笔记和 AI 发送尚未提供。", "iOS 基盤版 · TXT、PDF、限定的なテキスト EPUB、端末での読み上げに対応。同期、ノート、AI 送信は未対応です。", "iOS 기반 버전 · TXT, PDF, 제한된 텍스트 EPUB, 기기 내 읽어주기를 지원합니다. 동기화, 노트, AI 전송은 아직 지원하지 않습니다.")
         case .noHistory: values = ("Open a book to begin your reading journey.", "打开一本书，开始阅读历程。", "本を開いて読書の記録を始めましょう。", "책을 열어 독서 기록을 시작하세요.")
         case .openError: values = ("Could not open book", "无法打开书籍", "本を開けませんでした", "책을 열 수 없습니다")
         case .opening: values = ("Opening…", "正在打开…", "開いています…", "여는 중…")

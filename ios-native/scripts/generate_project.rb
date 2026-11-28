@@ -55,6 +55,30 @@ end
     end
   end
 end
+# Pin the audited archive reader; both app and tests use the real package product.
+package = project.root_object.package_references.find { |ref| ref.repositoryURL == 'https://github.com/weichsel/ZIPFoundation.git' }
+package ||= project.new(Xcodeproj::Project::Object::XCRemoteSwiftPackageReference)
+package.repositoryURL = 'https://github.com/weichsel/ZIPFoundation.git'
+package.requirement = { 'kind' => 'exactVersion', 'version' => '0.9.21' }
+project.root_object.package_references << package unless project.root_object.package_references.include?(package)
+[app, tests].each do |target|
+  dependency = target.package_product_dependencies.find { |ref| ref.product_name == 'ZIPFoundation' }
+  unless dependency
+    dependency = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+    dependency.package = package
+    dependency.product_name = 'ZIPFoundation'
+    target.package_product_dependencies << dependency
+  end
+  unless target.frameworks_build_phase.files.any? { |file| file.product_ref == dependency }
+    file = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+    file.product_ref = dependency
+    target.frameworks_build_phase.files << file
+  end
+end
+# Keep the required third-party notice in the distributed application bundle.
+notice_group = project.main_group.groups.find { |item| item.path == 'ThirdParty' } || project.main_group.new_group('ThirdParty', 'ThirdParty')
+notice = notice_group.files.find { |item| item.path == 'ZIPFoundation-LICENSE.txt' } || notice_group.new_file('ZIPFoundation-LICENSE.txt')
+app.resources_build_phase.add_file_reference(notice) unless app.resources_build_phase.files_references.include?(notice)
 project.save
 [['InkflowNative', 'Debug'], ['InkflowNativeSharedCore', 'SharedCore']].each do |name, configuration|
   next if File.exist?(File.join(project_path, 'xcshareddata', 'xcschemes', "#{name}.xcscheme"))

@@ -22,7 +22,11 @@ struct TextPageLayout {
     /// Measures each page with TextKit 2 using the rendering view's font and usable container size.
     /// Bounded lookahead avoids laying out the entire remaining book for every page.
     static func paginate(_ text: String, size: CGSize, font: UIFont) -> TextPageLayout {
-        let source = text as NSString
+        paginate(NSAttributedString(string: text, attributes: [.font: font]), size: size)
+    }
+
+    static func paginate(_ attributed: NSAttributedString, size: CGSize) -> TextPageLayout {
+        let source = attributed.string as NSString
         guard source.length > 0 else { return TextPageLayout(ranges: [NSRange(location: 0, length: 0)]) }
         var ranges: [NSRange] = []
         var start = 0
@@ -33,8 +37,8 @@ struct TextPageLayout {
                 let proposedEnd = start + lookahead
                 let end = proposedEnd < source.length
                     ? ReadingLocation.nextTextOffset(after: proposedEnd - 1, in: source) : source.length
-                let candidate = source.substring(with: NSRange(location: start, length: end - start))
-                let measurement = fittingLength(candidate, size: size, font: font)
+                let candidate = attributed.attributedSubstring(from: NSRange(location: start, length: end - start))
+                let measurement = fittingLength(candidate, size: size)
                 length = measurement.length
                 if measurement.overflow || end == source.length { break }
                 lookahead = min(source.length - start, max(end - start + 1, lookahead * 2))
@@ -48,14 +52,14 @@ struct TextPageLayout {
         return TextPageLayout(ranges: ranges)
     }
 
-    private static func fittingLength(_ text: String, size: CGSize, font: UIFont) -> (length: Int, overflow: Bool) {
+    private static func fittingLength(_ text: NSAttributedString, size: CGSize) -> (length: Int, overflow: Bool) {
         let storage = NSTextContentStorage()
         let manager = NSTextLayoutManager()
         let container = NSTextContainer(size: CGSize(width: max(1, size.width), height: .greatestFiniteMagnitude))
         container.lineFragmentPadding = 0
         manager.textContainer = container
         storage.addTextLayoutManager(manager)
-        storage.textStorage?.setAttributedString(NSAttributedString(string: text, attributes: [.font: font]))
+        storage.textStorage?.setAttributedString(text)
         var length = 0
         var overflow = false
         manager.enumerateTextLayoutFragments(from: storage.documentRange.location, options: [.ensuresLayout]) { fragment in
@@ -70,6 +74,26 @@ struct TextPageLayout {
             }
             return true
         }
-        return (min(length, text.utf16.count), overflow)
+        return (min(length, text.length), overflow)
+    }
+}
+
+/// The canonical string never changes during reflow: one attachment occupies one UTF-16 code unit.
+enum EpubAttributedText {
+    static func make(_ text: String, illustrations: [EpubIllustration], size: CGSize, font: UIFont) -> NSAttributedString {
+        let result = NSMutableAttributedString(string: text, attributes: [.font: font, .foregroundColor: UIColor.label])
+        for item in illustrations {
+            guard item.offset >= 0, item.offset < result.length,
+                  (text as NSString).character(at: item.offset) == 0xfffc else { continue }
+            let image = item.raster.image
+            // Reserve a normal line's descent/leading so even an image-only page fits TextKit's line box.
+            let scale = min(1, max(1, size.width - 1) / CGFloat(image.width),
+                            max(1, size.height - font.lineHeight - 2) / CGFloat(image.height))
+            let attachment = NSTextAttachment()
+            attachment.image = UIImage(cgImage: image)
+            attachment.bounds = CGRect(x: 0, y: 0, width: CGFloat(image.width) * scale, height: CGFloat(image.height) * scale)
+            result.addAttribute(.attachment, value: attachment, range: NSRange(location: item.offset, length: 1))
+        }
+        return result
     }
 }

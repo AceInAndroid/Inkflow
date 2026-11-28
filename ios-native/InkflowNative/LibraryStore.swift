@@ -3,7 +3,7 @@ import PDFKit
 import SwiftUI
 import CryptoKit
 
-enum BookFormat: String, Codable { case txt, pdf }
+enum BookFormat: String, Codable { case txt, pdf, epub }
 
 struct NativeBook: Identifiable, Codable, Equatable {
     let id: UUID
@@ -17,6 +17,7 @@ struct NativeBook: Identifiable, Codable, Equatable {
     var lastReadAt: Date? = nil
     var readerFontSize: Double? = nil
     var contentDigest: String? = nil
+    var epubPosition: EpubPosition? = nil
 }
 
 enum LibraryError: LocalizedError {
@@ -41,7 +42,7 @@ struct LibraryFailure {
     let operation: InterfaceText
     let cause: Error
     func message(_ language: InterfaceLanguage) -> String {
-        (cause as? LibraryError)?.message(language) ?? cause.localizedDescription
+        (cause as? LibraryError)?.message(language) ?? (cause as? EpubError)?.key.text(language) ?? cause.localizedDescription
     }
 }
 
@@ -60,6 +61,7 @@ final class LibraryStore: ObservableObject {
     let directory: URL
     private let maximumSize = 64 * 1024 * 1024
     private var saveTask: Task<Void, Never>?
+    private var epubImportTail: Task<Void, Never>?
     private var writableIndex = true
     private var indexURL: URL { directory.appendingPathComponent("library.json") }
 
@@ -128,7 +130,7 @@ final class LibraryStore: ObservableObject {
         guard writableIndex else { throw LibraryError.damagedIndex }
         let scoped = source.startAccessingSecurityScopedResource()
         defer { if scoped { source.stopAccessingSecurityScopedResource() } }
-        guard let format = BookFormat(rawValue: source.pathExtension.lowercased()) else { throw LibraryError.unsupported }
+        guard let format = BookFormat(rawValue: source.pathExtension.lowercased()), format != .epub else { throw LibraryError.unsupported }
         let data = try boundedData(source)
         let imported: Data
         if format == .txt {
@@ -170,6 +172,81 @@ final class LibraryStore: ObservableObject {
         catch { try? FileManager.default.removeItem(at: target); throw error }
         books.insert(book, at: 0)
         return LibraryImportEntry(fileName: source.lastPathComponent, book: book, status: .imported, failure: nil)
+    }
+
+    /// EPUB archive I/O and validation never execute on the main actor. Index commits remain serialized here.
+    func importFilesAsync(_ sources: [URL]) async -> [LibraryImportEntry] {
+        var results: [LibraryImportEntry] = []
+        for source in sources {
+            if Task.isCancelled { break }
+            do {
+                if source.pathExtension.lowercased() == "epub" { results.append(try await importEPUB(source)) }
+                else { results.append(try importEntry(source)) }
+            } catch {
+                results.append(LibraryImportEntry(fileName: source.lastPathComponent, book: nil, status: .importFailed,
+                    failure: LibraryFailure(operation: .importFailed, cause: error)))
+            }
+        }
+        return results
+    }
+
+    private func importEPUB(_ source: URL) async throws -> LibraryImportEntry {
+        let previous = epubImportTail
+        let task = Task { @MainActor in
+            await previous?.value
+            try Task.checkCancellation()
+            return try await self.performEPUBImport(source)
+        }
+        epubImportTail = Task { _ = try? await task.value }
+        return try await withTaskCancellationHandler { try await task.value } onCancel: { task.cancel() }
+    }
+
+    private func performEPUBImport(_ source: URL) async throws -> LibraryImportEntry {
+        guard writableIndex else { throw LibraryError.damagedIndex }
+        let prepared = try await EpubWorker.prepare(source)
+        var installed: URL?
+        do {
+            try Task.checkCancellation()
+            guard writableIndex else { throw LibraryError.damagedIndex }
+            if let duplicate = books.first(where: { $0.format == .epub && $0.contentDigest == prepared.hash }) {
+                let target = fileURL(for: duplicate)
+                let repaired = try await EpubWorker.install(prepared, to: target)
+                if repaired { installed = target }
+                try Task.checkCancellation()
+                guard writableIndex, books.contains(where: { $0.id == duplicate.id }) else { throw LibraryError.missingBook }
+                await EpubWorker.discard(prepared.url)
+                return LibraryImportEntry(fileName: source.lastPathComponent, book: duplicate,
+                    status: repaired ? .restoredFile : .alreadyImported, failure: nil)
+            }
+            let id = UUID()
+            var book = NativeBook(id: id, title: prepared.title.isEmpty ? source.deletingPathExtension().lastPathComponent : prepared.title,
+                fileName: "\(id.uuidString).epub", format: .epub, importedAt: Date())
+            book.contentDigest = prepared.hash
+            let target = fileURL(for: book)
+            guard try await EpubWorker.install(prepared, to: target) else { throw EpubError.changed }
+            installed = target
+            try Task.checkCancellation()
+            try persist([book] + books)
+            books.insert(book, at: 0)
+            return LibraryImportEntry(fileName: source.lastPathComponent, book: book, status: .imported, failure: nil)
+        } catch {
+            if let installed { await EpubWorker.discard(installed) }
+            await EpubWorker.discard(prepared.url)
+            throw error
+        }
+    }
+
+    func loadEPUB(for book: NativeBook) async throws -> EpubPublication {
+        let owned = try ownedBook(book.id)
+        guard owned.format == .epub, let hash = owned.contentDigest else { throw EpubError.invalid }
+        return try await EpubWorker.load(fileURL(for: owned), expectedHash: hash)
+    }
+
+    func updateEPUBPosition(id: UUID, position: EpubPosition, progress: Double) {
+        guard let index = books.firstIndex(where: { $0.id == id }), books[index].format == .epub,
+              books[index].contentDigest == position.archiveHash else { return }
+        books[index].epubPosition = position
+        updatePosition(id: id, progress: progress)
     }
 
     var home: LibraryHomeSnapshot { LibraryHomeSnapshot(books: books) }

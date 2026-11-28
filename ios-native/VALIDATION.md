@@ -1,4 +1,492 @@
-# M7 SharedCore iPhone/iPad runtime XCTest — 2026-11-28
+# Final EPUB review P2 hardening — 2026-11-29
+
+This is the current source/test snapshot. The 73-test illustration record below
+and all preceding bundles remain historical evidence for their earlier snapshots.
+No EPUB/CSS format support was broadened to bypass these review findings.
+
+## Fixes and focused regressions
+
+- Replaced lazy comment regex and repeated remaining-suffix trimming with bounded
+  forward byte cursors. Comment removal and rule/declaration traversal are linear
+  passes, with task cancellation checked about every 1024 scanned bytes and
+  per rule/declaration. Unterminated comments reject. Numeric length tokens are
+  bounded to 64 bytes before regex matching to prevent oversized numeric inputs
+  from introducing another unbounded pattern match.
+  The regression uses `"/*a"` repeated 333,333 times, 80,000 `p{margin:0}` rules,
+  a closed long comment, comments inside property names and an oversized length.
+  A separate real LibraryStore test cancels a large-CSS import, verifies staging
+  removal and confirms the next queued serial import persists and reloads.
+  Its 20 ms delay gives the tiny XML/stored CSS path time to start; this is not
+  an instruction-level probe proving the exact byte at cancellation.
+- Without a viewBox, SVG requires both explicit positive numeric root dimensions
+  equal to its single child image dimensions. Missing/percentage/mismatched
+  dimensions reject for inline and external wrappers. Matching dimensions remain
+  accepted; viewBox-backed wrappers retain their previous full-image validation.
+- Same-block explicit foreground and background normalize the already supported
+  named/six-digit RGB colors. Equal effective `color` and `background` or
+  `background-color` reject for inline, embedded and linked stylesheets. Tests
+  cover mixed-case hex/names, alias colors, declaration order/overrides and
+  three-digit hex refusal, plus unequal-color controls. Three-digit hex remains
+  unsupported. **No claim of full inheritance, cross-rule cascade or low-contrast
+  detection is made.**
+- Projection remains v2: accepted canonical text, raster identities and anchors
+  are unchanged. Books now failing these stricter checks produce explicit errors;
+  TXT/PDF and shared AI/model-call boundaries are unchanged.
+
+## Exact fresh verification
+
+Xcode 26.4 (17E192), Swift 6.3, ARM64, installed iOS 26.4 (23E244).
+No runtime download, Android/Gradle action, or user-data/cache deletion occurred.
+Only the existing dedicated iPhone/iPad simulators ran, sequentially; both are
+Shutdown. Final observed free disk space is approximately 17 GiB.
+
+| Check | Actual result / retained evidence |
+| --- | --- |
+| Foundation | **57/57 passed, 0 failed**; `bash ios-native/scripts/test_foundation.sh`; `/tmp/inkflow-epub-p2-29-foundation-final.log`. |
+| Source-only app/tests compile-link | **TEST BUILD SUCCEEDED**; `/tmp/inkflow-epub-p2-29-source.log`; no runtime tests in this check. |
+| Actual SharedCore iPhone build + test | **77/77 passed, 0 failed/skipped/expected failures; TEST SUCCEEDED**; `/tmp/inkflow-epub-p2-29-iphone.log`, `/tmp/inkflow-epub-p2-29-iphone.xcresult`. |
+| Actual SharedCore iPad build + test | **77/77 passed, 0 failed/skipped/expected failures; TEST SUCCEEDED**; `/tmp/inkflow-epub-p2-29-ipad.log`, `/tmp/inkflow-epub-p2-29-ipad.xcresult`. |
+| Final hygiene | `git diff --check -- ios-native` passed; all 28 proposed paths are UTF-8 text without trailing whitespace, NUL or private-key markers. Both fresh summaries report 77 passes with zero failures/skips/expected failures; private harness sources match 8/8 hashes. Zero iOS paths staged. |
+| Private Naval | **2/2 passed** with current byte-identical production sources; `/tmp/inkflow-naval-p2-29-private.log`. Whole-book import still **unsupportedEPUB due to negative margins**, with empty/populated libraries and staging unchanged. This is refusal/transaction evidence, not book acceptance. |
+
+Commands used the existing `/tmp/inkflow-epub-images-29-derived` DerivedData and
+`/tmp/inkflow-epub-28-packages` locked package checkout. Source-only command:
+
+```sh
+INKFLOW_PACKAGES_DIR=/tmp/inkflow-epub-28-packages \
+  bash ios-native/scripts/check_swift.sh /tmp/inkflow-epub-images-29-derived source-only
+```
+
+Actual SharedCore command (run for each destination and corresponding result path):
+
+```sh
+xcodebuild -project ios-native/InkflowNative.xcodeproj \
+  -scheme InkflowNativeSharedCore -configuration SharedCore \
+  -destination 'platform=iOS Simulator,id=75AD4C60-8B3A-466B-8F5E-6C6DA798E70E' \
+  -derivedDataPath /tmp/inkflow-epub-images-29-derived \
+  -clonedSourcePackagesDirPath /tmp/inkflow-epub-28-packages \
+  -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
+  -resultBundlePath /tmp/inkflow-epub-p2-29-iphone.xcresult \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build test
+```
+
+The iPad destination was `22439CA5-0334-4DA2-962E-EB544555CA17` and its result
+bundle was `/tmp/inkflow-epub-p2-29-ipad.xcresult`. The real unchanged framework
+was `android/core/build/XCFrameworks/debug/InkflowCore.xcframework`, not a stub.
+The only build warnings were skipped AppIntents metadata extraction. Runtime
+ImageIO diagnostics for intentionally corrupt raster fixtures were expected;
+all integrity-rejection tests passed.
+
+Scalar summaries: `validation/2026-11-29/epub-p2-iphone-summary.json` and
+`validation/2026-11-29/epub-p2-ipad-summary.json`, exported with
+`xcrun xcresulttool get test-results summary`. Private fixture-free harness path:
+`/tmp/inkflow-naval-p2-29-harness-path.txt`; eight-source SHA-256 manifest:
+`/tmp/inkflow-naval-p2-29-source-manifest.json`. No publication content/archive,
+raster or model output was added to the repository/logs.
+
+## This final hardening write set
+
+- `ios-native/InkflowNative/EpubXML.swift`
+- `ios-native/InkflowNativeTests/EpubTests.swift`
+- `ios-native/README.md`
+- `ios-native/VALIDATION.md`
+- `ios-native/validation/2026-11-29/epub-p2-iphone-summary.json`
+- `ios-native/validation/2026-11-29/epub-p2-ipad-summary.json`
+
+All earlier uncommitted adapter files, exact ZIPFoundation 0.9.21 lock and MIT
+notice remain part of the complete EPUB batch. Parent owns review, staging,
+commit and push. No iOS paths were staged by this task.
+
+## Complete suggested EPUB batch commit scope
+
+The following 28 paths cover the earlier adapter, illustration extension and this
+final hardening. Include the exact package lock, complete third-party notice and
+all six scalar summaries (older summaries are explicitly historical). Do not add
+DerivedData, xcresult bundles, private harnesses or publication data from `/tmp`.
+
+```text
+ios-native/InkflowNative.xcodeproj/project.pbxproj
+ios-native/InkflowNative.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+ios-native/InkflowNative/EpubArchive.swift
+ios-native/InkflowNative/EpubModels.swift
+ios-native/InkflowNative/EpubRaster.swift
+ios-native/InkflowNative/EpubReaderView.swift
+ios-native/InkflowNative/EpubXML.swift
+ios-native/InkflowNative/InterfaceStrings.swift
+ios-native/InkflowNative/LibraryStore.swift
+ios-native/InkflowNative/NativeReaderViews.swift
+ios-native/InkflowNative/NativeRootView.swift
+ios-native/InkflowNative/ReaderView.swift
+ios-native/InkflowNative/TextPageLayout.swift
+ios-native/InkflowNativeTests/EpubTests.swift
+ios-native/InkflowNativeTests/TextPageLayoutTests.swift
+ios-native/README.md
+ios-native/ThirdParty/README.md
+ios-native/ThirdParty/ZIPFoundation-LICENSE.txt
+ios-native/VALIDATION.md
+ios-native/scripts/check_swift.sh
+ios-native/scripts/generate_project.rb
+ios-native/scripts/test_foundation.sh
+ios-native/validation/2026-11-28/epub-ipad-summary.json
+ios-native/validation/2026-11-28/epub-iphone-summary.json
+ios-native/validation/2026-11-29/epub-images-ipad-summary.json
+ios-native/validation/2026-11-29/epub-images-iphone-summary.json
+ios-native/validation/2026-11-29/epub-p2-ipad-summary.json
+ios-native/validation/2026-11-29/epub-p2-iphone-summary.json
+```
+
+## Remaining boundaries
+
+Naval negative margins remain unsupported. CSS inheritance/cascade/contrast,
+large-book profiling, arbitrary EPUB acceptance, the full SwiftUI file-picker/
+touch/VoiceOver/restoration matrix, physical devices, release/signing and full
+M7 parity remain unverified/unsupported as detailed below. Required-resource
+CRC/length/limits do not constitute strict whole-archive directory validation.
+
+---
+
+# Historical M7 native EPUB illustrations and review fixes — 2026-11-29
+
+This is a bounded extension of the previous frozen adapter. It does not claim
+full M7 parity or acceptance of the private Naval book. Historical records below
+validate their own earlier snapshots, not this extension.
+
+## Delivered changes and migration
+
+- JPEG/PNG/single-frame GIF resources pass required-resource ZIP CRC/actual-length
+  checks and bounded ImageIO type/completeness/size validation and decoding on
+  the existing worker. Immutable decoded CGImages reach UIKit; no encoded image
+  decoding, ZIP/XML parsing or copy work was added to the UI commit path.
+- Inline SVG and local manifest-declared SVG resources support a single image-only
+  wrapper referencing a validated local raster with full-image geometry. No SVG
+  renderer, script, WebView, network or custom ZIP implementation was introduced.
+  Vectors, text, crop/transform/filter/event constructs and reference cycles reject.
+- TextKit measurement and display share attributed strings and native attachments.
+  Images fit without cropping; captions/alt text remain in the canonical string.
+  Four-language disclosure explains simplified layout/colors and absent image
+  transcription for speech/context. Image zoom/OCR/author fidelity are not claimed.
+- Projection v2 binds image offsets, paths and raster hashes into chapter identity;
+  one image occupies one UTF-16 object character. Identical text-only v1 hashes
+  and spine occurrence identities can migrate; v1 image/future/stale positions
+  reject. Existing TXT/PDF storage and anchor logic remain unchanged.
+- Independent review P2 fixes: html-root visibility/style validation; finite,
+  nonnegative verified spacing inline/in stylesheets (negative/expressions reject);
+  validated projection and CSS caches keyed by normalized path, with per-occurrence
+  spine identity and cumulative projection/illustration budgets retained.
+  The regression fixture uses 2048 occurrences of mostly hidden source and proves
+  seven required extractions, including one shared CSS and two distinct XHTMLs.
+- Harmless @page spacing and bounded publisher presentation declarations are
+  simplified. Stylesheet visibility/generated/unknown rules still reject.
+  Visibility-hidden containers with children reject to avoid losing overrides.
+
+## Private real-book check
+
+Authorized source: unique Downloads `.epub` with exact prefix `纳瓦尔宝典`,
+651,242 bytes, EPUB 2.0. **Full publication/import remains explicitly unsupported**
+due to negative margin declarations in linked publisher CSS. Neither stylesheets
+nor content were changed or bypassed for import. A separate in-memory structural
+diagnostic (not acceptance) verified 16 raster resources, 66 spine body projections,
+16 illustration occurrences and one embedded @page stylesheet; 65 linked-style
+occurrences are refused by the conservative CSS profile.
+
+The actual LibraryStore/worker import test covers both empty and populated
+libraries: unsupportedEPUB, no new book, no index/file change, reload unchanged,
+no staging residue, source hash unchanged. **2/2 private host XCTest passed** in
+`/tmp/inkflow-naval-images-29-private-verified.log`. Harness path:
+`/tmp/inkflow-naval-images-29-harness-path.txt`; byte-identical production-source
+manifest: `/tmp/inkflow-naval-images-29-source-manifest-verified.json`. No archive, raster,
+book excerpt, projected text or model output was written to the repository/logs.
+
+## Verification
+
+Final production and test snapshot: Xcode **26.4 (17E192)**, Swift **6.3**,
+Apple Silicon, iOS **26.4 (23E244)**. All results below are fresh, with no skipped
+or expected failures. Earlier `*-iphone.xcresult`, `*-ipad.xcresult` and
+`*-ipad-final.xcresult` bundles are retained first-pass evidence; the authoritative
+bundles for this final source/test snapshot end in **`-verified.xcresult`**.
+
+| Check | Exact result / evidence |
+| --- | --- |
+| Foundation host XCTest | **53/53 passed, 0 failed.** `bash ios-native/scripts/test_foundation.sh`; `/tmp/inkflow-epub-images-29-foundation-verified.log`. Does not execute UIKit/Kotlin. |
+| Source-only app + tests compile/link | **TEST BUILD SUCCEEDED.** `/tmp/inkflow-epub-images-29-source-verified.log`. This command does not run tests. |
+| Real SharedCore app + tests compile/link | **TEST BUILD SUCCEEDED.** `/tmp/inkflow-epub-images-29-shared-verified.log`. Uses the existing actual InkflowCore arm64 simulator framework, without Gradle/stubs. |
+| iPhone 17 SharedCore build + test | **TEST SUCCEEDED; 73/73 passed, 0 failed/skipped/expected failures.** `/tmp/inkflow-epub-images-29-iphone-verified.log`, `/tmp/inkflow-epub-images-29-iphone-verified.xcresult`. |
+| iPad (A16) SharedCore build + test | **TEST SUCCEEDED; 73/73 passed, 0 failed/skipped/expected failures.** `/tmp/inkflow-epub-images-29-ipad-verified.log`, `/tmp/inkflow-epub-images-29-ipad-verified.xcresult`. |
+| Private real-book checks | **2/2 passed**, proving explicit unsupported result and atomic refusal, plus separate structural diagnostics. Not counted as real-book acceptance. Final harness production sources match all **8/8** repository source hashes. |
+| Hygiene | `git diff --check -- ios-native`, all iOS text-file trailing whitespace, Ruby/Bash syntax, plist parsing, credential-pattern/binary-artifact scan and unchanged upstream MIT notice comparison passed. |
+| Project membership | **17 app / 7 test Swift files**. Generator is idempotent, project SHA-256 `b36590e4d265acaebd7379c1c7cd5f37fbf88416b9fc255afe264107bff2eaa9`. |
+
+The only compile warnings were AppIntents metadata extraction skipped because no
+AppIntents dependency exists. No runtime download or Android device/Gradle action
+was performed. Dedicated iPhone `75AD4C60-8B3A-466B-8F5E-6C6DA798E70E` and iPad
+`22439CA5-0334-4DA2-962E-EB544555CA17` ran sequentially and are now **Shutdown**.
+No user data, other simulator or existing cache was removed. Final observed free
+disk space was approximately **22 GiB**; prior/final XCTest bundles remain intact.
+
+Scalar summaries exported with `xcrun xcresulttool get test-results summary`:
+`ios-native/validation/2026-11-29/epub-images-iphone-summary.json` and
+`ios-native/validation/2026-11-29/epub-images-ipad-summary.json`.
+
+Exact compile command (ran both `source-only` and `shared-core`):
+
+```sh
+INKFLOW_PACKAGES_DIR=/tmp/inkflow-epub-28-packages \
+  bash ios-native/scripts/check_swift.sh /tmp/inkflow-epub-images-29-derived shared-core
+```
+
+Exact runtime command, with each destination/result path above:
+
+```sh
+xcodebuild -project ios-native/InkflowNative.xcodeproj \
+  -scheme InkflowNativeSharedCore -configuration SharedCore \
+  -destination 'platform=iOS Simulator,id=75AD4C60-8B3A-466B-8F5E-6C6DA798E70E' \
+  -derivedDataPath /tmp/inkflow-epub-images-29-derived \
+  -clonedSourcePackagesDirPath /tmp/inkflow-epub-28-packages \
+  -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
+  -resultBundlePath /tmp/inkflow-epub-images-29-iphone-verified.xcresult \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build test
+```
+
+The twelve additional XCTest methods over the frozen 61-method batch cover the
+three review regressions, raster integrity/type/expansion, unsafe/hidden references,
+local inline/external SVG grammar and cycles, safe @page CSS, v1 migration/image
+hash identity, failed image import rollback, actual native attachment layout under
+size/font changes, and stale image-resource callbacks. Existing import/dedup/repair/
+reopen and cross-chapter reflow/race tests now carry actual decoded illustrations.
+No copyrighted fixture is included.
+
+## This extension's exact file write set
+
+- `ios-native/InkflowNative/EpubModels.swift`
+- `ios-native/InkflowNative/EpubXML.swift`
+- `ios-native/InkflowNative/EpubArchive.swift`
+- `ios-native/InkflowNative/EpubRaster.swift` (new)
+- `ios-native/InkflowNative/EpubReaderView.swift`
+- `ios-native/InkflowNative/NativeReaderViews.swift`
+- `ios-native/InkflowNative/TextPageLayout.swift`
+- `ios-native/InkflowNative/InterfaceStrings.swift`
+- `ios-native/InkflowNativeTests/EpubTests.swift`
+- `ios-native/InkflowNativeTests/TextPageLayoutTests.swift`
+- `ios-native/InkflowNative.xcodeproj/project.pbxproj`
+- `ios-native/scripts/test_foundation.sh`
+- `ios-native/README.md`
+- `ios-native/VALIDATION.md`
+- `ios-native/validation/2026-11-29/epub-images-iphone-summary.json`
+- `ios-native/validation/2026-11-29/epub-images-ipad-summary.json`
+
+The existing project generator already discovers the new Swift file; no additional
+generator or source-check-script change was required for this extension. Earlier
+uncommitted EPUB-batch files, lock/license and unrelated Android/parent edits were
+preserved. SharedCoreBridge and AI request boundaries were unchanged.
+
+## Remaining / unverified
+
+No general CSS cascade, negative spacing, general SVG, animation, table/math,
+DRM/fixed-layout, DTD support, EPUB CFI or arbitrary real-book acceptance. Required
+resources alone are validated; this is not strict whole-directory ZIP validation.
+Raster/decoded/projection limits are defined in README; large-book/peak-memory
+profiling and background/foreground stress are not performed. TextKit pagination
+continues on the UI thread using the existing reader boundary. Runtime tests
+exercise actual UIKit coordinators/models, not an end-to-end SwiftUI file-picker,
+VoiceOver, touch/zoom, appearance/language matrix or physical device acceptance.
+Device/release/signing/distribution builds are not covered. No AI call or Android/
+Gradle/device action was made. Parent owns independent review and commit/push.
+
+---
+
+# Historical private Naval check before raster/CSS extension — 2026-11-29
+
+**Result: explicitly unsupported; not accepted for reading.** The authorized
+local source was the unique `.epub` in Downloads with exact filename prefix
+`纳瓦尔宝典` (651,242 bytes, EPUB 2.0). No archive, book excerpts, projected book
+text or model output was added to the repository or printed in validation logs.
+
+- Used byte-identical copies of the existing production `LibraryStore`, EPUB
+  worker/archive/XML/projection and supporting Foundation sources in a private
+  temporary macOS XCTest package, with the existing exact 0.9.21 SPM lock. All
+  seven copied production source SHA-256 values were checked against the live
+  worktree before and after execution. No implementation or repository test was
+  modified. Repository dependency configuration was unchanged; no runtime was
+  installed by this check.
+- Invoked the real `LibraryStore.importFilesAsync` path twice: an empty temporary
+  library and a temporary library containing an original sentinel TXT book. Both
+  returned `importFailed` with `EpubError.unsupported` / `unsupportedEPUB` and no
+  imported book. Reloading each library preserved its expected state.
+- Pinpointed the first rejection through the existing archive/XML/CSS methods:
+  **the first spine's embedded stylesheet contains `@page`, which the current
+  conservative CSS profile rejects** (`EpubCSS.stylesheet`). The first spine
+  also contains SVG cover content unsupported by the current text projection;
+  its projection independently rejects rather than silently dropping content.
+  This is an adapter support boundary, not evidence that the publication itself
+  is corrupt or fixed layout. No validation policy was relaxed for this book.
+- Verified no partial transaction: the empty library directory remained empty;
+  the populated library's index bytes, book objects, stored sentinel text and
+  filename set remained unchanged; reload matched; no new EPUB staging file
+  remained. The source archive SHA-256 was unchanged.
+- Final private host run: **2 XCTest methods, 0 failures**. Log:
+  `/tmp/inkflow-naval-29-private-check.log`. Reproduction harness:
+  `/tmp/inkflow-naval-private-29-f5v4n7vd` (private code only, no book copy).
+  Command: `xcrun swift test --package-path <harness> --force-resolved-versions`.
+  An initial diagnostic assumed a linked stylesheet; it hit the earlier embedded
+  rule instead. The diagnostic was corrected and rerun without production changes.
+  This host check does not claim file-picker/device UI or successful book reading.
+
+The prior final iPhone/iPad 61/61 `.xcresult` bundles, logs and committed-intended
+summary JSON files were preserved. No simulator, Android or Gradle command and
+no AI/model call was used for this follow-up. This follow-up writes only
+`ios-native/VALIDATION.md`; frozen production sources, tests and project remain
+unchanged. No optional real-book test or fixture was added to the repository.
+
+---
+
+# Historical M7 text-only EPUB adapter — 2026-11-28
+
+This increment implements a native **simplified reflowable text** adapter. It is
+not full EPUB conformance or M7 parity. Earlier 41-device/25-host-test results
+below apply to the previous batch (50168de0), not this increment. Only
+`ios-native/` was written; Android/core production code, Gradle, AI boundaries
+and devices were not changed or invoked. Existing iOS 26.4 runtime/devices and
+the actual prebuilt Debug InkflowCore XCFramework were reused.
+
+## Delivered implementation and rejection boundary
+
+- ZIPFoundation **exact 0.9.21**, locked to
+  `e7048f0569f0ba37df26f8357f560b9d25e9a284`. Its full MIT notice is retained and
+  bundled in the App; SPM supplies the upstream privacy resource. No ZIP parser,
+  ZIP patch, fake header/framework, HTML renderer or new model transport exists.
+- EPUB 2/3 package/spine, XHTML text projection, EPUB 3 nav / EPUB 2 NCX,
+  visible fragment TOC targets and default list markers. The real TextKit reader
+  supports page jumps within the chapter, previous/next across chapters, font
+  reflow, selection, local speech and explicit frozen context preparation.
+  A persistent localized banner explains simplified author typography.
+- Archive SHA-256 duplicate/repair behavior; off-main bounded copy/hash/ZIP/XML;
+  main-actor serialized index commit. Cancellation/error rolls back only the
+  operation's new staging/installed copy. Successful peers survive batch failure.
+- Projection **v1** positions freeze archive hash, chapter-text hash, original
+  spine occurrence ordinal, manifest ID/path and grapheme-safe UTF-16 offset.
+  Repeated identical resources keep distinct occurrences. Stale load/display
+  generations are refused. A mismatched projection/hash/identity fails explicitly.
+- Required resources are checked for **CRC32, actual output length and byte
+  limits**. ZIPFoundation enumeration is **not strict whole-directory validation**:
+  an unreadable record can end enumeration. Unreferenced resources are not read
+  or validated; an unavailable required reference fails. Listed encryption/rights
+  resources, symlinks and normalized duplicate file paths reject the book.
+- XML accepts UTF-8/BOM UTF-16 and refuses DTD/entity declarations, processing
+  instructions and xml:base. Required references cannot escape the archive or
+  load a network URL. No scripts run. Fixed layout, linear=no, DRM/encryption,
+  media overlays, required scripting/remote resources, unknown body elements,
+  images/SVG/math/tables, ruby/sub/sup and custom list numbering fail closed.
+- Hidden/aria-hidden/inline display:none/visibility:hidden subtrees do not enter
+  chapter text, fragments, speech or shared context. CSS accepts a small
+  presentation-only whitelist; stylesheet hiding/generated/unknown properties
+  reject the publication rather than silently leaking or dropping visible text.
+  Many ordinary EPUBs will be explicitly rejected by this first narrow profile.
+- Limits: 64 MiB archive, 4096 enumerated entries, 1 MiB metadata/CSS/TOC resource,
+  4 MiB chapter, 64 MiB distinct required bytes, independent 64 MiB projected text
+  including repetitions, XML depth 128 / 100,000 nodes / 4 MiB decoded text per
+  resource, and 2048 spine occurrences. No archive-named extraction paths exist.
+
+## Fresh verification of this increment
+
+| Check | Exact result / evidence |
+| --- | --- |
+| Final Foundation host XCTest | **43/43 passed, 0 failed.** `ios-native/scripts/test_foundation.sh`; `/tmp/inkflow-epub-28-foundation-final.log`. Excludes UIKit/Kotlin execution. |
+| Final SharedCore Swift check | **TEST BUILD SUCCEEDED.** `INKFLOW_PACKAGES_DIR=/tmp/inkflow-epub-28-packages ios-native/scripts/check_swift.sh /tmp/inkflow-epub-28-derived shared-core`; `/tmp/inkflow-epub-28-shared-check.log`. Real SPM app/test compile and real Native simulator link. |
+| Final source-only Swift check | **TEST BUILD SUCCEEDED.** Same command with `source-only`; `/tmp/inkflow-epub-28-source-check.log`. No substituted core or stub. |
+| Final iPhone 17 SharedCore build + test | **BUILD SUCCEEDED; TEST SUCCEEDED; 61/61 passed, 0 failed/skipped/expected failures.** `/tmp/inkflow-epub-28-iphone-final.log`, `/tmp/inkflow-epub-28-iphone-final.xcresult`. |
+| Final iPad (A16) SharedCore build + test | **BUILD SUCCEEDED; TEST SUCCEEDED; 61/61 passed, 0 failed/skipped/expected failures.** `/tmp/inkflow-epub-28-ipad-final.log`, `/tmp/inkflow-epub-28-ipad-final.xcresult`. |
+| Independent result extraction | Both final bundles checked using `xcrun xcresulttool get test-results summary --path <bundle> --format json`; exact JSON retained under `validation/2026-11-28/epub-{iphone,ipad}-summary.json`. No test filter, skip or retry-until-pass flags. |
+| Project / source hygiene | Generator is idempotent, SHA-256 `5a36056263b07b51fea1d9aa387401a001a046cf40e0943c40558fdc910284db`; 16 app / 7 test Swift source memberships. Ruby/Bash/plist syntax, `git diff --check` and added-file whitespace passed. MIT notice matches upstream and is present in the built App. |
+
+AppIntents metadata extraction warnings mean there is no AppIntents framework;
+they are not skipped XCTest methods. Earlier first-pass 61/61 result bundles
+(without `-final`) remain under `/tmp`; the **final** evidence above includes the
+last unknown-navigation-root rejection fix. No production/test source was changed
+after these final builds. The latest free-space check is recorded only as a
+point-in-time observation; no user data, caches or simulators were deleted.
+
+The 20 new EPUB XCTest methods comprise 18 portable Foundation tests, one real
+UIKit/TextKit chapter/reflow/late-callback test and one real SharedCore hidden-text
+preparation test. Fixtures contain tiny original multilingual text plus one
+attributed upstream MIT encrypted ZIP fixture; no Naval or other real book text
+was copied into the repository. Tests cover EPUB2/3 and nav/NCX, content/security
+rejection, actual chapter/CSS CRC corruption, resource/projection budgets, repeated
+spine/Unicode identities, stale generations, concurrent deduplication, persistence,
+missing-copy repair, index-failure rollback, mixed batches and in-flight staging
+cancellation/cleanup followed by another successful import.
+
+Exact final runtime command (iPhone; iPad changes only destination/result path):
+
+```sh
+xcodebuild -project ios-native/InkflowNative.xcodeproj \
+  -scheme InkflowNativeSharedCore -configuration SharedCore \
+  -destination 'platform=iOS Simulator,id=75AD4C60-8B3A-466B-8F5E-6C6DA798E70E' \
+  -derivedDataPath /tmp/inkflow-epub-28-derived \
+  -clonedSourcePackagesDirPath /tmp/inkflow-epub-28-packages \
+  -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile \
+  -resultBundlePath /tmp/inkflow-epub-28-iphone-final.xcresult \
+  -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO build test
+```
+
+The iPad destination is `22439CA5-0334-4DA2-962E-EB544555CA17`; result is
+`/tmp/inkflow-epub-28-ipad-final.xcresult`. Both dedicated simulators execute
+sequentially and are shut down after testing. Xcode 26.4 (17E192), Swift 6.3,
+iOS 26.4 (23E244), arm64. No runtime download, Gradle run or Android device use.
+`check_swift.sh` now uses real locked SPM `build-for-testing` instead of invoking
+swiftc without its package product. It uses arm64 explicitly: the generic
+simulator's default universal build first failed linking the nonexistent Intel
+core slice; the ARM64 rerun passed. Initial tests also exposed and fixed trailing
+CSS whitespace rejection and XMLParser silently skipping external entities.
+The final evidence supersedes those intermediate failures.
+
+## Exact file write set
+
+- `ios-native/InkflowNative/EpubModels.swift`
+- `ios-native/InkflowNative/EpubXML.swift`
+- `ios-native/InkflowNative/EpubArchive.swift`
+- `ios-native/InkflowNative/EpubReaderView.swift`
+- `ios-native/InkflowNative/LibraryStore.swift`
+- `ios-native/InkflowNative/NativeRootView.swift`
+- `ios-native/InkflowNative/ReaderView.swift`
+- `ios-native/InkflowNative/InterfaceStrings.swift`
+- `ios-native/InkflowNativeTests/EpubTests.swift`
+- `ios-native/InkflowNative.xcodeproj/project.pbxproj`
+- `ios-native/InkflowNative.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+- `ios-native/scripts/generate_project.rb`
+- `ios-native/scripts/check_swift.sh`
+- `ios-native/scripts/test_foundation.sh`
+- `ios-native/ThirdParty/ZIPFoundation-LICENSE.txt`
+- `ios-native/ThirdParty/README.md`
+- `ios-native/validation/2026-11-28/epub-iphone-summary.json`
+- `ios-native/validation/2026-11-28/epub-ipad-summary.json`
+- `ios-native/README.md`
+- `ios-native/VALIDATION.md`
+
+## Explicitly unverified / remaining
+
+No full SwiftUI/XCUITest file-picker, TOC-tap, scene/process-restoration or touch
+selection matrix was executed. The tests exercise actual UIKit/TextKit
+coordinators and persisted models, not every SwiftUI control. Author appearance,
+rich/media content, broad real-book compatibility, EPUB CFI, all CSS/EPUB2 DTDs,
+strict whole-directory ZIP validation, accessibility/large-type/language visual
+matrix, long-book latency/memory, long-session speech/audio, physical hardware,
+and new device-slice/release/signing/distribution builds remain unverified.
+No private Naval-book check was performed in the November 28 increment; the
+November 29 follow-up rejection/transaction check is recorded above.
+
+TOC references to a repeated path resolve its first occurrence; previous/next
+still visits each occurrence with its own stable identity. Progress is a
+chapter-weighted visible-text estimate, not publisher pagination. Required
+resources are eagerly parsed on import/open; TextKit pagination still runs on
+the main thread using the existing reader boundary and needs large-book profiling.
+Library/schema/sync compatibility with Android v22/settings v5, rich EPUB,
+reader skins/full chrome, full Me/notes/actions/undo, background speech and AI
+transport/tasks/coaching remain M7 work. No model was automatically invoked.
+Implementation and evidence are ready for parent review; parent owns commit/push.
+
+---
+
+# Historical stage: M7 SharedCore iPhone/iPad runtime XCTest — 2026-11-28
 
 **Actual simulator build and XCTest execution passed on both device models.**
 This section supersedes earlier runtime-unavailable statements below. It is

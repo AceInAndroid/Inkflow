@@ -7,6 +7,8 @@ struct NativeRootView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @EnvironmentObject private var preferences: AppPreferences
     @State private var importing = false
+    @State private var importTask: Task<Void, Never>?
+    @State private var importBusy = false
     @State private var reader: NativeBook?
     @State private var importResults: [LibraryImportEntry] = []
 
@@ -28,16 +30,30 @@ struct NativeRootView: View {
                 }
             }
         }
-        .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, .pdf], allowsMultipleSelection: true) { result in
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, .pdf, UTType(filenameExtension: "epub") ?? .data], allowsMultipleSelection: true) { result in
             do {
-                importResults = library.importFiles(try result.get())
-                preferences.librarySearch = ""
-                preferences.libraryAnchor = importResults.last(where: { $0.book != nil })?.book?.id
-                preferences.selectedTab = .library
+                let sources = try result.get()
+                guard !importBusy else { return }
+                importBusy = true
+                importTask = Task {
+                    importResults = await library.importFilesAsync(sources)
+                    preferences.librarySearch = ""
+                    preferences.libraryAnchor = importResults.last(where: { $0.book != nil })?.book?.id
+                    preferences.selectedTab = .library
+                    importBusy = false; importTask = nil
+                }
             } catch {
                 if (error as NSError).code != NSUserCancelledError {
                     library.error = LibraryFailure(operation: .importFailed, cause: error)
                 }
+            }
+        }
+        .overlay {
+            if importBusy {
+                VStack(spacing: 12) {
+                    ProgressView(InterfaceText.importBook.text(language))
+                    Button(InterfaceText.cancel.text(language)) { importTask?.cancel() }
+                }.padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
             }
         }
         .fullScreenCover(item: $reader) { book in

@@ -4,12 +4,16 @@ This is a separate SwiftUI app, not the Flutter `ios/` runner. Requires Xcode 16
 (with the iOS platform and a simulator runtime installed), iOS/iPadOS 17+, and an
 Apple Silicon Mac for the supplied simulator framework target.
 
-Verified on 2026-11-28: the real SharedCore scheme built and ran **41 XCTest
-methods on each of iPhone 17 and iPad (A16), iOS 26.4**, with zero failures or
-skips. Foundation host checks passed 25 tests. The capabilities below describe
-implemented behavior; full SwiftUI restoration, interactive reader/speech flows,
-the four-language/four-style visual matrix and physical devices remain outside
-this acceptance. Exact evidence and remaining M7 scope are in `VALIDATION.md`.
+The EPUB increment provides a **bounded EPUB 2/3 native text and raster adapter**
+using ZIPFoundation exact **0.9.21**. The November 29 extension adds local
+illustrations, image-only SVG wrappers and conservative publisher CSS support;
+it also fixes root visibility, unsafe spacing and repeated-spine work bounds.
+Final review hardening adds cancellable forward CSS scanning, explicit SVG
+viewport proof and fail-closed equal foreground/background declarations.
+Fresh verification: **57/57 host XCTest and 77/77 SharedCore XCTest on each of
+iPhone 17 / iPad (A16)**, with real source-only/SharedCore compile/link. Exact
+commands, logs and remaining gaps are in `VALIDATION.md`. Full M7 parity is not
+claimed.
 
 Supported now:
 
@@ -63,7 +67,7 @@ Supported now:
   `InkflowCoreApi` → `AiContextAssembler`. Opening, selecting, reading, and restoring
   never invoke a provider.
 
-This foundation does **not** implement EPUB, Android database or
+This foundation does **not** implement general EPUB rendering, Android database or
 sync compatibility, background speech, PDF OCR, AI provider configuration/sending,
 notes/actions, or the full Android feature set. Scanned PDFs can be read visually;
 speech/context require an existing text layer. Local storage is a native JSON
@@ -101,6 +105,91 @@ existing editable question is never rewritten on language change. Underlying OS
 diagnostics and shared-core skill/preparation output retain their own language;
 these are not translated by the UI resolver. Translation coverage
 tests do not constitute native-speaker or device visual acceptance.
+
+## Bounded EPUB native adapter
+
+Files accepts `.epub` alongside TXT/PDF. Copy, hashing, ZIP decompression, XML/CSS
+validation, projection and ImageIO raster decoding run on detached worker tasks;
+the main actor commits the local index and renders UI. Failed/cancelled imports
+remove their own staging/new copy; mixed batches retain successful peers. Raw
+archive SHA-256 deduplicates EPUBs and repairs missing matching copies without
+losing book identity or position. Different archives are never merged by text.
+
+The adapter accepts EPUB 2/3 reflowable XHTML spines, EPUB 3 nav / EPUB 2 NCX,
+basic text/lists and local, manifest-declared JPEG/PNG/single-frame GIF images.
+Images are decoded after MIME/type, completeness, CRC, length and budget checks.
+Inline SVG or an `image/svg+xml` resource may wrap one local raster target with
+full-image geometry; SVG is parsed, never executed or rendered. Vector text,
+multiple children, crops, transforms, scripts, filters and external targets reject
+the publication. There is no WebView, remote loading or handwritten ZIP reader.
+
+The existing selectable TextKit 2 reader measures and displays the same native
+attributed text and attachments. Images fit the page without cropping or changing
+canonical offsets; nonempty alternative text is preserved as visible text after
+the image. A localized notice discloses replaced typography/layout/colors and
+that images are not transcribed for speech or shared context. No OCR, image zoom,
+author appearance or visual understanding is claimed. Previous/next crosses spine
+occurrences; TOC uses visible element IDs and page jumps are chapter-local. A TOC
+URL for a repeated path resolves its first occurrence; previous/next still visits
+all occurrences. Generation tokens reject stale load/page/selection callbacks.
+
+Saved EPUB positions use projection **v2**, archive SHA-256, chapter SHA-256,
+original spine ordinal, manifest ID/path and grapheme-safe UTF-16 offset. Each
+image uses one U+FFFC code unit; chapter hashes additionally bind image offsets,
+normalized target paths and raster-byte hashes. Reflow changes neither text nor
+positions. **v1 text-only positions migrate only with identical archive/chapter
+hashes and occurrence identity; v1 image positions, future versions and changed
+identities fail explicitly.** TXT/PDF schemas and their anchors are unchanged.
+The shared bridge is reused; ordinary reading/import never invokes a model.
+
+Only required resources are CRC32/actual-length/budget checked: mimetype,
+container, package, accepted spine XHTML, linked CSS, referenced SVG/raster assets
+and selected TOC. **This is not strict whole-ZIP-directory validation:** public
+ZIPFoundation enumeration can stop at an unsupported/unreadable record and unused
+assets are not validated. No archive-specified filesystem paths are extracted.
+Listed encryption/rights metadata, symlinks, duplicate normalized paths, escapes,
+remote required references and unreadable required resources reject the import.
+The exact SPM lock and bundled full MIT notice remain in `ThirdParty/`.
+
+Limits: 64 MiB archive; 4096 entries; 1 MiB metadata/CSS/TOC/SVG; 4 MiB XHTML;
+64 MiB distinct required bytes; separate 64 MiB projected UTF-8 text including
+repeated spine occurrences; 2048 occurrences; 4096 illustration occurrences.
+Raster limits: 8 MiB encoded each, 8192 pixels per dimension, 16 million pixels
+each, 32 million unique decoded pixels and 128 MiB retained decoded bytes per
+publication. XML allows UTF-8/BOM UTF-16 and is bounded to 128 levels, 100,000
+nodes and 4 MiB decoded text. DTDs/entities, processing instructions and xml:base
+fail closed. Validated XHTML projections and CSS are cached by normalized path
+within a publication; repeat occurrences keep their own ordinal and still consume
+the cumulative projected-text/illustration budget.
+
+Root-hidden HTML rejects the publication. Hidden/aria-hidden/display:none body
+subtrees and leaf visibility:hidden never enter text, anchors, speech or context;
+visibility:hidden with child elements rejects rather than ignoring potential
+visibility overrides. Stylesheet hiding, generated content, unknown properties,
+functions/escapes and unsupported rules reject the entire publication. Nonnegative,
+finite CSS lengths and margin `auto` can be simplified; negative or unverifiable
+spacing rejects both inline and stylesheet CSS. Simple `@page` spacing rules are
+accepted, without nested rules, generated content or page-size semantics.
+CSS comments, rules and declarations use forward cursors with cancellation checks
+roughly every 1024 scanned bytes and per rule/declaration; unterminated comments
+reject. Numeric length tokens are bounded to 64 bytes before pattern matching.
+Within a single declaration block, supported named/six-digit hex colors normalize
+to RGB; identical effective explicit `color` and `background`/`background-color`
+reject. Three-digit hex and alpha/function syntax remain unsupported. This does
+not resolve inherited colors, cross-rule cascade or arbitrary low contrast.
+Without a viewBox, an SVG wrapper must specify both positive numeric root dimensions
+exactly equal to the child image dimensions. Percentage/missing viewport dimensions
+without a viewBox reject; viewBox-backed full-image wrappers keep their prior rules.
+These are stricter acceptance checks, with no change to canonical projection v2 or
+accepted-book hashes/offsets; previously accepted unsafe books can now fail to load.
+
+Fixed layout, encryption/DRM, linear=no, media overlays, scripts, remote resources,
+animated images, general SVG, MathML/tables, ruby/sub/sup markup and custom list
+numbering remain explicit errors. Unsupported essential content is never silently
+substituted. The privately checked Naval source now passes its raster and body
+structure diagnostics, but **full import remains unsupported because its linked
+CSS contains negative margins**. No book text, image or archive is in the repo.
+Broad real-book compatibility, rich rendering and EPUB CFI remain M7 work.
 
 ## TXT pagination and reading positions
 
@@ -167,13 +256,14 @@ matching Native compiler/dependencies if missing. The static framework includes
 `iosArm64` and `iosSimulatorArm64`; Intel simulator support is not included.
 Debug output: `android/core/build/XCFrameworks/debug/InkflowCore.xcframework`.
 
-The real 2.2.20 Debug XCFramework was built on 2026-11-28, and all app Swift
-sources compiled/linked against both its ARM64 device and simulator slices.
+Before the EPUB increment, the real 2.2.20 Debug XCFramework was built on
+2026-11-28 and the then-current sources linked against both ARM64 slices.
+This EPUB increment has fresh simulator build/test evidence; its device slice
+has not been compiled or run in this increment.
 `SharedCoreBridge.swift` required no API changes. The simulator executable contains
 the actual Kotlin runtime and `InkflowCoreApi` symbols; no substitute header or
-stub library is used. The SharedCore scheme now also builds and executes all
-41 available XCTest methods on both iPhone 17 and iPad (A16), iOS 26.4 (23E244),
-with zero failures or skips. See the newest section of `VALIDATION.md` for exact
+stub library is used. The SharedCore scheme now also builds and executes
+the current XCTest suite on both iPhone 17 and iPad (A16), iOS 26.4 (23E244). See the newest section of `VALIDATION.md` for exact
 commands, result bundles and the remaining acceptance limits.
 
 To reproduce the simulator compile/link and XCTest source type-check without a
@@ -185,8 +275,10 @@ ios-native/scripts/check_swift.sh /tmp/inkflow-native-shared-check shared-core
 
 The optional `shared-core` mode requires the real Debug simulator binary, defines
 `INKFLOW_SHARED_CORE` and links it with `libc++`. Omitting that argument retains
-the source-only check. The Xcode SharedCore configuration selects the device or
-simulator slice using SDK-specific framework paths for both app and test targets.
+the source-only check. It compiles app and XCTest targets with the locked SPM
+package through `xcodebuild build-for-testing`; it does not run tests. The check
+uses arm64 because the supplied Native framework has no Intel simulator slice.
+The Xcode SharedCore configuration selects the device or simulator slice using SDK-specific framework paths for both app and test targets.
 
 Then select **InkflowNativeSharedCore** (configuration **SharedCore**) in Xcode, or:
 
@@ -194,7 +286,7 @@ Then select **InkflowNativeSharedCore** (configuration **SharedCore**) in Xcode,
 xcodebuild -project ios-native/InkflowNative.xcodeproj \
   -scheme InkflowNativeSharedCore -configuration SharedCore \
   -destination 'generic/platform=iOS Simulator' \
-  -derivedDataPath /tmp/inkflow-native-shared-derived CODE_SIGNING_ALLOWED=NO build
+  -derivedDataPath /tmp/inkflow-native-shared-derived ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build
 ```
 
 The SharedCore scheme requires the real framework and fails to link when it is

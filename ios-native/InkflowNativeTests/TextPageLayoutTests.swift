@@ -23,6 +23,74 @@ final class TextPageLayoutTests: XCTestCase {
         XCTAssertEqual(reconstructed, text, file: file, line: line)
     }
 
+    private func raster(width: Int = 280, height: Int = 900, hash: String = "fixture") throws -> EpubRaster {
+        let context = try XCTUnwrap(CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+            bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.setFillColor(UIColor.systemBlue.cgColor); context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+        return EpubRaster(image: try XCTUnwrap(context.makeImage()), hash: hash, path: "fixture.png")
+    }
+
+    func testNativeIllustrationsRenderAndFitWithoutLosingUTF16AcrossReflow() throws {
+        let text = String(repeating: "Before 中文 👩‍💻 é words. ", count: 20) + "\n\n\u{fffc} Caption\n\n" + String(repeating: "After words. ", count: 50)
+        let offset = (text as NSString).range(of: "\u{fffc}").location
+        let illustrations = [EpubIllustration(offset: offset, raster: try raster())]
+        for size in [portrait, CGSize(width: 500, height: 210)] {
+            for font in [font, UIFont.systemFont(ofSize: 32)] {
+                let attributed = EpubAttributedText.make(text, illustrations: illustrations, size: size, font: font)
+                XCTAssertEqual(attributed.string, text)
+                let layout = TextPageLayout.paginate(attributed, size: size)
+                assertCoverage(text, layout: layout)
+                let imagePage = layout.pageIndex(containing: offset)
+                var imageCount = 0
+                for (index, range) in layout.ranges.enumerated() {
+                    let view = UITextView(usingTextLayoutManager: true)
+                    view.frame = CGRect(origin: .zero, size: size)
+                    view.textContainerInset = .zero; view.textContainer.lineFragmentPadding = 0
+                    view.attributedText = attributed.attributedSubstring(from: range)
+                    view.layoutIfNeeded()
+                    view.attributedText.enumerateAttribute(.attachment, in: NSRange(location: 0, length: range.length)) { value, _, _ in
+                        if let attachment = value as? NSTextAttachment {
+                            imageCount += 1; XCTAssertEqual(index, imagePage)
+                            XCTAssertNotNil(attachment.image?.cgImage)
+                            XCTAssertLessThanOrEqual(attachment.bounds.width, size.width)
+                            XCTAssertLessThan(attachment.bounds.height, size.height)
+                            XCTAssertEqual(attachment.bounds.width / attachment.bounds.height, 280.0 / 900.0, accuracy: 0.001)
+                        }
+                    }
+                    let manager = try XCTUnwrap(view.textLayoutManager), content = try XCTUnwrap(manager.textContentManager)
+                    manager.enumerateTextLayoutFragments(from: content.documentRange.location, options: [.ensuresLayout]) { fragment in
+                        for line in fragment.textLineFragments where line.characterRange.length > 0 {
+                            XCTAssertLessThanOrEqual(fragment.layoutFragmentFrame.minY + line.typographicBounds.maxY, size.height + 0.01)
+                        }
+                        return true
+                    }
+                }
+                XCTAssertEqual(imageCount, 1)
+                XCTAssertTrue(NSLocationInRange(offset, layout.ranges[imagePage]))
+            }
+        }
+    }
+
+    func testImageResourceChangeInvalidatesSameTextAndCoalescesStaleCallbacks() async throws {
+        let text = "\u{fffc} Caption 👩‍💻"
+        var callbacks = 0
+        let latest = expectation(description: "only updated resource publishes")
+        var reader = TextKitReader(text: text, fontSize: 20, initialOffset: 0, pageTurn: 0,
+            onPage: { _, _, _, anchor in callbacks += 1; XCTAssertEqual(anchor, 0); latest.fulfill() }, onSelection: { _ in },
+            illustrations: [EpubIllustration(offset: 0, raster: try raster(width: 40, height: 80, hash: "one"))])
+        let coordinator = reader.makeCoordinator(), view = PagedTextView(usingTextLayoutManager: true)
+        view.frame = CGRect(origin: .zero, size: portrait); view.textContainerInset = .zero; view.textContainer.lineFragmentPadding = 0
+        coordinator.update(view)
+        reader.illustrations = [EpubIllustration(offset: 0, raster: try raster(width: 60, height: 90, hash: "two"))]
+        coordinator.parent = reader; coordinator.update(view)
+        await fulfillment(of: [latest], timeout: 2)
+        XCTAssertEqual(callbacks, 1)
+        let attachment = try XCTUnwrap(view.attributedText.attribute(.attachment, at: 0, effectiveRange: nil) as? NSTextAttachment)
+        XCTAssertEqual(attachment.image?.cgImage?.width, 60)
+        XCTAssertEqual(attachment.image?.cgImage?.height, 90)
+        XCTAssertEqual(view.attributedText.string, text)
+    }
+
     func testMixedUnicodeAndParagraphFixturesHaveLosslessClusterBoundaries() {
         let fixtures = [
             String(repeating: "中文段落，日本語、한국어。 English words wrap naturally.\n", count: 70),
