@@ -173,3 +173,32 @@ excursion. A malformed source cannot erase the original return position. Book or
 content changes invalidate the capability. Explicit all-content viewing continues
 to require the separate existing `BookViewAuthorization`; source-return state does
 not grant access to unread content.
+
+
+## Transport-attempt observation boundary (2026-11-29)
+
+The existing `AiRequestGateway` owns the only transport loop. Its optional
+synchronous metadata observer receives a start and terminal status only after
+preflight and context assembly succeed. It carries request/workload, actual
+provider/model, book/task IDs, ordinal, partial-output presence and structured
+HTTP status/retry eligibility when actually exposed, never a provider config,
+key, endpoint, prompt, response, source or exception text. Validation rejection
+before transport is not a failed provider attempt. Observer persistence failure
+must not retry, cancel, replace or fail a model request. Observer Exceptions and
+AssertionErrors are isolated; fatal VM/runtime Errors are not swallowed. Android
+executes the ordered observer and transport loop on IO, with cancellation terminal
+writes performed inline, without an asynchronous queue. Cancellation and partial
+output retain the existing no-retry behavior.
+
+Android stores bounded local attempt metadata through the existing native AI
+workspace; it does not modify token accounting, task checkpoints, backup/sync
+formats or authorization. Every gateway invocation gets its own opaque local
+trace ID so a resumed request with the same stable request ID is not collapsed
+with a prior execution. Terminal state replaces its matching start idempotently;
+a process interrupted after start remains unfinished, never inferred successful
+or failed. Health totals describe retained observations only, not historical
+coverage or model billing. Failed/cancelled/unfinished token usage remains unknown
+when the provider did not report it. Unknown root/row fields, versions or statuses
+are unreadable and retained unchanged; later writes cannot drop future data.
+The existing reported/estimated/mixed usage
+projection and its failure/retry/pricing gaps continue to be shown separately.

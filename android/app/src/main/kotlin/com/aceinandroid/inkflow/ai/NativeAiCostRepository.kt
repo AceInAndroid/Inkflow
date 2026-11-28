@@ -26,6 +26,7 @@ data class NativeAiCostSnapshot(
     val records: List<AiCostRecord>,
     val gaps: Set<NativeAiCostGap>,
     val skippedRows: Int = 0,
+    val attemptHealth: NativeAiAttemptHealth = NativeAiAttemptHealth(),
 ) {
     fun summarize(dimensions: Set<AiCostDimension> = emptySet()): AiCostSummary =
         AiCostSummarizer.summarize(records, dimensions)
@@ -76,8 +77,8 @@ class NativeAiCostRepository(context: Context) {
             if (prefs.getBoolean(NativeAiUsageJournal.INCOMPLETE_KEY, false)) gaps += NativeAiCostGap.ACCOUNTING_WRITE_FAILED
             if (skipped > 0) gaps += NativeAiCostGap.INVALID_ROWS_SKIPPED
             gaps += coverage(records)
-            NativeAiCostSnapshot(records.toList(), gaps.toSet(), skipped)
-        } catch (_: Exception) { unreadable() }
+            NativeAiCostSnapshot(records.toList(), gaps.toSet(), skipped, NativeAiAttemptJournal.read(prefs))
+        } catch (_: Exception) { unreadable().copy(attemptHealth = NativeAiAttemptHealth(unreadable = true)) }
     }
 
     companion object {

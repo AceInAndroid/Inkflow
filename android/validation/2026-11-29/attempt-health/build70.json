@@ -1,0 +1,19 @@
+{
+  "revision": 70,
+  "date": "2026-11-29",
+  "command": ":app:assembleStandardDebug :app:assembleStandardDebugAndroidTest",
+  "result": "BUILD SUCCESSFUL in 7s",
+  "pair": {
+    "standard-app.apk": "b5a65621120938c09a46d028978059be47b97db0b4aed878871c5d8a37ee0a83",
+    "standard-test.apk": "237a122cda98e8df167aaf1a7e5251ba5c1bf5b37e8fd9e7b90d5a73b30b106f"
+  },
+  "scope": "Component validation for attempt observation and retained token journal; pending next-action/profile changes in this workspace do not gain delivery status from this report.",
+  "tests": "NativeAiAttemptJournalTest and NativeAiCostJournalTest; 26 passed, 0 failed, 0 skipped.",
+  "notCovered": [
+    "API34 current attempt journal",
+    "fullOcr current attempt journal",
+    "physical devices",
+    "failure token or pricing inference",
+    "entire M4/M5/M6/M7"
+  ]
+}

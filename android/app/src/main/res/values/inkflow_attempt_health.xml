@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_health_title">Observed request attempts</string>
+    <string name="usage_health_counts">Attempts %1$s · Succeeded %2$s · Failed %3$s · Stopped %4$s · Unfinished %5$s · Retry attempts %6$s</string>
+    <string name="usage_health_scope">Retained observations on this device only. Unfinished may mean running or interrupted. Missing token usage is unknown; attempt counts do not estimate billing.</string>
+    <string name="usage_health_incomplete">Attempt history is incomplete or unavailable. Displayed counts do not cover all requests.</string>
+</resources>

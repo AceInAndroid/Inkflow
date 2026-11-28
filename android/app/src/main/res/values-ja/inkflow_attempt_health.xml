@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_health_title">この端末で観測したリクエスト試行</string>
+    <string name="usage_health_counts">試行 %1$s · 成功 %2$s · 失敗 %3$s · 停止 %4$s · 未完了 %5$s · 再試行 %6$s</string>
+    <string name="usage_health_scope">この端末に保持された観測のみです。未完了は実行中または中断の可能性があります。欠落したトークン使用量は不明で、試行回数から料金は推定しません。</string>
+    <string name="usage_health_incomplete">試行履歴が不完全、または読み取れません。表示回数はすべてのリクエストを網羅しません。</string>
+</resources>

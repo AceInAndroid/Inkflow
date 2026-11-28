@@ -16,6 +16,14 @@ class RealBookGenerationResumePolicyTest {
     private val chunks = (0..2).map { Policy.Checkpoint("chunk$it", "hash$it", "chapter$it", 0, 10, "pipeline") }
     private val inputs = Policy.FrozenInputs("openai", "READ_BOUNDARY", false, "default", "source", "binding")
 
+    @Test fun structuredHttpStatusDoesNotExportMessagesOrInventMissingStatus() {
+        val safe = Policy.failure(AiTransportFailure("private response body", true, 503))
+        assertEquals("503", safe.httpStatus)
+        assertTrue(safe.retryable)
+        assertEquals("NOT_EXPOSED", Policy.failure(AiTransportFailure("private response body", true)).httpStatus)
+        assertEquals("NOT_EXPOSED", Policy.failure(AiTransportFailure("private response body", true, 999)).httpStatus)
+    }
+
     @Test fun canonicalRunIdsPreventPathTraversalAndUuidAliases() {
         val id = "35c068ca-22ab-44d6-9d2a-ab4572a05127"
         assertEquals(id, Policy.runId(id))

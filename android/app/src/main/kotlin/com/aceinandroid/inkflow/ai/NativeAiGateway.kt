@@ -6,10 +6,14 @@ import com.aceinandroid.inkflow.core.ai.*
 /** Shared native entry point for explicit chat, translation and durable book tasks. */
 class NativeAiGateway(context: Context, private val bookStore: com.aceinandroid.inkflow.BookStore? = null) {
     private val store = NativeAiStore(context)
+    private val attempts = NativeAiAttemptJournal(context)
     suspend fun testProvider(provider: RegisteredAiProvider): AiRequestResult {
         val request = AiRequest(java.util.UUID.randomUUID().toString(), "provider.test",
             com.aceinandroid.inkflow.core.ReadingContextSnapshot("", "", ""), "Reply OK", userAuthorized = true)
-        val result = AiRequestGateway(AiProviderRegistry(listOf(provider)), NativeAiClient()).execute(request) { }
+        val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            AiRequestGateway(AiProviderRegistry(listOf(provider)), NativeAiClient(), attemptObserver = attempts.observer())
+                .execute(request) { }
+        }
         store.recordUsage(request, result)
         return result
     }
@@ -42,12 +46,16 @@ class NativeAiGateway(context: Context, private val bookStore: com.aceinandroid.
                     else require(candidate.generationAuthorization == null && candidate.bookContext.isEmpty())
                 }
             }
-            val result = AiRequestGateway(store.loadRegistry(), NativeAiClient(), AiContextAssembler(store.skills()), preflight)
-                .execute(bounded) { delta ->
-                    answer.append(delta)
-                    onDelta(delta)
-                    onEvent(AiResponseEvent.TextDelta(delta))
-                }
+            // Keep the synchronous, ordered diagnostic writes off the caller's UI thread.
+            // Cancellation records its terminal observation inline before leaving this IO context.
+            val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                AiRequestGateway(store.loadRegistry(), NativeAiClient(), AiContextAssembler(store.skills()), preflight, attempts.observer())
+                    .execute(bounded) { delta ->
+                        answer.append(delta)
+                        onDelta(delta)
+                        onEvent(AiResponseEvent.TextDelta(delta))
+                    }
+            }
             store.recordUsage(request, result)
             // Only citations from the bounded persisted pack are eligible. Re-read the actual
             // book before publishing links, so stale/imported/forged source rows cannot navigate.

@@ -85,7 +85,7 @@ class AiContextAssembler(private val skills: ReadingSkillRegistry = ReadingSkill
 }
 
 /** Cancellation and programming errors are never retried; transport classifies retryable HTTP failures. */
-class AiTransportFailure(message: String, val retryable: Boolean) : Exception(message)
+class AiTransportFailure(message: String, val retryable: Boolean, val httpStatus: Int? = null) : Exception(message)
 fun interface AiStreamTransport {
     suspend fun stream(config: AiProviderConfig, request: PreparedAiRequest, onDelta: suspend (String) -> Unit): AiTokenUsage?
 }
@@ -101,6 +101,7 @@ class AiRequestGateway(
     private val transport: AiStreamTransport,
     private val assembler: AiContextAssembler = AiContextAssembler(),
     private val preflight: AiRequestPreflight? = null,
+    private val attemptObserver: AiTransportAttemptObserver? = null,
 ) {
     suspend fun execute(request: AiRequest, onDelta: suspend (String) -> Unit): AiRequestResult {
         require(request.userAuthorized) { "Explicit user action required" }
@@ -118,13 +119,36 @@ class AiRequestGateway(
             attempts++
             val (providerId, config) = candidate
             val output = StringBuilder()
+            var callbackFailed = false
+            fun observe(status: AiTransportAttemptStatus, failure: AiTransportFailure? = null) {
+                val event = AiTransportAttempt(request.id, workload.id, workload.role, providerId,
+                    config.model, attempts, status, output.isNotEmpty(), request.bookId, request.generationAuthorization?.taskId,
+                    failure?.httpStatus, failure?.retryable)
+                // Local diagnostics must never alter routing, response delivery or cancellation.
+                try { attemptObserver?.observe(event) }
+                catch (_: Exception) { }
+                catch (_: AssertionError) { } // Diagnostic assertions are non-fatal; VM/runtime Errors still propagate.
+            }
+            observe(AiTransportAttemptStatus.STARTED)
             try {
-                val usage = transport.stream(config, prepared) { delta -> output.append(delta); onDelta(delta) }
+                val usage = transport.stream(config, prepared) { delta ->
+                    output.append(delta)
+                    try { onDelta(delta) } catch (failure: Exception) { callbackFailed = true; throw failure }
+                }
                     ?: AiTokenTracker.estimate(prepared.systemPrompt + prepared.history.joinToString { it.content } + request.prompt, output.toString())
+                observe(AiTransportAttemptStatus.SUCCEEDED)
                 return AiRequestResult(providerId, config.model, usage, attempts)
+            } catch (cancel: kotlin.coroutines.cancellation.CancellationException) {
+                observe(AiTransportAttemptStatus.CANCELLED)
+                throw cancel
             } catch (failure: AiTransportFailure) {
+                observe(if (callbackFailed) AiTransportAttemptStatus.CALLBACK_FAILURE
+                    else AiTransportAttemptStatus.TRANSPORT_FAILURE, if (callbackFailed) null else failure)
                 // Retrying after a partial stream would duplicate or splice incompatible answers.
-                if (!failure.retryable || output.isNotEmpty() || index == candidates.lastIndex) throw failure
+                if (!failure.retryable || callbackFailed || output.isNotEmpty() || index == candidates.lastIndex) throw failure
+            } catch (failure: Exception) {
+                observe(if (callbackFailed) AiTransportAttemptStatus.CALLBACK_FAILURE else AiTransportAttemptStatus.FAILURE)
+                throw failure
             }
         }
         error("No AI route")

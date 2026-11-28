@@ -1,0 +1,11 @@
+{
+  "revision": 67,
+  "command": ":core:jvmTest",
+  "tests": 303,
+  "failed": 1,
+  "failedTest": "AiTransportAttemptTest.actualFallbackAttributionAndFourAttemptLimitRemainUnchanged",
+  "expectedAttempts": 4,
+  "actualAttempts": 1,
+  "diagnosis": "New fixture incorrectly expected automatic provider failover. The existing registry selects exactly the configured provider and rotates only that provider keys. No production routing change was made to satisfy this fixture.",
+  "correction": "Replaced fixture with five keys on the chosen provider plus a separately assigned lightweight provider. Assert four-attempt bound, no cross-provider routing, and explicit role attribution."
+}

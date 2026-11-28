@@ -1,0 +1,238 @@
+{
+  "integration": 73,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 44,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 44,
+  "elapsedSeconds": 4.968,
+  "appSha256": "afcc8a8830612e2d3ca89c0cde83cac71200a1b5f36bb8c56a0620431f391a04",
+  "testSha256": "560a1507de1271dd6428d7ba15b0bc604884f6664bdd005ce40bf104acb26d51",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "unknownRootFieldsAndVersionsStayUnreadableAndUnchanged",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "actualGatewayRetryAndPartialFailureKeepUnknownTokensSeparate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "nativeProviderDiagnosticRecordsActualHttpStatusWithoutResponseBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "readingHealthIsReadOnlyAndCannotStartRequestOrLoadProviderConfig",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "attemptMetadataStaysOutsidePortableSettings",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "cancelledAndUnfinishedAreNotInferredFailures",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "malformedUnknownAndOverflowRowsAreNotRewrittenOrCredited",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "ageAndCapacityRetentionAreExplicitAndNeverAffectTokenJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "startTerminalAndReplaysAreIdempotentAndDoNotWriteTokenUsage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "byteRetentionEvictsOldestWithoutCrossingRecordCountLimit",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "exactMetadataCannotChangeAcrossOneAttempt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "repeatedRequestIdUsesSeparateInvocationIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "recordLimitEvictsOldestButRetainsDedupForAnEvictedRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "utf8ByteBudgetEvictsRowsAndNeverExceedsTwoMiB",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "unknownFutureJournalIsPreservedAndCannotFallBackToLiveAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "agedJournalRowsAreExcludedOnReadAndPrunedOnAppendWithAnExplicitGap",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "freshJournalSeparatesReportedAndEstimatedWithExactRequestCounts",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "incompleteMigrationNeverRefreezesOrReadsTheLiveUiAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "duplicateAndMalformedJournalRowsDoNotDoubleCountOrExposeUnknownFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "readingOldUnmigratedUsageDoesNotWritePreferencesOrInventLinks",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "concurrentStoresFreezeOnceAndDeduplicateByRequestId",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "corruptAggregateDoesNotThrowOrFreezeAnInvalidMigration",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "actualResultProviderRegisteredRoleAndExplicitTaskAreAttributedAcrossAllDimensions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "applyFailureIsContainedAndLaterRetryCanRecordTheSameRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "requestDigestRetentionIsBoundedAndExposesItsIdempotencyWindow",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "firstAppendFreezesLegacyBeforeUpdatingUiAndNeverCountsTheGrowingAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "duplicateRequestAcrossNewStoreInstancesDoesNotUpdateJournalOrUiTwice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "journalNeverContainsPromptSnapshotHistoryCredentialsOrBackupEntries",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "networkTimeoutIsRetryableButParserAndAssertionFailuresAreNot",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "sourceFingerprintAndAtomicManifestSurviveReopenAndDetectChanges",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "consentAndResumeFlagsMustBeLiteral",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "cyclicCausesCannotHangFailureReporting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "canonicalRunIdsPreventPathTraversalAndUuidAliases",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointResumeOnlyRequestsTheUncommittedSuffix",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "arbitraryTransportMessagesNeverAppearInDiagnostics",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "privateConfigBindingRejectsAnyByteChangeWithoutStoringConfig",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "transportClassificationRetainsRetryabilityAndOnlyNumericHttpStatus",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "coroutineDeadlineRemainsAFailureWithSafeRetryability",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointSourceHashOffsetsAndPipelineAreAllFrozen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "wrappedFailuresExposeOnlySimpleCauseTypeAndRespectTransportPolicy",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "frozenInputsRejectEveryAuthorizationOrSourceOrProviderChange",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointGapsDuplicatesReorderingAndUnknownUnitsFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "structuredHttpStatusDoesNotExportMessagesOrInventMissingStatus",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "selectionNormalizationKeepsTheExactAuthorizedIndices",
+      "status": "passed"
+    }
+  ]
+}

@@ -74,6 +74,14 @@ internal fun AiUsageSummary(revision: Int, providers: Map<String, String>) {
         }
         if (summary.groups.size > 100) Text(stringResource(R.string.usage_limit), style = MaterialTheme.typography.bodySmall)
         if (current.gaps.isNotEmpty()) Text(stringResource(R.string.usage_gaps), style = MaterialTheme.typography.bodySmall)
+        val health = current.attemptHealth
+        Text(stringResource(R.string.usage_health_title), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.usage_health_counts, number.format(health.observed),
+            number.format(health.succeeded), number.format(health.failed), number.format(health.cancelled),
+            number.format(health.unfinished), number.format(health.retries)), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.usage_health_scope), style = MaterialTheme.typography.bodySmall)
+        if (health.truncated || health.unreadable || health.writeFailed)
+            Text(stringResource(R.string.usage_health_incomplete), style = MaterialTheme.typography.bodySmall)
     }
     TextButton(onClick = { refresh++ }) { Text(stringResource(R.string.usage_refresh)) }
 }

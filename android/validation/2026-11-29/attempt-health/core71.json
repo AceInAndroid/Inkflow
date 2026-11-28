@@ -1,0 +1,31 @@
+{
+  "revision": 71,
+  "command": ":core:jvmTest",
+  "build": "BUILD SUCCESSFUL in 5s",
+  "counts": {
+    "tests": 332,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "targetSuites": {
+    "com.aceinandroid.inkflow.core.ai.AiTransportAttemptTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.aceinandroid.inkflow.core.ai.ReaderProfileTest": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "com.aceinandroid.inkflow.core.ai.ReaderProfileCodecTest": {
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  }
+}

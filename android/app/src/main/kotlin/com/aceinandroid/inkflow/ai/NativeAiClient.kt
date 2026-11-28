@@ -54,8 +54,8 @@ class NativeAiClient(
             }
             try {
                 call.execute().use { response ->
+                    if (!response.isSuccessful) throw AiTransportFailure("AI HTTP ${response.code}", response.code in setOf(401, 403, 429, 502, 503, 504), response.code)
                     val body = response.body ?: throw AiTransportFailure("Empty AI response", false)
-                    if (!response.isSuccessful) throw AiTransportFailure("AI HTTP ${response.code}", response.code in setOf(401, 403, 429, 502, 503, 504))
                     var input: Long? = null
                     var output: Long? = null
                     fun usage(json: JSONObject) {

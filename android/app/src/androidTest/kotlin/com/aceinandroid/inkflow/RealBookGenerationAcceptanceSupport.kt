@@ -80,9 +80,10 @@ internal object RealBookGenerationAcceptanceSupport {
             current = current.cause
         }
         val transport = chain.filterIsInstance<AiTransportFailure>().firstOrNull()
-        // This is the sole fixed message emitted for HTTP by NativeAiClient; extract only its code.
+        // Prefer structured transport metadata; strict legacy fixed-message compatibility only.
         // Arbitrary messages (including JSON bodies) never leave this function.
-        val status = transport?.message?.let { Regex("^AI HTTP ([1-5][0-9]{2})$").matchEntire(it)?.groupValues?.get(1) }
+        val status = transport?.httpStatus?.takeIf { it in 100..599 }?.toString()
+            ?: transport?.message?.let { Regex("^AI HTTP ([1-5][0-9]{2})$").matchEntire(it)?.groupValues?.get(1) }
         return Failure(category(error), chain.getOrNull(1)?.let(::category) ?: "none",
             transport?.retryable ?: chain.any { it is SocketException || it is SocketTimeoutException || it is UnknownHostException || it is TimeoutCancellationException }, status ?: "NOT_EXPOSED")
     }

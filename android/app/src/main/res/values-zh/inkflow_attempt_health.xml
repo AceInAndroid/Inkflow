@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="usage_health_title">本机请求尝试</string>
+    <string name="usage_health_counts">尝试 %1$s · 成功 %2$s · 失败 %3$s · 已停止 %4$s · 未结束 %5$s · 重试尝试 %6$s</string>
+    <string name="usage_health_scope">仅显示本机保留的观测。未结束可能表示正在运行或进程被中断。缺失的 Token 用量未知，尝试次数不用于估算费用。</string>
+    <string name="usage_health_incomplete">尝试记录不完整或无法读取，当前次数不覆盖全部请求。</string>
+</resources>
