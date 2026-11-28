@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_next_action_open">次の行動を開く</string>
+    <string name="inkflow_next_action_loading">次の行動を確認中…</string>
+    <string name="inkflow_next_action_changed">この行動は変更されたか、出典が利用できなくなりました。現在の読書状態を読み直しました。</string>
+</resources>

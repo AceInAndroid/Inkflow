@@ -1,0 +1,19 @@
+{
+  "revision": 72,
+  "result": "failed",
+  "task": ":app:compileStandardDebugAndroidTestKotlin",
+  "errors": [
+    {
+      "file": "NativeNextReadingActionUiDeviceTest.kt",
+      "line": 174,
+      "message": "ReadingSql.rows missing where and args"
+    },
+    {
+      "file": "NativeNextReadingActionUiDeviceTest.kt",
+      "line": 431,
+      "message": "preview is NativeBookCompletionPreview; access displayed.preview.nextPlan"
+    }
+  ],
+  "productionKotlinCompiled": true,
+  "fix": "Completed fixture arguments and used the actual returned preview type. No production behavior or assertions changed."
+}

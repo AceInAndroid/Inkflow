@@ -109,6 +109,7 @@ fun AiReadingSheet(
     var renameSessionId by remember(bookId) { mutableStateOf<String?>(null) }
     var skillOpen by remember { mutableStateOf(false) }
     var bookTab by rememberSaveable(bookId) { mutableStateOf(false) }
+    var closurePolicies by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
     LaunchedEffect(bookId, openMaterialsRequest) {
         if (openMaterialsRequest > 0) bookTab = true
     }
@@ -322,7 +323,9 @@ fun AiReadingSheet(
                 }
             }
             if (bookTab && book != null && store != null) {
-                BookHubContent(book, store, snapshot, { openSource(it) }, viewAuthorization, { viewAuthorization = it }, scope, taskJobState)
+                BookHubContent(book, store, snapshot, { openSource(it) }, viewAuthorization, { viewAuthorization = it }, scope, taskJobState,
+                    closurePolicyId = closurePolicies[bookId.toString()] ?: "fiction.immersion",
+                    onClosurePolicyChange = { closurePolicies = closurePolicies + (bookId.toString() to it) })
             } else {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(modifier = Modifier.weight(1f), enabled = !streaming, onClick = { sessionsOpen = true }) {

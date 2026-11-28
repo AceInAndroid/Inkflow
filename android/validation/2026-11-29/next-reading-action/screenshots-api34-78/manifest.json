@@ -1,0 +1,10 @@
+{
+  "integration": 78,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "source": "explicit 9-test suite",
+  "sha256": {
+    "review-b-undo-a.png": "80c8eab428bb40658ab551e8ca81f8b02e082e9531e2ff4095f3f9c018b19a82"
+  },
+  "note": "Synthetic isolated fixture, after review/undo; answer remains hidden. Other stages asserted by test report."
+}

@@ -1,0 +1,61 @@
+{
+  "integration": 76,
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 5,
+    "failed": 3,
+    "skipped": 0
+  },
+  "total": 8,
+  "elapsedSeconds": 99.872,
+  "appSha256": "ad56d9a1de0b9e4cdc4d12722375f4e12ef7bc17880564fb53af73a5bbb2fe1e",
+  "testSha256": "8fc708a09a99bc26a067b6305cc6a3f87bc50fad25a92972e6124526692b800d",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    }
+  ]
+}

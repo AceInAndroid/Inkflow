@@ -1,0 +1,64 @@
+{
+  "integration": 77,
+  "harnessNote": "UI-automation-fix; not original integration77 test APK",
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 9,
+  "elapsedSeconds": 80.515,
+  "appSha256": "75587771d17f090d35ceee3855a7a3f43602de2af05abfb7d598ce503910cabc",
+  "testSha256": "438fb540120269ec58a2cc620b01a4cc6d0e46733bca6ea3bb0c3332f2b34cae",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "selectionOnlySnapshotChangeReloadsLiveActionAtTheSameReadingAnchor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "passed"
+    }
+  ]
+}

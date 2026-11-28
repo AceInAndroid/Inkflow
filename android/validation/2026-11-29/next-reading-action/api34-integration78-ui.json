@@ -1,0 +1,64 @@
+{
+  "integration": 78,
+  "harnessNote": null,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 9,
+  "elapsedSeconds": 144.867,
+  "appSha256": "e194385e11c4317ec1fd6644b13cd91039c42882171dd80a785acf80b0467290",
+  "testSha256": "298fb61ca8f6767ebe8c1ec78ad4b8365285e37d610e5cdd8f94809e0fc65ca6",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "selectionOnlySnapshotChangeReloadsLiveActionAtTheSameReadingAnchor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "passed"
+    }
+  ]
+}

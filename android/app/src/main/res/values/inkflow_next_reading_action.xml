@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_next_action_open">Open next action</string>
+    <string name="inkflow_next_action_loading">Finding the next action…</string>
+    <string name="inkflow_next_action_changed">This action has changed or its source is no longer available. The current reading state has been reloaded.</string>
+</resources>

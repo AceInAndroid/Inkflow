@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_next_action_open">开始下一行动</string>
+    <string name="inkflow_next_action_loading">正在查找下一行动…</string>
+    <string name="inkflow_next_action_changed">此行动已变化，或其来源已不可用。已重新读取当前阅读状态。</string>
+</resources>

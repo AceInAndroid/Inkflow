@@ -1,0 +1,65 @@
+{
+  "integration": 75,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "failed",
+  "counts": {
+    "passed": 1,
+    "failed": 7,
+    "skipped": 0
+  },
+  "total": 8,
+  "elapsedSeconds": 27.121,
+  "appSha256": "d8194db56556e86c818732251b4375c8fa02fef6909d2dc1a7be7cc6f93ef2d2",
+  "testSha256": "f3d7e9aad5667fa2803156b9fa8d26a835352a4b9c28ce13f5dbf502b05f990d",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "failed",
+      "failureCategory": "android.database.sqlite.SQLiteConstraintException"
+    }
+  ]
+}

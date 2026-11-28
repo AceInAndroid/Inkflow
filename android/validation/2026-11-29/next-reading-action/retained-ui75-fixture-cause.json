@@ -1,0 +1,26 @@
+{
+  "integration": 75,
+  "apis": [
+    31,
+    34
+  ],
+  "countsPerApi": {
+    "passed": 1,
+    "failed": 7
+  },
+  "causes": [
+    {
+      "testsPerApi": 6,
+      "category": "TEST_FIXTURE_SETUP",
+      "cause": "Two cards inserted duplicate book/source_type/content_hash despite the v22 unique source constraint.",
+      "correction": "Reuse the existing source row by its stable unique identity; distinct cards link the same verified source."
+    },
+    {
+      "testsPerApi": 1,
+      "category": "ACCESSIBILITY_AUTOMATION",
+      "cause": "Policy-chip helper searched only the offscreen target; Compose omitted the fully clipped child, so it scrolled the vertical list instead of the horizontal chip row.",
+      "correction": "Find the row using another visible policy label when the target is clipped, then horizontally scroll it. Recheck through actual UI."
+    }
+  ],
+  "productionChangedForFailure": false
+}

@@ -1,0 +1,12 @@
+{
+  "integration": 73,
+  "apis": [
+    31,
+    34
+  ],
+  "failedTestsPerApi": 8,
+  "category": "TEST_FIXTURE_SETUP",
+  "cause": "Generated TXT exceeded the 20000-character automatic chapter split threshold; single() failed before mounting UI.",
+  "correction": "Reduce fixture paragraphs from 90 to 60, assert fixture is between 2401 and 19999 characters; retain all UI and no-model assertions.",
+  "productionChangedForFailure": false
+}

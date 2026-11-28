@@ -19,6 +19,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.aceinandroid.inkflow.BookStore
 import com.aceinandroid.inkflow.NativeProgressIdentity
 import com.aceinandroid.inkflow.R
@@ -31,12 +34,15 @@ import com.aceinandroid.inkflow.core.ai.CoachCard
 import com.aceinandroid.inkflow.core.ai.CoachCardRating
 import com.aceinandroid.inkflow.core.ai.CoachGoal
 import com.aceinandroid.inkflow.core.ai.CoachGoalDraft
+import com.aceinandroid.inkflow.core.ai.ReadingOutcome
+import com.aceinandroid.inkflow.core.ai.ReadingOutcomeKind
 import com.aceinandroid.inkflow.ui.localization.localizedUndoResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
@@ -48,8 +54,13 @@ fun ReadingPracticeContent(
     store: BookStore,
     snapshot: ReadingContextSnapshot,
     onOpenSource: ((BookMaterialSource) -> Unit)? = null,
+    target: ReadingOutcome? = null,
+    onOutcomesChanged: () -> Unit = {},
+    nextActionContent: @Composable ((Boolean) -> Unit)? = null,
 ) {
-    key(store, bookId) { PracticeContent(bookId, store, snapshot, onOpenSource) }
+    key(store, bookId) {
+        PracticeContent(bookId, store, snapshot, onOpenSource, target, onOutcomesChanged, nextActionContent)
+    }
 }
 
 private data class PracticeData(val snapshot: ReadingContextSnapshot, val goal: CoachGoal?, val cards: List<CoachCard>)
@@ -74,7 +85,8 @@ internal fun practiceCardsForView(cards: List<CoachCard>, dueOnly: Boolean, now:
 
 @Composable
 private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingContextSnapshot,
-                            onOpenSource: ((BookMaterialSource) -> Unit)?) {
+                            onOpenSource: ((BookMaterialSource) -> Unit)?, target: ReadingOutcome?,
+                            onOutcomesChanged: () -> Unit, nextActionContent: @Composable ((Boolean) -> Unit)?) {
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
     val dateFormat = remember(locale) { DateFormat.getDateInstance(DateFormat.MEDIUM, locale) }
@@ -82,37 +94,89 @@ private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingCon
     val listState = rememberLazyListState()
     val repository = remember(store) { NativeReadingOutcomeRepository(store) }
     val actions = remember(store) { NativeReadingActions(store) }
-    var data by remember { mutableStateOf<PracticeData?>(null) }
+    var data by remember(target) { mutableStateOf<PracticeData?>(null) }
     var refresh by remember { mutableIntStateOf(0) }
-    var loading by remember { mutableStateOf(true) }
-    var loadFailed by remember { mutableStateOf(false) }
+    var loading by remember(target) { mutableStateOf(true) }
+    var loadFailed by remember(target) { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     var mutationFailed by remember { mutableStateOf(false) }
     var undoResult by remember { mutableStateOf<NativeReadingUndoResult?>(null) }
     var undoItems by remember { mutableStateOf(emptyList<PracticeUndo>()) }
-    var editor by remember { mutableStateOf<PracticeGoalEditor?>(null) }
+    var editor by remember(snapshot, target) { mutableStateOf<PracticeGoalEditor?>(null) }
     var dueOnly by rememberSaveable { mutableStateOf(true) }
-    var revealed by remember(snapshot) { mutableStateOf(emptySet<String>()) }
+    var revealed by remember(snapshot, target) { mutableStateOf(emptySet<String>()) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    var targetPending by remember(target, snapshot) { mutableStateOf(target != null) }
+    var targetFailed by remember(target, snapshot) { mutableStateOf(false) }
+    var scrollTarget by remember(target, snapshot) { mutableStateOf<ReadingOutcome?>(null) }
+    val latestSnapshot by rememberUpdatedState(snapshot)
+    val notifyChanged by rememberUpdatedState(onOutcomesChanged)
     // A changed/rewound snapshot hides old card text synchronously, before the new IO query starts.
     val visible = data?.takeIf { it.snapshot == snapshot }
-    val enabled = !busy && !loading && visible != null
+    val enabled = !busy && !loading && visible != null && !targetPending && !targetFailed
 
-    LaunchedEffect(snapshot, refresh) {
+    LaunchedEffect(snapshot, refresh, target) {
         loading = true
+        data = null
         loadFailed = false
+        val requestedTarget = target?.takeIf { targetPending }
+        if (requestedTarget != null) revealed = emptySet()
         try {
             val loaded = withContext(Dispatchers.IO) {
-                PracticeData(snapshot, repository.activeGoal(bookId), repository.cards(bookId, snapshot))
+                if (requestedTarget != null) {
+                    require(requestedTarget.bookId == bookId && requestedTarget.kind in
+                        setOf(ReadingOutcomeKind.CARD, ReadingOutcomeKind.GOAL))
+                    require(repository.load(bookId, snapshot).any { it == requestedTarget }) { "Target changed" }
+                }
+                PracticeData(snapshot, repository.activeGoal(bookId), repository.cards(bookId, snapshot)).also {
+                    if (requestedTarget?.kind == ReadingOutcomeKind.CARD)
+                        require(it.cards.any { card -> card.id == requestedTarget.id && card.updatedAt == requestedTarget.version })
+                    if (requestedTarget?.kind == ReadingOutcomeKind.GOAL)
+                        require(it.goal?.let { goal -> goal.id == requestedTarget.id && goal.updatedAt == requestedTarget.version } == true)
+                }
             }
+            if (latestSnapshot != snapshot) return@LaunchedEffect
             data = loaded
+            targetFailed = false
+            targetPending = false
+            if (requestedTarget != null) {
+                // Selection only: never reveal an answer or mutate the selected outcome.
+                dueOnly = true
+                scrollTarget = requestedTarget
+            }
             now = System.currentTimeMillis()
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             data = null
+            targetFailed = requestedTarget != null
             loadFailed = true
         } finally { loading = false }
+    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                data = null
+                revealed = emptySet()
+                loading = true
+                refresh++
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    val viewCards = practiceCardsForView(visible?.cards.orEmpty(), dueOnly, now)
+    LaunchedEffect(scrollTarget, visible, loading) {
+        val selected = scrollTarget ?: return@LaunchedEffect
+        if (loading || visible == null) return@LaunchedEffect
+        val beforeGoal = 1 + (if (nextActionContent != null) 1 else 0) +
+            (if (mutationFailed) 1 else 0) + (if (undoResult != null) 1 else 0) + undoItems.size
+        val index = if (selected.kind == ReadingOutcomeKind.GOAL) beforeGoal
+            else beforeGoal + 2 + viewCards.indexOfFirst { it.id == selected.id }.takeIf { it >= 0 }.let { it ?: return@LaunchedEffect }
+        snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > index }
+        listState.scrollToItem(index)
+        scrollTarget = null
     }
     LaunchedEffect(Unit) {
         while (isActive) {
@@ -138,6 +202,7 @@ private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingCon
                 revealed = emptySet()
                 refresh++
                 busy = false
+                notifyChanged()
                 listState.scrollToItem(0)
             }
         }
@@ -152,6 +217,8 @@ private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingCon
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        if (nextActionContent != null) item(key = "next-action") { nextActionContent(enabled) }
+        if (targetFailed) item { Text(stringResource(R.string.inkflow_next_action_changed)) }
         if (mutationFailed) item {
             Text(stringResource(R.string.inkflow_practice_write_failed), color = MaterialTheme.colorScheme.error)
         }
@@ -218,7 +285,7 @@ private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingCon
             }
         }
         visible?.let { current ->
-            val cards = practiceCardsForView(current.cards, dueOnly, now)
+            val cards = viewCards
             if (cards.isEmpty()) item {
                 Text(stringResource(if (dueOnly && current.cards.isNotEmpty()) R.string.inkflow_practice_none_due
                     else R.string.inkflow_practice_no_cards))
@@ -226,7 +293,7 @@ private fun PracticeContent(bookId: Long, store: BookStore, snapshot: ReadingCon
             items(cards, key = { "card:${it.id}" }) { card ->
                 val revealKey = "${card.id}:${card.stateHash}"
                 PracticeCard {
-                    Text(card.question, style = MaterialTheme.typography.titleMedium)
+                    Text(card.question, Modifier.testTag("practice_question:${card.id}"), style = MaterialTheme.typography.titleMedium)
                     Text(stringResource(R.string.inkflow_practice_next_review, dateFormat.format(Date(card.nextReviewAt))),
                         style = MaterialTheme.typography.bodySmall)
                     if (revealKey in revealed) {

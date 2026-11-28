@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inkflow_next_action_open">다음 행동 열기</string>
+    <string name="inkflow_next_action_loading">다음 행동을 확인하는 중…</string>
+    <string name="inkflow_next_action_changed">이 행동이 변경되었거나 출처를 더 이상 사용할 수 없습니다. 현재 독서 상태를 다시 불러왔습니다.</string>
+</resources>

@@ -18,6 +18,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.aceinandroid.inkflow.BookStore
@@ -32,6 +36,9 @@ import com.aceinandroid.inkflow.ui.localization.taskStatusString
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.withContext
@@ -43,7 +50,32 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
                    viewAuthorization: BookViewAuthorization? = null,
                    onViewAuthorizationChange: (BookViewAuthorization?) -> Unit = {},
                    taskScope: kotlinx.coroutines.CoroutineScope? = null,
-                   taskJobState: MutableState<Job?>? = null) {
+                   taskJobState: MutableState<Job?>? = null,
+                   closurePolicyId: String? = null,
+                   onClosurePolicyChange: (String) -> Unit = {}) {
+    key(store, book.id) {
+        BookHubBody(book, store, snapshot, onOpenSource, viewAuthorization, onViewAuthorizationChange,
+            taskScope, taskJobState, closurePolicyId, onClosurePolicyChange)
+    }
+}
+
+/** Live UI projection only. A historical completion plan is never an executable target. */
+private data class LiveReadingOutcomes(val snapshot: ReadingContextSnapshot,
+    val boundary: Double, val outcomes: List<ReadingOutcome>)
+
+private fun liveReadingOutcomes(store: BookStore, bookId: Long, snapshot: ReadingContextSnapshot): LiveReadingOutcomes {
+    val fresh = requireNotNull(store.all().firstOrNull { it.id == bookId })
+    require(fresh.title == snapshot.bookTitle)
+    val boundary = minOf(fresh.progress, snapshot.readingProgress).coerceIn(0.0, 1.0)
+    return LiveReadingOutcomes(snapshot, boundary, NativeReadingOutcomeRepository(store).load(bookId, snapshot))
+}
+
+@Composable
+private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingContextSnapshot,
+    onOpenSource: ((BookMaterialSource) -> Unit)?, viewAuthorization: BookViewAuthorization?,
+    onViewAuthorizationChange: (BookViewAuthorization?) -> Unit,
+    taskScope: kotlinx.coroutines.CoroutineScope?, taskJobState: MutableState<Job?>?,
+    closurePolicyId: String?, onClosurePolicyChange: (String) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
@@ -53,17 +85,33 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
     val service = remember(store, context) { NativeBookGenerationService(context, store) }
     val noteRepository = remember(store) { NativeNoteOrganizationRepository(store) }
     val noteService = remember(store, context) { NativeNoteOrganizationService(context, store) }
-    val outcomeRepository = remember(store) { NativeReadingOutcomeRepository(store) }
     val completionRepository = remember(store) { NativeBookCompletionRepository(store) }
     var completionArchive by remember(store, book.id, snapshot) { mutableStateOf<BookCompletionArchive?>(null) }
     var completionLoading by remember(store, book.id, snapshot) { mutableStateOf(true) }
     var completionLoadFailed by remember(store, book.id, snapshot) { mutableStateOf(false) }
-    var completionLoadVersion by remember(store, book.id, snapshot) { mutableIntStateOf(0) }
+    var completionLoadVersion by remember(store, book.id) { mutableIntStateOf(0) }
     var completionBusy by remember(store, book.id, snapshot) { mutableStateOf(false) }
     var completionMutationFailed by remember(store, book.id, snapshot) { mutableStateOf(false) }
     var practiceOpen by rememberSaveable(book.id) { mutableStateOf(false) }
-    var outcomes by remember(book.id) { mutableStateOf(emptyList<ReadingOutcome>()) }
-    var closureId by remember(book.id) { mutableStateOf("fiction.immersion") }
+    var localClosureId by rememberSaveable(book.id) { mutableStateOf("fiction.immersion") }
+    val closureId = closurePolicyId ?: localClosureId
+    fun selectClosure(id: String) {
+        if (closurePolicyId == null) localClosureId = id
+        onClosurePolicyChange(id)
+    }
+    var live by remember { mutableStateOf<LiveReadingOutcomes?>(null) }
+    var liveLoading by remember { mutableStateOf(true) }
+    var liveVersion by remember { mutableIntStateOf(0) }
+    var liveRefresh by remember { mutableIntStateOf(0) }
+    var execution by remember { mutableStateOf<Job?>(null) }
+    var executing by remember { mutableStateOf(false) }
+    var executionVersion by remember { mutableIntStateOf(0) }
+    var practiceTarget by remember { mutableStateOf<ReadingOutcome?>(null) }
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val latestSnapshot by rememberUpdatedState(snapshot)
+    val latestClosure by rememberUpdatedState(closureId)
+    val currentLive = live?.takeIf { it.snapshot == snapshot }
+    val outcomes = currentLive?.outcomes.orEmpty()
     var timelineView by remember(book.id) { mutableStateOf(StoryTimelineView.STORY) }
     var timelineDensity by remember(book.id) { mutableStateOf(StoryTimelineDensity.STANDARD) }
     var timelineParticipant by remember(book.id) { mutableStateOf("") }
@@ -94,7 +142,37 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
     val errorMessage = stringResource(R.string.p1_error)
     val emptyMessage = stringResource(R.string.p1_generate_empty)
 
+    suspend fun refreshLive() {
+        val version = ++liveVersion
+        val requestedSnapshot = snapshot
+        liveLoading = true
+        try {
+            val loaded = withContext(Dispatchers.IO) { liveReadingOutcomes(store, book.id, requestedSnapshot) }
+            if (version == liveVersion && latestSnapshot == requestedSnapshot) {
+                live = loaded
+                now = System.currentTimeMillis()
+            }
+        } catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) {
+            if (version == liveVersion && latestSnapshot == requestedSnapshot) {
+                live = null
+                message = errorMessage
+            }
+        } finally {
+            if (version == liveVersion && latestSnapshot == requestedSnapshot) liveLoading = false
+        }
+    }
+    fun invalidateLive() {
+        executionVersion++
+        execution?.cancel()
+        executing = false
+        liveVersion++
+        live = null
+        liveLoading = true
+        liveRefresh++
+    }
     suspend fun refresh() {
+        refreshLive()
         val loadVersion = ++completionLoadVersion
         completionLoading = true
         // Completion always uses the actual read snapshot, never the whole-book display grant.
@@ -112,7 +190,6 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
             Triple(if (fullView) 1.0 else safe, repository.materials(book.id, safe, snapshot, viewAuthorization), tasks.list(book.id)) to actions.history(book.id)
         }
         val noteData = withContext(Dispatchers.IO) { noteRepository.notes(book.id) to noteRepository.reviews(book.id) }
-        outcomes = withContext(Dispatchers.IO) { outcomeRepository.load(book.id, snapshot) }
         notes = noteData.first; reviews = noteData.second
         selectedNotes = selectedNotes.intersect(notes.map { it.id }.toSet())
         boundary = data.first.first; materials = data.first.second; taskRows = data.first.third; history = data.second
@@ -151,7 +228,7 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
         }
         refresh()
     }
-    LaunchedEffect(snapshot.readingProgress, snapshot.chapterIndex, snapshot.readOffset, fullView) { refresh() }
+    LaunchedEffect(snapshot, fullView) { refresh() }
 
     val grouped = materials.groupBy { BookWikiProjector.categories.getValue(it.kind) }
     val matching = materials.filter { query.isBlank() || "${it.title}\n${it.summary}\n${it.body}".contains(query, ignoreCase = true) }
@@ -159,8 +236,83 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
         timelineParticipant, collapsedChapters = collapsedChapters, chapterIndex = viewSnapshot.chapterIndex, readOffset = viewSnapshot.readOffset)
     val visible = if (category == BookHubCategory.TIMELINE) timeline.filterNot { it.collapsed }.flatMap { it.events }
         else grouped[category].orEmpty().filter { it in matching }
-    val policy = ClosurePolicyRegistry().find(closureId)!!
-    val nextAction = NextReadingActionResolver().resolve(book.id, policy, outcomes, System.currentTimeMillis(), boundary, snapshot.chapterIndex, snapshot.readOffset)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(lifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) invalidateLive()
+        }
+        lifecycle.addObserver(observer)
+        onDispose { lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(liveRefresh) { if (liveRefresh > 0) refreshLive() }
+    DisposableEffect(snapshot, closureId) {
+        onDispose { executionVersion++; execution?.cancel(); executing = false }
+    }
+    LaunchedEffect(snapshot, currentLive) {
+        while (isActive) {
+            val due = currentLive?.outcomes?.mapNotNull { it.dueAt }?.filter { it > now }?.minOrNull()
+            delay(if (due == null) 60_000L else (due - now).coerceIn(1L, 60_000L))
+            now = System.currentTimeMillis()
+        }
+    }
+    val policy = ClosurePolicyRegistry().find(closureId)
+    val nextAction = policy?.let {
+        NextReadingActionResolver().resolve(book.id, it, outcomes, now, currentLive?.boundary ?: 0.0,
+            snapshot.chapterIndex, snapshot.readOffset)
+    }
+    val nextReady = !liveLoading && !executing && currentLive != null && policy != null
+    fun executeNext() {
+        val expected = nextAction?.outcome ?: return
+        if (!nextReady || expected.source != null && onOpenSource == null &&
+            expected.kind in setOf(ReadingOutcomeKind.CHECKPOINT, ReadingOutcomeKind.DIFFICULTY)) return
+        val capturedSnapshot = snapshot
+        val capturedPolicy = policy ?: return
+        executing = true
+        val requestedVersion = ++executionVersion
+        val requestedLiveVersion = liveVersion
+        execution = scope.launch {
+            try {
+                val (fresh, verifiedSource) = withContext(Dispatchers.IO) {
+                    val loaded = liveReadingOutcomes(store, book.id, capturedSnapshot)
+                    val candidate = NextReadingActionResolver().resolve(book.id, capturedPolicy, loaded.outcomes,
+                        System.currentTimeMillis(), loaded.boundary, capturedSnapshot.chapterIndex, capturedSnapshot.readOffset)
+                    require(candidate.outcome == expected) { "Next action changed" }
+                    val source = if (expected.kind in setOf(ReadingOutcomeKind.CHECKPOINT, ReadingOutcomeKind.DIFFICULTY)) {
+                        // No view-all grant or frozen QueryBack navigation authorization is accepted here.
+                        requireNotNull(NativeBookSourceResolver(store).resolve(book.id, requireNotNull(expected.source), capturedSnapshot))
+                    } else null
+                    loaded to source
+                }
+                currentCoroutineContext().ensureActive()
+                if (requestedVersion != executionVersion || requestedLiveVersion != liveVersion ||
+                    latestSnapshot != capturedSnapshot || latestClosure != capturedPolicy.id) return@launch
+                live = fresh
+                when (expected.kind) {
+                    ReadingOutcomeKind.CARD, ReadingOutcomeKind.GOAL -> {
+                        practiceTarget = expected
+                        practiceOpen = true
+                    }
+                    ReadingOutcomeKind.CHECKPOINT, ReadingOutcomeKind.DIFFICULTY -> {
+                        practiceOpen = false
+                        practiceTarget = null
+                        onOpenSource?.invoke(requireNotNull(verifiedSource))
+                    }
+                }
+            } catch (cancel: CancellationException) { throw cancel }
+            catch (_: Exception) {
+                if (requestedVersion == executionVersion && requestedLiveVersion == liveVersion &&
+                    latestSnapshot == capturedSnapshot && latestClosure == capturedPolicy.id) {
+                    message = context.getString(R.string.inkflow_next_action_changed)
+                    invalidateLive()
+                }
+            } finally { if (requestedVersion == executionVersion) executing = false }
+        }
+    }
+    val nextControls: @Composable (Boolean) -> Unit = { childReady ->
+        NextReadingActionContent(nextAction, nextReady && childReady &&
+            (nextAction?.outcome?.kind !in setOf(ReadingOutcomeKind.CHECKPOINT, ReadingOutcomeKind.DIFFICULTY) || onOpenSource != null),
+            loading = liveLoading || currentLive == null, onExecute = ::executeNext)
+    }
     val eligibleNotes = notes.filter { it.source.length <= 32_000 }
     val busy = activeJob?.isActive == true
     LazyColumn(Modifier.fillMaxWidth().heightIn(min = 240.dp), state = listState, contentPadding = PaddingValues(16.dp),
@@ -295,10 +447,11 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.p1_reading_outcomes), style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { practiceOpen = true }) { Text(stringResource(R.string.inkflow_practice_title)) }
+                    TextButton(enabled = nextReady, onClick = { practiceTarget = null; practiceOpen = true }) { Text(stringResource(R.string.inkflow_practice_title)) }
                     Row(Modifier.horizontalScroll(rememberScrollState())) {
                         ClosurePolicyRegistry().policies.forEach { choice ->
-                            FilterChip(closureId == choice.id, onClick = { closureId = choice.id }, label = {
+                            FilterChip(closureId == choice.id, onClick = { selectClosure(choice.id) },
+                                modifier = Modifier.testTag("next_policy:${choice.id}"), label = {
                                 Text(stringResource(when (choice.id) {
                                     "fiction.immersion" -> R.string.p1_closure_fiction
                                     "knowledge.argument" -> R.string.p1_closure_knowledge
@@ -308,8 +461,7 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
                         }
                     }
                     Text(stringResource(R.string.p1_outcomes_counts, outcomes.count { it.status in setOf("completed", "resolved") }, outcomes.size))
-                    Text(stringResource(R.string.p1_next_reading_action), style = MaterialTheme.typography.labelMedium)
-                    Text(nextAction.outcome?.title ?: stringResource(R.string.p1_continue_reading))
+                    nextControls(true)
                     Text(stringResource(R.string.p1_outcomes_local), style = MaterialTheme.typography.bodySmall)
                 }
             }
@@ -317,11 +469,11 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
                 Column {
                     Text(outcome.title)
                     Row {
-                        if (outcome.source != null && onOpenSource != null) TextButton(onClick = { outcome.source?.let(onOpenSource) }) {
+                        if (outcome.source != null && onOpenSource != null) TextButton(enabled = nextReady, onClick = { outcome.source?.let(onOpenSource) }) {
                             Text(stringResource(R.string.p1_open_source))
                         }
                         if (outcome.kind != ReadingOutcomeKind.CARD && outcome.status in setOf("active", "pending", "unresolved"))
-                            TextButton(onClick = { localAction { actions.completeOutcome(book.id, outcome, snapshot, true) } }) {
+                            TextButton(enabled = nextReady, onClick = { invalidateLive(); localAction { actions.completeOutcome(book.id, outcome, snapshot, true) } }) {
                                 Text(stringResource(R.string.p1_complete_outcome))
                             }
                     }
@@ -482,15 +634,17 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
             }) { Text(stringResource(R.string.p1_generate_start)) } },
             dismissButton = { TextButton(onClick = { organizationSelection = null }) { Text(stringResource(R.string.p1_cancel)) } })
     }
-    if (practiceOpen) Dialog(onDismissRequest = { practiceOpen = false },
+    fun closePractice() { practiceOpen = false; practiceTarget = null; invalidateLive() }
+    if (practiceOpen) Dialog(onDismissRequest = ::closePractice,
         properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
-                TextButton(onClick = { practiceOpen = false }) { Text(stringResource(R.string.close)) }
+                TextButton(onClick = ::closePractice, modifier = Modifier.testTag("next_practice_close")) { Text(stringResource(R.string.close)) }
                 Box(Modifier.weight(1f)) {
                     ReadingPracticeContent(book.id, store, snapshot, onOpenSource?.let { open ->
-                        { source -> practiceOpen = false; open(source) }
-                    })
+                        { source -> closePractice(); open(source) }
+                    }, target = practiceTarget, onOutcomesChanged = ::invalidateLive,
+                        nextActionContent = nextControls)
                 }
             }
         }
@@ -623,5 +777,23 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
             TextButton(onClick = { onSource(material) }) { Text("${edge.from} → ${edge.to}: ${edge.relation}") }
         }
         if (graph.nodes.size > nodes.size) Text(stringResource(R.string.p1_graph_limit, limit), style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+/** Shared by the hub and its existing practice flow; no second resolver or historical plan. */
+@Composable
+internal fun NextReadingActionContent(action: NextReadingAction?, enabled: Boolean, loading: Boolean,
+    onExecute: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.p1_next_reading_action), style = MaterialTheme.typography.labelMedium)
+        val outcome = action?.outcome
+        if (loading) Text(stringResource(R.string.inkflow_next_action_loading))
+        else if (outcome == null) Text(stringResource(R.string.p1_continue_reading), Modifier.testTag("next_action_passive"))
+        else {
+            Text(outcome.title, Modifier.testTag("next_action_title:${outcome.kind}:${outcome.id}"))
+            TextButton(enabled = enabled, modifier = Modifier.testTag("next_action_execute"), onClick = onExecute) {
+                Text(stringResource(R.string.inkflow_next_action_open))
+            }
+        }
     }
 }

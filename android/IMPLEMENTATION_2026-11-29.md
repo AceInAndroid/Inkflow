@@ -93,7 +93,7 @@ Its requested duration is not a result. Until the final host report records
 `meetsTwoHourGate=true`, the two-hour gate remains **pending**. No installation,
 force-stop or unrelated test is allowed on that device during this run.
 
-## C3 next-action integration — verification in progress
+## C3 next-action integration — component and actual UI validation
 
 The live Hub/Practice projection now opens the exact current card or goal, keeps
 answers hidden until the explicit reveal control, and sends source-backed
@@ -106,19 +106,54 @@ perform local work only.
 
 Static review identified two concrete state issues before delivery: snapshot
 selection/context changes could invalidate results without triggering a refresh;
-and delayed execution could return after a foreground refresh. Integration77
+and delayed execution could return after a foreground refresh. The implementation
 listens to the same complete snapshot used to judge result freshness, cancels
 invalidated execution, and checks both execution and live-projection versions
-before success or error publication. Follow-up static review found both fixes
-complete; this is not a deterministic delayed-IO device-race test result.
+before success or error publication. Follow-up static review closed both findings;
+a deterministic delayed-IO device-race test remains a gap.
 
-The explicit UI suite is still being stabilized and is **not passed**. Retained
-runs73/75/76 are preserved in
-[the next-action evidence directory](validation/2026-11-29/next-reading-action/).
-Run73 failed8/8 during fixture setup because TXT auto-split at 20000 characters.
-Run75 passed1/8; six fixtures violated source uniqueness and a horizontal policy
-chip was unreachable by the helper. These fixture issues were repaired without
-changing the production parser/schema or weakening assertions. Run76 passed5/8
-on both APIs; policy restoration, exact-card controls and one source-return step
-still require diagnosis. The added selection-only snapshot regression is pending
-on integration77. No pending test is counted as a stage acceptance pass.
+Final integration78 validation:
+
+- Shared core **332/332**, standard JVM **300/300**, fullOcr JVM **300/300**;
+  zero failures/errors/skips. Both application and instrumentation APKs built.
+  Both strict lint runs: zero errors/MissingTranslation, 136 existing warnings
+  and six hints. Four locales: **904 keys**, no duplicate/missing key or format
+  mismatch. Kotlin Native iOS device/simulator source compilation also passed;
+  this is not framework-link or XCTest runtime coverage.
+  [Build/source/APK manifest](validation/2026-11-29/integration78/build.json).
+- API31 standard explicit UI suite: **9/9**, **80.515s**; API34 fullOcr:
+  **9/9**, **144.867s**. Every fixture uses an actual local network canary with
+  a calibrated request; all application-request and usage-delta assertions are
+  zero. Coverage includes review A→B→undo→A, exact goal/card, deleted candidate,
+  rewind despite view-all, foreground refresh, unknown data remaining passive,
+  book-isolated policy, hidden-panel return, selection-only snapshot changes,
+  historical plan rejection, and actual reader source/AI/original anchor return.
+  [API31 original run identity](validation/2026-11-29/next-reading-action/api31-production77-ui-fixed.json),
+  [API34 final78 pair](validation/2026-11-29/next-reading-action/api34-integration78-ui.json).
+  API31 ran the repaired test harness against production77; both APK hashes are
+  byte-identical to final78. The original77 test APK was different and is not
+  retrospectively called final78.
+- Final78 API31 standard default instrumentation: **325 passed, 0 failed,
+  49 skipped**, 374 terminal results in **384.519s**. Installed app/test hashes
+  matched the frozen78 pair before any reinstall. Skip counts reflect actual
+  device/opt-in conditions; skipped UI/network tests are covered only by their
+  separate explicit reports, never counted as default-suite passes.
+  [Full per-test report](validation/2026-11-29/integration78/api31-full-suite.json).
+- The saved-state test stops the real Activity to CREATED, invokes real
+  Activity.recreate(), verifies one new isolated runner mount, resumes, and
+  verifies distinct per-book policies. The resumed preserve-window path and
+  process-death restoration are **not covered** by this result.
+- Installable debug APKs are frozen at
+  `android/build/deliverables/integration78/inkflow-{standard,fullOcr}-debug.apk`.
+  The production APKs are byte-identical to integration77; the test APKs changed.
+
+Retained failures remain in
+[the next-action evidence directory](validation/2026-11-29/next-reading-action/):
+compile72; run73's eight fixture failures from TXT auto-split; run75's source
+uniqueness/horizontal-helper issues; run76's three UI-helper failures; and the
+intermediate77 stopped/recreation harness precondition failure. The final fixes
+reuse unique source identities, bound the fixture below auto-split, inspect real
+chip checked state, and locate actual practice-card controls. No production
+schema or assertions were relaxed to obtain the final passes. Completion of
+this next-action slice does not complete the separate novel clue/reveal loop,
+all of C3, or the M5 milestone.

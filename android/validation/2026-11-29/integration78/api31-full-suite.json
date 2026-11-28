@@ -1,0 +1,1889 @@
+{
+  "integration": 78,
+  "harnessNote": null,
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 325,
+    "failed": 0,
+    "skipped": 49
+  },
+  "total": 374,
+  "elapsedSeconds": 384.519,
+  "appSha256": "75587771d17f090d35ceee3855a7a3f43602de2af05abfb7d598ce503910cabc",
+  "testSha256": "438fb540120269ec58a2cc620b01a4cc6d0e46733bca6ea3bb0c3332f2b34cae",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.BookStoreRemovalTest",
+      "test": "removalHidesBookAndDeletesOnlyItsImportedFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookStoreRemovalTest",
+      "test": "epubCoverIsImportedDisplayedAndRemovedWithBook",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookshelfGroupsUiTest",
+      "test": "createsAndRenamesFolderFromBookshelf",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookshelfInteractionTest",
+      "test": "longPressSelectsAndBatchDeletionRequiresConfirmation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookshelfInteractionTest",
+      "test": "fullScreenDetailsExposeReadAndListenCallbacks",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookshelfSortStoreTest",
+      "test": "sortingRoundTripsAndRejectsUnknownFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.BookshelfSortStoreTest",
+      "test": "readingPositionRefreshesLastReadTime",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.Fb2BookDeviceTest",
+      "test": "embeddedPngRendersFromBinaryResource",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.Fb2BookDeviceTest",
+      "test": "declaredEncodingAndNestedDirectoryWorkOnDevice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomePresentationTest",
+      "test": "fourStylesPersistAndEmptyLibraryOffersLocalAndWifiInFourLanguages",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "allStylesMottoAndHardwareOverrideRemainUsable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "threeTabsLegacyDestinationsAndSettingsRestore",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "localPreferencesAndWallpaperFallback",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "fourLanguagesHaveHomeAndAppearanceResources",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.IncomingBookIntentTest",
+      "test": "activityAcceptsMultipleShareIntents",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.IncomingBookIntentTest",
+      "test": "singleShareCanUseClipDataAndViewUsesData",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.IncomingBookIntentTest",
+      "test": "multipleSharedBooksKeepOrderAndIgnoreDuplicateClipItems",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.LibraryNotesTest",
+      "test": "listsReadingNotesForActiveBooksOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.LinkedCssDeviceTest",
+      "test": "loadsRelativeStylesheetOnAndroid29",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.MobiParserDeviceTest",
+      "test": "nestedNcxKeepsAnchorsAndDepth",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.MobiParserDeviceTest",
+      "test": "kf8ChaptersCanBeReadAndSearched",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.MobiParserDeviceTest",
+      "test": "multimediaResourcesRenderWithStyledText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.MobiParserDeviceTest",
+      "test": "removingBookRemovesExtractedChapters",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.MobiParserDeviceTest",
+      "test": "legacyMobiMetadataAndText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "explicitStopRetainsReturnTargetAndReplacesItOnNextPlay",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "naturalChaptersPreserveOriginalSourceTimerAndCallbackIdentity",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "openingNarratorDoesNotStartPlaybackOrInventPosition",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "unknownRootFieldsAndVersionsStayUnreadableAndUnchanged",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "actualGatewayRetryAndPartialFailureKeepUnknownTokensSeparate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "nativeProviderDiagnosticRecordsActualHttpStatusWithoutResponseBody",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "readingHealthIsReadOnlyAndCannotStartRequestOrLoadProviderConfig",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "attemptMetadataStaysOutsidePortableSettings",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "cancelledAndUnfinishedAreNotInferredFailures",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "malformedUnknownAndOverflowRowsAreNotRewrittenOrCredited",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "ageAndCapacityRetentionAreExplicitAndNeverAffectTokenJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "startTerminalAndReplaysAreIdempotentAndDoNotWriteTokenUsage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "byteRetentionEvictsOldestWithoutCrossingRecordCountLimit",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "exactMetadataCannotChangeAcrossOneAttempt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiAttemptJournalTest",
+      "test": "repeatedRequestIdUsesSeparateInvocationIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "recordLimitEvictsOldestButRetainsDedupForAnEvictedRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "utf8ByteBudgetEvictsRowsAndNeverExceedsTwoMiB",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "unknownFutureJournalIsPreservedAndCannotFallBackToLiveAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "agedJournalRowsAreExcludedOnReadAndPrunedOnAppendWithAnExplicitGap",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "freshJournalSeparatesReportedAndEstimatedWithExactRequestCounts",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "incompleteMigrationNeverRefreezesOrReadsTheLiveUiAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "duplicateAndMalformedJournalRowsDoNotDoubleCountOrExposeUnknownFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "readingOldUnmigratedUsageDoesNotWritePreferencesOrInventLinks",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "concurrentStoresFreezeOnceAndDeduplicateByRequestId",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "corruptAggregateDoesNotThrowOrFreezeAnInvalidMigration",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "actualResultProviderRegisteredRoleAndExplicitTaskAreAttributedAcrossAllDimensions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "applyFailureIsContainedAndLaterRetryCanRecordTheSameRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "requestDigestRetentionIsBoundedAndExposesItsIdempotencyWindow",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "firstAppendFreezesLegacyBeforeUpdatingUiAndNeverCountsTheGrowingAggregate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "duplicateRequestAcrossNewStoreInstancesDoesNotUpdateJournalOrUiTwice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiCostJournalTest",
+      "test": "journalNeverContainsPromptSnapshotHistoryCredentialsOrBackupEntries",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "allScopesAndGenerationKindsValidateRealRunningTaskAndSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "noteOrganizationCannotBorrowChapterGenerationGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "defaultServiceConstructorUsesRealStoreThroughGatewayAndCheckpointsLoopbackSse",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "forgedSyncedEvidenceIsRemovedBeforePromptAndValidReadMaterialStillArrives",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "sourceChangedBetweenKeysPreventsSecondTransportCall",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "evidenceInvalidatedBetweenKeysPreventsResendingOldContext",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "pausedCancelledAndQueuedTasksCannotReachTransport",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "lowProgressCannotHideFutureChapterWhenExactCursorIsUnavailable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "taskPausedBetweenKeysPreventsSecondTransportCall",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiGatewayPreflightTest",
+      "test": "forgedIdentityScopeChapterHashSnapshotOrRevisionNeverReachesTransport",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "sessionsAreBookScopedPreserveFutureColumnsAndSurviveZipBackup",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "providerRolesKeysAndCustomSkillsPersistWithoutPlaintextCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiPersistenceTest",
+      "test": "sessionAppendPreservesUnknownMessageKindsAndFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiStreamingUiTest",
+      "test": "firstSessionStreamsAnswerWithoutReopeningWorkspace",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiTransportTest",
+      "test": "anthropicUsageAccumulatesAcrossFramesAndJsonFallbackWorks",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiTransportTest",
+      "test": "openAiStreamPreservesDeltasUsageAndExplicitTranslationPrompt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAiTransportTest",
+      "test": "failedHttpAndPartialStreamsNeverExposeProviderErrorBodies",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsBackupExcludesDeviceLocalLanguageInManualAndAutomaticModes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "firstPlatformInitializationMigratesExistingPre33ManualPreference",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsLanguagePickerKeepsSettingsOpenAcrossSwitchesAndRecreation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "fourLanguagesUpdateExistingContextsAndSurviveRefresh",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "alreadyOpenDialogRefreshesWithTheEffectiveLanguage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "switchingLanguageMidChapterPreservesReaderAndStillAllowsPaging",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "externalApplicationLocalesBecomeManualAndClearingRestoresAutomatic",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "movingGroupRejectsCyclesAndUnavailableParents",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "nativeExportRestoresBooksAndPreservedPreferences",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavPublishesDatabaseLastAndRejectsRemoteChanges",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresFlutterStyleArchiveWithoutKeepingOldBookFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "groupsRoundTripAndDeletedGroupMovesBooksToParent",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresArchiveWithUncheckpointedWal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "nativeAndFlutterStyleArchivesPreserveEditedWorkspaceNotes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "flutterSettingsRestoreValidValuesAndIgnoreUnmappedFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavWithoutEtagFallsBackToMetadataCheck",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "vocabularyReviewAndBackupRoundTripUseFlutterColumns",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavRejectsDatabaseChangeBetweenStatusCheckAndPut",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "invalidPreferencesLeaveCurrentLibraryAndPreferencesIntact",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "invalidArchivesLeaveCurrentLibraryIntact",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "vocabularyEnrichmentFillsOnlyMissingFields",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "unknownAnimationCompatibilityStillRejectsWrongTypesAndInvalidAutoReadSpeed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "webDavDownloadValidatesFilesBeforeReplacingAndPreservesLocalRules",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "restoresArchiveFromFlutterZipEncoder",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "interruptedReplacementRestoresPreviousFiles",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBackupManagerTest",
+      "test": "unknownPageAnimationRoundTripsWithoutOverwritingItsNameWithTheRuntimeFallback",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "epubArchiveUsesExactRangeCfiAndRejectsAChangedPersistedCursor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "previewAuthorizationAndCompleteKeepProgressAndPendingOutcomes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "stricterSyncedVisibilitySurvivesUndoWithoutLosingTheArchive",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureNestedPayloadFieldsRemainOpaqueRatherThanBeingDiscarded",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureSyncClockDoesNotExtendJournalExpiryOrDeleteUnexpiredActions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "changedOutcomeOrSourceRejectsDisplayedPreviewWithoutPartialWrites",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "portableCodecRemapsEveryNestedBookIdentityAndRoundTripsMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "repeatedCreationUndoCannotResurrectFromAnOlderSyncRow",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "actualIncrementalTransferRemapsArchiveAndUndoTombstoneToAnotherLocalBookId",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "reopenAndUndoUseFreshRevisionAndCreationUndoLeavesSyncTombstone",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "nativeZipRoundTripPreservesCompletionAndItsConflictSafeUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "futureSchemaAndRetractedArchiveRemainOpaqueAndCannotBeOverwritten",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "rewindHidesEntireArchiveAndActualPersistedPositionCannotBeWidened",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionDeviceTest",
+      "test": "concurrentRawEditAndThirtyDayExpiryProtectUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "englishCompactControlsReachRealConfirmAndReopen",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "koreanCompactControlsReachRealConfirmAndReopen",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubCancelAndHandleUnfinishedFirstDoNotWriteOrResolveItems",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubReopenNeedsSeparateConfirmationAndHistoryUndoKeepsArchive",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "japaneseCompactControlsReachRealConfirmAndReopen",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "chineseCompactControlsReachRealConfirmAndReopen",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "bookSwitchClosesPreparedConfirmationWithoutWritingEitherBook",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "actualHubCompletionNeedsExplicitConfirmationAndExistingHistoryCanUndo",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookCompletionUiDeviceTest",
+      "test": "exactSnapshotChangeClosesPreparedConfirmationWithoutWriting",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationDiagnosticTest",
+      "test": "explicitlySelectedSavedTaskCompletesThroughGateway",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationDiagnosticTest",
+      "test": "diagnosticMetadataNeverContainsResponseOrArbitraryFailureMessages",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "capturedCompletedScopeRequiresExplicitRequests",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "wholeBookNeedsSeparateConsentAndNeverChangesReadingProgress",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "validEvidenceCommitsWithEachCheckpointForEveryGenerationKind",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "queryBackFrozenBoundaryAllowsLaterReadSourceAfterEarlierJumpButNeverUnread",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "queryBackLargerSnapshotCannotAuthorizePastActualStoredCursor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "sourceChangeRejectsConfirmedPlanAndQueuedTaskWithoutModelCall",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "sourceNavigationRevalidatesExactTextBookAndCurrentGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "pauseAndCrashRestorationResumeOnlyUnfinishedChunks",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "queryBackNavigationCapabilityRejectsBookSnapshotAndContentChanges",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "selectedChaptersUseOnlyFrozenNarrativeSources",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "schemaCorrectionIsOnceWithSameProviderAndGrant",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "threeAnnotationStylesShareConflictSafeUndoAndPreserveSelectionSource",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "malformedOrForgedEvidenceCannotAdvancePastLastSafePoint",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "checkpointWriteFailureRollsBackGeneratedArtifactsSourcesAndActions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "legacyWithoutCapturedSourceHashPausesEvenWhenCurrentBookIsReadable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookGenerationTest",
+      "test": "legacyWithCapturedManifestDefaultsToReadScopeAndUnknownVersionCannotExecute",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "goalUndoRefusesLaterEditsAndDoesNotPartiallyRestorePreviousActiveGoal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "unknownUnauthorizedStaleAndUnreadCardReviewsCannotMutate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "unauthorizedAndInvalidGoalWritesLeaveNoRowsOrJournal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "realSelectionDifficultyProjectsWithoutWikiAndUndoPreventsSyncResurrection",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "goalRevisionUsesSameIdAndRejectsStaleHashWithoutOverwriting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "thirtyDayExpiryAndUnknownCoachJournalVersionFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "replacingActiveGoalAndUndoRestoresOldGoalAndWritesTombstone",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "coachUndoRemainsAvailableWhenGenericHistoryExceedsTwoHundredRows",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "cardUndoGuardsSourceAndReviewHistoryAndNeverDeletesConcurrentData",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "duplicateDifficultyDoesNotOverwriteExistingUserWork",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "forgedQuoteCfiEvidenceOrUnreadCursorCannotSaveDifficulty",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "cardRatingUpdatesStageDueCountersAndExistingHistoryInOneUndoableTransaction",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "changedSourceBlocksCardUndoWithoutRestoringOrDeletingIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeCoachActionsDeviceTest",
+      "test": "allStoredRatingIdsUseTheSameSchedulerAndCanBeUndone",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEnglishDictionaryTest",
+      "test": "invalidResponseDoesNotProduceDefinition",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEnglishDictionaryTest",
+      "test": "serviceFailureCanBeRetried",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEnglishDictionaryTest",
+      "test": "lookupNormalizesWordParsesFieldsAndCachesResponse",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEnglishDictionaryTest",
+      "test": "boundedInputRejectsOversizedBodiesOnAndroid29",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "cancellationAfterWebViewAttachmentDestroysItsOnlyHost",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "actualWebViewPixelsMatchWidthThemeAndPrivatePngCache",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "nativePaginationReinsertsTableAndPreservesCanonicalAnchorsThroughReflow",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubFragmentRendererDeviceTest",
+      "test": "rejectsResourcesAndMathWithoutMountingAWebView",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewDeviceTest",
+      "test": "cancellingPreviewOwnerClosesAttachedLoadingViewAndOwnedCache",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewDeviceTest",
+      "test": "localResourcesPaintAtNativeFragmentTargetAndRemoteRequestsStayBlocked",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeHeapCollectorProbeTest",
+      "test": "collectRawCountersThroughSamplingControlsAndBitmapReuse",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncBranchTest",
+      "test": "uploadFailureOnlyRecognizesExplicitPreconditionStatus",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncBranchTest",
+      "test": "transportDownloadFailureEscapesAndCleansPartialFile",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncBranchTest",
+      "test": "malformedPeerDoesNotPreventValidPeerOrOwnCapture",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "flutterEnvelopeUnknownKindsAndNullsRoundTrip",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "vocabularySchemaIsIndependentAndLanguageIsExplicit",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "nestedRowValuesCannotBecomeDatabaseWrites",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "rejectsUnknownEnvelopeFieldsAndSensitivePreferenceTables",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "rejectsMalformedAndUnsupportedVersionTableAndPaths",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncPackageTest",
+      "test": "rejectsOversizedAndDeeplyNestedPackages",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncRunnerTest",
+      "test": "twoInstallationsExchangeBookRowsWithoutReplacingReadingPosition",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncRunnerTest",
+      "test": "futureOwnBranchAndConditionalWriteConflictsCannotBeOverwritten",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "remapsBooksAndLeavesCurrentPositionUntouched",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "badRowRollsBackWholePackage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "unknownColumnsRejectBeforeWrites",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "naturalCheckpointKeysAndSingleActiveGoalArePreserved",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "tombstonesAreMonotonicAndStopOldRowsResurrecting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "vocabularyRemapsSourceAndDeletesThroughExistingTombstoneTable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeIncrementalSyncStoreTest",
+      "test": "missingSpoilerBoundaryCannotIntroduceVisibleWikiContent",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLegacyPreferenceFilterTest",
+      "test": "rejectsUnsupportedVersionsAndDoesNotKeepMalformedValuesOrRemoteImageCredentials",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLegacyPreferenceFilterTest",
+      "test": "preservesSupportedLegacyValuesButDropsUnknownContainersAndNestedSecrets",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalAiEndpointTest",
+      "test": "explicitlyConfiguredLocalProvidersRespondThroughGateway",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalizedNotificationTest",
+      "test": "mediaControlsUseEffectiveLanguageWithoutTranslatingBookTitle",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalizedScreensTest",
+      "test": "englishLocalizedScreens",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalizedScreensTest",
+      "test": "japaneseLocalizedScreens",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalizedScreensTest",
+      "test": "simplifiedChineseLocalizedScreens",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeLocalizedScreensTest",
+      "test": "koreanLocalizedScreens",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "selectedVoicePersistsAcrossNarrators",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "completionOnlyFiresAfterNaturalEnd",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "playbackCanPauseResumeStopAndClose",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "completedPlaybackClearsForegroundNotification",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "foregroundMediaControlsPauseResumeAndStop",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "selectionOnlySnapshotChangeReloadsLiveActionAtTheSameReadingAnchor",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "closureOutcomesCompleteThroughActionsAndUndoRefusesStaleVersions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "actualRelationshipPayloadProjectsWithSourcesAndRespectsRewind",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "onlyExplicitRunCallsGatewayAndPauseResumeSkipsCheckpointedNotes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "changedBatchCannotBroadenFrozenTaskAuthorization",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "undoConflictsOnLaterWorkspaceRevision",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "linkedAnnotationIsRestoredAndConcurrentAnnotationEditConflicts",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "staleAcceptanceFailsButRejectionLeavesEditedNoteUntouched",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "acceptanceEditsSameIdCreatesRevisionPreservesOpaqueBlocksAndUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "organizationRequiresAuthorityAndOnlyFreezesOwnedExistingNotes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNoteOrganizationTest",
+      "test": "malformedOrForeignProposalIsRejectedBeforeStorage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressOfferUiTest",
+      "test": "readerOffersRemotePositionWithoutMovingUntilConfirmed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressPositionTest",
+      "test": "localPositionIsDeviceScopedAndRemoteProgressNeverOverwritesIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "cursorAdvancesOnlyAfterUploadAndUnauthorizedClearsSession",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "restoredLibraryInvalidatesUploadedPositionMarker",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "automaticSyncRequiresOptInAndRespectsCooldown",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "invalidChangeFeedDoesNotAdvanceCursor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "mergeRejectsStaleAndUnknownPositionsWithoutMovingLocalReader",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeProgressSyncTest",
+      "test": "failedAutomaticUploadRemainsPendingForRetry",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderLifecycleTest",
+      "test": "epubSourceVisitAndReturnRoundTripExactOffsetsAndCfis",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderLifecycleTest",
+      "test": "epubExplicitDestinationsTakePrecedenceOverSavedOpeningCfi",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderLifecycleTest",
+      "test": "backgroundingTxtAtMiddlePreservesProgressAndOffset",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderLifecycleTest",
+      "test": "epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderLifecycleTest",
+      "test": "explicitlySelectedInstalledEpubBuildsEveryChapterLayout",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderPerformanceTest",
+      "test": "repeatedBookshelfOpensAndHardwarePageTurns",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderStabilityAcceptanceTest",
+      "test": "readStage",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReaderStabilityAcceptanceTest",
+      "test": "reportProcessExits",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "generatedEvidenceProjectsAtExactCursorAndCorrectionsUndo",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "aiNoteRequiresAuthorizationAndCanUndoWholeWorkspaceIdempotently",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "restartPausesTaskAndPreservesUnknownTaskPayload",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "forgedEvidenceDoesNotPersistAndUnknownArtifactsRemainOpaque",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "undoRefusesConcurrentChangesAndExpiry",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingDomainTest",
+      "test": "invalidQuoteAndWrongBookSnapshotDoNotWrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "rewindUsesExactOffsetAndChecksEveryCardSourceEvenAtTheSameProgress",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "archiveRetainsOriginalStatusesAndVersionsWithoutChangingInteractiveDefaults",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "forgedCfiQuoteChapterAndForeignBookSourcesStayOutOfArchive",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "checkpointRequiresAnActuallyReadWholeChapterWithoutBorrowingWikiEvidence",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "unknownDifficultyAndMemoryTypesRemainOpaqueAndUnchangedWithoutRecommendation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutcomeArchiveDeviceTest",
+      "test": "completedAndUnknownStatusesSurviveButAreNeverImplicitlyRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeRealBookGenerationAcceptanceTest",
+      "test": "explicitlyAuthorizedRealBookCompletesWithSafeAndGrantedViews",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSavedLocalAiTest",
+      "test": "savedLocalOpenAiAndAnthropicProvidersCompleteThroughTheGateway",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v5CaptureRetainsLegacySkillFallbackWithoutExportingPrivateWorkspace",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v1ThroughV4IgnoreOldHardwareFieldsWithoutRejectingValidSettings",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "invalidSkillsAreRejectedBeforeEarlierPreferenceSectionsAreWritten",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v1ThroughV3RestoreOnlyTheirVersionedSections",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v5HardwareInjectionIsRejectedBeforeAnyWrites",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v4LegacyFourFieldArrayRestoresAndNextCaptureUpgrades",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "agentAndBookBindingsAndLanguageStayLocalDuringCaptureAndRestore",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v5RoundTripPreservesAllSkillMetadata",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "capturePrefersPortableSkillsAndDoesNotMigrateOrExportPrivateWorkspace",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillBackupTest",
+      "test": "v5CaptureAndRestorePreserveHardwarePolicyIncludingAbsentKeys",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillIncrementalSyncTest",
+      "test": "conflictingDeviceCopiesKeepProvenanceAcrossRealPreferenceControllerRestarts",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillIncrementalSyncTest",
+      "test": "futureArtifactVersionIsPreservedAndMalformedKnownDefinitionRejectsBeforeAnyWrite",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillIncrementalSyncTest",
+      "test": "collidingFutureRecordsAndEditedLocalDefinitionRoundTripWithoutExecutingUnknowns",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillIncrementalSyncTest",
+      "test": "globalDefinitionsRoundTripExistingEnvelopeWithoutLibraryBooksAndNeverSelectOrExecute",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillTransferUiTest",
+      "test": "sameIdDefinitionAddedAfterPreviewRejectsOldApprovalThenFreshReviewImportsACopy",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillTransferUiTest",
+      "test": "existingSameIdDefinitionEditedAfterPreviewRequiresNewReviewWithoutImportingOrOverwriting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSkillTransferUiTest",
+      "test": "receivingAndPreviewingDoNotInstallUntilExplicitConfirmationAndBindingsStayUnchanged",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeSpecifiedBookTransferTest",
+      "test": "specifiedEpubTransfersWithoutByteChangesAndSupportsSearchAndCfi",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeVocabularyUiTest",
+      "test": "savesSelectedEpubWordWithBookContext",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeVocabularyUiTest",
+      "test": "savesSelectedTxtWordWithNativeChapterOffset",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeVocabularyUiTest",
+      "test": "longWordLeavesRoomForPronunciationButton",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeVocabularyUiTest",
+      "test": "opensSavedWordAndReviewsIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeWirelessTransferTest",
+      "test": "actualSocketBatchImportsBooksThroughTheLibraryBoundary",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.PdfSearchTest",
+      "test": "recognizesImageOnlyPageForTextModeAndSearch",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.PdfSearchTest",
+      "test": "findsTextOnTheCorrectPdfPage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "invalidFontImportLeavesLibraryUnchanged",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "narrationDefaultsPersistForNewReaderSessions",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "customColorsPersistAndInvalidColorsFallBack",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "openTypeAndCollectionFontsCanBeSelected",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "importedFontsPersistAndCanBeRemoved",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "savesAndLoadsReadingAppearance",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderAppearanceTest",
+      "test": "importedBackgroundPersistsAndDecodesWithinBounds",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "userAlignmentOverridesNestedPublisherStylesButKeepsImageUnindented",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "metadataAndCoverEditsKeepReadingPositionAndRejectBadCover",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "pdfOutlineKeepsHierarchyAndOnlyLocalPageDestinations",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "nestedPublisherAlignmentAndImageParagraphsPreserveOffsets",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "appearanceControlsAndExplicitSwipePreferenceRoundTrip",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "appearanceLayoutPreservesSourceOffsetsAndAddsParagraphSpace",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderMigrationTest",
+      "test": "identicalPublisherRangesKeepChildAlignmentAndAllowUserOverride",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "versionFiveBackupRoundTripsBothSelectionsAndExistingFontLibrary",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "legacyPreferencesKeepGeneralFontAndInheritBothScripts",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "oldBackupsWithoutScriptKeysRestoreInheritance",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "independentBuiltinChoicesPersistAndCanReturnToInheritance",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "backupRejectsInvalidScriptFontTypesEnumsAndUnsafePaths",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "importedFacesPersistIndependentlyAndRemovalClearsEveryReference",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderScriptFontsDeviceTest",
+      "test": "missingOrCorruptImportedFacesFallBackToEachScriptsBuiltin",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "volumeDownMovesFromChapterToVisibleText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "readerConsumesVolumeKeysOnlyWhenEnabled",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReaderVolumeKeysTest",
+      "test": "volumeUpOpensPreviousChapterAtItsEnd",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceTest",
+      "test": "restoredDocumentRemainsEditableWithTagsAndRevision",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceTest",
+      "test": "createsManualDocumentAtomicallyForActiveBook",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceTest",
+      "test": "checklistEditsPreserveAiBlocksAndOwnership",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceTest",
+      "test": "legacyAnnotationUpgradeBatchAndPermanentDelete",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceUiTest",
+      "test": "editorAndCreationWorkOnDevice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingPracticeContentDeviceTest",
+      "test": "safeDueCardsRevealRateShowDateAndUndoWithoutTouchingUnknownSources",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingPracticeContentDeviceTest",
+      "test": "explicitGoalCreationEditAndUndoPreserveOptionalBudget",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingPracticeContentDeviceTest",
+      "test": "rewindHidesPreviouslyRevealedQuestionAndAnswerAndCannotCreateReviews",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingPracticeContentDeviceTest",
+      "test": "staleGoalFailureRefreshesWithoutOverwritingConcurrentEdit",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingStatisticsTest",
+      "test": "sessionSpanningMidnightSplitsSecondsBetweenDates",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingStatisticsTest",
+      "test": "foregroundSessionsAccumulateOncePerBookAndDay",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "networkTimeoutIsRetryableButParserAndAssertionFailuresAreNot",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "sourceFingerprintAndAtomicManifestSurviveReopenAndDetectChanges",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "consentAndResumeFlagsMustBeLiteral",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "cyclicCausesCannotHangFailureReporting",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "canonicalRunIdsPreventPathTraversalAndUuidAliases",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointResumeOnlyRequestsTheUncommittedSuffix",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "arbitraryTransportMessagesNeverAppearInDiagnostics",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "privateConfigBindingRejectsAnyByteChangeWithoutStoringConfig",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "transportClassificationRetainsRetryabilityAndOnlyNumericHttpStatus",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "coroutineDeadlineRemainsAFailureWithSafeRetryability",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointSourceHashOffsetsAndPipelineAreAllFrozen",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "wrappedFailuresExposeOnlySimpleCauseTypeAndRespectTransportPolicy",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "frozenInputsRejectEveryAuthorizationOrSourceOrProviderChange",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "checkpointGapsDuplicatesReorderingAndUnknownUnitsFailClosed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "structuredHttpStatusDoesNotExportMessagesOrInventMissingStatus",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.RealBookGenerationResumePolicyTest",
+      "test": "selectionNormalizationKeepsTheExactAuthorizedIndices",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.SvgImageDeviceTest",
+      "test": "svgResourceRendersThroughSharedImageDecoder",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.SvgImageDeviceTest",
+      "test": "inlineEpubSvgRendersAndKeepsFollowingText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.SvgImageDeviceTest",
+      "test": "epubAndFb2SvgResourcesRender",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.SvgImageDeviceTest",
+      "test": "epubDataUriImageRenders",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.TxtBookDeviceTest",
+      "test": "utf32BomIsDecodedOnDevice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.TxtBookDeviceTest",
+      "test": "textPositionPersistsOnlyForItsChapter",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.TxtBookDeviceTest",
+      "test": "gb18030ChaptersAndSearchUseTheSameText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.TxtChapterRuleStoreTest",
+      "test": "flutterRulesImportAndOldNativeBackupRemainReadable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.TxtChapterRuleStoreTest",
+      "test": "importedBookKeepsItsRuleAfterGlobalSelectionAndDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.VocabularyEnrichmentWorkerTest",
+      "test": "validWordEnqueuesUniqueEnrichmentWork",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.VocabularyPronouncerTest",
+      "test": "acceptsOnlyCredentialFreeHttpsAudioUrls",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.VocabularyPronouncerTest",
+      "test": "invalidAudioUrlStartsTtsFallbackAndCanBeStopped",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.WebDavAccountStoreTest",
+      "test": "credentialsAreEncryptedAndExcludedFromNativeBackup",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.dictionary.NativeChineseDictionaryDeviceTest",
+      "test": "standardWithoutPackagedAssetsReturnsMissAndActionableImportError",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.dictionary.NativeChineseDictionaryDeviceTest",
+      "test": "fullOcrLooksUpPackagedChineseWithoutAnyImport",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.dictionary.NativeChineseDictionaryDeviceTest",
+      "test": "fullOcrExplicitBundledImportPersistsDefinitionsAndPronunciation",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.translate.NativeTranslationAdapterTest",
+      "test": "parsesEachServiceResponseWithoutChangingNewlinesOrLiteralMarkup",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.translate.NativeTranslationAdapterTest",
+      "test": "rejectsAiPassiveRequestsAndMissingCredentialsBeforeNetwork",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.translate.NativeTranslationAdapterTest",
+      "test": "buildsOfficialRequestsWithoutPuttingKeysInUrls",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.translate.NativeTranslationAdapterTest",
+      "test": "serviceFailureEmptyOrOversizedResponsesNeverFallbackToAi",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.AutomaticReadingDeviceTest",
+      "test": "accessibilityImageDialogPausesAutomaticReadingAndDismissalResumesIt",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "annotationHitTestingResolvesStoredIdAndRejectsPaddingAndPreview",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "changingAnnotationTypeColorOrNoteReusesActualLayoutAndPagination",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "einkUsesOpaqueMonochromeForAllThreeStylesAndKeepsTextAreaClear",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "wrapBidiSurrogateAndImageRangesAreClippedToVisibleLines",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "fallbackBlockCoordinatesProduceTheSameWaveAsPagedCoordinates",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderAnnotationDeviceTest",
+      "test": "wavyPaintsCurvedPixelsAndPreservesUtf16Layout",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "memoryHitRetainsRealTextLayoutWithoutMeasuringOrPaginatingAgain",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "diskHitMeasuresRealTextButDoesNotRunPageBreaking",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "cacheWriteIsScheduledAfterReturningUsableLayout",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderPaginationCacheDeviceTest",
+      "test": "changedRealGeometryDiscardsStoredBreaksEvenWithTheSameFingerprint",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "transientRangeCrossingTwoPanesPaintsOnlyVisibleRealPages",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "oddLeafCountHasNoRightPaneToDrawOrHitOnLastSpread",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "rightPaneTapResolvesItsAnnotationAndGutterDoesNotHitText",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "spreadFingerprintSeparatesGeometryAndTransientChangesRetainRealCachedLayout",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "streamedBlockUsesGlobalRangeAndKeepsBidiSurrogateGeometry",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "transientRangeIsFaintAndClearsCompletelyWhenRemoved",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "halfWidthReflowsRealTextAndTwoLeavesCoverOneNavigationViewport",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.NativeReaderSpreadHighlightDeviceTest",
+      "test": "einkTransientUsesStaticMonochromeOutlineAndLeavesGlyphInteriorClear",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderBrightnessDeviceTest",
+      "test": "brightnessStoreIsExcludedFromPortableBackup",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderBrightnessDeviceTest",
+      "test": "originallySystemControlledWindowRemainsSystemControlledAfterExit",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderBrightnessDeviceTest",
+      "test": "manualWindowOverrideRestoresItsExactOriginalValueOnCompositionDisposal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderBrightnessDeviceTest",
+      "test": "followSystemAppliesMinusOneAndStillRestoresThePriorOverride",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderBrightnessDeviceTest",
+      "test": "storePersistsBetweenInstancesAndFollowingSystemRetainsLastManualLevel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderMenuDeviceTest",
+      "test": "allFiveSectionsNativeBookmarkAndMaterialsUseNoModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderMenuDeviceTest",
+      "test": "originalPreviewMenuReturnsToExactNativeAnchorWithoutModelRequest",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderPageTransitionDeviceTest",
+      "test": "externalJumpAndFontReflowCancelAnActiveTurnWithoutReplayingItsToken",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderPageTransitionDeviceTest",
+      "test": "noneEInkAndReducedMotionRenderTheDestinationImmediately",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderPageTransitionDeviceTest",
+      "test": "slideAndCoverRenderTheRealOldAndNewPagesInBothDirections",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.ReaderPageTransitionDeviceTest",
+      "test": "rapidTouchTurnsCancelObsoleteContentAndSelectionCancelsMotion",
+      "status": "passed"
+    }
+  ]
+}

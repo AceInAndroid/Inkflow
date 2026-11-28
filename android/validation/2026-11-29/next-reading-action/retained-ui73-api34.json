@@ -1,0 +1,66 @@
+{
+  "integration": 73,
+  "sdk": 34,
+  "serial": "emulator-5580",
+  "flavor": "fullOcr",
+  "status": "failed",
+  "counts": {
+    "passed": 0,
+    "failed": 8,
+    "skipped": 0
+  },
+  "total": 8,
+  "elapsedSeconds": 0.518,
+  "appSha256": "afcc8a8830612e2d3ca89c0cde83cac71200a1b5f36bb8c56a0620431f391a04",
+  "testSha256": "560a1507de1271dd6428d7ba15b0bc604884f6664bdd005ce40bf104acb26d51",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "failed",
+      "failureCategory": "java.lang.IllegalArgumentException"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "productionIntegration": 77,
+  "serial": "emulator-5582",
+  "api": 31,
+  "flavor": "standard",
+  "scope": "Retained failed intermediate UI-automation run, not production release evidence.",
+  "sourceLog": "/tmp/inkflow-next-action77-ui-fix-focused-api31.log",
+  "sourceLogSha256": "6afeea1e82187765bed7d3e7f8aadce293cf0407b76d799633ae081a7d0fcb85",
+  "suiteComplete": false,
+  "declaredTests": 3,
+  "observedTerminalFailures": 1,
+  "failureCategory": "ISOLATED_RUNNER_WINDOW_ATTACHMENT_PRECONDITION",
+  "stackLocation": "NativeReaderStabilityRunner.callActivityOnCreate:51",
+  "instrumentationCompletionCode": 0,
+  "cause": "Resumed ActivityScenario.recreate() preserves an attached Window; the isolated runner requires mounting before attachment.",
+  "resolution": "Keep real Activity.recreate(), call while actually stopped, await exactly one new runner mount, resume and verify both books saved policy state. Resumed preserve-window recreation remains untested by this isolated suite.",
+  "productionOrRunnerChanged": false,
+  "historicalIntermediateTestApkHashAvailable": false
+}
