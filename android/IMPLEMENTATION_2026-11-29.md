@@ -87,11 +87,32 @@ after an explicit same-task recovery from its earlier transport failure. This is
 not an uninterrupted run or current integration77 generation validation.
 [Final report and preserved failure](IMPLEMENTATION_2026-11-28.md#final-openai-whole-book-completion-after-resume--build46--api34).
 
-The formal two-hour reading run remains active on the dedicated API34
-emulator-5584, using the frozen integration65 application / harness66 pair.
-Its requested duration is not a result. Until the final host report records
-`meetsTwoHourGate=true`, the two-hour gate remains **pending**. No installation,
-force-stop or unrelated test is allowed on that device during this run.
+The formal two-hour reading run **passed** on dedicated API34 emulator-5584,
+using the frozen integration65 fullOcr application / harness66 pair. This is
+historical measured acceptance for65/66, not long-reading acceptance of current86.
+The host gate was independently re-evaluated from the final numeric stage reports
+with the unchanged, hash-verified validator and returned `meetsTwoHourGate=true`:
+
+- **7,200.634 seconds active reading**, **5,222 real hardware page turns**;
+  **240 forward / 236 backward chapter crossings**, seven distinct chapters.
+- **118 background restores**, one verified force-stop/new-process boundary and
+  exact persisted-anchor match before continued reading.
+- **0 model requests**, unchanged usage accounting; calibrated fail-if-called
+  canary; **0 crashes / 0 ANRs** with complete process-exit evidence.
+- Peak PSS **247.12MiB**, peak native heap **38,919,616 bytes**, below the declared
+  1,024MiB PSS cap. Per-stage first/last PSS were253,046/242,336KiB and
+  239,169/242,523KiB; samples are retained, not a general leak-freedom claim.
+- The private real EPUB was exercised without exporting text, images or model
+  credentials. Owned fixtures were cleaned; existing library/config were retained.
+
+[Final result](validation/2026-11-29/reader-stability-2h66/result.json),
+[stage0](validation/2026-11-29/reader-stability-2h66/stage-0.json),
+[stage1](validation/2026-11-29/reader-stability-2h66/stage-1.json),
+[process exits](validation/2026-11-29/reader-stability-2h66/process-exits.json),
+[provenance](validation/2026-11-29/reader-stability-2h66/provenance.json).
+The earlier failed2h39 and corrected harness attempts remain recorded. Physical
+multi-hour reading, TTS/Bluetooth/E-INK/foldable and current-build long reading
+remain uncovered; this emulator result does not complete M4/M6 or full-book AI.
 
 ## C3 next-action integration — component and actual UI validation
 
@@ -289,7 +310,13 @@ Validation and retained failures:
 - The initial unrestricted default-suite launch incorrectly used the dedicated
   isolated UI runner. It stopped at three terminal tests on each API and is
   recorded as an invalid/incomplete harness run, never a production or suite pass.
-  The normal AndroidJUnitRunner rerun is reported separately when complete.
+  The corrected normal AndroidJUnitRunner rerun completed against the same frozen86
+  installed hashes: API31 standard **344 passed / 52 conditional skips / 0 failed**
+  in **511.059s**, API34 fullOcr **348 passed / 48 conditional skips / 0 failed**
+  in **560.247s**, 396 terminal results each. Opt-in real-provider/stability cases
+  remain skipped in this default run; they do not count as passes.
+  [API31 default suite](validation/2026-11-29/integration86/api31-default.json),
+  [API34 default suite](validation/2026-11-29/integration86/api34-default.json).
 
 Installable APKs: `build/deliverables/integration86/`. This does not complete C5:
 Flutter outbound integration, incoming legacy evidence stripping/decision merging,

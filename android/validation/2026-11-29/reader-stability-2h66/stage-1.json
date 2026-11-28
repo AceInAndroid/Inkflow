@@ -1,0 +1,1380 @@
+{
+  "version": 1,
+  "stageIndex": 1,
+  "status": "passed",
+  "pid": 8697,
+  "processStartTicks": 763627,
+  "startedEpochMs": 1795896253418,
+  "startUptimeMs": 7636948,
+  "startElapsedMs": 7636948,
+  "targetActiveMs": 3600000,
+  "bootstrap": "reader-stability-bootstrap-c8e12865-34de-47ba-bcd7-d2276b3f5eae",
+  "activeReadingMs": 3600437,
+  "turnCount": 2573,
+  "requestCount": 0,
+  "forwardChapterCrossings": 119,
+  "backwardChapterCrossings": 115,
+  "backgroundRestores": 59,
+  "processRestoreMatched": true,
+  "canaryCalibrated": true,
+  "diagnostics": {
+    "version": 1,
+    "pageWait": {
+      "kind": "forward_page",
+      "expected": {
+        "chapter": 9,
+        "page": 13,
+        "total": 13,
+        "start": 1350,
+        "end": 1391,
+        "offset": 1351,
+        "cfiDigest": "471bb3075bb46ac764a35bbe97794b747d51972738d863dc502bc4d7838529ff",
+        "anchorDigest": "7ddcf3aea842f6af365210d27cf0cc0f02e15e9a0bbb78d9f019c2b60598bbb7"
+      },
+      "startedElapsedMs": 11274154,
+      "elapsedMs": 307,
+      "polls": 7,
+      "droppedObservations": 0,
+      "timedOut": false,
+      "completed": true,
+      "observations": [
+        {
+          "observed": {
+            "reason": "no_matching_source_semantics",
+            "savedChapter": 9,
+            "cfiDigest": "471bb3075bb46ac764a35bbe97794b747d51972738d863dc502bc4d7838529ff",
+            "anchorDigest": "7ddcf3aea842f6af365210d27cf0cc0f02e15e9a0bbb78d9f019c2b60598bbb7",
+            "cfiChapter": 9,
+            "offset": 1351,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "roots": 1,
+            "pendingRoots": 0,
+            "shownRoots": 1,
+            "candidatesSeen": 0,
+            "candidates": []
+          },
+          "accepted": false,
+          "reason": "no_matching_source_semantics",
+          "polls": 1,
+          "firstElapsedMs": 26,
+          "lastElapsedMs": 26
+        },
+        {
+          "observed": {
+            "reason": "no_matching_source_semantics",
+            "savedChapter": 10,
+            "cfiDigest": "a0f27f219be4a5f77235738ba0353f805e83c54ec241fb70e4a850af35958b2c",
+            "anchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357",
+            "cfiChapter": 10,
+            "offset": 0,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "roots": 1,
+            "pendingRoots": 0,
+            "shownRoots": 1,
+            "candidatesSeen": 0,
+            "candidates": []
+          },
+          "accepted": false,
+          "reason": "no_matching_source_semantics",
+          "polls": 1,
+          "firstElapsedMs": 85,
+          "lastElapsedMs": 85
+        },
+        {
+          "observed": {
+            "reason": "source_page_matched",
+            "savedChapter": 10,
+            "cfiDigest": "a0f27f219be4a5f77235738ba0353f805e83c54ec241fb70e4a850af35958b2c",
+            "anchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357",
+            "cfiChapter": 10,
+            "offset": 0,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "roots": 1,
+            "pendingRoots": 0,
+            "shownRoots": 1,
+            "candidatesSeen": 1,
+            "candidates": [
+              {
+                "page": 1,
+                "total": 9,
+                "titleMatches": true,
+                "textLength": 109,
+                "positiveBounds": true,
+                "start": 0
+              }
+            ],
+            "page": {
+              "chapter": 10,
+              "page": 1,
+              "total": 9,
+              "start": 0,
+              "end": 109,
+              "offset": 0,
+              "cfiDigest": "a0f27f219be4a5f77235738ba0353f805e83c54ec241fb70e4a850af35958b2c",
+              "anchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357"
+            }
+          },
+          "accepted": true,
+          "reason": "stabilizing",
+          "polls": 5,
+          "firstElapsedMs": 130,
+          "lastElapsedMs": 307
+        }
+      ]
+    },
+    "keyboardSetup": {
+      "keyCode": 61,
+      "anchorUnchanged": true,
+      "beforeTouchMode": false,
+      "beforeWindowFocus": true,
+      "afterTouchMode": false,
+      "afterWindowFocus": true
+    },
+    "lastObservation": {
+      "reason": "source_page_matched",
+      "savedChapter": 10,
+      "cfiDigest": "a0f27f219be4a5f77235738ba0353f805e83c54ec241fb70e4a850af35958b2c",
+      "anchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357",
+      "cfiChapter": 10,
+      "offset": 0,
+      "windowFocus": true,
+      "handlerInstalled": true,
+      "roots": 1,
+      "pendingRoots": 0,
+      "shownRoots": 1,
+      "candidatesSeen": 1,
+      "candidates": [
+        {
+          "page": 1,
+          "total": 9,
+          "titleMatches": true,
+          "textLength": 109,
+          "positiveBounds": true,
+          "start": 0
+        }
+      ],
+      "page": {
+        "chapter": 10,
+        "page": 1,
+        "total": 9,
+        "start": 0,
+        "end": 109,
+        "offset": 0,
+        "cfiDigest": "a0f27f219be4a5f77235738ba0353f805e83c54ec241fb70e4a850af35958b2c",
+        "anchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357"
+      }
+    },
+    "keyDispatch": {
+      "setupKey": {
+        "sequence": 0,
+        "keyCode": 61,
+        "injectionStartedElapsedMs": 7638636,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 7638636,
+            "observedElapsedMs": 7638638,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 7638644,
+            "observedElapsedMs": 7638646,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": false,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 7638646
+      },
+      "firstKey": {
+        "sequence": 1,
+        "keyCode": 93,
+        "injectionStartedElapsedMs": 7639889,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 7639890,
+            "observedElapsedMs": 7639894,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": true,
+            "handlerReturned": true,
+            "handlerConsumed": true
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 7639905,
+            "observedElapsedMs": 7639988,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 7639988
+      },
+      "lastKey": {
+        "sequence": 2573,
+        "keyCode": 93,
+        "injectionStartedElapsedMs": 11274146,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 11274146,
+            "observedElapsedMs": 11274150,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": true,
+            "handlerReturned": true,
+            "handlerConsumed": true
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 11274151,
+            "observedElapsedMs": 11274152,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 11274153
+      }
+    }
+  },
+  "expectedAnchorDigest": "e644dd772877f6f436fc6744e17a9abf0df548ae57f46991dc361946e195b58a",
+  "sourceRegionChapters": 7,
+  "restoredAnchorDigest": "e644dd772877f6f436fc6744e17a9abf0df548ae57f46991dc361946e195b58a",
+  "lastTurn": {
+    "chapter": 10,
+    "previousChapter": 9,
+    "page": 1,
+    "start": 0,
+    "end": 109,
+    "offset": 0
+  },
+  "distinctChapters": 7,
+  "samples": [
+    {
+      "uptimeMs": 7640164,
+      "elapsedMs": 7640164,
+      "totalPssKiB": 239169,
+      "nativeHeapBytes": 27780688,
+      "turnCount": 1,
+      "activeReadingMs": 1338,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7670747,
+      "elapsedMs": 7670747,
+      "totalPssKiB": 226586,
+      "nativeHeapBytes": 25415952,
+      "turnCount": 23,
+      "activeReadingMs": 31919,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7702539,
+      "elapsedMs": 7702539,
+      "totalPssKiB": 233790,
+      "nativeHeapBytes": 29052496,
+      "turnCount": 44,
+      "activeReadingMs": 63208,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7734374,
+      "elapsedMs": 7734374,
+      "totalPssKiB": 234198,
+      "nativeHeapBytes": 34609776,
+      "turnCount": 65,
+      "activeReadingMs": 95029,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7765696,
+      "elapsedMs": 7765696,
+      "totalPssKiB": 236736,
+      "nativeHeapBytes": 31376304,
+      "turnCount": 85,
+      "activeReadingMs": 125785,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7796452,
+      "elapsedMs": 7796452,
+      "totalPssKiB": 236836,
+      "nativeHeapBytes": 31069888,
+      "turnCount": 105,
+      "activeReadingMs": 156506,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7827353,
+      "elapsedMs": 7827353,
+      "totalPssKiB": 236340,
+      "nativeHeapBytes": 31405312,
+      "turnCount": 124,
+      "activeReadingMs": 186688,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7858229,
+      "elapsedMs": 7858229,
+      "totalPssKiB": 237576,
+      "nativeHeapBytes": 31197712,
+      "turnCount": 144,
+      "activeReadingMs": 217372,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7888419,
+      "elapsedMs": 7888419,
+      "totalPssKiB": 238252,
+      "nativeHeapBytes": 32888272,
+      "turnCount": 166,
+      "activeReadingMs": 247452,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7918928,
+      "elapsedMs": 7918928,
+      "totalPssKiB": 238876,
+      "nativeHeapBytes": 34452272,
+      "turnCount": 188,
+      "activeReadingMs": 277948,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7950713,
+      "elapsedMs": 7950713,
+      "totalPssKiB": 237284,
+      "nativeHeapBytes": 31537920,
+      "turnCount": 210,
+      "activeReadingMs": 308957,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 7981750,
+      "elapsedMs": 7981750,
+      "totalPssKiB": 237280,
+      "nativeHeapBytes": 32255600,
+      "turnCount": 232,
+      "activeReadingMs": 339984,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8013031,
+      "elapsedMs": 8013031,
+      "totalPssKiB": 236632,
+      "nativeHeapBytes": 32170656,
+      "turnCount": 254,
+      "activeReadingMs": 370937,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8043771,
+      "elapsedMs": 8043771,
+      "totalPssKiB": 242060,
+      "nativeHeapBytes": 35246288,
+      "turnCount": 276,
+      "activeReadingMs": 401667,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8074205,
+      "elapsedMs": 8074205,
+      "totalPssKiB": 240604,
+      "nativeHeapBytes": 34255808,
+      "turnCount": 297,
+      "activeReadingMs": 431795,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8105077,
+      "elapsedMs": 8105077,
+      "totalPssKiB": 238572,
+      "nativeHeapBytes": 31546512,
+      "turnCount": 320,
+      "activeReadingMs": 462666,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8136654,
+      "elapsedMs": 8136654,
+      "totalPssKiB": 238129,
+      "nativeHeapBytes": 35216496,
+      "turnCount": 343,
+      "activeReadingMs": 493513,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8167015,
+      "elapsedMs": 8167015,
+      "totalPssKiB": 234901,
+      "nativeHeapBytes": 32191328,
+      "turnCount": 366,
+      "activeReadingMs": 523876,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8198080,
+      "elapsedMs": 8198080,
+      "totalPssKiB": 240749,
+      "nativeHeapBytes": 31886128,
+      "turnCount": 389,
+      "activeReadingMs": 554619,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8228603,
+      "elapsedMs": 8228603,
+      "totalPssKiB": 235249,
+      "nativeHeapBytes": 31488320,
+      "turnCount": 412,
+      "activeReadingMs": 585147,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8259518,
+      "elapsedMs": 8259518,
+      "totalPssKiB": 238057,
+      "nativeHeapBytes": 31354608,
+      "turnCount": 434,
+      "activeReadingMs": 615708,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8290316,
+      "elapsedMs": 8290316,
+      "totalPssKiB": 240317,
+      "nativeHeapBytes": 32478800,
+      "turnCount": 457,
+      "activeReadingMs": 646507,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8321244,
+      "elapsedMs": 8321244,
+      "totalPssKiB": 236785,
+      "nativeHeapBytes": 31478464,
+      "turnCount": 480,
+      "activeReadingMs": 677108,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8352397,
+      "elapsedMs": 8352397,
+      "totalPssKiB": 239509,
+      "nativeHeapBytes": 34980320,
+      "turnCount": 504,
+      "activeReadingMs": 708269,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8383685,
+      "elapsedMs": 8383685,
+      "totalPssKiB": 236209,
+      "nativeHeapBytes": 31820752,
+      "turnCount": 527,
+      "activeReadingMs": 739234,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8413850,
+      "elapsedMs": 8413850,
+      "totalPssKiB": 239797,
+      "nativeHeapBytes": 31676880,
+      "turnCount": 550,
+      "activeReadingMs": 769395,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8444395,
+      "elapsedMs": 8444395,
+      "totalPssKiB": 239741,
+      "nativeHeapBytes": 32016992,
+      "turnCount": 573,
+      "activeReadingMs": 799632,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8475190,
+      "elapsedMs": 8475190,
+      "totalPssKiB": 239313,
+      "nativeHeapBytes": 31514688,
+      "turnCount": 596,
+      "activeReadingMs": 830421,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8507141,
+      "elapsedMs": 8507141,
+      "totalPssKiB": 233921,
+      "nativeHeapBytes": 31261504,
+      "turnCount": 620,
+      "activeReadingMs": 861621,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8538160,
+      "elapsedMs": 8538160,
+      "totalPssKiB": 239421,
+      "nativeHeapBytes": 32996624,
+      "turnCount": 643,
+      "activeReadingMs": 892642,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8569213,
+      "elapsedMs": 8569213,
+      "totalPssKiB": 235773,
+      "nativeHeapBytes": 31211344,
+      "turnCount": 665,
+      "activeReadingMs": 923002,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8600203,
+      "elapsedMs": 8600203,
+      "totalPssKiB": 238237,
+      "nativeHeapBytes": 32115312,
+      "turnCount": 689,
+      "activeReadingMs": 953987,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8631741,
+      "elapsedMs": 8631741,
+      "totalPssKiB": 239893,
+      "nativeHeapBytes": 32167056,
+      "turnCount": 712,
+      "activeReadingMs": 984810,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8662134,
+      "elapsedMs": 8662134,
+      "totalPssKiB": 235965,
+      "nativeHeapBytes": 31531488,
+      "turnCount": 735,
+      "activeReadingMs": 1015202,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8692960,
+      "elapsedMs": 8692960,
+      "totalPssKiB": 236685,
+      "nativeHeapBytes": 31819328,
+      "turnCount": 758,
+      "activeReadingMs": 1045720,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8723783,
+      "elapsedMs": 8723783,
+      "totalPssKiB": 240001,
+      "nativeHeapBytes": 31872416,
+      "turnCount": 781,
+      "activeReadingMs": 1076538,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8754749,
+      "elapsedMs": 8754749,
+      "totalPssKiB": 236289,
+      "nativeHeapBytes": 31610784,
+      "turnCount": 804,
+      "activeReadingMs": 1107192,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8786083,
+      "elapsedMs": 8786083,
+      "totalPssKiB": 240161,
+      "nativeHeapBytes": 33744080,
+      "turnCount": 825,
+      "activeReadingMs": 1138514,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8816741,
+      "elapsedMs": 8816741,
+      "totalPssKiB": 239913,
+      "nativeHeapBytes": 32226432,
+      "turnCount": 847,
+      "activeReadingMs": 1168819,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8848026,
+      "elapsedMs": 8848026,
+      "totalPssKiB": 241097,
+      "nativeHeapBytes": 35576272,
+      "turnCount": 871,
+      "activeReadingMs": 1200107,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8879425,
+      "elapsedMs": 8879425,
+      "totalPssKiB": 239645,
+      "nativeHeapBytes": 31918816,
+      "turnCount": 895,
+      "activeReadingMs": 1231167,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8910533,
+      "elapsedMs": 8910533,
+      "totalPssKiB": 241897,
+      "nativeHeapBytes": 32074576,
+      "turnCount": 918,
+      "activeReadingMs": 1262277,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8941269,
+      "elapsedMs": 8941269,
+      "totalPssKiB": 237093,
+      "nativeHeapBytes": 31467200,
+      "turnCount": 941,
+      "activeReadingMs": 1292709,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 8972344,
+      "elapsedMs": 8972344,
+      "totalPssKiB": 240805,
+      "nativeHeapBytes": 32010848,
+      "turnCount": 964,
+      "activeReadingMs": 1323778,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9003425,
+      "elapsedMs": 9003425,
+      "totalPssKiB": 243389,
+      "nativeHeapBytes": 33017616,
+      "turnCount": 986,
+      "activeReadingMs": 1354434,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9034963,
+      "elapsedMs": 9034963,
+      "totalPssKiB": 236029,
+      "nativeHeapBytes": 31588768,
+      "turnCount": 1008,
+      "activeReadingMs": 1385932,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9067051,
+      "elapsedMs": 9067051,
+      "totalPssKiB": 235413,
+      "nativeHeapBytes": 31602672,
+      "turnCount": 1027,
+      "activeReadingMs": 1416173,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9097115,
+      "elapsedMs": 9097115,
+      "totalPssKiB": 244761,
+      "nativeHeapBytes": 36256880,
+      "turnCount": 1045,
+      "activeReadingMs": 1446253,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9128902,
+      "elapsedMs": 9128902,
+      "totalPssKiB": 239093,
+      "nativeHeapBytes": 32176080,
+      "turnCount": 1066,
+      "activeReadingMs": 1477257,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9159504,
+      "elapsedMs": 9159504,
+      "totalPssKiB": 238429,
+      "nativeHeapBytes": 33063680,
+      "turnCount": 1088,
+      "activeReadingMs": 1507866,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9190333,
+      "elapsedMs": 9190333,
+      "totalPssKiB": 241949,
+      "nativeHeapBytes": 31889376,
+      "turnCount": 1110,
+      "activeReadingMs": 1537905,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9220903,
+      "elapsedMs": 9220903,
+      "totalPssKiB": 236281,
+      "nativeHeapBytes": 31416016,
+      "turnCount": 1132,
+      "activeReadingMs": 1568489,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9251672,
+      "elapsedMs": 9251672,
+      "totalPssKiB": 238150,
+      "nativeHeapBytes": 33212848,
+      "turnCount": 1154,
+      "activeReadingMs": 1598807,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9282149,
+      "elapsedMs": 9282149,
+      "totalPssKiB": 240034,
+      "nativeHeapBytes": 33251568,
+      "turnCount": 1174,
+      "activeReadingMs": 1629275,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9314127,
+      "elapsedMs": 9314127,
+      "totalPssKiB": 238822,
+      "nativeHeapBytes": 32982400,
+      "turnCount": 1194,
+      "activeReadingMs": 1659669,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9345170,
+      "elapsedMs": 9345170,
+      "totalPssKiB": 238726,
+      "nativeHeapBytes": 31902800,
+      "turnCount": 1215,
+      "activeReadingMs": 1690737,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9375784,
+      "elapsedMs": 9375784,
+      "totalPssKiB": 237806,
+      "nativeHeapBytes": 33178000,
+      "turnCount": 1237,
+      "activeReadingMs": 1720830,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9407096,
+      "elapsedMs": 9407096,
+      "totalPssKiB": 239814,
+      "nativeHeapBytes": 32107632,
+      "turnCount": 1260,
+      "activeReadingMs": 1752138,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9437727,
+      "elapsedMs": 9437727,
+      "totalPssKiB": 240802,
+      "nativeHeapBytes": 33688448,
+      "turnCount": 1283,
+      "activeReadingMs": 1782453,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9467834,
+      "elapsedMs": 9467834,
+      "totalPssKiB": 243574,
+      "nativeHeapBytes": 31692144,
+      "turnCount": 1306,
+      "activeReadingMs": 1812573,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9498658,
+      "elapsedMs": 9498658,
+      "totalPssKiB": 237634,
+      "nativeHeapBytes": 31039120,
+      "turnCount": 1329,
+      "activeReadingMs": 1843077,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9529101,
+      "elapsedMs": 9529101,
+      "totalPssKiB": 242582,
+      "nativeHeapBytes": 34196160,
+      "turnCount": 1351,
+      "activeReadingMs": 1873520,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9560488,
+      "elapsedMs": 9560488,
+      "totalPssKiB": 241018,
+      "nativeHeapBytes": 32118768,
+      "turnCount": 1373,
+      "activeReadingMs": 1904174,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9590652,
+      "elapsedMs": 9590652,
+      "totalPssKiB": 241050,
+      "nativeHeapBytes": 32458592,
+      "turnCount": 1396,
+      "activeReadingMs": 1934344,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9622132,
+      "elapsedMs": 9622132,
+      "totalPssKiB": 237274,
+      "nativeHeapBytes": 31674400,
+      "turnCount": 1420,
+      "activeReadingMs": 1965501,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9653366,
+      "elapsedMs": 9653366,
+      "totalPssKiB": 241454,
+      "nativeHeapBytes": 31710128,
+      "turnCount": 1443,
+      "activeReadingMs": 1996707,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9684420,
+      "elapsedMs": 9684420,
+      "totalPssKiB": 243194,
+      "nativeHeapBytes": 33014176,
+      "turnCount": 1463,
+      "activeReadingMs": 2027173,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9714836,
+      "elapsedMs": 9714836,
+      "totalPssKiB": 239054,
+      "nativeHeapBytes": 32388336,
+      "turnCount": 1486,
+      "activeReadingMs": 2057610,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9746375,
+      "elapsedMs": 9746375,
+      "totalPssKiB": 237762,
+      "nativeHeapBytes": 32291920,
+      "turnCount": 1508,
+      "activeReadingMs": 2088726,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9776592,
+      "elapsedMs": 9776592,
+      "totalPssKiB": 241550,
+      "nativeHeapBytes": 32070288,
+      "turnCount": 1530,
+      "activeReadingMs": 2118923,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9807992,
+      "elapsedMs": 9807992,
+      "totalPssKiB": 234458,
+      "nativeHeapBytes": 31425792,
+      "turnCount": 1550,
+      "activeReadingMs": 2149456,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9838949,
+      "elapsedMs": 9838949,
+      "totalPssKiB": 239062,
+      "nativeHeapBytes": 32499088,
+      "turnCount": 1568,
+      "activeReadingMs": 2180499,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9872057,
+      "elapsedMs": 9872057,
+      "totalPssKiB": 240902,
+      "nativeHeapBytes": 35364592,
+      "turnCount": 1587,
+      "activeReadingMs": 2212392,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9903488,
+      "elapsedMs": 9903488,
+      "totalPssKiB": 241842,
+      "nativeHeapBytes": 31982608,
+      "turnCount": 1606,
+      "activeReadingMs": 2243826,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9937643,
+      "elapsedMs": 9937643,
+      "totalPssKiB": 240166,
+      "nativeHeapBytes": 33142352,
+      "turnCount": 1626,
+      "activeReadingMs": 2275036,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9968601,
+      "elapsedMs": 9968601,
+      "totalPssKiB": 242478,
+      "nativeHeapBytes": 36634512,
+      "turnCount": 1649,
+      "activeReadingMs": 2305994,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 9999765,
+      "elapsedMs": 9999765,
+      "totalPssKiB": 240917,
+      "nativeHeapBytes": 32809488,
+      "turnCount": 1672,
+      "activeReadingMs": 2336394,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10030136,
+      "elapsedMs": 10030136,
+      "totalPssKiB": 246577,
+      "nativeHeapBytes": 32929360,
+      "turnCount": 1695,
+      "activeReadingMs": 2366761,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10061578,
+      "elapsedMs": 10061578,
+      "totalPssKiB": 241697,
+      "nativeHeapBytes": 32477488,
+      "turnCount": 1718,
+      "activeReadingMs": 2397448,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10092354,
+      "elapsedMs": 10092354,
+      "totalPssKiB": 240553,
+      "nativeHeapBytes": 33318512,
+      "turnCount": 1741,
+      "activeReadingMs": 2428223,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10123777,
+      "elapsedMs": 10123777,
+      "totalPssKiB": 242197,
+      "nativeHeapBytes": 33020864,
+      "turnCount": 1761,
+      "activeReadingMs": 2458819,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10154837,
+      "elapsedMs": 10154837,
+      "totalPssKiB": 243341,
+      "nativeHeapBytes": 33601728,
+      "turnCount": 1784,
+      "activeReadingMs": 2489925,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10185882,
+      "elapsedMs": 10185882,
+      "totalPssKiB": 241265,
+      "nativeHeapBytes": 31846160,
+      "turnCount": 1808,
+      "activeReadingMs": 2520678,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10216233,
+      "elapsedMs": 10216233,
+      "totalPssKiB": 238625,
+      "nativeHeapBytes": 33263920,
+      "turnCount": 1831,
+      "activeReadingMs": 2551036,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10247173,
+      "elapsedMs": 10247173,
+      "totalPssKiB": 244741,
+      "nativeHeapBytes": 33704336,
+      "turnCount": 1854,
+      "activeReadingMs": 2581673,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10277816,
+      "elapsedMs": 10277817,
+      "totalPssKiB": 239513,
+      "nativeHeapBytes": 31906240,
+      "turnCount": 1876,
+      "activeReadingMs": 2612280,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10309061,
+      "elapsedMs": 10309061,
+      "totalPssKiB": 240545,
+      "nativeHeapBytes": 34419472,
+      "turnCount": 1897,
+      "activeReadingMs": 2643096,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10339368,
+      "elapsedMs": 10339368,
+      "totalPssKiB": 236317,
+      "nativeHeapBytes": 32877248,
+      "turnCount": 1920,
+      "activeReadingMs": 2673408,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10370337,
+      "elapsedMs": 10370337,
+      "totalPssKiB": 239561,
+      "nativeHeapBytes": 32062352,
+      "turnCount": 1943,
+      "activeReadingMs": 2703619,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10401104,
+      "elapsedMs": 10401104,
+      "totalPssKiB": 242685,
+      "nativeHeapBytes": 33594768,
+      "turnCount": 1966,
+      "activeReadingMs": 2734387,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10431544,
+      "elapsedMs": 10431544,
+      "totalPssKiB": 236521,
+      "nativeHeapBytes": 31471344,
+      "turnCount": 1988,
+      "activeReadingMs": 2764478,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10462674,
+      "elapsedMs": 10462674,
+      "totalPssKiB": 240841,
+      "nativeHeapBytes": 34847024,
+      "turnCount": 2012,
+      "activeReadingMs": 2795622,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10493775,
+      "elapsedMs": 10493775,
+      "totalPssKiB": 243505,
+      "nativeHeapBytes": 34143712,
+      "turnCount": 2035,
+      "activeReadingMs": 2826317,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10523912,
+      "elapsedMs": 10523912,
+      "totalPssKiB": 239301,
+      "nativeHeapBytes": 32203792,
+      "turnCount": 2058,
+      "activeReadingMs": 2856510,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10555879,
+      "elapsedMs": 10555879,
+      "totalPssKiB": 241017,
+      "nativeHeapBytes": 33195856,
+      "turnCount": 2079,
+      "activeReadingMs": 2887996,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10588289,
+      "elapsedMs": 10588289,
+      "totalPssKiB": 241313,
+      "nativeHeapBytes": 33509824,
+      "turnCount": 2100,
+      "activeReadingMs": 2919602,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10619537,
+      "elapsedMs": 10619537,
+      "totalPssKiB": 238693,
+      "nativeHeapBytes": 31825536,
+      "turnCount": 2120,
+      "activeReadingMs": 2950831,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10650792,
+      "elapsedMs": 10650792,
+      "totalPssKiB": 238925,
+      "nativeHeapBytes": 31589312,
+      "turnCount": 2140,
+      "activeReadingMs": 2981396,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10681511,
+      "elapsedMs": 10681511,
+      "totalPssKiB": 241229,
+      "nativeHeapBytes": 33494784,
+      "turnCount": 2161,
+      "activeReadingMs": 3012116,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10712741,
+      "elapsedMs": 10712741,
+      "totalPssKiB": 236133,
+      "nativeHeapBytes": 31679392,
+      "turnCount": 2181,
+      "activeReadingMs": 3042888,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10743695,
+      "elapsedMs": 10743695,
+      "totalPssKiB": 238829,
+      "nativeHeapBytes": 32611888,
+      "turnCount": 2202,
+      "activeReadingMs": 3073842,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10774684,
+      "elapsedMs": 10774684,
+      "totalPssKiB": 244529,
+      "nativeHeapBytes": 32822192,
+      "turnCount": 2223,
+      "activeReadingMs": 3104462,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10805135,
+      "elapsedMs": 10805135,
+      "totalPssKiB": 234937,
+      "nativeHeapBytes": 32088240,
+      "turnCount": 2245,
+      "activeReadingMs": 3134906,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10836898,
+      "elapsedMs": 10836898,
+      "totalPssKiB": 243453,
+      "nativeHeapBytes": 32659952,
+      "turnCount": 2267,
+      "activeReadingMs": 3166017,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10867586,
+      "elapsedMs": 10867586,
+      "totalPssKiB": 238585,
+      "nativeHeapBytes": 32320960,
+      "turnCount": 2287,
+      "activeReadingMs": 3196681,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10899035,
+      "elapsedMs": 10899035,
+      "totalPssKiB": 244321,
+      "nativeHeapBytes": 32433712,
+      "turnCount": 2307,
+      "activeReadingMs": 3227379,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10929859,
+      "elapsedMs": 10929859,
+      "totalPssKiB": 240649,
+      "nativeHeapBytes": 31651872,
+      "turnCount": 2327,
+      "activeReadingMs": 3258220,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10961652,
+      "elapsedMs": 10961652,
+      "totalPssKiB": 239925,
+      "nativeHeapBytes": 33184784,
+      "turnCount": 2347,
+      "activeReadingMs": 3289574,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 10992907,
+      "elapsedMs": 10992907,
+      "totalPssKiB": 241573,
+      "nativeHeapBytes": 31993664,
+      "turnCount": 2368,
+      "activeReadingMs": 3320772,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11023929,
+      "elapsedMs": 11023929,
+      "totalPssKiB": 243477,
+      "nativeHeapBytes": 32263760,
+      "turnCount": 2388,
+      "activeReadingMs": 3351230,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11053938,
+      "elapsedMs": 11053938,
+      "totalPssKiB": 238901,
+      "nativeHeapBytes": 32385808,
+      "turnCount": 2409,
+      "activeReadingMs": 3381291,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11085479,
+      "elapsedMs": 11085479,
+      "totalPssKiB": 239645,
+      "nativeHeapBytes": 31755344,
+      "turnCount": 2430,
+      "activeReadingMs": 3412434,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11116072,
+      "elapsedMs": 11116072,
+      "totalPssKiB": 243301,
+      "nativeHeapBytes": 35378320,
+      "turnCount": 2453,
+      "activeReadingMs": 3443029,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11146404,
+      "elapsedMs": 11146404,
+      "totalPssKiB": 238629,
+      "nativeHeapBytes": 32146848,
+      "turnCount": 2476,
+      "activeReadingMs": 3473047,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11176518,
+      "elapsedMs": 11176518,
+      "totalPssKiB": 238601,
+      "nativeHeapBytes": 31913072,
+      "turnCount": 2499,
+      "activeReadingMs": 3503152,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11207068,
+      "elapsedMs": 11207068,
+      "totalPssKiB": 236689,
+      "nativeHeapBytes": 32015600,
+      "turnCount": 2522,
+      "activeReadingMs": 3533385,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11238181,
+      "elapsedMs": 11238181,
+      "totalPssKiB": 238077,
+      "nativeHeapBytes": 33480192,
+      "turnCount": 2546,
+      "activeReadingMs": 3564494,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11269307,
+      "elapsedMs": 11269307,
+      "totalPssKiB": 241257,
+      "nativeHeapBytes": 32392336,
+      "turnCount": 2569,
+      "activeReadingMs": 3595274,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 11274864,
+      "elapsedMs": 11274864,
+      "totalPssKiB": 242523,
+      "nativeHeapBytes": 31813568,
+      "turnCount": 2573,
+      "activeReadingMs": 3600437,
+      "requestCount": 0
+    }
+  ],
+  "checkpointAnchorDigest": "95087c68169e03df906b3253575a86300a4eb893b0c70b771f80f9c79f69c357",
+  "usageUnchanged": true,
+  "finishedEpochMs": 1795899891301,
+  "endUptimeMs": 11274831,
+  "endElapsedMs": 11274831
+}

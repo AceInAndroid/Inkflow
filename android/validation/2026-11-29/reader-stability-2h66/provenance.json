@@ -1,0 +1,14 @@
+{
+  "applicationIntegration": 65,
+  "testHarness": 66,
+  "sdk": 34,
+  "serial": "emulator-5584",
+  "flavor": "fullOcr",
+  "source": "User-provided private EPUB; no content exported",
+  "sourceUnchangedHarness66": true,
+  "resultRevalidated": true,
+  "command": "python3 android/tools/run_reader_stability.py --adb <SDK>/platform-tools/adb --serial emulator-5584 --duration 7200 --stages 2 --background-every 60 --turn-interval-ms 1000 --max-pss-mib 1024 --output <private-temp>",
+  "notCurrentIntegration86Acceptance": true,
+  "forwardChapterCrossings": 240,
+  "backwardChapterCrossings": 236
+}
