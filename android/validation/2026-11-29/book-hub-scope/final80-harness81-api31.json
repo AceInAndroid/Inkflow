@@ -1,0 +1,79 @@
+{
+  "integration": 80,
+  "harnessNote": "Frozen production80 app with corrected frozen81 test harness; not original80 test APK.",
+  "sdk": 31,
+  "serial": "emulator-5582",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 12,
+  "elapsedSeconds": 193.849,
+  "appSha256": "7c9d31eada6de3563a1093a9c89bb2f1c17428ab8dbcdc760958679aeabdb8cc",
+  "testSha256": "d9245c196807b81cbd1c1a7410729b12b8bbdcfd32e6ffa1f4ccfe4a6c8c3d29",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "revocationClosesCopiedCorrectionBodyAndRegrantDoesNotRestoreEditor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "snapshotAndStoredProgressRewindDismissOpenSourceAndHidePriorLateMaterialWhilePolling",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "revocationHidesMaterialAndOpenExcerptAndRegrantDoesNotReopenDialogWhilePolling",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "closurePoliciesRemainBookIsolatedAcrossSwitchAndHiddenSheetReturn",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "historicalArchivePlanCannotReplaceTheFreshLiveCandidate",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "goalOpensExactCurrentGoalWithoutCompletingOrWritingAnything",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "selectionOnlySnapshotChangeReloadsLiveActionAtTheSameReadingAnchor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "deletedDisplayedCandidateIsRejectedAndFreshCandidateIsRecomputed",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "unknownPolicyStatusAndSourceStayOpaqueAndDoNotBecomeRecommended",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "difficultyUsesActualReaderQueryBackAndReturnsToExactOriginalAnchorWithoutCompletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "rewindRevokesOldCardEvenWithFullViewAndForegroundRefreshSeesDeletion",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNextReadingActionUiDeviceTest",
+      "test": "reviewARecomputesBAndUndoRestoresAThroughTheSamePracticeFlow",
+      "status": "passed"
+    }
+  ]
+}

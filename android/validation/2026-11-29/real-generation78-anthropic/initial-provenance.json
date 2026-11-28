@@ -1,0 +1,14 @@
+{
+  "runId": "7a4ed734-8948-4240-85db-74a6a9b66b8c",
+  "integration": 78,
+  "serial": "emulator-5582",
+  "sdk": 31,
+  "protocol": "anthropic",
+  "scope": "WHOLE_BOOK",
+  "scopeAuthorized": true,
+  "sourceSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+  "appSha256": "75587771d17f090d35ceee3855a7a3f43602de2af05abfb7d598ce503910cabc",
+  "testSha256": "438fb540120269ec58a2cc620b01a4cc6d0e46733bca6ea3bb0c3332f2b34cae",
+  "instrumentExit": 0,
+  "privateInputsRestoredExactly": true
+}

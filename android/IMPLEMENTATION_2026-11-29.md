@@ -157,3 +157,77 @@ chip checked state, and locate actual practice-card controls. No production
 schema or assertions were relaxed to obtain the final passes. Completion of
 this next-action slice does not complete the separate novel clue/reveal loop,
 all of C3, or the M5 milestone.
+
+## Additional real-book Anthropic whole-book test — failed, preserved
+
+Frozen integration78 standard on API31 emulator-5582 ran an explicitly authorized
+WHOLE_BOOK task against the configured local Anthropic-compatible endpoint and
+specified EPUB (source SHA-256 is in the provenance). The one-test suite failed
+in **102.024s**: **3/63 checkpoints**, **5 real completed requests/attempts**,
+then JSON/schema validation failed after the existing single same-provider repair.
+The service did not relax schema/Evidence validation or broaden scope. Four safe
+materials had been retained; the partial all-view count was also four. Checkpoint
+integrity was verified, the isolated fixture is preserved, and explicit same-input,
+same-task recovery is available. No recovery has been executed for this task.
+
+The server reported input5/output5702 tokens across the attempt, with no estimated
+flag. These are exposed server counters, not an independent prompt-token audit or
+cost estimate. App/provider preferences were isolated; private test-input files
+were restored byte-for-byte after the run. An initial host source-transfer attempt
+stalled before instrumentation/model invocation; the transfer was repaired before
+this measured test, and it is not counted as a generation attempt.
+
+[Safe failure](validation/2026-11-29/real-generation78-anthropic/initial-safe.json),
+[APK/input provenance](validation/2026-11-29/real-generation78-anthropic/initial-provenance.json),
+[complete terminal test result](validation/2026-11-29/real-generation78-anthropic/initial-terminal.json).
+This failure remains a cross-protocol whole-book acceptance gap; the earlier
+OpenAI63/63 explicitly resumed run is a separate result on build46.
+
+## Book Hub projection revocation and stale async publication
+
+Integration80 fixes two scope leaks in the existing Book Hub UI: a projection
+remembered only by book could retain later material after full-view revocation
+or a reading rewind, and copied source/correction dialogs could retain a body
+outside the new accepted projection. `BookHubProjectionState` now binds accepted
+boundary/materials to the current book, exact reader snapshot and view grant.
+The scope change starts empty synchronously. Monotonic load tickets reject old
+async completions; pollers and action/task finalizers invoke the current refresh.
+Source IDs resolve against accepted records, and correction also requires the
+current record version. A→B→A scopes do not revive an old dialog. This changes no
+model request, generation permission, persisted reading progress or repository
+filter authority.
+
+Evidence distinguishes the production build from its UI harness:
+
+- Original production78 with test79 failed all **3/3** scope regression cases on
+  API34, demonstrating the stale dialog/editor behavior. This expected failure
+  is retained in [the baseline](validation/2026-11-29/book-hub-scope/baseline78-harness79-api34.json).
+- Production79 and production80 are byte-identical. Initial79 suites on each API
+  retained **11 passes/1 failure**; API31 selected a preceding card's repeated
+  Correct button, while API34 asserted dismissal before the explicit Close had
+  settled. Harness80 fixed the dismissal wait; its API31 diagnostic still proved
+  the editor contained “Early fixture body”, rather than the required late body.
+  [Retained79 API31](validation/2026-11-29/book-hub-scope/retained79-api31.json),
+  [API34](validation/2026-11-29/book-hub-scope/retained79-api34.json),
+  [retained80 API31](validation/2026-11-29/book-hub-scope/final80-api31.json).
+- The final81 harness locates the action below the requested material title,
+  retaining the body assertion and all revocation/regrant assertions. Frozen
+  production80 with this corrected harness passed **12/12** on API31 standard
+  in **193.849s**, and **12/12** on API34 fullOcr in **228.316s**. Each suite has
+  three actual source/correction/polling scope flows and nine next-action UI
+  flows. The scope fixture calibrates a loopback canary and verifies zero
+  application requests, usage records and persistent writes. Installed app/test
+  hashes were checked before reinstalling either device.
+  [API31](validation/2026-11-29/book-hub-scope/final80-harness81-api31.json),
+  [API34](validation/2026-11-29/book-hub-scope/final80-harness81-api34.json),
+  [exact harness provenance](validation/2026-11-29/book-hub-scope/final-harness-provenance.json).
+- Frozen production80 builds passed core **332/332**, each Android JVM flavor
+  **303/303**, both app/test APK builds and strict lint. Each lint has zero
+  errors, zero MissingTranslation, 136 existing warnings and five hints.
+  Four-language parity remains **904** keys with no key/duplicate/format errors.
+  [Frozen80 source/APK hashes](validation/2026-11-29/integration80/build.json).
+
+Installable production80 APKs are under `build/deliverables/integration80/`.
+The next portable-profile batch is excluded from these production APKs and this
+scope acceptance claim. Full default instrumentation of production80, the wider
+UI matrix, physical devices, novel closure and whole milestones remain open.

@@ -1,0 +1,13 @@
+{
+  "productionIntegration": 80,
+  "harnessIntegration": 81,
+  "testSourceSha256": "1cd78f8954ec319ec922b572cd423e4d592dd129026ca747973cf901784a5e31",
+  "sourcePath": "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeBookHubScopeUiDeviceTest.kt",
+  "apks": {
+    "standard-app.apk": "7c9d31eada6de3563a1093a9c89bb2f1c17428ab8dbcdc760958679aeabdb8cc",
+    "standard-test.apk": "d9245c196807b81cbd1c1a7410729b12b8bbdcfd32e6ffa1f4ccfe4a6c8c3d29",
+    "fullOcr-app.apk": "717783e5362f9bb2142f76929d38bcfd60a5754d91aa6728b02660e2c17e57eb",
+    "fullOcr-test.apk": "58294a5590ddaadadd291c78c7ccf6cf4afdddcf67630a3fec90e8e8e88e2482"
+  },
+  "note": "Production80 with corrected test81 only. API31 diagnosis exposed Early fixture body: repeated Correct control selected preceding card; target button must occur below selected title. Source body and revoke/regrant assertions unchanged."
+}

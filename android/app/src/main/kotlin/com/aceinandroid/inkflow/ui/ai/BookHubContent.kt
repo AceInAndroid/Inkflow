@@ -120,10 +120,8 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     var reviews by remember(book.id) { mutableStateOf(emptyList<NoteOrganizationReview>()) }
     var selectedNotes by remember(book.id) { mutableStateOf(emptySet<String>()) }
     var organizationSelection by remember(book.id) { mutableStateOf<List<String>?>(null) }
-    var materials by remember(book.id) { mutableStateOf(emptyList<BookMaterial>()) }
     var taskRows by remember(book.id) { mutableStateOf(emptyList<StoredReadingTask>()) }
     var history by remember(book.id) { mutableStateOf(emptyList<ReadingActionRecord>()) }
-    var boundary by remember(book.id) { mutableStateOf(0.0) }
     var category by remember(book.id) { mutableStateOf(BookHubCategory.CHAPTERS) }
     var query by remember(book.id) { mutableStateOf("") }
     var generationScope by remember(book.id) { mutableStateOf(GenerationScope.READ_BOUNDARY) }
@@ -134,9 +132,15 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     val fullView = viewAuthorization?.let { it.bookId == book.id && it.userConfirmed } == true
     val viewSnapshot = if (fullView) snapshot.copy(progressPercent = 100, readingProgress = 1.0, chapterIndex = -1, readOffset = -1) else snapshot
     var plan by remember(book.id) { mutableStateOf<NativeBookGenerationPlan?>(null) }
-    var sourceMaterial by remember(book.id) { mutableStateOf<BookMaterial?>(null) }
-    var correction by remember(book.id) { mutableStateOf<BookMaterial?>(null) }
-    var correctionText by remember(book.id) { mutableStateOf("") }
+    // New scope => an empty projection in this composition, before any load can suspend.
+    // A→B→A also creates a fresh holder, so an old A load cannot revive its dialog.
+    val materialProjection = remember(book.id, snapshot, viewAuthorization) { BookHubProjectionState() }
+    val latestMaterialProjection by rememberUpdatedState(materialProjection)
+    val materials = materialProjection.data?.materials.orEmpty()
+    val boundary = materialProjection.data?.boundary ?: 0.0
+    var sourceMaterialId by remember(materialProjection) { mutableStateOf<String?>(null) }
+    var correction by remember(materialProjection) { mutableStateOf<BookMaterial?>(null) }
+    var correctionText by remember(materialProjection) { mutableStateOf("") }
     var message by remember(book.id) { mutableStateOf<String?>(null) }
     var activeJob by (taskJobState ?: remember(book.id) { mutableStateOf<Job?>(null) })
     val errorMessage = stringResource(R.string.p1_error)
@@ -172,14 +176,18 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
         liveRefresh++
     }
     suspend fun refresh() {
-        refreshLive()
+        if (materialProjection !== latestMaterialProjection) return
+        val materialRequest = materialProjection.beginRefresh()
         val loadVersion = ++completionLoadVersion
         completionLoading = true
+        refreshLive()
+        if (materialProjection !== latestMaterialProjection || !materialProjection.accepts(materialRequest)) return
         // Completion always uses the actual read snapshot, never the whole-book display grant.
         val loadedCompletion = withContext(Dispatchers.IO) {
             runCatching { completionRepository.load(book.id, snapshot) }
         }
-        if (loadVersion == completionLoadVersion) {
+        if (loadVersion == completionLoadVersion && materialProjection === latestMaterialProjection &&
+            materialProjection.accepts(materialRequest)) {
             completionArchive = loadedCompletion.getOrNull()
             completionLoadFailed = loadedCompletion.isFailure
             completionLoading = false
@@ -190,14 +198,23 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
             Triple(if (fullView) 1.0 else safe, repository.materials(book.id, safe, snapshot, viewAuthorization), tasks.list(book.id)) to actions.history(book.id)
         }
         val noteData = withContext(Dispatchers.IO) { noteRepository.notes(book.id) to noteRepository.reviews(book.id) }
+        if (materialProjection !== latestMaterialProjection ||
+            !materialProjection.publish(materialRequest, BookHubProjectionState.Data(data.first.first, data.first.second))) return
+        if (materialProjection.material(sourceMaterialId) == null) sourceMaterialId = null
+        if (correction?.let { materialProjection.material(it.id)?.version != it.version } == true) {
+            correction = null
+            correctionText = ""
+        }
         notes = noteData.first; reviews = noteData.second
         selectedNotes = selectedNotes.intersect(notes.map { it.id }.toSet())
-        boundary = data.first.first; materials = data.first.second; taskRows = data.first.third; history = data.second
+        taskRows = data.first.third; history = data.second
     }
+    // Polling and in-flight action completions must call the latest composition's loader.
+    val refreshCurrent by rememberUpdatedState<suspend () -> Unit>({ refresh() })
     fun localAction(onFinished: (Boolean) -> Unit = {}, block: suspend () -> Unit) {
         scope.launch {
             var succeeded = false
-            try { withContext(Dispatchers.IO) { block() }; refresh(); succeeded = true }
+            try { withContext(Dispatchers.IO) { block() }; refreshCurrent(); succeeded = true }
             catch (cancel: CancellationException) { throw cancel }
             catch (_: Exception) { message = errorMessage }
             finally { onFinished(succeeded) }
@@ -214,21 +231,21 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 message = context.getString(R.string.inkflow_generation_reconfirm_legacy)
             }
             catch (_: Exception) { message = errorMessage }
-            finally { if (kotlinx.coroutines.currentCoroutineContext().isActive) refresh() }
+            finally { if (kotlinx.coroutines.currentCoroutineContext().isActive) refreshCurrent() }
         }
     }
     LaunchedEffect(book.id) {
         if (activeJob?.isActive != true) withContext(Dispatchers.IO) { tasks.restorePaused(book.id) }
-        refresh()
+        refreshCurrent()
     }
     LaunchedEffect(activeJob) {
         while (activeJob?.isActive == true) {
-            refresh()
+            refreshCurrent()
             kotlinx.coroutines.delay(500)
         }
-        refresh()
+        refreshCurrent()
     }
-    LaunchedEffect(snapshot, fullView) { refresh() }
+    LaunchedEffect(materialProjection) { refreshCurrent() }
 
     val grouped = materials.groupBy { BookWikiProjector.categories.getValue(it.kind) }
     val matching = materials.filter { query.isBlank() || "${it.title}\n${it.summary}\n${it.body}".contains(query, ignoreCase = true) }
@@ -244,7 +261,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(liveRefresh) { if (liveRefresh > 0) refreshLive() }
+    LaunchedEffect(liveRefresh) { if (liveRefresh > 0) refreshCurrent() }
     DisposableEffect(snapshot, closureId) {
         onDispose { executionVersion++; execution?.cancel(); executing = false }
     }
@@ -537,7 +554,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
         }
         if (category == BookHubCategory.CHARACTERS) {
             val graph = ReadingRelationshipGraph().project(book.id, boundary, visible, viewSnapshot.chapterIndex, viewSnapshot.readOffset)
-            if (graph.edges.isNotEmpty()) item { SourcedCharacterGraph(graph) { sourceMaterial = it } }
+            if (graph.edges.isNotEmpty()) item { SourcedCharacterGraph(graph) { sourceMaterialId = it.id } }
         }
         if (category == BookHubCategory.TIMELINE) {
             item {
@@ -585,7 +602,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                     Text(material.sources.first().chapterTitle, style = MaterialTheme.typography.bodySmall)
                     material.story?.stage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
                     Row(Modifier.horizontalScroll(rememberScrollState())) {
-                        TextButton(onClick = { sourceMaterial = material }) { Text(stringResource(R.string.p1_sources)) }
+                        TextButton(onClick = { sourceMaterialId = material.id }) { Text(stringResource(R.string.p1_sources)) }
                         if (material.kind.startsWith("wiki.")) {
                             TextButton(onClick = { correction = material; correctionText = material.body.ifBlank { material.summary } }) { Text(stringResource(R.string.p1_correct)) }
                             TextButton(onClick = { localAction { actions.hideWiki(book.id, material.id, material.version, true) } }) { Text(stringResource(R.string.p1_hide)) }
@@ -612,7 +629,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                         try {
                             val result = withContext(Dispatchers.IO) { actions.undo(action.id) }
                             message = context.getString(R.string.p1_undo_result, context.localizedUndoResult(result))
-                            refresh()
+                            refreshCurrent()
                         } catch (_: Exception) { message = errorMessage }
                     }
                 }) { Text(stringResource(R.string.p1_undo)) }
@@ -628,7 +645,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 scope.launch {
                     try {
                         val task = withContext(Dispatchers.IO) { noteService.create(book.id, ids, true) }
-                        refresh(); runTask(task)
+                        refreshCurrent(); runTask(task)
                     } catch (_: Exception) { message = errorMessage }
                 }
             }) { Text(stringResource(R.string.p1_generate_start)) } },
@@ -681,23 +698,23 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 scope.launch {
                     try {
                         val task = withContext(Dispatchers.IO) { service.create(prepared, true, scopeAuthorized = prepared.scope != GenerationScope.READ_BOUNDARY) }
-                        refresh(); runTask(task)
+                        refreshCurrent(); runTask(task)
                     } catch (_: Exception) { message = errorMessage }
                 }
             }) { Text(stringResource(R.string.p1_generate_start)) } },
             dismissButton = { TextButton(onClick = { plan = null }) { Text(stringResource(R.string.p1_cancel)) } })
     }
-    sourceMaterial?.let { material ->
-        AlertDialog(onDismissRequest = { sourceMaterial = null }, title = { Text(stringResource(R.string.p1_source_title)) },
+    materialProjection.material(sourceMaterialId)?.let { material ->
+        AlertDialog(onDismissRequest = { sourceMaterialId = null }, title = { Text(stringResource(R.string.p1_source_title)) },
             text = { LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) { items(material.sources) { source ->
                 Column { Text(source.chapterTitle); Text(source.text)
-                    if (onOpenSource != null) TextButton(onClick = { sourceMaterial = null; onOpenSource(source) }) {
+                    if (onOpenSource != null) TextButton(onClick = { sourceMaterialId = null; onOpenSource(source) }) {
                         Text(stringResource(R.string.p1_open_source))
                     }
                 }
-            } } }, confirmButton = { TextButton(onClick = { sourceMaterial = null }) { Text(stringResource(R.string.p1_close)) } })
+            } } }, confirmButton = { TextButton(onClick = { sourceMaterialId = null }) { Text(stringResource(R.string.p1_close)) } })
     }
-    correction?.let { material ->
+    correction?.takeIf { materialProjection.material(it.id)?.version == it.version }?.let { material ->
         AlertDialog(onDismissRequest = { correction = null }, title = { Text(stringResource(R.string.p1_correct)) },
             text = { OutlinedTextField(correctionText, { correctionText = it }, label = { Text(stringResource(R.string.p1_edit_label)) }) },
             confirmButton = { TextButton(enabled = correctionText.isNotBlank(), onClick = {
