@@ -337,4 +337,9 @@
     <string name="select_sentence">Sentence</string>
     <string name="select_paragraph">Paragraph</string>
     <string name="fixed_layout_hint">Complex or fixed-layout EPUB detected. Switch to Original CSS mode if needed.</string>
+    <string name="inkflow_ai_outline">AI outline</string>
+    <string name="inkflow_outline_description">This outline uses existing Wiki results within the current viewing scope. Opening or searching it does not generate new content.</string>
+    <string name="inkflow_outline_empty">No outline results in this scope. Choose a scope and confirm generation to build the Wiki, or review your existing task.</string>
+    <string name="inkflow_outline_generate">Generate Wiki outline</string>
+    <string name="inkflow_outline_loading">Loading local book materials…</string>
 </resources>

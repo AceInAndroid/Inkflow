@@ -342,7 +342,7 @@ class NativeBookHubScopeUiDeviceTest {
         await("explicit_ui_full_view_authorization") {
             f.authorization.value == BookViewAuthorization(f.book.value.id, true)
         }
-        awaitText(f.label(R.string.inkflow_all_content_active))
+        scrollTo(f.label(R.string.inkflow_all_content_active), forward = false)
         // Start the polling coroutine in the permissive scope so a captured old loader would leak.
         f.startPolling()
     }
@@ -463,15 +463,15 @@ class NativeBookHubScopeUiDeviceTest {
     private fun scrollStep(forward: Boolean): Boolean {
         val list = nodes().firstOrNull { it.isScrollable && bounds(it).height() > 180 } ?: return false
         val rect = bounds(list)
-        val distance = minOf(150, rect.height() / 3) * if (forward) -1 else 1
+        val distance = minOf(480, rect.height() / 3) * if (forward) -1 else 1
         val started = SystemClock.uptimeMillis()
-        for (step in 0..8) {
-            val action = when (step) { 0 -> MotionEvent.ACTION_DOWN; 8 -> MotionEvent.ACTION_UP; else -> MotionEvent.ACTION_MOVE }
+        for (step in 0..10) {
+            val action = when (step) { 0 -> MotionEvent.ACTION_DOWN; 10 -> MotionEvent.ACTION_UP; else -> MotionEvent.ACTION_MOVE }
             val event = MotionEvent.obtain(started, SystemClock.uptimeMillis(), action,
-                rect.centerX().toFloat(), rect.centerY() + distance * step / 8f, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }
+                rect.centerX().toFloat(), rect.centerY() + distance * minOf(step, 8) / 8f, 0).apply { source = InputDevice.SOURCE_TOUCHSCREEN }
             try { check(instrumentation.uiAutomation.injectInputEvent(event, true)) }
             finally { event.recycle() }
-            SystemClock.sleep(25)
+            SystemClock.sleep(if (step >= 8) 60 else 25)
         }
         return true
     }

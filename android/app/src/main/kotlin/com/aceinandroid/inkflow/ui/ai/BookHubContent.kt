@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -31,6 +32,7 @@ import com.aceinandroid.inkflow.StoredBook
 import com.aceinandroid.inkflow.ai.*
 import com.aceinandroid.inkflow.core.ReadingContextSnapshot
 import com.aceinandroid.inkflow.core.ai.*
+import com.aceinandroid.inkflow.ui.theme.LocalEInkConfig
 import com.aceinandroid.inkflow.ui.localization.localizedUndoResult
 import com.aceinandroid.inkflow.ui.localization.taskStatusString
 import kotlinx.coroutines.CancellationException
@@ -52,10 +54,13 @@ fun BookHubContent(book: StoredBook, store: BookStore, snapshot: ReadingContextS
                    taskScope: kotlinx.coroutines.CoroutineScope? = null,
                    taskJobState: MutableState<Job?>? = null,
                    closurePolicyId: String? = null,
-                   onClosurePolicyChange: (String) -> Unit = {}) {
+                   onClosurePolicyChange: (String) -> Unit = {},
+                   outlineModeState: MutableState<Boolean>? = null,
+                   contentListState: LazyListState? = null,
+                   contentQueryState: MutableState<String>? = null) {
     key(store, book.id) {
         BookHubBody(book, store, snapshot, onOpenSource, viewAuthorization, onViewAuthorizationChange,
-            taskScope, taskJobState, closurePolicyId, onClosurePolicyChange)
+            taskScope, taskJobState, closurePolicyId, onClosurePolicyChange, outlineModeState, contentListState, contentQueryState)
     }
 }
 
@@ -75,10 +80,15 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     onOpenSource: ((BookMaterialSource) -> Unit)?, viewAuthorization: BookViewAuthorization?,
     onViewAuthorizationChange: (BookViewAuthorization?) -> Unit,
     taskScope: kotlinx.coroutines.CoroutineScope?, taskJobState: MutableState<Job?>?,
-    closurePolicyId: String?, onClosurePolicyChange: (String) -> Unit) {
+    closurePolicyId: String?, onClosurePolicyChange: (String) -> Unit,
+    outlineModeState: MutableState<Boolean>?, contentListState: LazyListState?,
+    contentQueryState: MutableState<String>?) {
     val context = LocalContext.current
+    val outlineTouchHeight = if (LocalEInkConfig.current.enabled) 56.dp else 48.dp
     val scope = rememberCoroutineScope()
-    val listState = rememberLazyListState()
+    val listState = contentListState ?: rememberLazyListState()
+    val localOutlineModeState = rememberSaveable(book.id) { mutableStateOf(false) }
+    var showOutline by (outlineModeState ?: localOutlineModeState)
     val repository = remember(store) { BookWikiRepository(store) }
     val tasks = remember(store) { ReadingTaskRepository(store) }
     val actions = remember(store) { NativeReadingActions(store) }
@@ -123,7 +133,8 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     var taskRows by remember(book.id) { mutableStateOf(emptyList<StoredReadingTask>()) }
     var history by remember(book.id) { mutableStateOf(emptyList<ReadingActionRecord>()) }
     var category by remember(book.id) { mutableStateOf(BookHubCategory.CHAPTERS) }
-    var query by remember(book.id) { mutableStateOf("") }
+    val localQueryState = rememberSaveable(book.id) { mutableStateOf("") }
+    var query by (contentQueryState ?: localQueryState)
     var generationScope by remember(book.id) { mutableStateOf(GenerationScope.READ_BOUNDARY) }
     var selectionDialog by remember(book.id) { mutableStateOf<NativeBookGenerationKind?>(null) }
     var selectedHrefs by remember(book.id) { mutableStateOf(emptySet<String>()) }
@@ -234,9 +245,17 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
             finally { if (kotlinx.coroutines.currentCoroutineContext().isActive) refreshCurrent() }
         }
     }
+    suspend fun refreshFromEffect() {
+        try { refreshCurrent() }
+        catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { if (materialProjection === latestMaterialProjection) message = errorMessage }
+    }
     LaunchedEffect(book.id) {
-        if (activeJob?.isActive != true) withContext(Dispatchers.IO) { tasks.restorePaused(book.id) }
-        refreshCurrent()
+        try {
+            if (activeJob?.isActive != true) withContext(Dispatchers.IO) { tasks.restorePaused(book.id) }
+            refreshFromEffect()
+        } catch (cancel: CancellationException) { throw cancel }
+        catch (_: Exception) { message = errorMessage }
     }
     LaunchedEffect(activeJob) {
         while (activeJob?.isActive == true) {
@@ -245,8 +264,10 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
         }
         refreshCurrent()
     }
-    LaunchedEffect(materialProjection) { refreshCurrent() }
+    LaunchedEffect(materialProjection) { refreshFromEffect() }
 
+    val outline = ReadingOutlineProjector().project(book.id, boundary, materials,
+        viewSnapshot.chapterIndex, viewSnapshot.readOffset)
     val grouped = materials.groupBy { BookWikiProjector.categories.getValue(it.kind) }
     val matching = materials.filter { query.isBlank() || "${it.title}\n${it.summary}\n${it.body}".contains(query, ignoreCase = true) }
     val timeline = StoryAtlasProjector().timeline(book.id, boundary, matching, timelineView, timelineDensity,
@@ -332,7 +353,14 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     }
     val eligibleNotes = notes.filter { it.source.length <= 32_000 }
     val busy = activeJob?.isActive == true
-    LazyColumn(Modifier.fillMaxWidth().heightIn(min = 240.dp), state = listState, contentPadding = PaddingValues(16.dp),
+    // Do not measure a short placeholder list with the retained LazyListState. It would
+    // clamp a source excursion's saved item/offset before the safe projection arrives.
+    if (materialProjection.data == null) {
+        Column(Modifier.fillMaxWidth().heightIn(min = 240.dp).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(message ?: stringResource(R.string.inkflow_outline_loading))
+            if (message != null) TextButton(onClick = { scope.launch { refreshFromEffect() } }) { Text(stringResource(R.string.p1_retry)) }
+        }
+    } else LazyColumn(Modifier.fillMaxWidth().heightIn(min = 240.dp), state = listState, contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -355,6 +383,13 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.p1_hub_search)) }, singleLine = true)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    FilterChip(showOutline, { showOutline = true }, modifier = Modifier.heightIn(min = outlineTouchHeight).testTag("book_outline_mode"),
+                        label = { Text(stringResource(R.string.inkflow_ai_outline)) })
+                    FilterChip(!showOutline, { showOutline = false }, modifier = Modifier.heightIn(min = outlineTouchHeight).testTag("book_materials_mode"),
+                        label = { Text(stringResource(R.string.ai_book_hub)) })
+                }
+                if (showOutline) Text(stringResource(R.string.inkflow_outline_description), style = MaterialTheme.typography.bodySmall)
+                if (!showOutline) Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     BookHubCategory.entries.forEach { item ->
                         FilterChip(category == item, { category = item }, label = {
                             Text("${categoryLabel(item)} (${grouped[item].orEmpty().size})")
@@ -364,7 +399,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 Text(stringResource(R.string.p1_context_pack,
                     ReadingContextPackBuilder().build(book.id, boundary, materials).size), style = MaterialTheme.typography.bodySmall)
                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    NativeBookGenerationKind.entries.forEach { kind ->
+                    (if (showOutline) listOf(NativeBookGenerationKind.WIKI) else NativeBookGenerationKind.entries).forEach { kind ->
                         OutlinedButton(enabled = !busy, onClick = {
                             scope.launch {
                                 try {
@@ -378,7 +413,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                                     }
                                 } catch (_: Exception) { message = errorMessage }
                             }
-                        }) { Text(stringResource(when (kind) {
+                        }) { Text(stringResource(if (showOutline) R.string.inkflow_outline_generate else when (kind) {
                             NativeBookGenerationKind.WIKI -> R.string.p1_generate_wiki
                             NativeBookGenerationKind.ATLAS -> R.string.p1_generate_atlas
                             NativeBookGenerationKind.NOTES -> R.string.p1_generate_notes
@@ -428,7 +463,7 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 }
             }
         }
-        if (category == BookHubCategory.RECORDS) {
+        if (!showOutline && category == BookHubCategory.RECORDS) {
             item(key = "book-completion") {
                 BookCompletionSection(book.id, snapshot, closureId, completionArchive,
                     completionLoading, completionLoadFailed, completionBusy,
@@ -552,11 +587,11 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 }
             }
         }
-        if (category == BookHubCategory.CHARACTERS) {
+        if (!showOutline && category == BookHubCategory.CHARACTERS) {
             val graph = ReadingRelationshipGraph().project(book.id, boundary, visible, viewSnapshot.chapterIndex, viewSnapshot.readOffset)
             if (graph.edges.isNotEmpty()) item { SourcedCharacterGraph(graph) { sourceMaterialId = it.id } }
         }
-        if (category == BookHubCategory.TIMELINE) {
+        if (!showOutline && category == BookHubCategory.TIMELINE) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.horizontalScroll(rememberScrollState())) {
@@ -589,8 +624,20 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 }) { Text("${if (chapter.collapsed) "+" else "−"} ${chapter.title} (${chapter.events.size})") }
             }
         }
-        if (visible.isEmpty()) item { Text(stringResource(R.string.p1_hub_empty), style = MaterialTheme.typography.bodyMedium) }
-        items(visible, key = { "material:${it.id}" }) { material ->
+        if (showOutline) {
+            val rows = outline.flatMap { entry ->
+                val children = entry.children.filter { it in matching }
+                if (entry.material in matching || children.isNotEmpty())
+                    listOf(entry.material to false) + children.map { it to true }
+                else emptyList()
+            }
+            if (rows.isEmpty()) item { Text(stringResource(R.string.inkflow_outline_empty), Modifier.testTag("book_outline_empty")) }
+            items(rows, key = { "outline:${it.first.id}" }) { (material, child) ->
+                ReadingOutlineCard(material, child, onSources = { sourceMaterialId = material.id })
+            }
+        }
+        if (!showOutline && visible.isEmpty()) item { Text(stringResource(R.string.p1_hub_empty), style = MaterialTheme.typography.bodyMedium) }
+        items(if (showOutline) emptyList() else visible, key = { "material:${it.id}" }) { material ->
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(material.title, style = MaterialTheme.typography.titleMedium)

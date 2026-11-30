@@ -139,11 +139,25 @@ class NativeAppLanguageTest {
             var initialActivity: MainActivity? = null
             scenario.onActivity { initialActivity = it }
             click(localized.getString(R.string.home_me))
+            waitForLabel(localized.getString(R.string.home_me_summary))
+            // On a 360x640dp device the summary can push Settings below the viewport.
+            waitForLabel(localized.getString(R.string.settings), scrollToVisible = true)
             click(localized.getString(R.string.settings))
             assertSettingsVisible()
-            val languageBounds = Rect().also(waitForLabel(localized.getString(R.string.app_language))::getBoundsInScreen)
-            val readingBounds = Rect().also(waitForLabel(localized.getString(R.string.reading_settings))::getBoundsInScreen)
-            assertTrue("Language row must precede reading settings", languageBounds.bottom <= readingBounds.top)
+            // Both sections are composed, but Reading is below the viewport on compact
+            // screens. Compare actual unclipped layout positions without scrolling away
+            // from the language picker used by the rest of this scenario.
+            var languageBounds: Pair<Float, Float>? = null
+            var readingBounds: Pair<Float, Float>? = null
+            waitUntil("settings sections laid out") {
+                scenario.onActivity {
+                    languageBounds = sectionBounds(it.window.decorView, localized.getString(R.string.app_language))
+                    readingBounds = sectionBounds(it.window.decorView, localized.getString(R.string.reading_settings))
+                }
+                languageBounds != null && readingBounds != null
+            }
+            assertTrue("Language row must precede reading settings",
+                requireNotNull(languageBounds).second <= requireNotNull(readingBounds).first)
 
             listOf(AppLanguage.JAPANESE, AppLanguage.KOREAN).forEach { language ->
                 click(localized.getString(R.string.app_language))
@@ -185,6 +199,9 @@ class NativeAppLanguageTest {
             var activity: MainActivity? = null
             scenario.onActivity { activity = it }
             click(localized.getString(R.string.home_me))
+            waitForLabel(localized.getString(R.string.home_me_summary))
+            // On a 360x640dp device the summary can push Settings below the viewport.
+            waitForLabel(localized.getString(R.string.settings), scrollToVisible = true)
             click(localized.getString(R.string.settings))
             click(localized.getString(R.string.app_language))
             waitForLabel("Choose app language")
@@ -428,7 +445,26 @@ class NativeAppLanguageTest {
 
     private fun assertSettingsVisible() {
         waitForLabel(localized.getString(R.string.app_language))
-        waitForLabel(localized.getString(R.string.reading_settings))
+        waitForLabel(localized.getString(R.string.home_appearance))
+    }
+
+    @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+    private fun sectionBounds(view: View, label: String): Pair<Float, Float>? {
+        if (view is ViewRootForTest && view.isShown && !view.hasPendingMeasureOrLayout) {
+            fun visit(node: SemanticsNode): Pair<Float, Float>? {
+                if (node.config.getOrNull(SemanticsProperties.Text)?.any { it.text == label } == true &&
+                    node.size.height > 0) {
+                    val top = node.positionInWindow.y
+                    return top to top + node.size.height
+                }
+                return node.children.firstNotNullOfOrNull(::visit)
+            }
+            visit(view.semanticsOwner.unmergedRootSemanticsNode)?.let { return it }
+        }
+        if (view is ViewGroup) for (index in 0 until view.childCount) {
+            sectionBounds(view.getChildAt(index), label)?.let { return it }
+        }
+        return null
     }
 
     private fun readerDescription(chapter: String): String? = findNode {
@@ -502,9 +538,21 @@ class NativeAppLanguageTest {
         }
     }
 
-    private fun waitForLabel(label: String): AccessibilityNodeInfo {
+    private fun waitForLabel(label: String, scrollToVisible: Boolean = false): AccessibilityNodeInfo {
         var found: AccessibilityNodeInfo? = null
-        waitUntil("visible label: $label") { findLabel(label)?.also { found = it } != null }
+        var nextScrollAt = 0L
+        waitUntil("visible label: $label") {
+            found = findLabel(label)
+            if (found != null) return@waitUntil true
+            val now = SystemClock.uptimeMillis()
+            if (scrollToVisible && now >= nextScrollAt) {
+                findNode { node -> node.isScrollable && node.actionList.any {
+                    it.id == AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id
+                } }?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                nextScrollAt = now + 300
+            }
+            false
+        }
         return requireNotNull(found)
     }
 

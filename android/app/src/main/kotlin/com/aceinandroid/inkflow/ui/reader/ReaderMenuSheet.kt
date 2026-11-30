@@ -78,6 +78,7 @@ internal fun ReaderMenuSheet(
     onTypesetting: () -> Unit,
     onPageTurnAnimation: (ReaderPageTurnAnimation) -> Unit,
     onOriginalContent: (() -> Unit)? = null,
+    onOutline: (() -> Unit)? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val maxHeight = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } * 0.9f
@@ -90,6 +91,7 @@ internal fun ReaderMenuSheet(
                 ReaderMenuSection.CONTENTS -> {
                     if (hasToc) MenuAction(R.string.contents, onContents, eInk)
                     if (canSearch) MenuAction(R.string.search_in_book, onSearch, eInk)
+                    onOutline?.let { MenuAction(R.string.inkflow_ai_outline, it, eInk) }
                     onOriginalContent?.let { MenuAction(R.string.inkflow_original_content, it, eInk) }
                 }
                 ReaderMenuSection.NOTES -> {

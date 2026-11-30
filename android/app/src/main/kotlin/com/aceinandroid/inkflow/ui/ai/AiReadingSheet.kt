@@ -78,6 +78,7 @@ fun AiReadingSheet(
     onPanelWidthChange: (Float) -> Unit = {},
     onOpenSource: ((BookMaterialSource) -> Unit)? = null,
     openMaterialsRequest: Int = 0,
+    openMaterialsAsOutline: Boolean = false,
     queryBackState: QueryBackState? = null,
     onOpenQueryBackSource: ((BookMaterialSource, QueryBackAiAnchor) -> Unit)? = null,
     onQueryBackInvalidated: () -> Unit = {},
@@ -109,9 +110,17 @@ fun AiReadingSheet(
     var renameSessionId by remember(bookId) { mutableStateOf<String?>(null) }
     var skillOpen by remember { mutableStateOf(false) }
     var bookTab by rememberSaveable(bookId) { mutableStateOf(false) }
+    val outlineModeState = rememberSaveable(bookId) { mutableStateOf(false) }
+    val hubListState = key(bookId) { rememberLazyListState() }
+    val hubQueryState = rememberSaveable(bookId) { mutableStateOf("") }
     var closurePolicies by rememberSaveable { mutableStateOf(mapOf<String, String>()) }
+    var consumedMaterialsRequest by rememberSaveable(bookId) { mutableIntStateOf(0) }
     LaunchedEffect(bookId, openMaterialsRequest) {
-        if (openMaterialsRequest > 0) bookTab = true
+        if (openMaterialsRequest > 0 && openMaterialsRequest != consumedMaterialsRequest) {
+            consumedMaterialsRequest = openMaterialsRequest
+            bookTab = true
+            outlineModeState.value = openMaterialsAsOutline
+        }
     }
     var expanded by rememberSaveable(bookId) { mutableStateOf(false) }
     var allContentForNextSend by remember(bookId) { mutableStateOf(false) }
@@ -325,7 +334,8 @@ fun AiReadingSheet(
             if (bookTab && book != null && store != null) {
                 BookHubContent(book, store, snapshot, { openSource(it) }, viewAuthorization, { viewAuthorization = it }, scope, taskJobState,
                     closurePolicyId = closurePolicies[bookId.toString()] ?: "fiction.immersion",
-                    onClosurePolicyChange = { closurePolicies = closurePolicies + (bookId.toString() to it) })
+                    onClosurePolicyChange = { closurePolicies = closurePolicies + (bookId.toString() to it) },
+                    outlineModeState = outlineModeState, contentListState = hubListState, contentQueryState = hubQueryState)
             } else {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     TextButton(modifier = Modifier.weight(1f), enabled = !streaming, onClick = { sessionsOpen = true }) {

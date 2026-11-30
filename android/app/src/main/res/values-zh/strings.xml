@@ -337,4 +337,9 @@
     <string name="select_sentence">整句</string>
     <string name="select_paragraph">整段</string>
     <string name="fixed_layout_hint">检测到复杂或固定版式 EPUB，如需还原原版布局可切换“原版排版”模式。</string>
+    <string name="inkflow_ai_outline">AI 大纲</string>
+    <string name="inkflow_outline_description">大纲来自当前查看范围内已有的 Wiki 成果。打开和搜索不会生成新内容。</string>
+    <string name="inkflow_outline_empty">当前范围暂无大纲成果。请选择范围并确认生成 Wiki，或查看已有任务。</string>
+    <string name="inkflow_outline_generate">生成 Wiki 大纲</string>
+    <string name="inkflow_outline_loading">正在读取本地书籍资料…</string>
 </resources>

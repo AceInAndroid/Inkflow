@@ -202,3 +202,23 @@ when the provider did not report it. Unknown root/row fields, versions or status
 are unreadable and retained unchanged; later writes cannot drop future data.
 The existing reported/estimated/mixed usage
 projection and its failure/retry/pricing gaps continue to be shown separately.
+
+## Native AI outline projection (C1, 2026-11-30)
+
+The reader contents entry opens the existing book-material workspace in outline
+mode. `ReadingOutlineProjector` is a pure projection of the same safe Wiki
+materials, not a generator or a new stored artifact kind. It reuses
+`BookWikiProjector.visible`, including exact chapter/character boundaries. Chapter
+headings and known Wiki concept leaves retain their original IDs and sources;
+unknown kinds stay stored and are not interpreted. Local search, opening this
+mode and returning from a source never register an AI request.
+
+Generation uses the existing Wiki scope selector, explicit confirmation,
+`NativeBookGenerationService`, task scheduler, checkpoint and Evidence validation.
+Viewing all results still requires the existing per-book ephemeral view grant.
+Source clicks use `NativeBookSourceResolver` and the existing QueryBack route.
+The workspace owns outline mode, local query and scroll state across temporary
+source visits. The consumed entry request is saveable so Activity recreation
+does not replay an earlier outline command over a later material-mode choice.
+The list is not composed against an empty loading projection, which preserves
+the retained viewport while a fresh safe projection loads; no permission or full-book view grant is persisted by outline navigation.

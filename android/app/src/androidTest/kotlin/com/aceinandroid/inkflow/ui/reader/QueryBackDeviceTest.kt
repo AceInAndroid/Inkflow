@@ -314,8 +314,11 @@ class QueryBackDeviceTest {
             val labelBounds = findLabel(label)?.let(::bounds)
             if (labelBounds != null) {
                 if (labelBounds.top > viewport.top + 80 && labelBounds.bottom < viewport.bottom - 80) return
-                // Accessibility can expose a clipped citation; move it fully inside the viewport.
-                swipeList(viewport, if (labelBounds.top <= viewport.top + 80) 260 else -260)
+                // Accessibility can expose a clipped citation. A fixed swipe overshoots on
+                // compact screens, alternating between the two clipped edges of the list.
+                val distance = viewport.centerY() - labelBounds.centerY()
+                report("align[$it] label=$label viewport=$viewport bounds=$labelBounds distance=$distance")
+                swipeList(viewport, distance)
             } else {
                 val scrolled = list.performAction(if (backwards) AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
                 report("scroll[$it] label=$label viewport=$viewport success=$scrolled firstAnswer=" +
@@ -331,9 +334,13 @@ class QueryBackDeviceTest {
         val now = SystemClock.uptimeMillis()
         val x = rect.centerX().toFloat()
         val y = rect.centerY().toFloat()
-        for (step in 0..10) {
-            val action = when (step) { 0 -> MotionEvent.ACTION_DOWN; 10 -> MotionEvent.ACTION_UP; else -> MotionEvent.ACTION_MOVE }
-            val event = MotionEvent.obtain(now, now + step * 30L, action, x, y + distance * step / 10, 0)
+        // Keep the whole gesture inside this list, including its compact 360x640dp layout.
+        val maxDistance = (rect.height() / 2 - 1).coerceAtLeast(1)
+        val boundedDistance = distance.coerceIn(-maxDistance, maxDistance)
+        for (step in 0..15) {
+            val action = when (step) { 0 -> MotionEvent.ACTION_DOWN; 15 -> MotionEvent.ACTION_UP; else -> MotionEvent.ACTION_MOVE }
+            // Hold still before releasing so alignment does not become a fling.
+            val event = MotionEvent.obtain(now, now + step * 30L, action, x, y + boundedDistance * minOf(step, 10) / 10, 0)
             event.source = InputDevice.SOURCE_TOUCHSCREEN
             try { assertTrue(instrumentation.uiAutomation.injectInputEvent(event, true)) } finally { event.recycle() }
             SystemClock.sleep(30)

@@ -542,4 +542,9 @@
     <string name="select_sentence">문장</string>
     <string name="select_paragraph">문단</string>
     <string name="fixed_layout_hint">복잡한 레이아웃 또는 고정 레이아웃 EPUB가 감지되었습니다. 필요하면 원본 CSS 모드로 전환하세요.</string>
+    <string name="inkflow_ai_outline">AI 개요</string>
+    <string name="inkflow_outline_description">현재 보기 범위에 있는 기존 Wiki 결과를 표시합니다. 열기와 검색은 새 콘텐츠를 생성하지 않습니다.</string>
+    <string name="inkflow_outline_empty">이 범위에 개요가 없습니다. 범위를 선택하고 Wiki 생성을 확인하거나 기존 작업을 확인하세요.</string>
+    <string name="inkflow_outline_generate">Wiki 개요 생성</string>
+    <string name="inkflow_outline_loading">기기의 도서 자료를 불러오는 중…</string>
 </resources>

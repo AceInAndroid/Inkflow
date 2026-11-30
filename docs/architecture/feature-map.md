@@ -1,6 +1,6 @@
 # Anx Reader 功能地图（供 AI 开发前必读）
 
-## Inkflow 原生状态与正式规格（2026-11-27）
+## Inkflow 原生状态与正式规格（2026-11-30）
 
 [总体路线](../todo/inkflow-master-roadmap.md)是当前排期与真实状态入口，
 [UI](../todo/inkflow-ui-structure-and-specs.md)、
@@ -11,8 +11,12 @@
 [Native P1](native-reading-p1.md)，验收以
 [持续阅读与生成报告](../../android/CONTINUED_TEST_2026-11-26.md)、
 [四语报告](../../android/LOCALIZATION.md)为基线。
-GenerationAuthorization 已由主线程初步实现，**待测试**；scope 扩展、v5 兼容与整阶段交付
-须分别验证。默认展示已读与本书本次“查看全部”授权必须隔离。
+GenerationAuthorization、scope 扩展与 v5 兼容已有分项回归，范围及未覆盖项见
+[11月29日实施记录](../../android/IMPLEMENTATION_2026-11-29.md)，不代表整阶段放行。
+默认展示已读与本书本次“查看全部”授权必须隔离。
+原生 C1 大纲复用 `ReadingOutlineProjector` / `BookWikiProjector` 安全投影，
+由阅读器目录入口打开现有 `BookHubContent`；本地检索与来源返回不调用模型，
+生成沿用现有 Wiki 范围确认与任务，不新增大纲 Provider、表或授权。
 当前同步为 WebDAV、自托管 HTTPS 进度与本地 ZIP；新功能不得另起同步/剧透链路。
 
 原生 Android/KMP 迁移同时遵循 [Native AI Contract](native-ai-contract.md)，实施范围见

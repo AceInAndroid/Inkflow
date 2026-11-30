@@ -139,7 +139,7 @@ class ReadingQuestionSuggestionsTest {
         assertTrue(source.contains("openMaterialsRequest: Int = 0"))
         val materials = source.indexOf("LaunchedEffect(bookId, openMaterialsRequest)")
         assertTrue(materials >= 0)
-        assertTrue(braceBody(source, source.indexOf('{', materials)).contains("if (openMaterialsRequest > 0) bookTab = true"))
+        assertTrue(braceBody(source, source.indexOf('{', materials)).contains("bookTab = true"))
         assertTrue(source.contains("draft = question\n                                        sendPrompt(question)"))
         val projection = sourceFile("ReadingQuestionSuggestions.kt").readText()
         assertFalse(Regex("NativeAi|AiRequest|onSend|sendPrompt|kotlinx.coroutines").containsMatchIn(projection))

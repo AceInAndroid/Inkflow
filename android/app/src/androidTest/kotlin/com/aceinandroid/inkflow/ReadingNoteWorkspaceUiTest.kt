@@ -95,9 +95,10 @@ class ReadingNoteWorkspaceUiTest {
             click(localized.getString(R.string.note_delete_checklist))
             clickDialogAction(localized.getString(R.string.note_delete_checklist))
             waitUntil { workspace.blocks(noteId).none { it.type == "checklist" } }
-            assertNotNull(waitFor("AI fixture summary"))
-            click(localized.getString(R.string.note_copy_ai_to_body))
-            assertNotNull(waitFor("Visible body\n\nAI fixture summary"))
+            // The editor body scrolls independently of its fixed dialog buttons.
+            assertNotNull(waitFor("AI fixture summary", AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))
+            click(localized.getString(R.string.note_copy_ai_to_body), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+            assertNotNull(waitFor("Visible body\n\nAI fixture summary", AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD))
             click(localized.getString(R.string.cancel))
             waitUntil {
                 find(instrumentation.uiAutomation.rootInActiveWindow,
@@ -153,8 +154,8 @@ class ReadingNoteWorkspaceUiTest {
         }
     }
 
-    private fun click(label: String) {
-        val node = waitFor(label)
+    private fun click(label: String, scrollDirection: Int? = null) {
+        val node = waitFor(label, scrollDirection)
         assertNotNull("Missing $label", node)
         assertTrue("Cannot click $label", performOnClickable(node!!, AccessibilityNodeInfo.ACTION_CLICK))
         InstrumentationRegistry.getInstrumentation().waitForIdleSync()
@@ -237,16 +238,30 @@ class ReadingNoteWorkspaceUiTest {
         return false
     }
 
-    private fun waitFor(label: String): AccessibilityNodeInfo? {
+    private fun waitFor(label: String, scrollDirection: Int? = null): AccessibilityNodeInfo? {
+        var nextScrollAt = 0L
         repeat(50) {
-            find(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow, label)?.let {
+            val root = InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow
+            find(root, label)?.takeIf { scrollDirection == null || it.isVisibleToUser }?.let {
                 return it
+            }
+            val now = SystemClock.uptimeMillis()
+            if (scrollDirection != null && now >= nextScrollAt) {
+                findScrollable(root, scrollDirection)?.performAction(scrollDirection)
+                nextScrollAt = now + 300
             }
             SystemClock.sleep(100)
         }
         val labels = mutableListOf<String>()
         collectLabels(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow, labels)
         throw AssertionError("Missing expected label: $label; visible=${labels.take(40)}")
+    }
+
+    private fun findScrollable(node: AccessibilityNodeInfo?, action: Int): AccessibilityNodeInfo? {
+        if (node == null) return null
+        if (node.isVisibleToUser && node.isScrollable && node.actionList.any { it.id == action }) return node
+        for (index in 0 until node.childCount) findScrollable(node.getChild(index), action)?.let { return it }
+        return null
     }
 
     private fun collectLabels(node: AccessibilityNodeInfo?, labels: MutableList<String>) {

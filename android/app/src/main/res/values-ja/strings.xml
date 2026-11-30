@@ -535,4 +535,9 @@
     <string name="select_sentence">文</string>
     <string name="select_paragraph">段落</string>
     <string name="fixed_layout_hint">複雑なレイアウト、または固定レイアウトの EPUB が検出されました。必要に応じて「元の CSS」モードに切り替えてください。</string>
+    <string name="inkflow_ai_outline">AI アウトライン</string>
+    <string name="inkflow_outline_description">現在の表示範囲内にある既存の Wiki 成果を表示します。開いたり検索したりしても、新たな生成は行いません。</string>
+    <string name="inkflow_outline_empty">この範囲にはまだアウトラインがありません。範囲を選んで Wiki の生成を確認するか、既存のタスクを確認してください。</string>
+    <string name="inkflow_outline_generate">Wiki アウトラインを生成</string>
+    <string name="inkflow_outline_loading">ローカルの書籍資料を読み込み中…</string>
 </resources>

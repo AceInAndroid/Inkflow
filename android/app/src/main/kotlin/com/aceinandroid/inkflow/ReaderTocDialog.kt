@@ -15,12 +15,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.aceinandroid.inkflow.ui.theme.LocalEInkConfig
 
 @Composable
 fun ReaderTocDialog(
     document: BookDocument,
     currentChapter: Int,
     onDismiss: () -> Unit,
+    onOutline: (() -> Unit)? = null,
     onNavigate: (TocEntry) -> Unit,
 ) {
     AlertDialog(
@@ -39,6 +41,9 @@ fun ReaderTocDialog(
                 }
             }
         },
+        dismissButton = { onOutline?.let { open ->
+            TextButton(onClick = open, modifier = Modifier.heightIn(min = if (LocalEInkConfig.current.enabled) 56.dp else 48.dp)) { Text(stringResource(R.string.inkflow_ai_outline)) }
+        } },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
     )
 }

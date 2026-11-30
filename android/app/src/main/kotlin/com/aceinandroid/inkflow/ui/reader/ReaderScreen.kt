@@ -307,6 +307,7 @@ private fun ReaderContent(
     var manualPageTurnToken by remember(book.id) { mutableIntStateOf(0) }
     var readerMenu by rememberSaveable(book.id) { mutableStateOf<ReaderMenuSection?>(null) }
     var openMaterialsRequest by rememberSaveable(book.id) { mutableIntStateOf(0) }
+    var openMaterialsAsOutline by rememberSaveable(book.id) { mutableStateOf(false) }
     var spreadEnabled by remember { mutableStateOf(controlsStore.twoPageLayout()) }
     var swipeToTurnPage by remember { mutableStateOf(controlsStore.swipeToTurnPage()) }
     var edgeSelectionEnabled by remember { mutableStateOf(controlsStore.edgeSelectionEnabled()) }
@@ -1131,7 +1132,7 @@ private fun ReaderContent(
                                 Icon(Icons.Default.MoreVert, stringResource(R.string.more_reader_options))
                             }
                             DropdownMenu(expanded = moreMenu, onDismissRequest = { moreMenu = false }) {
-                                if (document?.toc?.isNotEmpty() == true) {
+                                if (document?.toc?.isNotEmpty() == true || book.format == "epub" && document != null) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.contents)) },
                                         leadingIcon = { Icon(Icons.AutoMirrored.Filled.List, null) },
@@ -1585,6 +1586,7 @@ private fun ReaderContent(
         AiReadingSheet(
             visible = aiSheetOpen,
             openMaterialsRequest = openMaterialsRequest,
+            openMaterialsAsOutline = openMaterialsAsOutline,
             bookId = book.id,
             book = book,
             store = store,
@@ -1762,7 +1764,7 @@ private fun ReaderContent(
 
     readerMenu?.let { section ->
         ReaderMenuSheet(section, position, total, currentOffset, activeSourceText.length,
-            hasToc = document?.toc?.isNotEmpty() == true,
+            hasToc = document?.toc?.isNotEmpty() == true || book.format == "epub" && document != null,
             canSearch = document != null, canAnnotate = book.format == "epub",
             reflowable = book.format != "pdf" && engineMode != ReaderEngineMode.WEBVIEW_FALLBACK,
             paged = engineMode == ReaderEngineMode.NATIVE_PAGED,
@@ -1777,9 +1779,16 @@ private fun ReaderContent(
             onDismiss = { readerMenu = null },
             onContents = { readerMenu = null; tocDialog = true },
             onSearch = { readerMenu = null; searchDialog = true },
+            onOutline = if (book.format == "epub" && document != null) ({
+                readerMenu = null
+                openMaterialsAsOutline = true
+                openMaterialsRequest++
+                aiQuickAction = null
+                aiSheetOpen = true
+            }) else null,
             onAnnotations = { readerMenu = null; annotationsDialog = true },
             onBookmarks = { readerMenu = null; bookmarkDialog = true },
-            onMaterials = { readerMenu = null; openMaterialsRequest++; aiQuickAction = null; aiSheetOpen = true },
+            onMaterials = { readerMenu = null; openMaterialsAsOutline = false; openMaterialsRequest++; aiQuickAction = null; aiSheetOpen = true },
             onChapter = { target -> if (target != position) { followsNarration = false; position = target } },
             onOffset = { offset -> followsNarration = false; resumeOffset = offset; persistCurrentOffset(offset) },
             onBrightness = { readerMenu = null; brightnessDialog = true },
@@ -1822,7 +1831,14 @@ private fun ReaderContent(
     }
 
     if (tocDialog) document?.let { inspected ->
-        ReaderTocDialog(inspected, position, onDismiss = { tocDialog = false }) { entry ->
+        ReaderTocDialog(inspected, position, onDismiss = { tocDialog = false },
+            onOutline = if (book.format == "epub") ({
+                tocDialog = false
+                openMaterialsAsOutline = true
+                openMaterialsRequest++
+                aiQuickAction = null
+                aiSheetOpen = true
+            }) else null, onNavigate = { entry ->
             tocDialog = false
             if (book.format == "pdf") {
                 position = entry.chapterIndex.coerceIn(0, (pageCount - 1).coerceAtLeast(0))
@@ -1834,7 +1850,7 @@ private fun ReaderContent(
                 pendingFragment = entry.fragment
                 position = entry.chapterIndex
             }
-        }
+        })
     }
 
     if (searchDialog) {
@@ -2080,8 +2096,9 @@ private fun ReaderContent(
                                 onClick = {
                                     val chapters = document?.chapters.orEmpty()
                                     val native = nativeBookmarkTarget(bookmark.cfi, book.format, total)
-                                    val target = if (book.format == "epub") EpubCfi.chapterIndex(bookmark.cfi, chapters)
-                                        else native?.chapter
+                                    val target = if (book.format == "epub") {
+                                        EpubCfi.chapterIndex(bookmark.cfi, chapters)
+                                    } else native?.chapter
                                     if (target == null) return@TextButton
                                     bookmarkDialog = false
                                     followsNarration = false
