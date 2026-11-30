@@ -1,9 +1,13 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/dao/database.dart';
+import 'package:anx_reader/dao/reading_agent.dart';
+import 'package:anx_reader/models/reading_agent.dart';
 import 'package:anx_reader/page/settings_page/sync.dart';
+import 'package:anx_reader/service/ai/reading_agent_repository.dart';
 import 'package:anx_reader/service/database_sync_manager.dart';
 import 'package:anx_reader/service/sync/sync_client_base.dart';
 import 'package:anx_reader/utils/get_path/get_base_path.dart';
@@ -147,6 +151,71 @@ void main() {
             .toList(),
         isEmpty);
   }
+
+  test(
+      'profile decisions queued after capture commit on the installed database',
+      () async {
+    final local = await DBHelper().database;
+    await profile(local, 'explanationDepth', 'rejected');
+    await profile(local, 'teachingStyle', 'confirmed');
+    final stageOpened = Completer<void>();
+    final resumeRestore = Completer<void>();
+    databaseFactory = buildDatabaseFactory(
+      tag: 'profile-decision-race',
+      invokeMethod: (method, [arguments]) async {
+        if (method == 'openDatabase' &&
+            arguments is Map &&
+            p
+                .basename(p.dirname(arguments['path'] as String))
+                .startsWith('portable-db-') &&
+            !stageOpened.isCompleted) {
+          stageOpened.complete();
+          await resumeRestore.future;
+        }
+        return (databaseFactoryFfi as SqfliteInvokeHandler)
+            .invokeMethod<dynamic>(method, arguments);
+      },
+    );
+    final restore = DatabaseSyncManager.restoreDatabaseFromFile(remotePath);
+    await stageOpened.future;
+    var handleRequests = 0;
+    final repo =
+        ReadingAgentRepository(dao: ReadingAgentDao(databaseProvider: () {
+      handleRequests++;
+      return DBHelper().database;
+    }));
+    final decisions = Future.wait([
+      repo.setProfileStatus(
+          key: 'explanationDepth',
+          status: ReaderProfileStatus.confirmed,
+          sessionId: 'confirm'),
+      repo.setProfileStatus(
+          key: 'teachingStyle',
+          status: ReaderProfileStatus.rejected,
+          sessionId: 'reject'),
+    ]);
+    await Future<void>.delayed(Duration.zero);
+    final requestsWhilePaused = handleRequests;
+    resumeRestore.complete();
+    await restore;
+    await decisions;
+    expect(requestsWhilePaused, 0,
+        reason: 'queued writers must not acquire the old live handle');
+    await DBHelper.close();
+    final installed = await DBHelper().database;
+    expect((await installed.query('tb_books')).single['title'], 'remote book');
+    final rows = await installed.query('tb_reader_profile_items');
+    expect({for (final row in rows) row['profile_key']: row['status']},
+        containsPair('explanationDepth', 'confirmed'));
+    expect(
+        rows.singleWhere(
+            (row) => row['profile_key'] == 'teachingStyle')['status'],
+        'rejected');
+    expect(
+        (await installed.query('tb_agent_actions'))
+            .map((row) => row['session_id']),
+        unorderedEquals(['confirm', 'reject']));
+  });
 
   test('missing import fails without creating a source or touching live bytes',
       () async {

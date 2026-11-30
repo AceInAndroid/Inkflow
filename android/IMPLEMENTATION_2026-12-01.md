@@ -9,3 +9,7 @@ Reimporting identical bytes now restores a missing book body to its original pri
 - Both debug variants built and their unit-test and lint tasks succeeded. The shared JVM suite task succeeded during the first build. Full instrumentation, a new long-reading run, and cross-protocol whole-book generation remain open.
 
 The physical device reported a secure lock screen after the UI attempts. On the API 34 emulator, both configured LAN providers then completed the registered gateway diagnostics in one attempt each with positive output token counts. The first-session streaming UI test passed on the same emulator against the live model. The passing UI run used a synthetic book.
+
+Flutter full restores now serialize participating reading-agent writes from capture through install, reopen and recovery in the same isolate. The integration regression queues confirmation and rejection during restore and verifies their decisions and undo records on a reopened SQLite database. The integration suite passed 38 tests.
+
+A fresh physical API 29 Anthropic whole-book run failed generation validation after 5 completed transport attempts. The fixture retained 3 of 63 checkpoints and verified their integrity. The safe projection contained one item. The device kept the isolated task for explicit recovery.

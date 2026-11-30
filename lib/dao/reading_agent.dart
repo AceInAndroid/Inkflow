@@ -1,4 +1,5 @@
 import 'package:anx_reader/dao/base_dao.dart';
+import 'package:anx_reader/dao/profile_restore_gate.dart';
 import 'package:anx_reader/models/reading_agent.dart';
 import 'package:anx_reader/models/book_wiki.dart';
 import 'package:sqflite/sqflite.dart';
@@ -192,7 +193,7 @@ class ReadingAgentDao extends BaseDao {
   }
 
   Future<R> write<R>(Future<R> Function(Transaction txn) operation) =>
-      transaction(operation);
+      ProfileRestoreGate.run(() => transaction(operation));
 
   Future<BookWiki?> wiki(int bookId) => querySingle('tb_book_wikis',
       mapper: BookWiki.fromDb, where: 'book_id = ?', whereArgs: [bookId]);

@@ -1,6 +1,7 @@
 import 'dart:io' as io;
 import 'package:anx_reader/utils/platform_utils.dart';
 import 'package:anx_reader/dao/database.dart';
+import 'package:anx_reader/dao/profile_restore_gate.dart';
 import 'package:anx_reader/service/database_portability.dart';
 import 'package:anx_reader/service/sync/sync_client_base.dart';
 import 'package:anx_reader/utils/get_path/get_cache_dir.dart';
@@ -91,10 +92,11 @@ class DatabaseSyncManager {
   }
 
   /// Sanitize a separate transport copy before touching the live database.
-  /// Legacy Flutter profile writers are transactional but share no replacement
-  /// gate. A decision committed after capture can be lost during replacement;
-  /// this transport filter does not provide concurrent-writer isolation.
-  static Future<void> restoreDatabaseFromFile(String incomingPath) async {
+  /// Hold the writer gate from before capture through reopen or recovery.
+  static Future<void> restoreDatabaseFromFile(String incomingPath) =>
+      ProfileRestoreGate.run(() => _restoreDatabaseFromFile(incomingPath));
+
+  static Future<void> _restoreDatabaseFromFile(String incomingPath) async {
     io.File? snapshot;
     Database? incoming;
     try {

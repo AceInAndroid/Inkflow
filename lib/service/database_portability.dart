@@ -17,9 +17,8 @@ class DatabasePortability {
   }
 
   /// Prepare an inbound full snapshot before replacing any live file. Local
-  /// decisions are read without witnesses. Legacy Flutter profile writes use
-  /// DAO transactions, which do not gate this file replacement: a decision
-  /// committed after capture can still be lost. See flutter-portable-profile-import.md.
+  /// decisions are read without witnesses. The restore manager holds the shared
+  /// writer gate across this capture and installation of the returned file.
   static Future<File> createImportSnapshot({
     required Database source,
     required Database local,

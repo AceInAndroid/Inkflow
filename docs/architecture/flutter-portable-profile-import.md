@@ -37,7 +37,7 @@ and can contain local witnesses; it is not the portable projection.
 
 ## Concurrency and compatibility limits
 
-Legacy Flutter **already has** profile mutation and context readers:
+Legacy Flutter uses these profile mutation and context boundaries.
 
 - `reading_page.dart` calls `AgentActionService.setProfileStatus` for confirmation
   and rejection. The action service validates authorization and calls
@@ -46,17 +46,18 @@ Legacy Flutter **already has** profile mutation and context readers:
   undo use `ReadingAgentDao.write`, which delegates to a database transaction.
 - `ReadingAgentRuntime` loads confirmed profile values and `langchain_registry`
   projects `confirmedProfileSummary` into existing context.
-- `SyncRequestGate` serializes sync requests, not these profile mutations. No
-  existing shared gate spans profile capture through database file replacement.
 
-Therefore this slice preserves decisions **as captured**, but does not protect a
-profile decision committed after capture and before replacement. Such a decision
-can be lost. It also does not promise isolation from arbitrary database writers,
-refresh cached AI context, or establish that legacy Flutter collection/UI/context
-is disabled. Closing the database and using per-write transactions does not
-close this race. A complete concurrent-writer guarantee needs a shared gate
-covering the existing DAO/action writers and restore; that crosses this bounded
-transport slice and remains a parent integration gate. Do not claim C5 complete.
+`ProfileRestoreGate` orders `ReadingAgentDao.write` transactions and full restores
+in one FIFO queue in the live Flutter isolate. An earlier writer commits before
+capture, so its decision participates in the existing merge. A later writer
+waits through replacement, validation and any backup recovery before acquiring
+the live database handle. Its status change and undo record then commit together.
+If restore removed a candidate, a queued status change for that key receives the
+repository's existing unknown-item error. A failed operation releases the queue.
+
+This guarantee covers participating DAO writers and local, ZIP and full WebDAV
+restores. Arbitrary SQL writers, other isolates or processes, and cached context
+refresh remain outside its scope. `SyncRequestGate` still coalesces sync requests.
 
 The restore manager supplies DBHelper's existing upgrade boundary to the
 snapshot adapter. Versioned v1–v21 backups migrate only in the isolated copy,
@@ -98,7 +99,10 @@ schema fixtures v1–v21 exercise isolated upgrades across local, ZIP, and fake
 WebDAV paths, source-byte preservation, unchanged preferences/media/sync flags,
 legacy ambiguity and migration failures, and v18 artifact undo compatibility. The existing
 outbound portability, migration, sync and backup-preference suites are retained.
-The tests do not simulate a shared profile-writer gate or claim race isolation.
+The concurrency regression pauses real SQLite staging after decision capture and
+queues a confirmation and a rejection through the repository. It checks that
+both writers wait to acquire the live handle and verifies both decisions and
+their local undo records after closing and reopening the installed database.
 
 Fresh local verification on 2026-11-30: **186 tests passed**, exit 0:
 
