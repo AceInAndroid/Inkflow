@@ -80,7 +80,7 @@ class NativeSpecifiedBookTransferTest {
                         assertTrue("WiFi upload was rejected", response.startsWith("HTTP/1.1 201"))
                     }
                 }
-                val matches = store.all().filter { it.format == "epub" && sha256(it.file) == expectedHash }
+                val matches = store.all().filter { it.format == "epub" && it.file.isFile && sha256(it.file) == expectedHash }
                 assertEquals("Duplicate upload must keep one library entry", 1, matches.size)
                 imported = matches.single()
                 val book = matches.single()

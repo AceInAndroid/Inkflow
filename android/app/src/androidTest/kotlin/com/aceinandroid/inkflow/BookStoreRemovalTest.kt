@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -19,6 +20,34 @@ import java.util.zip.ZipOutputStream
 
 @RunWith(AndroidJUnit4::class)
 class BookStoreRemovalTest {
+    @Test fun reimportRestoresMissingBodyAtOriginalPathAndKeepsReadingState() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val source = File.createTempFile("repair-", ".txt", context.cacheDir)
+        try {
+            source.writeText("Unique book ${UUID.randomUUID()} with a bookmarked passage")
+            BookStore(context).use { store ->
+                val uri = Uri.fromFile(source)
+                val book = store.import(uri)
+                try {
+                    store.savePosition(book.id, 12, "txt:12", 0.25)
+                    store.addBookmark(book.id, "txt:12", "chapter", "passage", 0.25)
+                    val saved = store.all().single { it.id == book.id }
+                    val bookmarks = store.bookmarks(book.id)
+                    assertTrue(bookmarks.isNotEmpty())
+                    assertTrue(book.file.delete())
+                    repeat(2) {
+                        assertEquals(saved, store.import(uri))
+                        assertTrue(book.file.readBytes().contentEquals(source.readBytes()))
+                        assertEquals(bookmarks, store.bookmarks(book.id))
+                    }
+                } finally {
+                    store.removeBook(book.id)
+                    store.writableDatabase.delete("tb_books", "id = ?", arrayOf(book.id.toString()))
+                }
+            }
+        } finally { source.delete() }
+    }
+
     @Test fun epubCoverIsImportedDisplayedAndRemovedWithBook() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val source = File(context.cacheDir, "${UUID.randomUUID()}.epub")

@@ -277,8 +277,17 @@ class BookStore(context: Context) : SQLiteOpenHelper(context, "app_database.db",
                 if (it.moveToFirst()) it.getLong(0) else null
             }
             if (existing != null) {
+                val book = all().first { it.id == existing }
+                if (!book.file.isFile) {
+                    // The incoming copy is complete and already matched the original content hash.
+                    require(book.file.absoluteFile.parentFile == directory.absoluteFile &&
+                        book.file.canonicalFile == File(directory.canonicalFile, book.file.name))
+                    check(target.renameTo(book.file) || book.file.isFile) {
+                        "Cannot restore the imported book file"
+                    }
+                }
                 target.delete()
-                return all().first { it.id == existing }
+                return book
             }
             val txtRule = if (extension == "txt") TxtChapterRuleStore(appContext).activeRule() else null
             val metadata = BookParser.inspect(target, name.substringBeforeLast('.'), txtRule?.expression())
