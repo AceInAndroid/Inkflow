@@ -1047,9 +1047,6 @@ class Sync extends _$Sync {
   /// Restore database from specified backup
   Future<void> _restoreFromBackup(String backupPath) async {
     try {
-      final databasePath = await getAnxDataBasesPath();
-      final localDbPath = join(databasePath, 'app_database.db');
-
       // Confirmation dialog
       final confirmed = await SmartDialog.show<bool>(
         builder: (context) => AlertDialog(
@@ -1071,9 +1068,7 @@ class Sync extends _$Sync {
       if (confirmed != true) return;
 
       // Execute restore
-      await DBHelper.close();
-      await io.File(backupPath).copy(localDbPath);
-      await DBHelper().initDB();
+      await DatabaseSyncManager.restoreDatabaseFromFile(backupPath);
 
       // Refresh related providers
       try {

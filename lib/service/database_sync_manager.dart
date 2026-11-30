@@ -1,6 +1,7 @@
 import 'dart:io' as io;
 import 'package:anx_reader/utils/platform_utils.dart';
 import 'package:anx_reader/dao/database.dart';
+import 'package:anx_reader/service/database_portability.dart';
 import 'package:anx_reader/service/sync/sync_client_base.dart';
 import 'package:anx_reader/utils/get_path/get_cache_dir.dart';
 import 'package:anx_reader/utils/get_path/databases_path.dart';
@@ -33,11 +34,9 @@ class DatabaseSyncManager {
     required String remoteDbFileName,
     void Function(int received, int total)? onProgress,
   }) async {
-    final databasesPath = await getAnxDataBasesPath();
     final cacheDir = AnxPlatform.isOhos
         ? '${await getAnxDataBasesPath()}/cache'
         : (await getAnxCacheDir()).path;
-    final localDbPath = join(databasesPath, 'app_database.db');
 
     // Generate temp file name (use timestamp to ensure uniqueness)
     final timestamp = DateTime.now().millisecondsSinceEpoch;
@@ -71,27 +70,10 @@ class DatabaseSyncManager {
       AnxLog.info(
           'DatabaseSync: Validation passed, proceeding with replacement');
 
-      // Step 3: Backup current database
-      final backupPath = await _createBackup(localDbPath);
-      AnxLog.info('DatabaseSync: Created backup at: $backupPath');
+      // ZIP, backup restore and full WebDAV share the same inbound boundary.
+      await restoreDatabaseFromFile(tempDbPath);
 
-      // Step 4: Atomic replace database
-      await _atomicReplaceDatabase(tempDbPath, localDbPath);
-
-      // Step 5: Validate replaced database
-      final finalValidation = await _validateDatabase(localDbPath);
-      if (!finalValidation.isValid) {
-        AnxLog.severe(
-            'DatabaseSync: Final validation failed, recovering from backup');
-        await _recoverFromBackup(backupPath, localDbPath);
-        return DatabaseSyncResult.failure(
-          'Database replacement validation failed, recovered from backup',
-          DatabaseSyncFailureType.replacementFailed,
-        );
-      }
-
-      // Step 6: Cleanup and maintain backups
-      await _cleanupOldBackups();
+      // Step 6: Cleanup the downloaded file.
       await _cleanupTempFile(tempDbPath);
 
       AnxLog.info(
@@ -105,6 +87,54 @@ class DatabaseSyncManager {
         'Database sync failed: $e',
         DatabaseSyncFailureType.downloadFailed,
       );
+    }
+  }
+
+  /// Sanitize a separate transport copy before touching the live database.
+  /// Legacy Flutter profile writers are transactional but share no replacement
+  /// gate. A decision committed after capture can be lost during replacement;
+  /// this transport filter does not provide concurrent-writer isolation.
+  static Future<void> restoreDatabaseFromFile(String incomingPath) async {
+    io.File? snapshot;
+    Database? incoming;
+    try {
+      if (!await io.File(incomingPath).exists()) {
+        throw const FormatException('Import database does not exist');
+      }
+      final local = await DBHelper().database;
+      incoming = await databaseFactory.openDatabase(incomingPath,
+          options: OpenDatabaseOptions(singleInstance: false));
+      snapshot = await DatabasePortability.createImportSnapshot(
+        source: incoming,
+        local: local,
+        factory: databaseFactory,
+        cacheDirectory: await getAnxCacheDir(),
+        migrateStagedDatabase: (path) =>
+            DBHelper().migratePortableSnapshot(path, databaseFactory),
+      );
+      await incoming.close();
+      incoming = null;
+      final validation = await _validateDatabase(snapshot.path);
+      if (!validation.isValid) {
+        throw FormatException('Import validation failed: ${validation.error}');
+      }
+      final localPath = join(await getAnxDataBasesPath(), 'app_database.db');
+      final backup = await _createBackup(localPath);
+      try {
+        await _atomicReplaceDatabase(snapshot.path, localPath);
+        final installed = await _validateDatabase(localPath);
+        if (!installed.isValid) {
+          throw FormatException(
+              'Replacement validation failed: ${installed.error}');
+        }
+      } catch (_) {
+        await _recoverFromBackup(backup, localPath);
+        rethrow;
+      }
+      await _cleanupOldBackups();
+    } finally {
+      await incoming?.close();
+      if (snapshot != null && await snapshot.exists()) await snapshot.delete();
     }
   }
 
@@ -230,7 +260,7 @@ class DatabaseSyncManager {
     await tempFile.copy(localDbPath);
 
     // Re-initialize database
-    await DBHelper().initDB();
+    await DBHelper().database;
   }
 
   /// Recover database from backup
@@ -242,7 +272,7 @@ class DatabaseSyncManager {
       await DBHelper.cleanupWalFiles(localDbPath);
 
       await io.File(backupPath).copy(localDbPath);
-      await DBHelper().initDB();
+      await DBHelper().database;
 
       AnxLog.info(
           'DatabaseSync: Successfully recovered from backup: $backupPath');

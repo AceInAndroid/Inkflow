@@ -12,6 +12,41 @@ class DatabasePortability {
     required DatabaseFactory factory,
     required Directory cacheDirectory,
   }) async {
+    return _createSnapshot(
+        source: source, factory: factory, cacheDirectory: cacheDirectory);
+  }
+
+  /// Prepare an inbound full snapshot before replacing any live file. Local
+  /// decisions are read without witnesses. Legacy Flutter profile writes use
+  /// DAO transactions, which do not gate this file replacement: a decision
+  /// committed after capture can still be lost. See flutter-portable-profile-import.md.
+  static Future<File> createImportSnapshot({
+    required Database source,
+    required Database local,
+    required DatabaseFactory factory,
+    required Directory cacheDirectory,
+    Future<void> Function(String path)? migrateStagedDatabase,
+  }) async {
+    if (await File(source.path).resolveSymbolicLinks() ==
+        await File(local.path).resolveSymbolicLinks()) {
+      throw const FormatException('Import requires a separate staged database');
+    }
+    final decisions = await _readDecisions(local, localOnly: true);
+    return _createSnapshot(
+        source: source,
+        factory: factory,
+        cacheDirectory: cacheDirectory,
+        localDecisions: decisions ?? {},
+        migrateStagedDatabase: migrateStagedDatabase);
+  }
+
+  static Future<File> _createSnapshot({
+    required Database source,
+    required DatabaseFactory factory,
+    required Directory cacheDirectory,
+    Map<String, Map<String, Object?>>? localDecisions,
+    Future<void> Function(String path)? migrateStagedDatabase,
+  }) async {
     final stage = await cacheDirectory.createTemp('portable-db-');
     final copy = File(p.join(stage.path, 'app_database.db'));
     final output =
@@ -22,12 +57,19 @@ class DatabasePortability {
       // versions (<3.27, including some Android <=28 builds) fail closed.
       final escaped = copy.path.replaceAll("'", "''");
       await source.execute("VACUUM INTO '$escaped'");
-      final db = await factory.openDatabase(copy.path,
+      var db = await factory.openDatabase(copy.path,
           options: OpenDatabaseOptions(singleInstance: false));
       try {
-        await _sanitize(db);
+        if (migrateStagedDatabase != null && await db.getVersion() != 22) {
+          await _validateLegacyImport(db);
+          await db.close();
+          await migrateStagedDatabase(copy.path);
+          db = await factory.openDatabase(copy.path,
+              options: OpenDatabaseOptions(singleInstance: false));
+        }
+        await _sanitize(db, localDecisions: localDecisions);
       } finally {
-        await db.close();
+        if (db.isOpen) await db.close();
       }
       for (final suffix in ['-wal', '-shm', '-journal']) {
         final companion = File('${copy.path}$suffix');
@@ -49,7 +91,124 @@ class DatabasePortability {
     }
   }
 
-  static Future<void> _sanitize(Database db) async {
+  static const _actionColumns = {
+    'id': ('TEXT', 0, 1),
+    'action_type': ('TEXT', 1, 0),
+    'target_id': ('TEXT', 1, 0),
+    'book_id': ('INTEGER', 0, 0),
+    'before_snapshot': ('TEXT', 0, 0),
+    'after_snapshot': ('TEXT', 0, 0),
+    'after_hash': ('TEXT', 1, 0),
+    'status': ('TEXT', 1, 0),
+    'session_id': ('TEXT', 1, 0),
+    'created_at': ('INTEGER', 1, 0),
+    'expires_at': ('INTEGER', 1, 0),
+    'undone_at': ('INTEGER', 0, 0),
+  };
+
+  static const _profileColumns = {
+    'profile_key': ('TEXT', 0, 1),
+    'value_json': ('TEXT', 1, 0),
+    'status': ('TEXT', 1, 0),
+    'confidence': ('REAL', 1, 0),
+    'evidence_count': ('INTEGER', 1, 0),
+    'evidence_sessions_json': ('TEXT', 1, 0),
+    'rejected_until': ('INTEGER', 0, 0),
+    'created_at': ('INTEGER', 1, 0),
+    'updated_at': ('INTEGER', 1, 0),
+  };
+
+  static Future<Map<String, Map<String, Object?>>?> _readDecisions(Database db,
+      {bool localOnly = false}) async {
+    if (await db.getVersion() != 22) {
+      throw const FormatException('Unsupported portable database version');
+    }
+    if (!await _validateTable(db, 'tb_reader_profile_items', _profileColumns)) {
+      return null;
+    }
+    final rows = await db.query('tb_reader_profile_items',
+        columns: [
+          'profile_key',
+          'value_json',
+          'status',
+          'created_at',
+          'updated_at',
+          'rejected_until'
+        ],
+        where: localOnly
+            ? "status COLLATE BINARY IN ('confirmed', 'rejected')"
+            : null);
+    final decisions = <String, Map<String, Object?>>{};
+    for (final row in rows) {
+      final status = row['status'];
+      final created = row['created_at'];
+      final updated = row['updated_at'];
+      final until = row['rejected_until'];
+      if (row['profile_key'] is! String ||
+          row['value_json'] is! String ||
+          !{'candidate', 'confirmed', 'rejected'}.contains(status) ||
+          created is! int ||
+          created < 0 ||
+          updated is! int ||
+          updated < created ||
+          (until != null && (until is! int || until < 0)) ||
+          (status == 'rejected' && (until is! int || until <= updated))) {
+        throw const FormatException('Incompatible portable profile decision');
+      }
+      if (status == 'candidate') continue;
+      final key = row['profile_key'] as String;
+      if (decisions.containsKey(key)) {
+        throw const FormatException('Duplicate portable profile key');
+      }
+      decisions[key] = {
+        ...row,
+        'confidence': status == 'confirmed' ? 1.0 : 0.0,
+        'evidence_count': 0,
+        'evidence_sessions_json': '[]',
+      };
+    }
+    return decisions;
+  }
+
+  /// Check before upgrades can rebuild tables or decode/rewrite action JSON.
+  static Future<void> _validateLegacyImport(Database db) async {
+    final version = await db.getVersion();
+    if (version < 1 || version > 21) {
+      throw const FormatException('Unsupported legacy database version');
+    }
+    for (final table in [
+      'tb_books',
+      'tb_notes',
+      'tb_reading_time',
+      'tb_themes',
+      'tb_styles'
+    ]) {
+      if (!await _hasTable(db, table)) {
+        throw FormatException('Missing legacy database table: $table');
+      }
+    }
+    // Historical app schemas have no triggers. Migration must not execute
+    // imported trigger code, including triggers on non-profile tables.
+    if ((await db.rawQuery(
+            "SELECT 1 FROM sqlite_master WHERE type = 'trigger' LIMIT 1"))
+        .isNotEmpty) {
+      throw const FormatException('Unsupported legacy database trigger');
+    }
+    final profiles =
+        await _validateTable(db, 'tb_reader_profile_items', _profileColumns);
+    final actions =
+        await _validateTable(db, 'tb_agent_actions', _actionColumns);
+    if (profiles != (version >= 16) || actions != (version >= 16)) {
+      throw const FormatException('Ambiguous legacy privacy schema');
+    }
+    if (actions) {
+      await db.execute('PRAGMA secure_delete=ON');
+      await db.transaction(_sanitizeActions);
+    }
+  }
+
+  static Future<void> _sanitize(Database db,
+      {Map<String, Map<String, Object?>>? localDecisions}) async {
     if (await db.getVersion() != 22) {
       throw const FormatException('Unsupported portable database version');
     }
@@ -58,31 +217,15 @@ class DatabasePortability {
         throw FormatException('Missing portable database table: $table');
       }
     }
-    final profiles = await _validateTable(db, 'tb_reader_profile_items', {
-      'profile_key': ('TEXT', 0, 1),
-      'value_json': ('TEXT', 1, 0),
-      'status': ('TEXT', 1, 0),
-      'confidence': ('REAL', 1, 0),
-      'evidence_count': ('INTEGER', 1, 0),
-      'evidence_sessions_json': ('TEXT', 1, 0),
-      'rejected_until': ('INTEGER', 0, 0),
-      'created_at': ('INTEGER', 1, 0),
-      'updated_at': ('INTEGER', 1, 0),
-    });
-    final actions = await _validateTable(db, 'tb_agent_actions', {
-      'id': ('TEXT', 0, 1),
-      'action_type': ('TEXT', 1, 0),
-      'target_id': ('TEXT', 1, 0),
-      'book_id': ('INTEGER', 0, 0),
-      'before_snapshot': ('TEXT', 0, 0),
-      'after_snapshot': ('TEXT', 0, 0),
-      'after_hash': ('TEXT', 1, 0),
-      'status': ('TEXT', 1, 0),
-      'session_id': ('TEXT', 1, 0),
-      'created_at': ('INTEGER', 1, 0),
-      'expires_at': ('INTEGER', 1, 0),
-      'undone_at': ('INTEGER', 0, 0),
-    });
+    final profiles =
+        await _validateTable(db, 'tb_reader_profile_items', _profileColumns);
+    final incoming = localDecisions == null ? null : await _readDecisions(db);
+    if (!profiles && localDecisions != null && localDecisions.isNotEmpty) {
+      throw const FormatException(
+          'Import lacks table for local profile decisions');
+    }
+    final actions =
+        await _validateTable(db, 'tb_agent_actions', _actionColumns);
     final mode = await db.rawQuery('PRAGMA journal_mode=DELETE');
     final secure = await db.rawQuery('PRAGMA secure_delete=ON');
     if (mode.single.values.single != 'delete' ||
@@ -105,51 +248,68 @@ class DatabasePortability {
             .execute('''UPDATE tb_reader_profile_items SET evidence_count = 0,
           evidence_sessions_json = '[]',
           confidence = CASE status WHEN 'confirmed' THEN 1 ELSE 0 END''');
+        for (final decision
+            in localDecisions?.values ?? const <Map<String, Object?>>[]) {
+          final remote = incoming?[decision['profile_key']];
+          final updated = decision['updated_at'] as int;
+          if (remote != null &&
+              ((remote['updated_at'] as int) > updated ||
+                  (remote['updated_at'] == updated &&
+                      remote['status'] != decision['status'] &&
+                      decision['status'] != 'rejected'))) {
+            continue;
+          }
+          // BINARY matching and explicit ABORT prevent imported collations or
+          // schema-level REPLACE/IGNORE constraints from evicting another key.
+          await txn.delete('tb_reader_profile_items',
+              where: 'profile_key = ? COLLATE BINARY',
+              whereArgs: [decision['profile_key']]);
+          await txn.insert('tb_reader_profile_items', decision,
+              conflictAlgorithm: ConflictAlgorithm.abort);
+        }
       }
       if (actions) {
-        // Page the journal so a large library does not load every snapshot at
-        // once. Inspect both sides before retaining an opaque action unchanged.
-        var offset = 0;
-        while (true) {
-          final rows = await txn.query('tb_agent_actions',
-              columns: [
-                'id',
-                'action_type',
-                'before_snapshot',
-                'after_snapshot'
-              ],
-              orderBy: 'id',
-              limit: 32,
-              offset: offset);
-          if (rows.isEmpty) break;
-          var retained = 0;
-          for (final row in rows) {
-            if (row['id'] is! String || row['action_type'] is! String) {
-              throw const FormatException('Incompatible action identity');
-            }
-            var remove =
-                (row['action_type'] as String).toLowerCase() == 'profile';
-            if (!remove) {
-              final before = _containsProfile(row['before_snapshot']);
-              final after = _containsProfile(row['after_snapshot']);
-              remove = before || after;
-            }
-            if (remove) {
-              // Origin session, hashes, and both undo snapshots leave together.
-              await txn.delete('tb_agent_actions',
-                  where: 'id = ?', whereArgs: [row['id']]);
-            } else {
-              retained++;
-            }
-          }
-          offset += retained;
-        }
+        await _sanitizeActions(txn);
       }
     });
     await db.execute('VACUUM');
     final integrity = await db.rawQuery('PRAGMA integrity_check');
     if (integrity.length != 1 || integrity.single.values.single != 'ok') {
       throw const FormatException('Portable database is corrupt');
+    }
+  }
+
+  static Future<void> _sanitizeActions(DatabaseExecutor txn) async {
+    // Page the journal so a large library does not load every snapshot at
+    // once. Inspect both sides before retaining an opaque action unchanged.
+    var offset = 0;
+    while (true) {
+      final rows = await txn.query('tb_agent_actions',
+          columns: ['id', 'action_type', 'before_snapshot', 'after_snapshot'],
+          orderBy: 'id',
+          limit: 32,
+          offset: offset);
+      if (rows.isEmpty) break;
+      var retained = 0;
+      for (final row in rows) {
+        if (row['id'] is! String || row['action_type'] is! String) {
+          throw const FormatException('Incompatible action identity');
+        }
+        var remove = (row['action_type'] as String).toLowerCase() == 'profile';
+        if (!remove) {
+          final before = _containsProfile(row['before_snapshot']);
+          final after = _containsProfile(row['after_snapshot']);
+          remove = before || after;
+        }
+        if (remove) {
+          // Origin session, hashes, and both undo snapshots leave together.
+          await txn.delete('tb_agent_actions',
+              where: 'id = ?', whereArgs: [row['id']]);
+        } else {
+          retained++;
+        }
+      }
+      offset += retained;
     }
   }
 
@@ -173,6 +333,14 @@ class DatabasePortability {
             expected[c['name']] !=
                 ((c['type'] as String).toUpperCase(), c['notnull'], c['pk']))) {
       throw FormatException('Incompatible privacy table layout: $table');
+    }
+    // Imported UNIQUE ... ON CONFLICT REPLACE/IGNORE can silently drop rows
+    // even during evidence normalization, before any local winner is inserted.
+    final indexes = await db.rawQuery('PRAGMA index_list($table)');
+    if (indexes
+        .any((index) => index['unique'] == 1 && index['origin'] != 'pk')) {
+      throw const FormatException(
+          'Unsupported privacy table unique constraint');
     }
     final triggers = await db.rawQuery('''SELECT 1 FROM sqlite_master
       WHERE type = 'trigger' AND tbl_name = ? COLLATE NOCASE''', [table]);

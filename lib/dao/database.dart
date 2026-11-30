@@ -787,8 +787,22 @@ class DBHelper {
     return dbTime;
   }
 
-  Future<void> onUpgradeDatabase(
-      Database db, int oldVersion, int newVersion) async {
+  /// Upgrade only an isolated portability copy. SQLite's open callback owns
+  /// the migration transaction; no cached live handle or app side effects run.
+  Future<void> migratePortableSnapshot(
+      String path, DatabaseFactory factory) async {
+    final db = await factory.openDatabase(path,
+        options: OpenDatabaseOptions(
+          singleInstance: false,
+          version: currentDbVersion,
+          onUpgrade: (db, oldVersion, newVersion) =>
+              onUpgradeDatabase(db, oldVersion, newVersion, isolated: true),
+        ));
+    await db.close();
+  }
+
+  Future<void> onUpgradeDatabase(Database db, int oldVersion, int newVersion,
+      {bool isolated = false}) async {
     AnxLog.info('Database: upgrade database from $oldVersion to $newVersion');
     switch (oldVersion) {
       case 0:
@@ -813,6 +827,11 @@ class DBHelper {
         continue case2;
       case2:
       case 2:
+        if (isolated) {
+          // Retain old backups' stored media paths alongside their original
+          // files; never rename files in the live app directory from staging.
+          continue case3;
+        }
         // replave ' ' with '_' in db and cut file name to 25
         await db.execute(
             "UPDATE tb_books SET file_path = REPLACE(file_path, ' ', '_')");
@@ -853,6 +872,10 @@ class DBHelper {
         continue case3;
       case3:
       case 3:
+        if (isolated) {
+          // Cover repair and preference cleanup belong to live migrations.
+          continue case4;
+        }
         // remove former book style
         Prefs().removeBookStyle();
         final books = (await db.query('tb_books')).map(Book.fromDb);
@@ -1039,7 +1062,7 @@ class DBHelper {
         }
     }
 
-    if (oldVersion != 0 && Prefs().webdavStatus) {
+    if (!isolated && oldVersion != 0 && Prefs().webdavStatus) {
       updatedDB = true;
     }
   }

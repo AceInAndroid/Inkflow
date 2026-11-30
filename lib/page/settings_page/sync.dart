@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:anx_reader/dao/database.dart';
+import 'package:anx_reader/service/database_sync_manager.dart';
 import 'package:anx_reader/enums/sync_protocol.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/main.dart';
@@ -12,7 +13,6 @@ import 'package:anx_reader/service/sync/sync_client_factory.dart';
 import 'package:anx_reader/service/sync/self_hosted_progress_sync_transport.dart';
 import 'package:anx_reader/utils/save_file_to_download.dart';
 import 'package:anx_reader/utils/get_path/get_temp_dir.dart';
-import 'package:anx_reader/utils/get_path/databases_path.dart';
 import 'package:anx_reader/utils/get_path/get_base_path.dart';
 import 'package:anx_reader/utils/log/common.dart';
 import 'package:anx_reader/utils/sync_test_helper.dart';
@@ -479,6 +479,9 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
         'destinationPath': extractPath,
       });
 
+      await DatabaseSyncManager.restoreDatabaseFromFile(
+          path.join(extractPath, 'databases', 'app_database.db'));
+
       String docPath = await getAnxDocumentsPath();
       _copyDirectorySync(Directory('$extractPath${pathSeparator}file'),
           getFileDir(path: docPath));
@@ -488,11 +491,6 @@ class _SyncSettingState extends ConsumerState<SyncSetting> {
           getFontDir(path: docPath));
       _copyDirectorySync(Directory('$extractPath${pathSeparator}bgimg'),
           getBgimgDir(path: docPath));
-
-      DBHelper.close();
-      _copyDirectorySync(Directory('$extractPath${pathSeparator}databases'),
-          await getAnxDataBasesDir());
-      DBHelper().initDB();
 
       await _restorePrefsFromBackup(extractPath);
 
