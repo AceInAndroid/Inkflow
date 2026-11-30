@@ -1,0 +1,55 @@
+{
+  "integration": 89,
+  "sdk": 31,
+  "device": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 5,
+    "failed": 2,
+    "skipped": 0
+  },
+  "total": 7,
+  "elapsedSeconds": 124.654,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "b7d8c281144b9e9e3d54e53d0112e84d99ac365f5e7b88b99c7c7e4330574464",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "fourLanguageOutlineControlsAndEmptySearchRemainReachableAndReadOnly",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "everyGenerationScopePlansButNeverRegistersBeforeFinalConfirmation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "safeChapterAndConceptExposeExactSourcesOnlyAfterExplicitNavigation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "actualSheetOutlineRequestSurvivesSourceReturnAndModeDismissal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "emptyTocStillOffersOutlineWithoutNavigatingAChapter",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "modeTogglesAndLocalSearchAreReadOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "revocationAndReadingRewindDismissLateSourcesWithoutPollingResurrection",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    }
+  ]
+}

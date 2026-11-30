@@ -1,0 +1,24 @@
+{
+  "integration": 97,
+  "sdk": 34,
+  "device": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "failed",
+  "counts": {
+    "passed": 0,
+    "failed": 1,
+    "skipped": 0
+  },
+  "total": 1,
+  "elapsedSeconds": 19.491,
+  "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+  "testSha256": "afa554e114a1c6190c68eaa39149e96d1a0ed393c521ad46d1617db02ea582ce",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineReaderDeviceTest",
+      "test": "contentsOutlineVerifiedSourceAndQueryBackRestoreExactEpubCursorWithoutModel",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    }
+  ]
+}

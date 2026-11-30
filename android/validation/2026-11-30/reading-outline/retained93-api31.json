@@ -1,0 +1,69 @@
+{
+  "integration": 93,
+  "sdk": 31,
+  "device": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 9,
+    "failed": 1,
+    "skipped": 0
+  },
+  "total": 10,
+  "elapsedSeconds": 227.691,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "28588c230d066caf205cd768b1cfedb8365a8f5c94d23d9c1e69188fe7b9fbfb",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "activityRecreationDoesNotReplayConsumedEntryOrLoseQuery",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "fourLanguageOutlineControlsAndEmptySearchRemainReachableAndReadOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "everyGenerationScopePlansButNeverRegistersBeforeFinalConfirmation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "safeChapterAndConceptExposeExactSourcesOnlyAfterExplicitNavigation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "actualSheetOutlineRequestSurvivesSourceReturnAndModeDismissal",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "emptyTocStillOffersOutlineWithoutNavigatingAChapter",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "deepOutlineRemountRetainsExactScrollUntilSafeProjectionLoads",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "modeTogglesAndLocalSearchAreReadOnly",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineUiDeviceTest",
+      "test": "revocationAndReadingRewindDismissLateSourcesWithoutPollingResurrection",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineReaderDeviceTest",
+      "test": "contentsOutlineVerifiedSourceAndQueryBackRestoreExactEpubCursorWithoutModel",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    }
+  ]
+}

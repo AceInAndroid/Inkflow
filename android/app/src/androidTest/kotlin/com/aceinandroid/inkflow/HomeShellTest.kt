@@ -85,7 +85,8 @@ class HomeShellTest {
                 click("Back")
                 waitFor("Your notes, words and reading preferences.")
             }
-            click("Settings")
+            // Persisted reading history adds a summary card above Settings on compact screens.
+            click("Settings", scrollToVisible = true)
             waitFor("App language")
             click("Dark")
             waitUntil { AppAppearanceStore(context).load() == AppAppearance.DARK }
@@ -175,28 +176,37 @@ class HomeShellTest {
         }
     }
 
-    private fun click(label: String) {
+    private fun click(label: String, scrollToVisible: Boolean = false) {
         // Radio selection can replace a dialog's semantics before its Save button is ready.
         // Reacquire and refresh after an unsuccessful action; never resend a successful click.
         waitUntil {
-            var node: AccessibilityNodeInfo? = waitNode { it.text?.toString() == label || it.contentDescription?.toString() == label }
+            var node: AccessibilityNodeInfo? = waitNode(scrollToVisible) { it.text?.toString() == label || it.contentDescription?.toString() == label }
             while (node != null && !node.isClickable) node = node.parent
             node?.let { it.refresh() && it.isEnabled && it.performAction(AccessibilityNodeInfo.ACTION_CLICK) } == true
         }
         instrumentation.waitForIdleSync()
     }
     private fun waitFor(label: String) { waitNode { it.text?.toString() == label || it.contentDescription?.toString() == label } }
-    private fun waitNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
+    private fun waitNode(scrollToVisible: Boolean = false, predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo {
         var found: AccessibilityNodeInfo? = null
+        var nextScrollAt = SystemClock.uptimeMillis() + 300
         waitUntil {
-            fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+            fun find(node: AccessibilityNodeInfo?, matches: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
                 if (node == null) return null
                 node.refresh()
-                if (node.isVisibleToUser && predicate(node)) return node
-                for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
+                if (node.isVisibleToUser && matches(node)) return node
+                for (index in 0 until node.childCount) find(node.getChild(index), matches)?.let { return it }
                 return null
             }
-            found = find(instrumentation.uiAutomation.rootInActiveWindow)
+            val root = instrumentation.uiAutomation.rootInActiveWindow
+            found = find(root, predicate)
+            if (found == null && scrollToVisible && SystemClock.uptimeMillis() >= nextScrollAt) {
+                val scrollable = find(root) { node -> node.isScrollable && node.actionList.any {
+                    it.id == AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                } }
+                scrollable?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                nextScrollAt = SystemClock.uptimeMillis() + 300
+            }
             found != null
         }
         return requireNotNull(found)

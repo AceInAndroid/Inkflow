@@ -1,0 +1,23 @@
+{
+  "integration": 99,
+  "sdk": 31,
+  "device": "emulator-5582",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 1,
+  "elapsedSeconds": 19.439,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "58424e809b1532c201d47949698d94b796e031ce6dee00c2e442ad5eb6277a53",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeReadingOutlineReaderDeviceTest",
+      "test": "contentsOutlineVerifiedSourceAndQueryBackRestoreExactEpubCursorWithoutModel",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "integration": 89,
+  "sdk": 37,
+  "device": "USB Pixel 8",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 1
+  },
+  "total": 6,
+  "elapsedSeconds": 16.01,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "b7d8c281144b9e9e3d54e53d0112e84d99ac365f5e7b88b99c7c7e4330574464",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "selectedVoicePersistsAcrossNarrators",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "completionOnlyFiresAfterNaturalEnd",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "playbackCanPauseResumeStopAndClose",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "completedPlaybackClearsForegroundNotification",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeNarratorDeviceTest",
+      "test": "foregroundMediaControlsPauseResumeAndStop",
+      "status": "passed"
+    }
+  ]
+}

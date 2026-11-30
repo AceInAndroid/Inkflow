@@ -1,0 +1,33 @@
+{
+  "integration": 89,
+  "sdk": 37,
+  "device": "USB Pixel 8",
+  "flavor": "standard",
+  "status": "passed",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 3,
+  "elapsedSeconds": 3.569,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "b7d8c281144b9e9e3d54e53d0112e84d99ac365f5e7b88b99c7c7e4330574464",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "explicitStopRetainsReturnTargetAndReplacesItOnNextPlay",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "naturalChaptersPreserveOriginalSourceTimerAndCallbackIdentity",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest",
+      "test": "openingNarratorDoesNotStartPlaybackOrInventPosition",
+      "status": "passed"
+    }
+  ]
+}

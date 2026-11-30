@@ -1,0 +1,33 @@
+{
+  "integration": 94,
+  "sdk": 34,
+  "device": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 3,
+  "elapsedSeconds": 76.367,
+  "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+  "testSha256": "1ec83b29423e976ca3f228db33ff4537fe3cbf00f8ea4dc57eb88fd80c0dc492",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "revocationClosesCopiedCorrectionBodyAndRegrantDoesNotRestoreEditor",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "snapshotAndStoredProgressRewindDismissOpenSourceAndHidePriorLateMaterialWhilePolling",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeBookHubScopeUiDeviceTest",
+      "test": "revocationHidesMaterialAndOpenExcerptAndRegrantDoesNotReopenDialogWhilePolling",
+      "status": "passed"
+    }
+  ]
+}

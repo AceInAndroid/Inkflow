@@ -1,0 +1,75 @@
+{
+  "integration": 97,
+  "sdk": 31,
+  "device": "emulator-5582",
+  "flavor": "standard",
+  "status": "failed",
+  "counts": {
+    "passed": 7,
+    "failed": 2,
+    "skipped": 2
+  },
+  "total": 11,
+  "elapsedSeconds": 124.769,
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "0799e131e95bf43616eca301d6f652d2a9bda76818a34175365f1b6084eeb0fa",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsBackupExcludesDeviceLocalLanguageInManualAndAutomaticModes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "firstPlatformInitializationMigratesExistingPre33ManualPreference",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsLanguagePickerKeepsSettingsOpenAcrossSwitchesAndRecreation",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "fourLanguagesUpdateExistingContextsAndSurviveRefresh",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "alreadyOpenDialogRefreshesWithTheEffectiveLanguage",
+      "status": "failed",
+      "failureCategory": "java.lang.AssertionError"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "switchingLanguageMidChapterPreservesReaderAndStillAllowsPaging",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "externalApplicationLocalesBecomeManualAndClearingRestoresAutomatic",
+      "status": "skipped"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceUiTest",
+      "test": "editorAndCreationWorkOnDevice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization",
+      "status": "passed"
+    }
+  ]
+}

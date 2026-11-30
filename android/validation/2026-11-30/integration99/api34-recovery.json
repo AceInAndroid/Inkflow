@@ -1,0 +1,73 @@
+{
+  "integration": 99,
+  "sdk": 34,
+  "device": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 11,
+  "elapsedSeconds": 127.123,
+  "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+  "testSha256": "506643d5d2a135143f5652065c0df7830a122bf3bf7ca3afc0ad71d48e983d2d",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsBackupExcludesDeviceLocalLanguageInManualAndAutomaticModes",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "firstPlatformInitializationMigratesExistingPre33ManualPreference",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "settingsLanguagePickerKeepsSettingsOpenAcrossSwitchesAndRecreation",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "fourLanguagesUpdateExistingContextsAndSurviveRefresh",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "alreadyOpenDialogRefreshesWithTheEffectiveLanguage",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "switchingLanguageMidChapterPreservesReaderAndStillAllowsPaging",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.NativeAppLanguageTest",
+      "test": "externalApplicationLocalesBecomeManualAndClearingRestoresAutomatic",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ReadingNoteWorkspaceUiTest",
+      "test": "editorAndCreationWorkOnDevice",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+      "test": "freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization",
+      "status": "passed"
+    }
+  ]
+}

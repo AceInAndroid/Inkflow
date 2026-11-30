@@ -1,0 +1,38 @@
+{
+  "integration": 100,
+  "sdk": 34,
+  "device": "emulator-5584",
+  "flavor": "fullOcr",
+  "status": "passed",
+  "counts": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "total": 4,
+  "elapsedSeconds": 35.725,
+  "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+  "testSha256": "2b96ef9caa84305edbad4b189c3302642854d60ee57629dd42096515ea7dfeca",
+  "tests": [
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "allStylesMottoAndHardwareOverrideRemainUsable",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "threeTabsLegacyDestinationsAndSettingsRestore",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "localPreferencesAndWallpaperFallback",
+      "status": "passed"
+    },
+    {
+      "class": "com.aceinandroid.inkflow.HomeShellTest",
+      "test": "fourLanguagesHaveHomeAndAppearanceResources",
+      "status": "passed"
+    }
+  ]
+}

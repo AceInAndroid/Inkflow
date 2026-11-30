@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-30",
+  "claim": "Same production APKs; full99 retains one HomeShell visibility failure per API, and home100 targeted reruns pass. No clean single-process full100 suite is claimed.",
+  "testSourceChangesSinceFull99": [
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/HomeShellTest.kt"
+  ],
+  "records": [
+    {
+      "sdk": 31,
+      "full99": {
+        "counts": {
+          "passed": 357,
+          "failed": 1,
+          "skipped": 62
+        },
+        "total": 420,
+        "elapsedSeconds": 786.645,
+        "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+        "testSha256": "58424e809b1532c201d47949698d94b796e031ce6dee00c2e442ad5eb6277a53"
+      },
+      "home100": {
+        "counts": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "total": 4,
+        "elapsedSeconds": 30.295,
+        "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+        "testSha256": "5f170002edaa592f53c61242f12973b5f2de4ea2f3404c6a5aee7aab6a450a80"
+      }
+    },
+    {
+      "sdk": 34,
+      "full99": {
+        "counts": {
+          "passed": 361,
+          "failed": 1,
+          "skipped": 58
+        },
+        "total": 420,
+        "elapsedSeconds": 974.68,
+        "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+        "testSha256": "506643d5d2a135143f5652065c0df7830a122bf3bf7ca3afc0ad71d48e983d2d"
+      },
+      "home100": {
+        "counts": {
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        "total": 4,
+        "elapsedSeconds": 35.725,
+        "appSha256": "b74c455e2887a95a922e40efdb050c87e9e3b71e1e6825660cbebb3258f242d9",
+        "testSha256": "2b96ef9caa84305edbad4b189c3302642854d60ee57629dd42096515ea7dfeca"
+      }
+    }
+  ]
+}

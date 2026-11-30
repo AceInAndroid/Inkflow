@@ -1,0 +1,13 @@
+{
+  "integration": 90,
+  "sdk": 31,
+  "flavor": "standard",
+  "status": "aborted_test_runner_lifecycle_precondition",
+  "scheduled": 9,
+  "terminalFailures": 1,
+  "notRun": 8,
+  "failureCategory": "NativeReaderStabilityRunner.callActivityOnCreate requires detached Window; ActivityScenario.recreate preserved an attached Window",
+  "fix": "Recreate the genuinely stopped Activity, as existing next-action UI fixture does; no production change",
+  "appSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e",
+  "testSha256": "e3d4e03fd414720e5a913f8dfaafce13b4ec18e3e815bcdb19f1d70a62cf2e2c"
+}
