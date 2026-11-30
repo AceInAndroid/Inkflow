@@ -1,0 +1,5 @@
+<resources>
+    <string name="mystery_link_clue">단서 · %1$s</string>
+    <string name="mystery_link_event">관련 사건 · %1$s</string>
+    <string name="mystery_link_revelation">밝혀진 사실 · %1$s</string>
+</resources>

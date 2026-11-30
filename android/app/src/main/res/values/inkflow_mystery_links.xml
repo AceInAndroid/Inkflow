@@ -1,0 +1,5 @@
+<resources>
+    <string name="mystery_link_clue">Clue · %1$s</string>
+    <string name="mystery_link_event">Related event · %1$s</string>
+    <string name="mystery_link_revelation">Revelation · %1$s</string>
+</resources>

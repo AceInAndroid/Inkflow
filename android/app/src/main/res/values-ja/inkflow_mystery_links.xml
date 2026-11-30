@@ -1,0 +1,5 @@
+<resources>
+    <string name="mystery_link_clue">手がかり · %1$s</string>
+    <string name="mystery_link_event">関連する出来事 · %1$s</string>
+    <string name="mystery_link_revelation">明かされた事実 · %1$s</string>
+</resources>

@@ -274,6 +274,11 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
         timelineParticipant, collapsedChapters = collapsedChapters, chapterIndex = viewSnapshot.chapterIndex, readOffset = viewSnapshot.readOffset)
     val visible = if (category == BookHubCategory.TIMELINE) timeline.filterNot { it.collapsed }.flatMap { it.events }
         else grouped[category].orEmpty().filter { it in matching }
+    val mysteryThreads = if (!showOutline && category == BookHubCategory.TIMELINE && timelineView == StoryTimelineView.MYSTERY) {
+        remember(materials, boundary, viewSnapshot.chapterIndex, viewSnapshot.readOffset) {
+            MysteryThreadProjector().project(book.id, boundary, materials, viewSnapshot.chapterIndex, viewSnapshot.readOffset)
+        }
+    } else emptyMap()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
@@ -647,6 +652,20 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                     if (material.summary.isNotBlank()) Text(material.summary)
                     if (material.body.isNotBlank() && material.body != material.summary) Text(material.body)
                     Text(material.sources.first().chapterTitle, style = MaterialTheme.typography.bodySmall)
+                    mysteryThreads[material.id]?.links?.forEach { link ->
+                        val label = when (link.kind) {
+                            MysteryLinkKind.CLUE -> R.string.mystery_link_clue
+                            MysteryLinkKind.EVENT -> R.string.mystery_link_event
+                            MysteryLinkKind.REVELATION -> R.string.mystery_link_revelation
+                        }
+                        TextButton(onClick = { sourceMaterialId = link.material.id }) {
+                            Column {
+                                Text(stringResource(label, link.material.title))
+                                if (link.material.epistemicStatus == "agentInference") Text(stringResource(R.string.p1_inference),
+                                    style = MaterialTheme.typography.labelSmall)
+                            }
+                        }
+                    }
                     material.story?.stage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
                     Row(Modifier.horizontalScroll(rememberScrollState())) {
                         TextButton(onClick = { sourceMaterialId = material.id }) { Text(stringResource(R.string.p1_sources)) }

@@ -1,0 +1,5 @@
+<resources>
+    <string name="mystery_link_clue">线索 · %1$s</string>
+    <string name="mystery_link_event">相关事件 · %1$s</string>
+    <string name="mystery_link_revelation">揭示 · %1$s</string>
+</resources>
