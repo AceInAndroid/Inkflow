@@ -1,0 +1,277 @@
+{
+  "currentSourceMatchesTestedSnapshot": true,
+  "date": "2026-11-30",
+  "devices": [
+    {
+      "archiveHash": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+      "blankImageMeanAbsoluteError": 4.051025390625,
+      "bundleID": "com.inkflow.native.validation.e546898d1038454fbe3013217461c08d",
+      "chapterCount": 66,
+      "chapterHash": "203fd603b82d0609e6df2553db7b8f4c2931a295fe6bfbc7902d3e29370119a7",
+      "device": "75AD4C60-8B3A-466B-8F5E-6C6DA798E70E",
+      "exactSavedPosition": true,
+      "exactVisiblePage": true,
+      "explicitReopen": true,
+      "finalSimulatorState": "Shutdown",
+      "illustrationCount": 16,
+      "importPath": "isolated simulator Documents input -> production LibraryStore.importFilesAsync",
+      "originalUserAppData": {
+        "after": {
+          "files": 80,
+          "installed": true,
+          "sha256": "6d5ff06149e3b154d5c03a3748b6631d16fd2126e2d7f6e5632d1d836f8e3270"
+        },
+        "before": {
+          "files": 80,
+          "installed": true,
+          "sha256": "6d5ff06149e3b154d5c03a3748b6631d16fd2126e2d7f6e5632d1d836f8e3270"
+        }
+      },
+      "privateScreenshots": {
+        "private-render.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/private-render.png",
+          "role": "seed attachment page",
+          "sha256": "ea381b5c938940a5a8f6bca9b3f55445df8ec550031a26fa46bbe9debb0ade05"
+        },
+        "private-ui-after-relaunch.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/private-ui-after-relaunch.png",
+          "role": "UI restored page after process relaunch and explicit reopen",
+          "sha256": "2447da5a506ed75fdbec5eb8cc563f5bacf865ecdc207e91fc46d3bba0b1e395"
+        },
+        "private-ui-before-relaunch.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/private-ui-before-relaunch.png",
+          "role": "UI navigated page before process termination",
+          "sha256": "2447da5a506ed75fdbec5eb8cc563f5bacf865ecdc207e91fc46d3bba0b1e395"
+        },
+        "private-ui-initial.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/private-ui-initial.png",
+          "role": "UI initial page after opening seeded book",
+          "sha256": "d32f78f2fab6e5894d4e9234a28686d2e69176a7911a5c147ff00e42216bf12e"
+        }
+      },
+      "processTerminated": true,
+      "projectionVersion": 2,
+      "renderedAttachments": 1,
+      "renderedHeight": 546.6666666666666,
+      "renderedRangeLength": 45,
+      "renderedRangeStart": 5864,
+      "renderedWidth": 402,
+      "screenshotImageMatchesSource": true,
+      "screenshotImageMeanAbsoluteError": 0.12109375,
+      "seedAttachmentPage": {
+        "canonicalUTF16RangeLength": 45,
+        "canonicalUTF16RangeStart": 5864,
+        "role": "Production rendered attachment screenshot; separate from the UI navigation/relaunch page"
+      },
+      "sourceOnly": true,
+      "spineOrdinal": 21,
+      "stageTestsPassed": {
+        "renderer": 11,
+        "seed": 1,
+        "ui": 1
+      },
+      "syntheticViewportRegressionSeconds": 0.59,
+      "systemFileImporter": false,
+      "testResults": {
+        "renderer": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796003981.557,
+          "passedTests": 11,
+          "skippedTests": 0,
+          "startTime": 1796003969.847,
+          "totalTestCount": 11
+        },
+        "seed": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796003993.852,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "startTime": 1796003984.097,
+          "totalTestCount": 1
+        },
+        "ui": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796004036.406,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "startTime": 1796003995.805,
+          "totalTestCount": 1
+        }
+      },
+      "testsPassed": 13,
+      "uiNavigation": true,
+      "uiRelaunchPage": {
+        "role": "UI-navigated page compared exactly before and after actual process termination/relaunch",
+        "spineOrdinal": 21,
+        "utf16Offset": 275,
+        "visiblePageSHA256": "0bb489dd8d2e0a3f0d3a2be5088038e8cad67118e25f5087717c0dc100572cbc",
+        "visibleUTF16Count": 351
+      },
+      "userDataPreserved": true,
+      "utf16Offset": 275,
+      "visiblePageSHA256": "0bb489dd8d2e0a3f0d3a2be5088038e8cad67118e25f5087717c0dc100572cbc",
+      "visibleUTF16Count": 351
+    },
+    {
+      "archiveHash": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+      "blankImageMeanAbsoluteError": 4.051025390625,
+      "bundleID": "com.inkflow.native.validation.e546898d1038454fbe3013217461c08d",
+      "chapterCount": 66,
+      "chapterHash": "203fd603b82d0609e6df2553db7b8f4c2931a295fe6bfbc7902d3e29370119a7",
+      "device": "22439CA5-0334-4DA2-962E-EB544555CA17",
+      "exactSavedPosition": true,
+      "exactVisiblePage": true,
+      "explicitReopen": true,
+      "finalSimulatorState": "Shutdown",
+      "illustrationCount": 16,
+      "importPath": "isolated simulator Documents input -> production LibraryStore.importFilesAsync",
+      "originalUserAppData": {
+        "after": {
+          "files": 73,
+          "installed": true,
+          "sha256": "014f874559b1c46bbcaf9680af0d6c24d128a7bbc20849d87b922413b9ee31c5"
+        },
+        "before": {
+          "files": 73,
+          "installed": true,
+          "sha256": "014f874559b1c46bbcaf9680af0d6c24d128a7bbc20849d87b922413b9ee31c5"
+        }
+      },
+      "privateScreenshots": {
+        "private-render.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/22439CA5-0334-4DA2-962E-EB544555CA17/private-render.png",
+          "role": "seed attachment page",
+          "sha256": "595b1187f203e3013f2e83f376614bdf940978e114442e8bdd310e5d8585b8f0"
+        },
+        "private-ui-after-relaunch.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/22439CA5-0334-4DA2-962E-EB544555CA17/private-ui-after-relaunch.png",
+          "role": "UI restored page after process relaunch and explicit reopen",
+          "sha256": "a5b0a082a5ed21416c638b37d8697744b7bed2a3b6faee508a2c9acdf296ffd2"
+        },
+        "private-ui-before-relaunch.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/22439CA5-0334-4DA2-962E-EB544555CA17/private-ui-before-relaunch.png",
+          "role": "UI navigated page before process termination",
+          "sha256": "a5b0a082a5ed21416c638b37d8697744b7bed2a3b6faee508a2c9acdf296ffd2"
+        },
+        "private-ui-initial.png": {
+          "path": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch/22439CA5-0334-4DA2-962E-EB544555CA17/private-ui-initial.png",
+          "role": "UI initial page after opening seeded book",
+          "sha256": "acb9e6d3c27c2ecd504b6aa0b03b87b0d263f27c44a61e6868787f681aa08c06"
+        }
+      },
+      "processTerminated": true,
+      "projectionVersion": 2,
+      "renderedAttachments": 1,
+      "renderedHeight": 912,
+      "renderedRangeLength": 1,
+      "renderedRangeStart": 5908,
+      "renderedWidth": 820,
+      "screenshotImageMatchesSource": true,
+      "screenshotImageMeanAbsoluteError": 0.10302734375,
+      "seedAttachmentPage": {
+        "canonicalUTF16RangeLength": 1,
+        "canonicalUTF16RangeStart": 5908,
+        "role": "Production rendered attachment screenshot; separate from the UI navigation/relaunch page"
+      },
+      "sourceOnly": true,
+      "spineOrdinal": 21,
+      "stageTestsPassed": {
+        "renderer": 11,
+        "seed": 1,
+        "ui": 1
+      },
+      "syntheticViewportRegressionSeconds": 0.599,
+      "systemFileImporter": false,
+      "testResults": {
+        "renderer": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796004106.522,
+          "passedTests": 11,
+          "skippedTests": 0,
+          "startTime": 1796004089.273,
+          "totalTestCount": 11
+        },
+        "seed": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796004120.723,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "startTime": 1796004109.436,
+          "totalTestCount": 1
+        },
+        "ui": {
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "finishTime": 1796004175.71,
+          "passedTests": 1,
+          "skippedTests": 0,
+          "startTime": 1796004123.258,
+          "totalTestCount": 1
+        }
+      },
+      "testsPassed": 13,
+      "uiNavigation": true,
+      "uiRelaunchPage": {
+        "role": "UI-navigated page compared exactly before and after actual process termination/relaunch",
+        "spineOrdinal": 21,
+        "utf16Offset": 864,
+        "visiblePageSHA256": "61ce3b140beb8a6446c4d920fa4f43d61aab812e4c459d102a043764a6fc7dbc",
+        "visibleUTF16Count": 22
+      },
+      "userDataPreserved": true,
+      "utf16Offset": 864,
+      "visiblePageSHA256": "61ce3b140beb8a6446c4d920fa4f43d61aab812e4c459d102a043764a6fc7dbc",
+      "visibleUTF16Count": 22
+    }
+  ],
+  "failedTests": 0,
+  "harnessSHA256": {
+    "ios-native/InkflowNativeTests/TextPageLayoutTests.swift": "d3bf37deb68af9ea80c4f417e89b0e807aa62c20c19f18f51a3cb8cb13138040",
+    "ios-native/scripts/private_epub_ui/SeedTests.swift": "98342455b175e14c671fb40b2a14d79116af00a020fa24b3e8753d11d6ee8c1e",
+    "ios-native/scripts/private_epub_ui/UITests.swift": "c0e33412b1fd44bdf24bb1803a2851aa018358ed9c2b6ad8d746a813d3259b68",
+    "ios-native/scripts/private_epub_ui/make_project.rb": "d37dc58ed4400e8e6c4611714b2daa49ffca420e0903a88e37720bccc174e9f1",
+    "ios-native/scripts/validate_private_epub_ui.py": "a7914c8a3b156449816041e50f124b381cb7969fca5242c68819efe09a351da3"
+  },
+  "modelCallsRequested": false,
+  "physicalHardware": false,
+  "privateEvidenceDirectory": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch",
+  "privateEvidenceDirectoryMode": "0700",
+  "privateInputBytes": 651242,
+  "privateInputSHA256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+  "productionHooksAdded": false,
+  "publisherLayoutFidelity": false,
+  "runtime": "iOS 26.4",
+  "schema": 1,
+  "skippedTests": 0,
+  "sourceSHA256": {
+    "AppPreferences.swift": "9fee12c52b8bcaefd4f8aa8000820064c7f8a9f7bf8bfc52abb97ca2712802d9",
+    "EpubArchive.swift": "037b81166c7b69221aa1b078edb589bc5c53075bd4897ad1488cccd9d3d386ac",
+    "EpubModels.swift": "cc6ac554c60e0250b10047254f02bac214fd1fb06d82c72e75b1fc4328d970ba",
+    "EpubRaster.swift": "eac3c2e5fbb701f48276ca6524127909a8b3277feffee00c793a6d9bba00e2ee",
+    "EpubReaderView.swift": "b6f92437580c4fb602b6185a5e48d2110d132dcb87b664898f444f77143d0874",
+    "EpubSearch.swift": "666ead40b3ca32041584a5396357438cf342a3ec54ca21f0705dd297bdb2d18a",
+    "EpubXML.swift": "548be596ebfc7a4024b5d5e33ae759c611eff90e6ac0428aa85ed357ffd62c6b",
+    "HomeView.swift": "71e61138ff52d60ed8345454ddc59fd5642cf3a135f9c5fa0b9eaabd5460d20c",
+    "InkflowNativeApp.swift": "640563e970e524abe48bf40331194f2af71cf033e3e6546cde8b256a295885ff",
+    "InterfaceStrings.swift": "50d247c53ffefd0e66a2831922ceab40e7d2393318c9c3557c68370fe78460be",
+    "LibraryStore.swift": "bdfacc997cb603fafef7e70250e06ca1f2a40d99bcafa46ec078cf5fdd599f5d",
+    "NativeReaderViews.swift": "17feb2453de7dd2e6c8bccfeac0094f070d915d7ff5394997e96b638ad033265",
+    "NativeRootView.swift": "de687d501edaba3a842318c7f673efa69fbbfac261c7699e60ce4cd411e84394",
+    "ReaderView.swift": "2eb656e76ee7575f655f125082ee433558ff94607ae8c7b7346e8b8e2e6e1ee9",
+    "ReadingLocation.swift": "52429d319811a34128a2fc974b603ee3559c77cf20af4aa91bb73974a89c46ed",
+    "SharedCoreBridge.swift": "b6fa93a302ad0407f311c932a10f3f361429b20839f3dbbd6703c7ea233e4871",
+    "SpeechController.swift": "5a6406f08c4bae9097510a02fbc57b989f49b347174da4d13967543c615d0915",
+    "TextPageLayout.swift": "7b834b668afc64ab110215efe4c43fd7d61e6b86f4d7fd7645e2b04c1edc9401"
+  },
+  "systemFileImporterUIValidated": false,
+  "totalTestsPassed": 26,
+  "verifiedAt": "2026-11-30T10:05:10+08:00",
+  "xcodeBuild": "17E192",
+  "xcodeVersion": "26.4",
+  "zipFoundationRevision": "e7048f0569f0ba37df26f8357f560b9d25e9a284"
+}

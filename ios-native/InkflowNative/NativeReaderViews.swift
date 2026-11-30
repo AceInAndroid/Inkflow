@@ -36,6 +36,14 @@ struct TextKitReader: UIViewRepresentable {
         context.coordinator.parent = self
         context.coordinator.update(view)
     }
+    func sizeThatFits(_ proposal: ProposedViewSize, uiView: PagedTextView, context: Context) -> CGSize? {
+        // The viewport belongs to SwiftUI, not the currently rendered page. A non-scrolling
+        // UITextView otherwise sizes itself from that page (including scaled attachments),
+        // feeding a different width back into pagination on every layout pass.
+        guard let width = proposal.width, let height = proposal.height,
+              width.isFinite, height.isFinite else { return nil }
+        return CGSize(width: max(0, width), height: max(0, height))
+    }
     final class Coordinator: NSObject, UITextViewDelegate {
         var parent: TextKitReader
         private var source = ""

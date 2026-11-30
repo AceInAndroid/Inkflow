@@ -1,0 +1,62 @@
+{
+  "consecutiveUsableViewports": [
+    [
+      502.0,
+      486.66666666666663
+    ],
+    [
+      501.0,
+      486.66666666666663
+    ],
+    [
+      500.0,
+      486.66666666666663
+    ],
+    [
+      499.0,
+      486.66666666666663
+    ],
+    [
+      498.0,
+      486.66666666666663
+    ],
+    [
+      497.0,
+      486.66666666666663
+    ]
+  ],
+  "date": "2026-11-30",
+  "device": "75AD4C60-8B3A-466B-8F5E-6C6DA798E70E",
+  "hypotheses": {
+    "fragmentIndexOrLookaheadLoop": "Not observed: a complete pagination pass advanced through the chapter before restarting.",
+    "intrinsicPageSizeFeedback": "Observed consecutive full-pagination viewport widths decrementing by one point; attachment width is available width minus one.",
+    "tinyPositiveViewport": "Not observed: live viewports were hundreds of points wide/high."
+  },
+  "outcome": "reproduced unbounded viewport/repagination feedback; isolated process stopped",
+  "pageProgressObserved": {
+    "chapterUTF16Length": 5909,
+    "consecutivePageStarts": [
+      2509,
+      2908,
+      3304,
+      3708,
+      4033,
+      4397,
+      4813,
+      5176,
+      5616,
+      5908
+    ],
+    "nextPaginationStartedAt": 0
+  },
+  "rendererSourceSHA256": "33235d1e06372a61ac73f5e2493c95bee010cbe89f30b4fb9ee56c371ec455bd",
+  "runtime": "iOS 26.4",
+  "scalarTraceOnly": true,
+  "sourceCommit": "8050a8cd",
+  "stack": [
+    "PagedTextView.layoutSubviews",
+    "TextKitReader.Coordinator.update",
+    "TextPageLayout.paginate",
+    "TextPageLayout.fittingLength"
+  ]
+}

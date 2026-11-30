@@ -1299,3 +1299,111 @@ These durable summaries supplement the runtime evidence above. This final
 change only adds documentation links; no source/test changes or further test
 runs occurred. The private-book rendered-UI gap remains as stated. Parent owns
 commit/push; the bounded compatibility and verification work is complete.
+
+
+## Fresh private EPUB rendered UI and process relaunch — 2026-11-30
+
+This run closes the bounded private-book rendered-UI and process-relaunch gap
+recorded above. It is fresh evidence after the host restart; earlier `/tmp`
+helpers and logs are not required. Parent owns commits; no commit was created.
+
+The original CPU hang was reproduced on renderer source from `8050a8cd`.
+Live stack sampling and scalar debugger traces ranked the hypotheses:
+
+1. **Observed: intrinsic page-size feedback.** Consecutive complete pagination
+   passes received widths 502, 501, 500, 499, 498 and 497 points at the same
+   486.67-point height. A non-scrolling UITextView sized itself from its displayed
+   attachment; the attachment width is the available width minus one point.
+   SwiftUI fed that intrinsic size back as the next viewport and repaginated.
+2. **Tiny positive viewport: not observed.** Actual viewport dimensions were
+   hundreds of points, including 411.33 × 486.67 points.
+3. **Fragment/lookahead loop: not observed.** Pagination advanced through the
+   5909-unit UTF-16 chapter before restarting from zero with a different viewport.
+
+The eight-line `TextKitReader.sizeThatFits` implementation accepts SwiftUI's
+finite, bounded viewport proposal instead of deriving it from the displayed
+page. This fixes the shared EPUB/plain-text renderer boundary. Pagination itself
+is unchanged. The regression hosts a synthetic illustrated page in an actual
+SwiftUI window with navigation and safe-area controls, allows five layout/runloop
+cycles, and checks proposed width, visible attachment, exact anchor and settled
+callback count. No production test hooks were added.
+
+| Fresh check | iPhone 17 | iPad (A16) |
+| --- | --- | --- |
+| Renderer tests | 11/11 | 11/11 |
+| Synthetic viewport regression | 0.590 s | 0.599 s |
+| Private production import/render seed | 1/1 | 1/1 |
+| UI navigation, termination and relaunch | 1/1 | 1/1 |
+| Total; failures/skips | 13; 0/0 | 13; 0/0 |
+| Actual rendered viewport (points) | 402 × 546.67 | 820 × 912 |
+| Visible private illustration attachments | 1 | 1 |
+| Screenshot/source pixel mean absolute error (0–255) | 0.12109 | 0.10303 |
+| Blank-image reference error (0–255) | 4.05103 | 4.05103 |
+| Relaunch spine ordinal / UTF-16 anchor | 21 / 275 | 21 / 864 |
+| Exact restored visible page length (UTF-16) | 351 | 22 |
+
+The image proof compares an actual captured window crop with the decoded source
+illustration at 64 × 64 pixels. The crop search is bounded to the attachment's
+text-line vertical neighborhood. Both comparisons passed the absolute error
+limit and the stricter error-versus-blank limit. Decoded raster bytes, canonical
+source slice, attachment geometry and TextKit vertical layout were also checked.
+
+The seed attachment page and UI relaunch page are separate proofs. The seed
+captures canonical UTF-16 range `[5864, 5909)` on iPhone and `[5908, 5909)` on
+iPad. The later UI navigation persists offsets **275** and **864**, respectively;
+its restored visible pages contain **351** and **22** UTF-16 units. The seed image
+match is not claimed for those later UI pages. Exact private screenshot paths,
+roles and SHA-256 values are recorded under each device's `privateScreenshots`
+in the scalar acceptance summary for parent visual review. They remain outside
+the repository; parent should not commit those screenshots or other private
+evidence. Each device directory contains:
+
+- `private-render.png`: seed attachment page.
+- `private-ui-initial.png`: initial page after opening the seeded book.
+- `private-ui-before-relaunch.png`: UI-navigated page before termination.
+- `private-ui-after-relaunch.png`: restored page after relaunch and explicit reopen.
+
+The UI test opens the book from the unchanged library shelf, navigates using
+Next page, checks that actual UITextView accessibility text is an exact canonical
+source slice containing the saved anchor, backgrounds to exercise the production
+flush boundary, calls `terminate()`, verifies `.notRunning`, launches a new
+process and explicitly reopens the book. Every persisted position field and the
+exact visible text agree before and after relaunch. Per-device page SHA-256,
+archive/chapter identities and scalar results are retained in the summary below.
+This is an actual process relaunch with a background flush, not a crash-durability
+test or automatic reader reopening.
+
+The source-only Debug app was built once with Xcode 26.4 (17E192), then tested
+sequentially on iOS 26.4 using unique isolated bundle identifiers. The persistent
+ZIPFoundation checkout is revision
+`e7048f0569f0ba37df26f8357f560b9d25e9a284` (0.9.21). Exact command:
+
+```sh
+python3 ios-native/scripts/validate_private_epub_ui.py \
+  --device 75AD4C60-8B3A-466B-8F5E-6C6DA798E70E \
+  --device 22439CA5-0334-4DA2-962E-EB544555CA17 \
+  --output /Users/bingzhang/Library/Caches/InkflowValidation/2026-11-30-relaunch
+```
+
+All **26 tests passed**, with zero failures/skips. The original
+`com.inkflow.native` Documents/preferences digests match before/after on both
+devices (80 iPhone files; 73 iPad files). Both simulators returned to Shutdown.
+The authorized input remains 651242 bytes with SHA-256
+`db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76`.
+Production source, copied source and harness/test hashes match the accepted run.
+
+Durable evidence contains only scalar values, hashes and test metadata:
+
+- [Baseline viewport trace summary](validation/2026-11-30/private-epub-viewport-baseline-summary.json)
+- [Fresh UI/relaunch acceptance and integrity summary](validation/2026-11-30/private-epub-ui-summary.json)
+
+Private screenshots, canonical oracle, logs and xcresults remain locally inside
+the mode-0700 evidence directory named in the command. No private body text or
+images are repository fixtures. Syntax checks for the Python/Ruby harness and
+`git diff --check -- ios-native` passed.
+
+Limits: import uses isolated Documents input and the production
+`LibraryStore.importFilesAsync` boundary; the system file-importer UI was not
+exercised. This source-only simulator slice does not claim SharedCore runtime,
+physical hardware, publisher layout fidelity or full M7 acceptance. Android,
+core and Flutter changes remain outside this slice.

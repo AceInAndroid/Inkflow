@@ -1,5 +1,6 @@
 import XCTest
 import UIKit
+import SwiftUI
 @testable import InkflowNative
 
 @MainActor
@@ -69,6 +70,44 @@ final class TextPageLayoutTests: XCTestCase {
                 XCTAssertTrue(NSLocationInRange(offset, layout.ranges[imagePage]))
             }
         }
+    }
+
+    func testSwiftUIViewportDoesNotFollowRenderedAttachmentIntrinsicSize() async throws {
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let originalWindow = scene.windows.first { $0.isKeyWindow }
+        let window = UIWindow(windowScene: scene)
+        window.frame = scene.coordinateSpace.bounds
+        defer { window.isHidden = true; originalWindow?.makeKeyAndVisible() }
+        let text = String(repeating: "Synthetic paragraph 中文 👩‍💻 words.\n", count: 80)
+            + "\n\u{fffc} Caption\n" + String(repeating: "Following paragraph.\n", count: 80)
+        let offset = (text as NSString).range(of: "\u{fffc}").location
+        var callbacks = 0
+        var savedAnchor = -1
+        let reader = TextKitReader(text: text, fontSize: 20, initialOffset: offset, pageTurn: 0,
+            onPage: { _, _, _, anchor in callbacks += 1; savedAnchor = anchor }, onSelection: { _ in },
+            illustrations: [EpubIllustration(offset: offset, raster: try raster())])
+        window.rootViewController = UIHostingController(rootView: NavigationStack {
+            reader.safeAreaInset(edge: .top) { Text("Synthetic reader").padding(8) }
+                .safeAreaInset(edge: .bottom) { Text("Page controls").padding(16) }
+        })
+        window.makeKeyAndVisible()
+        func findReader(_ view: UIView) -> PagedTextView? {
+            if let view = view as? PagedTextView { return view }
+            return view.subviews.lazy.compactMap { findReader($0) }.first
+        }
+        for _ in 0..<5 {
+            window.layoutIfNeeded()
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        let view = try XCTUnwrap(findReader(window))
+        XCTAssertEqual(view.bounds.width, window.bounds.width, accuracy: 1,
+            "The page must fill the proposed viewport rather than shrink to its attachment")
+        XCTAssertGreaterThan(view.bounds.height, 100)
+        XCTAssertFalse(view.attributedText.string.isEmpty)
+        XCTAssertTrue(view.attributedText.string.contains("\u{fffc}"))
+        XCTAssertEqual(savedAnchor, offset)
+        XCTAssertGreaterThan(callbacks, 0)
+        XCTAssertLessThanOrEqual(callbacks, 3, "Identical layout passes must settle without repagination feedback")
     }
 
     func testImageResourceChangeInvalidatesSameTextAndCoalescesStaleCallbacks() async throws {
