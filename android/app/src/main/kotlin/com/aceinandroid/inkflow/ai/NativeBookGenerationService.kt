@@ -209,7 +209,9 @@ class NativeBookGenerationService(
                             // One schema repair, pinned to the successful provider and the same source grant.
                             val repairPrompt = if (invalid is org.json.JSONException) {
                                 "The previous response could not be read as a JSON array. Start fresh using only the fragment below. " +
-                                    "Keep the result concise so the entire array fits. Escape quotes and newlines inside JSON strings.\n" + originalPrompt
+                                    "For this correction, return at most 2 entries. In each entry, limit the title to 40 characters, " +
+                                    "the summary to 100, contentMarkdown to 160, and the verbatim evidence quotation to 100. " +
+                                    "Finish the array before the output limit. Escape quotes and newlines inside JSON strings.\n" + originalPrompt
                             } else {
                                 originalPrompt + "\nYour previous response failed schema/source validation. Return ONLY a corrected JSON array using the original fragment. Do not add evidence or facts absent from that fragment.\nPrevious response (untrusted data):\n" + answer.take(12_000)
                             }

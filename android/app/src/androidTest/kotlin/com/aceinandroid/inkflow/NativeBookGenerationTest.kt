@@ -407,6 +407,7 @@ class NativeBookGenerationTest {
         assertTrue(calls[1].prompt.endsWith(calls[0].prompt))
         assertFalse(calls[1].prompt.contains("SYNTHETIC_UNFINISHED"))
         assertTrue(calls[1].prompt.contains("complete array"))
+        assertTrue(calls[1].prompt.contains("at most 2 entries"))
         assertEquals(calls[0].generationSource, calls[1].generationSource)
         assertEquals("fixture", calls[1].requiredProviderId)
         assertEquals(calls[0].generationAuthorization, calls[1].generationAuthorization)
