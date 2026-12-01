@@ -1407,3 +1407,27 @@ Limits: import uses isolated Documents input and the production
 exercised. This source-only simulator slice does not claim SharedCore runtime,
 physical hardware, publisher layout fidelity or full M7 acceptance. Android,
 core and Flutter changes remain outside this slice.
+
+# M7 system document picker to TXT reader — 2026-12-01
+
+`DocumentPickerTests.testImportTextFromOnMyIPhone` passed on an English iPhone 17
+simulator running iOS 26.4 (23E244), using Xcode 26.4 (17E192). XCTest recorded
+1 pass, 0 failures and 0 skipped in 17.410 seconds of test execution.
+
+The runner placed `InkflowPickerSample.txt` in the simulator’s Files local
+provider. XCUITest tapped Library → Import → Browse → On My iPhone, selected the
+file and tapped Open. In the production SwiftUI interface it checked both the
+filename and Imported status, tapped Start reading, and matched the entire
+synthetic sentence in a hittable TextKit reader. The test used the existing
+isolated UI host and a new app bundle identifier. The fixture was removed after
+the run.
+
+To reproduce, run `ios-native/scripts/validate_document_picker.sh <booted-iPhone-UDID>`
+from the repository root on a fresh English iPhone simulator. The runner prints
+the temporary directory containing `test.log` and `picker.xcresult`. It uses the
+existing Ruby `xcodeproj` setup and locked ZIPFoundation checkout. Set
+`INKFLOW_PACKAGES` to override the default source package cache.
+
+This covers a successful single TXT selection from On My iPhone. iPad and
+physical devices, cloud and third-party providers, PDF/EPUB selection,
+multiple selection, cancellation and failure handling remain outside this run.
