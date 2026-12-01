@@ -397,13 +397,17 @@ class NativeBookGenerationTest {
         val service = NativeBookGenerationService(f.store, NativeBookRequestExecutor { request, delta ->
             calls += request
             val chunk = chunks.single { request.id.removeSuffix(":repair").endsWith(":${it.id}") }
-            if (calls.size == 1) delta("invalid JSON") else delta(response(chunk, NativeBookGenerationKind.WIKI))
+            if (calls.size == 1) delta("[{\"title\":\"SYNTHETIC_UNFINISHED") else delta(response(chunk, NativeBookGenerationKind.WIKI))
             result
         })
         val task = service.create(service.plan(f.book, f.snapshot(), NativeBookGenerationKind.WIKI), true)
         service.run(f.bookId, task.id, true)
         assertEquals(chunks.size + 1, calls.size)
         assertEquals(1, calls.count { it.id.endsWith(":repair") })
+        assertTrue(calls[1].prompt.endsWith(calls[0].prompt))
+        assertFalse(calls[1].prompt.contains("SYNTHETIC_UNFINISHED"))
+        assertTrue(calls[1].prompt.contains("complete array"))
+        assertEquals(calls[0].generationSource, calls[1].generationSource)
         assertEquals("fixture", calls[1].requiredProviderId)
         assertEquals(calls[0].generationAuthorization, calls[1].generationAuthorization)
         assertEquals(calls[0].snapshot, calls[1].snapshot)

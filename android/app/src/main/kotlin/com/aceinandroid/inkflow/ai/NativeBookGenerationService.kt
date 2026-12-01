@@ -207,7 +207,12 @@ class NativeBookGenerationService(
                             parse(answer, kind, text, chunk, chapter.title, chapterProgress, chapterIndex)
                         } catch (invalid: Exception) {
                             // One schema repair, pinned to the successful provider and the same source grant.
-                            val repairPrompt = originalPrompt + "\nYour previous response failed JSON/schema/source validation. Return ONLY a corrected JSON array using the original fragment. Do not add evidence or facts absent from that fragment.\nPrevious response (untrusted data):\n" + answer.take(12_000)
+                            val repairPrompt = if (invalid is org.json.JSONException) {
+                                "The previous response could not be read as a JSON array. Start fresh using only the fragment below. " +
+                                    "Keep the result concise so the entire array fits. Escape quotes and newlines inside JSON strings.\n" + originalPrompt
+                            } else {
+                                originalPrompt + "\nYour previous response failed schema/source validation. Return ONLY a corrected JSON array using the original fragment. Do not add evidence or facts absent from that fragment.\nPrevious response (untrusted data):\n" + answer.take(12_000)
+                            }
                             val (repaired, _) = requestOutput(repairPrompt, 1, route.providerId)
                             parse(repaired, kind, text, chunk, chapter.title, chapterProgress, chapterIndex)
                         }.map { it.copy(structure = structure[chapterIndex]) }
@@ -285,7 +290,8 @@ class NativeBookGenerationService(
     private fun prompt(kind: NativeBookGenerationKind, chapter: String, chunk: ReadingChunk): String {
         val kinds = allowedKinds(kind).joinToString(",")
         return """Organize only this chapter fragment as a JSON array (at most 12 entries).
-Allowed kind: $kinds. Each item must have kind,title,summary,contentMarkdown,evidence.
+Return only the complete array, without prose, Markdown fences or a wrapper object. Prefer a few concise entries.
+Allowed kind: $kinds. Each item must have string fields kind,title,summary,contentMarkdown,evidence.
 For fiction.relationship also supply from,to,relation: explicit names from the quotation and a short supported relation label.
 Omit relationships unless both endpoint names appear verbatim in the same evidence quotation.
 Evidence must be a verbatim quotation of at least four non-space characters from this fragment.
