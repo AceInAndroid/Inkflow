@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "protocol": {
+    "engine": "NATIVE_PAGED",
+    "chapterCharacters": 100000,
+    "requestedOpens": 20,
+    "requestedHardwareTurns": 100,
+    "hardwareKey": "KEYCODE_PAGE_DOWN: ACTION_DOWN + ACTION_UP via Activity.dispatchKeyEvent",
+    "runBudgetMs": 600000,
+    "stepBudgetMs": 30000,
+    "pollIntervalMs": 25,
+    "stabilityWindowMs": 150,
+    "duration": "dispatch start to first matching body semantics in the subsequently stable window",
+    "confirmedDuration": "dispatch start through stability confirmation; memory sampled afterwards",
+    "visibleOffsetSource": "native paged SemanticsProperties.Text uniquely mapped to fixture chapter",
+    "firstOpenMeaning": "first fixture UI open after import in this process; not process-cold",
+    "percentileMethod": "nearest rank; no pre-change baseline or speedup claim"
+  },
+  "summary": {
+    "firstOpen": {
+      "count": 1,
+      "p50Ms": 3765.546585,
+      "p95Ms": 3765.546585
+    },
+    "subsequentOpens": {
+      "count": 19,
+      "p50Ms": 1615.813793,
+      "p95Ms": 1989.904293
+    },
+    "allOpens": {
+      "count": 20,
+      "p50Ms": 1615.813793,
+      "p95Ms": 1989.904293
+    },
+    "hardwareTurns": {
+      "count": 100,
+      "p50Ms": 2330.880209,
+      "p95Ms": 2534.004209
+    }
+  },
+  "aiUsageUnchanged": true,
+  "existingBookPositionsUnchanged": true,
+  "appApkSha256": "d31d6f8c1abf5f863d37b86537c01790b720af187354242cca0cc59b4bffff4e"
+}
