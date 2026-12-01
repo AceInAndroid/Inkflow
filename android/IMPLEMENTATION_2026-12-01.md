@@ -6,10 +6,24 @@ Reimporting identical bytes now restores a missing book body to its original pri
 - API 34 emulator, fullOcr. The specified EPUB passed loopback upload, duplicate detection, hash verification, TOC, search, saved position and reader UI checks.
 - Physical 3917JR, API 29, fullOcr. The host uploaded the specified EPUB twice to the app over WiFi. Both POSTs returned 201. The instrumentation test passed its SHA-256, deduplication, TOC, search and CFI checks. The physical run exercised transfer and parsing. The reader UI was exercised on the emulator.
 - Physical streaming UI. Two attempts timed out looking for Library before the send step. The first observed display state was off with the keyguard visible. The second followed a wake and dismiss request. The live UI answer remains unverified.
-- Both debug variants built and their unit-test and lint tasks succeeded. The shared JVM suite task succeeded during the first build. Full instrumentation, a new long-reading run, and cross-protocol whole-book generation remain open.
+- Both debug variants built and their unit-test and lint tasks succeeded. The shared JVM suite task succeeded during the first build. Full instrumentation and cross-protocol whole-book generation remain open.
 
 The physical device reported a secure lock screen after the UI attempts. On the API 34 emulator, both configured LAN providers then completed the registered gateway diagnostics in one attempt each with positive output token counts. The first-session streaming UI test passed on the same emulator against the live model. The passing UI run used a synthetic book.
 
 Flutter full restores now serialize participating reading-agent writes from capture through install, reopen and recovery in the same isolate. The integration regression queues confirmation and rejection during restore and verifies their decisions and undo records on a reopened SQLite database. The integration suite passed 38 tests.
 
 A fresh physical API 29 Anthropic whole-book run failed generation validation after 5 completed transport attempts. The fixture retained 3 of 63 checkpoints and verified their integrity. The safe projection contained one item. The device kept the isolated task for explicit recovery.
+
+## Reader verification
+
+- API 34 emulator, standard debug app. The isolated run of the specified EPUB recorded 7,201.857 active seconds, 5,684 turns, 118 foreground restores, one verified process restore, zero model requests, zero crashes and zero ANRs. Peak PSS was 239,638 KiB. The fixture cleanup passed. The archived app hash matched the standard APK on disk before the integrated rebuild. The instrumentation APK is identified by its recorded hash. Exact source revision for the pair was not independently verified. [Result](validation/2026-12-01/reader-stability-2h/result.json) and [exit history](validation/2026-12-01/reader-stability-2h/process-exits.json).
+- An earlier fullOcr run on a shared emulator ended after 400.445 active seconds and 253 turns. Android recorded `PACKAGE UPDATED` for the reader process. Physical long-reading and same-device performance comparisons remain open.
+- API 34 emulator, standard. The two touch regressions passed together. They covered long press, both selection handles, explicit extension and retraction across a page, exact text and range CFI persistence, and reopening the saved highlight. The first extension test attempt captured the previous page before the new page was available to accessibility. The passing runs polled for the new page. Edge dwell, E-INK hardware and other screen classes remain open.
+
+## WebDAV verification
+
+The opt-in standard JVM test passed against authenticated HTTPS Apache `mod_dav` on loopback. The test covered authentication, nested collections and UTF-8 names, PROPFIND, conditional updates, weak and stale validator rejection, and downloaded byte equality. Full restore and multi-device synchronization remain open. Run `python3 android/tools/test_apache_webdav.py` on macOS to start a disposable server and rerun the test.
+
+## Integrated Android build
+
+Shared JVM tests passed 348/348. Each Android flavor passed 303 JVM tests with one opt-in Apache test skipped in the default run. The separate Apache run passed 1/1. Both debug app and instrumentation APKs built. Both lint XML reports contained no errors and no missing translations. On API 34 standard, 18 targeted instrumentation tests passed across book generation, cross-page selection and touch highlight persistence.
