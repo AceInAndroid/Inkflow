@@ -1,0 +1,7 @@
+{
+  "serial": "emulator-5554",
+  "hashesReadBackFromInstalledApks": {
+    "app-standard-debug.apk": "e7bc744a62a57c90a010c72e5af98878255d6e9ff670b8907d8cbf0046ae8f6e",
+    "app-standard-debug-androidTest.apk": "f96e9bf5c2baa19a758877c90e712aecbf7e26282a01ff8ac2f92b5cca19ae4d"
+  }
+}

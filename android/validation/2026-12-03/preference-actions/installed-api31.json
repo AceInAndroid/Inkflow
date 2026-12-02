@@ -1,0 +1,7 @@
+{
+  "serial": "emulator-5556",
+  "hashesReadBackFromInstalledApks": {
+    "app-fullOcr-debug.apk": "90206a481b53418c6c790a600874e16679b013943b7e1abcbfd113805033929f",
+    "app-fullOcr-debug-androidTest.apk": "a5649eee568a210628343484a9f332a91764c61bedef63b9cb60b496eb5d0929"
+  }
+}

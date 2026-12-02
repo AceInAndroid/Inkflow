@@ -1,0 +1,27 @@
+{
+  "passed": 9,
+  "conditionalSkipped": 1,
+  "failed": 0,
+  "durationSeconds": 16.746,
+  "cases": {
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.selectedVoicePersistsAcrossNarrators": 0,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completionOnlyFiresAfterNaturalEnd": 0,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe": -4,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.preparingNotificationHasOnlyStopUntilPlaybackStarts": 0,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.playbackCanPauseResumeStopAndClose": 0,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completedPlaybackClearsForegroundNotification": 0,
+    "com.aceinandroid.inkflow.NativeNarratorDeviceTest.foregroundMediaControlsPauseResumeAndStop": 0,
+    "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.explicitStopRetainsReturnTargetAndReplacesItOnNextPlay": 0,
+    "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.naturalChaptersPreserveOriginalSourceTimerAndCallbackIdentity": 0,
+    "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.openingNarratorDoesNotStartPlaybackOrInventPosition": 0
+  },
+  "scope": "Physical Pixel8 Standard; both flavor test APK builds and lint. Production app bytes unchanged from d88a1f61. No real lockscreen/headset or source-linked sentence-follow acceptance.",
+  "standardLint": {
+    "errors": 0,
+    "missingTranslation": 0
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslation": 0
+  }
+}

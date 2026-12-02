@@ -107,10 +107,9 @@ class NativeNarratorDeviceTest {
             context.getString(R.string.stop) -> "stop"
             else -> "other"
         }
-        fun sendControl(index: Int, phase: String) {
-            // Observe and send from the exact same snapshot, retaining the original index
-            // selection for this diagnostic. Arbitrary notification content is never stored.
-            val notification = requireNotNull(active())
+        fun sendControl(notification: Notification, index: Int, phase: String) {
+            // Send only from the exact phase/layout snapshot verified by the test.
+            // PREPARING has Stop at index0, so title presence alone is insufficient.
             val actions = notification.actions
             record("$phase state=${narrator.state} actions=${actions.map(::label)} " +
                 "chosen=${label(actions[index])} ownPlayback=${NarrationPlayback.current() === narrator}")
@@ -151,18 +150,23 @@ class NativeNarratorDeviceTest {
                 narrator.play("A long text for notification controls. ".repeat(300))
                 NarrationPlaybackService.start(context, "Narration test")
             }
-            val deadline = SystemClock.uptimeMillis() + 5000
-            while (active() == null && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(50)
-            assertTrue("Foreground media notification missing", active() != null)
-            sendControl(0, "sendPause")
+            val playing = requireNotNull(waitForMediaNotification(context, "Narration test",
+                R.string.narration_playing, listOf(R.string.pause, R.string.stop))) {
+                "Playing notification with Pause/Stop controls missing; state=${narrator.state}"
+            }
+            sendControl(playing, 0, "sendPause")
             requireState(NarrationState.PAUSED)
-            assertEquals(context.getString(R.string.narration_paused),
-                active()?.extras?.getString(Notification.EXTRA_TEXT))
-            sendControl(0, "sendResume")
+            val paused = requireNotNull(waitForMediaNotification(context, "Narration test",
+                R.string.narration_paused, listOf(R.string.play, R.string.stop))) {
+                "Paused notification with Play/Stop controls missing; state=${narrator.state}"
+            }
+            sendControl(paused, 0, "sendResume")
             requireState(NarrationState.PLAYING)
-            assertEquals(context.getString(R.string.narration_playing),
-                active()?.extras?.getString(Notification.EXTRA_TEXT))
-            sendControl(1, "sendStop")
+            val resumed = requireNotNull(waitForMediaNotification(context, "Narration test",
+                R.string.narration_playing, listOf(R.string.pause, R.string.stop))) {
+                "Resumed notification with Pause/Stop controls missing; state=${narrator.state}"
+            }
+            sendControl(resumed, 1, "sendStop")
             requireState(NarrationState.READY)
             val stopDeadline = SystemClock.uptimeMillis() + 5000
             while (active() != null && SystemClock.uptimeMillis() < stopDeadline) SystemClock.sleep(50)
@@ -173,6 +177,35 @@ class NativeNarratorDeviceTest {
                 narrator.stop()
                 NarrationPlaybackService.stop(context)
                 NarrationPlayback.releaseIfIdle(-9001L)
+            }
+        }
+    }
+
+    @Test fun preparingNotificationHasOnlyStopUntilPlaybackStarts() {
+        requireSystemSpeechEngine()
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val context = instrumentation.targetContext
+        val narrator = NarrationPlayback.obtain(context, -9003L)
+        try {
+            assertTrue(waitForState(narrator, NarrationState.READY))
+            instrumentation.runOnMainSync { NarrationPlaybackService.start(context, "Preparing controls test") }
+            // Establish the real startup layout before Play. Sending its first action as
+            // if it were Pause would stop the service; it exposes no Play/Pause control.
+            val preparing = requireNotNull(waitForMediaNotification(context, "Preparing controls test",
+                R.string.narration_preparing, listOf(R.string.stop))) { "Preparing Stop-only notification missing" }
+            assertEquals(1, preparing.actions.size)
+            assertEquals(NarrationState.READY, narrator.state)
+            instrumentation.runOnMainSync { narrator.play("A real paragraph for startup controls. ".repeat(100)) }
+            val playing = requireNotNull(waitForMediaNotification(context, "Preparing controls test",
+                R.string.narration_playing, listOf(R.string.pause, R.string.stop))) { "Playing notification never replaced preparing controls" }
+            assertEquals(2, playing.actions.size)
+            preparing.actions.single().actionIntent.send()
+            assertTrue("The preparing action must be Stop, never Pause", waitForState(narrator, NarrationState.READY))
+        } finally {
+            instrumentation.runOnMainSync {
+                narrator.stop()
+                NarrationPlaybackService.stop(context)
+                NarrationPlayback.releaseIfIdle(-9003L)
             }
         }
     }
@@ -291,6 +324,25 @@ class NativeNarratorDeviceTest {
         } finally {
             instrumentation.runOnMainSync { narrator.close() }
         }
+    }
+
+    /** Same5s notification deadline, now requiring the actual intended state and controls. */
+    private fun waitForMediaNotification(context: Context, title: String, text: Int,
+        controls: List<Int>): Notification? {
+        val notifications = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val expectedText = context.getString(text)
+        val expectedControls = controls.map(context::getString)
+        val deadline = SystemClock.uptimeMillis() + 5000
+        while (SystemClock.uptimeMillis() < deadline) {
+            val notification = notifications.activeNotifications.firstOrNull {
+                it.notification.extras.getString(Notification.EXTRA_TITLE) == title
+            }?.notification
+            if (notification?.extras?.getString(Notification.EXTRA_TEXT) == expectedText &&
+                notification.actions.orEmpty().map { it.title?.toString() } == expectedControls) return notification
+            InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+            SystemClock.sleep(50)
+        }
+        return null
     }
 
     private fun waitForState(narrator: NativeNarrator, expected: NarrationState): Boolean {

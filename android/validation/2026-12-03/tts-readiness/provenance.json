@@ -1,0 +1,16 @@
+{
+  "baseCommit": "d88a1f61d10c30d270fd9235ba2d673300f2598f",
+  "apks": {
+    "app-standard-debug.apk": "e7bc744a62a57c90a010c72e5af98878255d6e9ff670b8907d8cbf0046ae8f6e",
+    "app-standard-debug-androidTest.apk": "de9ef31c38550b94f9fe2b0589285984fdef91c23447efe1016bc878c7799feb",
+    "app-fullOcr-debug.apk": "90206a481b53418c6c790a600874e16679b013943b7e1abcbfd113805033929f",
+    "app-fullOcr-debug-androidTest.apk": "4ebbc6028f7671e8b78a4a3442420c6b5dd3fff5f9b0653414d07040206d801f"
+  },
+  "changedTestSource": "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNarratorDeviceTest.kt",
+  "sourceFiles": {
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNarratorDeviceTest.kt": "67442adfd0601a5c6cc0538e587d32b1a5e0d7903f19eb736ad736d7fcc4d2fd",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeNarrator.kt": "7e0e4b5092e3fef710c08cf44e4c02f7d372f641220a3a46059ccba1b33dd773",
+    "android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt": "8bab76d704b956b0215e1a548b76eeee2e2fa72f0731862701632a5f634362d0"
+  },
+  "note": "Only test-source changed from d88a1f61. Production apps reused byte-for-byte from preference-actions frozen pair; both test APKs rebuilt and strict lint passed. No current-source two-hour claim."
+}

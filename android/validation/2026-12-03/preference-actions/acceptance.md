@@ -24,7 +24,8 @@ Portable snapshot sanitation continues to discard the entire local profile actio
 | API31 FullOcr related device target | **107/107**, zero skips/failures,6.204s |
 | API34 Standard related device target | **107/107**, zero skips/failures,12.393s |
 | Independent review | Read-only source/test review, no concrete findings; no independent execution |
-| Complete default suites | Running at initial batch recording; final follow-up results must be consulted separately |
+| API31 FullOcr complete default suite | 500 passed/64 conditional skips/zero failures,436.909s |
+| API34 Standard complete default suite | 499 passed/64 conditional skips/one TXT page-node timeout,444.706s |
 
 The107-case target includes22 new real SQLite preference action cases plus existing coach, mystery, completed-book, reading-domain, note-organization, portable-import and reset regressions. It covers unauthorized/stale zero writes, global/book isolation, ninety-/thirty-day boundaries, hash/projection/reset conflicts, monotonic clocks/overflow, malformed/opaque inputs/journals, shared-gate contention, concurrent decisions, trigger-induced rollback, and physical removal of witness/snapshot/metadata bytes from staged exports while preserving the source and unrelated book journal.
 
@@ -41,3 +42,10 @@ From `android/` with Java17:
 Device target classes and terminal case identities are retained in `results.json`; raw commands/results are in `target-api31.log` and `target-api34.log`. `build-unit-lint.log`, `build-results.json`, and `provenance.json` retain build evidence and the frozen source/APK inventory. This inventory is not a signed compiler-input manifest.
 
 Frozen APKs are in `/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/preference-actions/`. Standard app SHA256 `e7bc744a62a57c90a010c72e5af98878255d6e9ff670b8907d8cbf0046ae8f6e`; FullOcr app `90206a481b53418c6c790a600874e16679b013943b7e1abcbfd113805033929f`. This pair also contains failure-only narration test diagnostics; production narration code is unchanged. Physical TTS9-case execution is reported separately in `../tts-pixel8/` and does not inherit the earlier c5743a49 two-hour result.
+
+
+## Full default-suite follow-up
+
+Both runners completed564 terminal cases on the original preference-actions frozen pair (before the later TTS-readiness test refinement). **The full regression gate remains open.** API34 `backgroundingTxtAtMiddlePreservesProgressAndOffset` timed out waiting for the restored middle page during initial opening, before its actual background cycle. Activity was RESUMED, reading gate active, stored chapter1/offset11445/progress0.49999271911813964 correct; the cached accessibility summary had the fixture header but no page node. Neither actual rendering failure nor stale accessibility is proved. API31 passed the same case. This is a separate failure from the earlier API31 library-search timeout; both originals remain recorded.
+
+`full-api31.log`, `full-api34.log`, terminal counts/skips in `results.json` and installed APK readback hashes in `installed-api31.json`/`installed-api34.json` preserve the evidence. Passing107 related action cases does not erase this reader failure. The profile adapter still has no production reading caller; no causality to the new preference API is asserted.
