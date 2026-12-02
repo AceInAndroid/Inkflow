@@ -2,6 +2,7 @@ package com.aceinandroid.inkflow
 
 import android.content.Context
 import com.aceinandroid.inkflow.core.sync.SyncGate
+import com.aceinandroid.inkflow.core.sync.ReadingAgentDelta
 import java.io.IOException
 
 /** Shared by WebDAV, progress worker/settings hooks, and wireless imports. No timers or network side effects. */
@@ -13,13 +14,21 @@ internal object NativeSyncIntegration {
         protocol: NativeIncrementalSyncBranch): IncrementalSyncReport {
         val local = NativeIncrementalSyncStore(store.writableDatabase, device, NativeSkillSyncController(context))
         return protocol.synchronize(NativeSkillSyncController.DIRECTORY, NativeSkillSyncController.BOOK_KEY,
-            merge = { data ->
+            expectedType = ReadingAgentDelta.TYPE, merge = { data ->
                 try { local.merge(data, 0L) }
                 catch (failure: android.database.sqlite.SQLiteException) {
                     throw IOException("Rejected Skill sync SQLite package", failure)
                 }
             },
             capture = { local.capture(NativeSkillSyncController.BOOK_KEY, 0L) })
+    }
+
+    /** Global decisions use their own scope while retaining the caller's WebDAV lease. */
+    fun synchronizeReaderPreferences(store: BookStore, device: String,
+        protocol: NativeIncrementalSyncBranch): IncrementalSyncReport {
+        val local = NativeReaderPreferenceSyncStore(store, device)
+        return protocol.synchronize(NativeReaderPreferenceDelta.DIRECTORY, null,
+            expectedType = NativeReaderPreferenceDelta.TYPE, merge = local::merge, capture = local::capture)
     }
 
     fun readingStarted(): Long = gate.beginReading()

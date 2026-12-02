@@ -564,37 +564,54 @@ private fun ReaderContent(
         }
     }
 
+    // Freeze each keyed input at composition time. A null-document effect must not
+    // observe a later inspect result, consume the resume anchor and load this chapter twice.
+    val loadingDocument = document
+    val loadingPosition = position
+    val loadingPageCount = pageCount
+    val loadingPdfTextMode = pdfTextMode
     // Load chapter content
-    LaunchedEffect(book.id, position, document, pageCount, pdfTextMode) {
-        val chapters = document?.chapters ?: return@LaunchedEffect
+    LaunchedEffect(book.id, loadingPosition, loadingDocument, loadingPageCount, loadingPdfTextMode) {
+        val chapters = loadingDocument?.chapters ?: return@LaunchedEffect
         if (book.format != "pdf" && chapters.isEmpty()) return@LaunchedEffect
+        // Navigation can update state before recomposition cancels this coroutine.
+        // Check after suspension and before publishing or consuming the next target's anchor.
+        fun isCurrentLoad() = document == loadingDocument && position == loadingPosition &&
+            pageCount == loadingPageCount && pdfTextMode == loadingPdfTextMode
+        if (!isCurrentLoad()) return@LaunchedEffect
         try {
             selection = null
             webViewSelectedText = null
             currentPage = 0
             pagination = null
             if (book.format == "pdf") {
-                if (pageCount > 0) {
-                    val target = position
-                    val progress = (target + 1).toDouble() / pageCount
+                if (loadingPageCount > 0) {
+                    val target = loadingPosition
+                    val progress = (target + 1).toDouble() / loadingPageCount
                     enqueuePositionWrite { store.savePosition(book.id, target, progress = progress) }.join()
+                    if (!isCurrentLoad()) return@LaunchedEffect
                 }
-                if (pageCount > 0 && pdfTextMode) {
+                if (loadingPageCount > 0 && loadingPdfTextMode) {
                     pdfPage = null
                     pdfTextLoading = true
-                    text = withContext(Dispatchers.IO) { BookSearcher.readPdfPageText(book.file, position.coerceIn(0, pageCount - 1)) }
+                    val loaded = withContext(Dispatchers.IO) { BookSearcher.readPdfPageText(book.file, loadingPosition.coerceIn(0, loadingPageCount - 1)) }
+                    if (!isCurrentLoad()) return@LaunchedEffect
+                    text = loaded
                     pdfTextLoading = false
                     resumeOffset = pendingOffset
                     pendingOffset = null
-                } else if (pageCount > 0) {
+                } else if (loadingPageCount > 0) {
                     pdfPage = null
-                    pdfPage = withContext(Dispatchers.IO) { renderPdfPage(book.file, position.coerceIn(0, pageCount - 1)) }
+                    val loaded = withContext(Dispatchers.IO) { renderPdfPage(book.file, loadingPosition.coerceIn(0, loadingPageCount - 1)) }
+                    if (!isCurrentLoad()) return@LaunchedEffect
+                    pdfPage = loaded
                 }
             } else {
-                val chapter = chapters[position.coerceIn(chapters.indices)]
+                val chapter = chapters[loadingPosition.coerceIn(chapters.indices)]
                 val chapterBaseCfi = chapter.baseCfi
                 if (book.format == "epub") {
                     val loaded = withContext(Dispatchers.IO) { BookParser.readEpubText(book.file, chapter) }
+                    if (!isCurrentLoad()) return@LaunchedEffect
                     readable = loaded
                     text = loaded.text
                     resumeOffset = resolveEpubResumeOffset(
@@ -609,7 +626,7 @@ private fun ReaderContent(
                     if (chapterBaseCfi != null) {
                         val cfi = loaded.cfiAt(chapterBaseCfi, currentOffset)
                         if (cfi != null && (initialChapterLoaded || book.cfi.isBlank())) {
-                            val target = position
+                            val target = loadingPosition
                             val progress = (target + currentOffset.toDouble() / loaded.text.length.coerceAtLeast(1)) / chapters.size
                             enqueuePositionWrite { store.savePosition(book.id, target, cfi, progress) }.join()
                         }
@@ -623,34 +640,44 @@ private fun ReaderContent(
                                 else -> MobiBook.readChapterText(book.file, chapter)
                             }
                         }
+                        if (!isCurrentLoad()) return@LaunchedEffect
+                        val restored = pendingFragment?.let(loaded::anchorOffset) ?: pendingOffset
+                            ?: if (!initialChapterLoaded) withContext(Dispatchers.IO) { store.textOffset(book.id, loadingPosition) } else null
+                        if (!isCurrentLoad()) return@LaunchedEffect
                         readable = loaded
                         text = loaded.text
-                        resumeOffset = pendingFragment?.let(loaded::anchorOffset) ?: pendingOffset
-                            ?: if (!initialChapterLoaded) withContext(Dispatchers.IO) { store.textOffset(book.id, position) } else null
-                        currentOffset = resumeOffset ?: 0
+                        resumeOffset = restored
+                        currentOffset = restored ?: 0
                     } else {
-                        readable = null
-                        text = withContext(Dispatchers.IO) { BookParser.readChapter(book.file, chapter) }
-                        resumeOffset = pendingOffset ?: if (book.format == "txt" && !initialChapterLoaded) {
-                            withContext(Dispatchers.IO) { store.textOffset(book.id, position) }
+                        val loaded = withContext(Dispatchers.IO) { BookParser.readChapter(book.file, chapter) }
+                        if (!isCurrentLoad()) return@LaunchedEffect
+                        val restored = pendingOffset ?: if (book.format == "txt" && !initialChapterLoaded) {
+                            withContext(Dispatchers.IO) { store.textOffset(book.id, loadingPosition) }
                         } else null
-                        currentOffset = resumeOffset ?: 0
+                        if (!isCurrentLoad()) return@LaunchedEffect
+                        readable = null
+                        text = loaded
+                        resumeOffset = restored
+                        currentOffset = restored ?: 0
                     }
                     pendingOffset = null
                     pendingFragment = null
-                    val target = position
+                    val target = loadingPosition
                     val offset = currentOffset
                     val progress = (target + offset.toDouble() / text.length.coerceAtLeast(1)) / chapters.size
                     enqueuePositionWrite { store.saveTextPosition(book.id, target, offset, progress) }.join()
                 }
+                if (!isCurrentLoad()) return@LaunchedEffect
                 initialChapterLoaded = true
-                loadedChapter = position
+                loadedChapter = loadingPosition
             }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (failure: Exception) {
-            pdfTextLoading = false
-            error = failure.message ?: "Cannot read chapter"
+            if (isCurrentLoad()) {
+                pdfTextLoading = false
+                error = failure.message ?: "Cannot read chapter"
+            }
         }
     }
 

@@ -13,8 +13,12 @@ class NativeIncrementalSyncBranchTest {
         var downloadFailure: String? = null
         var uploadFailure: String? = null
         var writes = 0
+        var ownEtag: String? = "etag"
+        var expectedDirectory = "inkflow/data/vocabulary/v1"
+        var captured: NativeIncrementalSyncPackage? = null
         override fun resources(path: String, depth: Int) = entries.map { (name, text) ->
-            WebDavResource(name, false, text.toByteArray().size.toLong(), null, "etag")
+            WebDavResource(name, false, text.toByteArray().size.toLong(), null,
+                if (name == "local.json") ownEtag else "etag")
         }
         override fun ensureDirectory(path: String) = Unit
         override fun download(path: String, target: File, maxBytes: Long) {
@@ -24,9 +28,11 @@ class NativeIncrementalSyncBranchTest {
         }
         override fun upload(path: String, file: File, condition: WebDavWriteCondition?) {
             uploadFailure?.let { throw IOException(it) }
-            assertEquals("inkflow/data/vocabulary/v1/local.json", path)
-            assertTrue(condition is WebDavWriteCondition.Absent)
-            assertEquals("local", NativeIncrementalSyncPackage.decode(file.readText()).deviceId)
+            assertEquals("$expectedDirectory/local.json", path)
+            if ("local.json" in entries) assertEquals(WebDavWriteCondition.Match("etag"), condition)
+            else assertTrue(condition is WebDavWriteCondition.Absent)
+            captured = NativeIncrementalSyncPackage.decode(file.readText())
+            assertEquals("local", captured!!.deviceId)
             writes++
         }
     }
@@ -37,7 +43,7 @@ class NativeIncrementalSyncBranchTest {
         try { test(work) } finally { work.deleteRecursively() }
     }
     private fun run(server: Server, work: File, merge: (NativeIncrementalSyncPackage) -> Int = { 0 }) =
-        NativeIncrementalSyncBranch(server, "local", work).synchronize("inkflow/data/vocabulary/v1", null,
+        NativeIncrementalSyncBranch(server, "local", work).synchronize("inkflow/data/vocabulary/v1", null, VocabularyDelta.TYPE,
             merge, { packageData("local") })
 
     @Test fun malformedPeerDoesNotPreventValidPeerOrOwnCapture() = fixture { work ->
@@ -72,4 +78,79 @@ class NativeIncrementalSyncBranchTest {
         }
         assertTrue(work.listFiles()!!.isEmpty())
     }
+    private fun profile(device: String) = NativeIncrementalSyncPackage(NativeReaderPreferenceDelta.TYPE,
+        device, 100, mapOf("tb_reader_profile_items" to emptyList()))
+    private fun runProfile(server: Server, work: File,
+        merge: (NativeIncrementalSyncPackage) -> Int = { 0 },
+        capture: () -> NativeIncrementalSyncPackage = { profile("local") }) =
+        NativeIncrementalSyncBranch(server, "local", work).synchronize(NativeReaderPreferenceDelta.DIRECTORY,
+            null, NativeReaderPreferenceDelta.TYPE, merge, capture)
+
+    @Test fun explicitGlobalScopeRejectsVocabularyPeerAndUsesConditionalOwnWrite() = fixture { work ->
+        val server = Server(linkedMapOf("local.json" to profile("local").encode(),
+            "peer.json" to profile("peer").encode(), "wrong.json" to packageData("wrong").encode()))
+            .apply { expectedDirectory = NativeReaderPreferenceDelta.DIRECTORY }
+        val merged = mutableListOf<String>()
+        val report = runProfile(server, work, merge = { merged += it.deviceId; 0 })
+        assertEquals(listOf("local", "peer"), merged)
+        assertEquals(IncrementalSyncReport(merged = 2, uploaded = 1, ignored = 1), report)
+        assertEquals(NativeReaderPreferenceDelta.TYPE, server.captured!!.type)
+        assertNull(server.captured!!.bookKey)
+        assertTrue(work.listFiles()!!.isEmpty())
+    }
+
+    @Test fun unknownOwnGlobalPackageRemainsUntouchedWhileValidPeerMerges() = fixture { work ->
+        val own = org.json.JSONObject(profile("local").encode()).put("schemaVersion", 99).toString()
+        val server = Server(linkedMapOf("local.json" to own, "peer.json" to profile("peer").encode()))
+        var captures = 0
+        val merged = mutableListOf<String>()
+        val report = runProfile(server, work, merge = { merged += it.deviceId; 0 },
+            capture = { captures++; profile("local") })
+        assertEquals(listOf("peer"), merged)
+        assertEquals(IncrementalSyncReport(merged = 1, conflicts = 1, ignored = 1), report)
+        assertEquals(0, captures)
+        assertEquals(0, server.writes)
+        assertEquals(own, server.entries.getValue("local.json"))
+        assertTrue(work.listFiles()!!.isEmpty())
+    }
+
+    @Test fun invalidCaptureIdentityTypeAndScopeNeverReachUpload() = fixture { work ->
+        for (capture in listOf(profile("another"), packageData("local"),
+            profile("local").copy(bookKey = "0123456789abcdef0123456789abcdef"),
+            profile("local").copy(rows = mapOf("tb_agent_actions" to emptyList())))) {
+            val server = Server().apply { expectedDirectory = NativeReaderPreferenceDelta.DIRECTORY }
+            try { runProfile(server, work, capture = { capture }); fail("Wrong capture was published") }
+            catch (_: IllegalArgumentException) { }
+            catch (_: IOException) { }
+            assertEquals(0, server.writes)
+            assertTrue(work.listFiles()!!.isEmpty())
+        }
+    }
+
+    @Test fun globalScopeRejectsBookBindingBeforeTransport() = fixture { work ->
+        val server = Server()
+        try {
+            NativeIncrementalSyncBranch(server, "local", work).synchronize("unused",
+                "0123456789abcdef0123456789abcdef", NativeReaderPreferenceDelta.TYPE,
+                merge = { fail("Unexpected merge"); 0 }, capture = { error("Unexpected capture") })
+            fail("Global branch accepted a book")
+        } catch (_: IllegalArgumentException) { }
+        assertEquals(0, server.writes)
+    }
+
+    @Test fun missingOrBlankOwnEtagProtectsGlobalFileAfterMergingPeers() = fixture { work ->
+        for (etag in listOf(null, "", "   ")) {
+            val server = Server(linkedMapOf("local.json" to profile("local").encode(),
+                "peer.json" to profile("peer").encode())).apply { ownEtag = etag }
+            val merged = mutableListOf<String>()
+            var captures = 0
+            val report = runProfile(server, work, merge = { merged += it.deviceId; 0 },
+                capture = { captures++; profile("local") })
+            assertEquals(listOf("local", "peer"), merged)
+            assertEquals(IncrementalSyncReport(merged = 2, conflicts = 1), report)
+            assertEquals(0, captures); assertEquals(0, server.writes)
+            assertTrue(work.listFiles()!!.isEmpty())
+        }
+    }
+
 }

@@ -1,6 +1,8 @@
 package com.aceinandroid.inkflow
 
 import android.content.Context
+import com.aceinandroid.inkflow.core.sync.ReadingAgentDelta
+import com.aceinandroid.inkflow.core.sync.VocabularyDelta
 import java.io.File
 import java.io.IOException
 import java.util.UUID
@@ -58,7 +60,9 @@ internal class NativeIncrementalSync(private val context: Context) {
             val branches = local.books().map { (key, id) -> Triple("inkflow/data/reading-agent/$key", key, id) } +
                 Triple("inkflow/data/vocabulary/v1", null, null)
             for ((directory, key, id) in branches) {
-                report += protocol.synchronize(directory, key, merge = { data ->
+                report += protocol.synchronize(directory, key,
+                    expectedType = if (key == null) VocabularyDelta.TYPE
+                        else ReadingAgentDelta.TYPE, merge = { data ->
                     try { local.merge(data, id) }
                     catch (failure: android.database.sqlite.SQLiteException) {
                         throw IOException("Rejected incremental SQLite package", failure)
@@ -66,6 +70,7 @@ internal class NativeIncrementalSync(private val context: Context) {
                 }, capture = { local.capture(key, id) })
             }
             report += NativeSyncIntegration.synchronizeSkills(context, store, device, protocol)
+            report += NativeSyncIntegration.synchronizeReaderPreferences(store, device, protocol)
             preferences.edit().putString("last_report", "${report.merged}/${report.uploaded}/${report.conflicts}/${report.ignored}")
                 .putLong("last_success", System.currentTimeMillis()).apply()
             return report

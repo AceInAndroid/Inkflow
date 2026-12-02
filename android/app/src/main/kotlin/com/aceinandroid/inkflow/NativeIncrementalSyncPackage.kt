@@ -58,7 +58,7 @@ internal data class NativeIncrementalSyncPackage(
                 require(root is JSONObject && parser.nextClean() == '\u0000')
                 require(root.get("schemaVersion") == 1)
                 val type = root.getString("type")
-                require(type == ReadingAgentDelta.TYPE || type == VocabularyDelta.TYPE)
+                require(type in setOf(ReadingAgentDelta.TYPE, VocabularyDelta.TYPE, NativeReaderPreferenceDelta.TYPE))
                 val device = root.getString("deviceId")
                 require(validDevice(device))
                 val generated = integer(root.get("generatedAt"))
@@ -67,12 +67,18 @@ internal data class NativeIncrementalSyncPackage(
                     require(ReadingAgentDelta.bookKey(it) == it)
                 } else null
                 if (type == VocabularyDelta.TYPE) require(root.getString("language") == VocabularyDelta.LANGUAGE)
-                val expected = setOf("type", "schemaVersion", "deviceId", "generatedAt", "rows",
-                    if (type == ReadingAgentDelta.TYPE) "bookKey" else "language")
+                val expected = setOf("type", "schemaVersion", "deviceId", "generatedAt", "rows") + when (type) {
+                    ReadingAgentDelta.TYPE -> setOf("bookKey")
+                    VocabularyDelta.TYPE -> setOf("language")
+                    else -> emptySet()
+                }
                 require(root.keys().asSequence().toSet() == expected) { "Unsupported envelope fields" }
                 val tables = root.getJSONObject("rows")
-                val allowed = if (type == ReadingAgentDelta.TYPE) ReadingAgentDelta.tables.map { it.name }.toSet()
-                    else setOf("tb_vocabulary", "tb_reading_sync_tombstones")
+                val allowed = when (type) {
+                    ReadingAgentDelta.TYPE -> ReadingAgentDelta.tables.map { it.name }.toSet()
+                    VocabularyDelta.TYPE -> setOf("tb_vocabulary", "tb_reading_sync_tombstones")
+                    else -> setOf("tb_reader_profile_items", "tb_reading_sync_tombstones")
+                }
                 var count = 0
                 val rows = tables.keys().asSequence().associateWith { table ->
                     require(table in allowed) { "Unsupported delta table" }

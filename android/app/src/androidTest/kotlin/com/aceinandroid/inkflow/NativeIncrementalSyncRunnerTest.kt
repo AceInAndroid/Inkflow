@@ -6,6 +6,10 @@ import android.content.SharedPreferences
 import android.database.DatabaseErrorHandler
 import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
+import com.aceinandroid.inkflow.ai.NativeReadingActions
+import com.aceinandroid.inkflow.ai.NativeReaderPreferenceState
+import com.aceinandroid.inkflow.core.ai.ReaderProfileStatus
+import com.aceinandroid.inkflow.core.ai.ReaderProfileRules
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.json.JSONObject
@@ -84,17 +88,18 @@ class NativeIncrementalSyncRunnerTest {
             assertNotEquals(a.id, b.id)
             first.writableDatabase.execSQL("INSERT INTO tb_reading_memory_documents(id,book_id,title,markdown,created_at,updated_at) VALUES ('memory',?,'Title','User memory',10,100)", arrayOf(a.id))
             val server = Server()
-            assertEquals(3, NativeIncrementalSync(firstContext).synchronize(first, server).uploaded)
+            assertEquals(4, NativeIncrementalSync(firstContext).synchronize(first, server).uploaded)
             NativeIncrementalSync(secondContext).synchronize(second, server)
             second.readableDatabase.rawQuery("SELECT book_id,markdown FROM tb_reading_memory_documents WHERE id='memory'", null).use {
                 assertTrue(it.moveToFirst()); assertEquals(b.id, it.getLong(0)); assertEquals("User memory", it.getString(1))
             }
             assertEquals(0.0, second.all().first { it.id == b.id }.progress, 0.00001)
             // The second installation also publishes its unrelated filler book branch.
-            assertEquals(7, server.entries.size)
+            assertEquals(9, server.entries.size)
             assertEquals(2, server.entries.keys.count { it.contains("reading-skills/v1") })
             assertEquals(3, server.entries.keys.count { it.contains("reading-agent") })
             assertEquals(2, server.entries.keys.count { it.contains("vocabulary/v1") })
+            assertEquals(2, server.entries.keys.count { it.contains("reader-preferences/v1") })
         } finally { first.close(); second.close() }
     }
 
@@ -118,4 +123,83 @@ class NativeIncrementalSyncRunnerTest {
             assertEquals(future, server.entries.getValue(key).text)
         } finally { store.close() }
     }
+    @Test fun emptyLibrariesExchangeAuthorizedGlobalDecisionsAndResetWithoutRemoteActionOrAiSessionWrites() = sandbox { root ->
+        val aContext = LocalContext(File(root, "first"))
+        val bContext = LocalContext(File(root, "second"))
+        BookStore(aContext).use { a -> BookStore(bContext).use { b ->
+            val key = "explanationDepth"
+            val aActions = NativeReadingActions(a) { 100L }.readerPreferences
+            val bActions = NativeReadingActions(b) { 200L }.readerPreferences
+            aActions.confirm(aActions.expectation(key), "brief", "device-a", true)
+            val candidateKey = "explanationOrder"
+            val candidate = ReaderProfileRules.recordEvidence(null, candidateKey,
+                mapOf("order" to "step_by_step"), "authentic-local-session", 10L)
+            val candidateState = NativeReaderPreferenceState.create(candidateKey, null, 0L, candidate)
+            a.writableDatabase.insertOrThrow("tb_reader_profile_items", null,
+                NativeReaderPreferenceState.values(candidateState))
+            val candidateBefore = NativeReaderPreferenceState.encode(candidateState)
+            val bBefore = bActions.expectation(key)
+            val server = Server()
+            val aSync = NativeIncrementalSync(aContext)
+            val bSync = NativeIncrementalSync(bContext)
+            assertEquals(3, aSync.synchronize(a, server).uploaded)
+            bSync.synchronize(b, server)
+            assertTrue(a.all().isEmpty()); assertTrue(b.all().isEmpty())
+            fun state(store: BookStore) = store.readableDatabase.rawQuery(
+                "SELECT value_json FROM tb_reader_profile_items WHERE profile_key = ?", arrayOf(key)).use {
+                assertTrue(it.moveToFirst())
+                requireNotNull(NativeReaderPreferenceState.parse(key, it.getString(0)))
+            }
+            assertEquals(ReaderProfileStatus.CONFIRMED, state(b).register!!.effective!!.status)
+            assertNotEquals(bBefore, bActions.expectation(key))
+            assertTrue(bActions.history().isEmpty())
+            b.readableDatabase.rawQuery("SELECT count(*) FROM tb_reader_profile_items WHERE profile_key = ?",
+                arrayOf(candidateKey)).use { assertTrue(it.moveToFirst()); assertEquals(0L, it.getLong(0)) }
+            bActions.reject(bActions.expectation(key), "detailed", "device-b", true)
+            val expiry = state(b).register!!.effective!!.rejectedUntil
+            bSync.synchronize(b, server)
+            aSync.synchronize(a, server)
+            assertEquals(ReaderProfileStatus.REJECTED, state(a).register!!.effective!!.status)
+            assertEquals(expiry, state(a).register!!.effective!!.rejectedUntil)
+            aActions.reset(aActions.expectation(key), "device-a", true)
+            aSync.synchronize(a, server)
+            bSync.synchronize(b, server)
+            assertNull(state(b).register!!.effective)
+            assertEquals(2, aActions.history().size)
+            assertEquals(1, bActions.history().size)
+            a.readableDatabase.rawQuery("SELECT value_json FROM tb_reader_profile_items WHERE profile_key = ?",
+                arrayOf(candidateKey)).use { assertTrue(it.moveToFirst()); assertEquals(candidateBefore, it.getString(0)) }
+            for (store in listOf(a, b)) for (table in listOf("tb_ai_sessions")) {
+                store.readableDatabase.rawQuery("SELECT count(*) FROM $table", null).use {
+                    assertTrue(it.moveToFirst()); assertEquals(0L, it.getLong(0))
+                }
+            }
+            for (context in listOf(aContext, bContext))
+                assertTrue(context.getSharedPreferences("native_ai_workspace", Context.MODE_PRIVATE).all.isEmpty())
+            assertEquals(2, server.entries.keys.count { it.contains("reader-preferences/v1") })
+            server.entries.filterKeys { it.contains("reader-preferences/v1") }.values.forEach {
+                assertFalse(it.text.contains("profileAction"))
+                assertFalse(it.text.contains("before_snapshot"))
+                assertFalse(it.text.contains("authentic-local-session"))
+            }
+        } }
+    }
+
+    @Test fun futureOwnProfileBranchIsProtectedIndependentlyOfVocabularyAndSkills() = sandbox { root ->
+        val context = LocalContext(File(root, "first"))
+        BookStore(context).use { store ->
+            val sync = NativeIncrementalSync(context)
+            val server = Server()
+            sync.synchronize(store, server)
+            val key = server.entries.keys.single { it.contains("reader-preferences/v1") }
+            val original = server.entries.getValue(key)
+            val future = JSONObject(original.text).put("schemaVersion", 99).toString()
+            server.entries[key] = Server.Entry(future, original.etag)
+            val report = sync.synchronize(store, server)
+            assertEquals(IncrementalSyncReport(merged = 2, uploaded = 2, conflicts = 1, ignored = 1), report)
+            assertEquals(future, server.entries.getValue(key).text)
+            assertTrue(store.all().isEmpty())
+        }
+    }
+
 }

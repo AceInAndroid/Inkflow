@@ -2,11 +2,16 @@
 
 Status: shared-core rules plus native atomic state/whole-database transport binding.
 Authorized confirm/reject/reset/history/30-day undo now have an internal adapter
-through NativeReadingActions. Native collection, production UI/authorization wiring,
-global delta, gateway adoption/audit remain disabled or pending. Historical foundation results and the
+through NativeReadingActions. Versioned global WebDAV delta now has a separate
+privacy-preserving native adapter. Native collection, production UI/authorization
+wiring and gateway adoption/audit remain disabled or pending. Historical foundation results and the
 December 3 increments are recorded below; they do not complete C5 or M6.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
-The complete default suite retains an unresolved API 31 reader startup timeout.
+Historical complete-suite failures remain recorded: API31 library navigation,
+API34 initial TXT page and API34 initial EPUB anchor. The latest chapter-load
+snapshot/validity fix and new device results are tracked in
+[the incremental sync and reader report](../../android/validation/2026-12-03/preference-delta-reader-load/acceptance.md).
+A later green replay does not establish the cause of every historical timeout.
 
 ## Requirements and existing boundaries
 
@@ -414,3 +419,89 @@ values never contribute prompt instructions or request authority.
 `NativeReadingActions.readerPreferences` now exposes an internal global preference boundary using its existing snapshot/journal callbacks. Profile actions carry null book_id and a typed closed action metadata format; book-scoped undo refuses them. Capture/history/decision/reset/undo share `NativeLibraryMutationGate` with restore and transact atomically. Explicit authorization and exact row-plus-reset expectation precede writes. Thirty-day undo revalidates current hash, projection, reset markers and original action semantics, then calls the core reducer to create a higher operation revision. Rejection expiry is preserved, not renewed. Legacy/opaque rows remain inert and cannot be silently converted by this writer.
 
 Twenty-two new SQLite cases and85 related actions/import/reset regressions pass107/107 per API31 FullOcr and API34 Standard. Core393, each flavor JVM303 passed/1 skipped, four APKs and strict lint pass. Independent static review reports no concrete finding; it did not run tests. [Detailed acceptance](../../android/validation/2026-12-03/preference-actions/acceptance.md) retains scope, exact build hashes and full-suite follow-up status. This adapter has **no production UI/collection/gateway caller**; it does not enable behavioral collection or complete C5/M6. Global incremental sync, authenticated collection/Beta gate, adopted-key audit and UI remain open. Existing full-snapshot sanitation removes both profile journal snapshots and witnesses, now also verified with actual writer records.
+
+
+## Global incremental transport v1 contract (2026-12-03)
+
+The next C5 increment extends the existing native WebDAV runner, package parser
+and conditional-write branch. It does not add a synchronization service, table,
+book, artifact, AI request or user decision journal entry. The fixed directory
+is `inkflow/data/reader-preferences/v1`, with one existing device-ID JSON file
+per installation. Its explicit envelope type is `inkflow.reader-preferences.v1`,
+`schemaVersion` is 1, and neither `bookKey` nor `language` is permitted. The
+branch validates the expected type independently of a nullable book key, on
+both download and capture. Legacy book, vocabulary and Skill scopes continue to
+reject profile rows. Existing byte/row/device/run limits, ETag compare-and-set,
+bad-peer isolation and protection of unrecognized own packages apply unchanged.
+
+Only `tb_reader_profile_items` and profile-specific reset rows in
+`tb_reading_sync_tombstones` may occur. A profile row is reconstructed through
+`NativeReaderPreferenceState.portable`/`values` after full projection validation.
+It carries a complete supported register and the durable observed counter,
+including losing operations. Candidate overlays, session witnesses, action
+snapshots and metadata do not cross this boundary. A registered reset remains
+portable even though its inert SQLite status is `candidate`; a candidate-only
+row has no portable representation. Native plain legacy decisions are not
+silently upgraded or assigned a new logical revision. Unsupported state privacy
+layouts fail closed; remote files and local opaque data remain intact.
+
+Capture and each whole-package merge hold `NativeLibraryMutationGate` before
+obtaining the live `BookStore` database handle, then use one SQLite transaction.
+All incoming rows must have the exact supported portable projection, no remote
+candidate/evidence, no duplicate key and no foreign tombstone scope. Malformed
+known state, same-revision different contents or a write failure rejects the
+whole package. Merge reuses `ReaderPreferenceRegister.merge`, retains the maximum
+observed ceiling and existing deterministic legacy reset bridges, and never
+extends rejection expiry. Absence is not deletion. Live candidate preservation
+must follow the existing state compatibility rules; staged-database sanitation
+must never be applied to the live database.
+
+This transport is invoked once outside the per-book loop, including an empty
+library, under the existing manual/automatic synchronization lease. HTTPS
+progress remains position-only. Transport does not confirm a candidate, create
+an observation or grant prompt authority. Native collection/Beta gating,
+production authorization UI, typed gateway adoption and adopted-key audit remain
+separate release gates. Device and fixture evidence for this increment is
+recorded separately from the historical full-snapshot validation above.
+
+
+### Incremental implementation and compatibility boundary
+
+`NativeReaderPreferenceSyncStore` now obtains `store.writableDatabase` only
+inside the shared library gate. It checks each incoming SQLite projection with
+the existing state validator, reuses the core register merge and deterministic
+legacy-marker bridge, and writes with explicit `CONFLICT_ABORT`, including
+updates. Imported extra UNIQUE constraints cannot silently replace another row.
+There is no action journal entry for receiving a remote decision; a changed row
+or fence invalidates the existing local action expectation by its normal hash.
+
+Local candidate-only rows are absent from capture. A compatible local candidate
+survives an unchanged register, a remote reset, or an expired rejection with a
+suitable candidate creation time. A confirmed decision or a rejection incompatible
+with that candidate clears it. Remote resets do not supply observation chronology
+and cannot erase local witnesses merely by arriving later. Every outgoing copy
+still removes the candidate and its witness projection. Plain legacy decisions
+are skipped on capture, and receiving a decision/fence for an existing legacy row
+rejects the entire package rather than inventing a revision or overwriting it.
+This is an explicit compatibility limitation pending a separately authorized
+migration; book/vocabulary/Skill package formats are unchanged. A rejected
+profile capture can still fail the overall run after earlier branches have
+committed, as in the existing per-branch transaction model.
+Unknown state privacy layouts reject capture/merge and preserve their bytes.
+Strict UTF-8 validation also covers legacy marker device strings.
+
+The focused API31 FullOcr and API34 Standard suites each pass43/43 cases,
+including23 new real-SQLite adapter cases and20 package/protocol/runner cases.
+Both core/flavor unit suites, app/test APKs and strict lint pass; no translation
+exemption was added. See the linked report for the complete regression outcome,
+exact APK/source hashes and the retained interrupted intermediate test compile.
+This is the native incremental adapter and fixture validation, not a fresh
+physical multi-device WebDAV test, iOS integration or completion of C5/M6.
+
+
+Final597-case regression: API31 FullOcr531 passed/65 skipped/1 initial-body failure
+(448.078s); API34 Standard532 passed/65 skipped/0 failures(462.808s).
+The API31 hardware-key test fails before dispatching any key; cached/following
+snapshot reads disagree on spinner/body after the deadline. Cache staleness versus
+late content completion is not yet established. All626 frozen sources match.
+The complete Android release gate remains open; focused passes do not override it.

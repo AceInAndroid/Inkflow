@@ -284,9 +284,17 @@ class QueryBackDeviceTest {
     }
 
     private fun assertReaderAnchor(store: BookStore, bookId: Long, format: String, chapter: Int, offset: Int, cfi: String, label: String) {
-        waitUntil(label) {
-            val current = store.all().single { it.id == bookId }
-            current.position == chapter && if (format == "epub") current.cfi == cfi else store.textOffset(bookId, chapter) == offset
+        try {
+            waitUntil(label) {
+                val current = store.all().single { it.id == bookId }
+                current.position == chapter && if (format == "epub") current.cfi == cfi else store.textOffset(bookId, chapter) == offset
+            }
+        } catch (failure: IllegalStateException) {
+            val actual = store.all().single { it.id == bookId }
+            // All callers use generated fixtures. Include exact anchors, never arbitrary book text.
+            throw AssertionError("$label: expected=$chapter:$offset:$cfi actualChapter=${actual.position} " +
+                "actualCfi=${actual.cfi} actualTextOffset=${store.textOffset(bookId, actual.position)} " +
+                "progress=${actual.progress}", failure)
         }
         val current = store.all().single { it.id == bookId }
         assertEquals(label, chapter, current.position)

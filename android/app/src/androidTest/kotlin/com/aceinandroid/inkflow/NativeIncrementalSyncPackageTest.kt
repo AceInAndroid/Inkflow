@@ -74,4 +74,25 @@ class NativeIncrementalSyncPackageTest {
             reject(packageData().encode().replace("\"generatedAt\":100", "\"generatedAt\":$clock"))
     }
 
+    @Test fun globalPreferencesHaveExplicitTypeAndNoBookOrLanguageScope() {
+        val text = NativeIncrementalSyncPackage(NativeReaderPreferenceDelta.TYPE, "device", 100,
+            mapOf("tb_reader_profile_items" to emptyList(), "tb_reading_sync_tombstones" to emptyList())).encode()
+        val decoded = NativeIncrementalSyncPackage.decode(text)
+        assertEquals(NativeReaderPreferenceDelta.TYPE, decoded.type)
+        assertNull(decoded.bookKey)
+        assertFalse(org.json.JSONObject(text).has("language"))
+        for (field in listOf("bookKey", "language", "futureExtension"))
+            reject(org.json.JSONObject(text).put(field, "untrusted").toString())
+        for (table in listOf("tb_vocabulary", "tb_agent_actions", "tb_books", "tb_book_wiki_entries"))
+            reject(text.replace("tb_reader_profile_items", table))
+        reject(text.replace("inkflow.reader-preferences.v1", "inkflow.reader-preferences.v2"))
+    }
+
+    @Test fun oldScopesCannotImportGlobalPreferenceRows() {
+        reject(packageData().encode().replace("tb_book_wiki_entries", "tb_reader_profile_items"))
+        val vocabulary = NativeIncrementalSyncPackage(VocabularyDelta.TYPE, "device", 100,
+            mapOf("tb_reader_profile_items" to emptyList())).encode()
+        reject(vocabulary)
+    }
+
 }

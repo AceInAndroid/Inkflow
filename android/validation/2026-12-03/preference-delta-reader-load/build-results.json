@@ -1,0 +1,30 @@
+{
+  "core": {
+    "tests": 393,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standardJvm": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcrJvm": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "standardLint": {
+    "errors": 0,
+    "missingTranslation": 0,
+    "warnings": 136
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslation": 0,
+    "warnings": 136
+  }
+}

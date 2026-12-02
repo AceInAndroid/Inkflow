@@ -18,8 +18,11 @@ internal class NativeIncrementalSyncBranch(private val client: WebDavClient, pri
     private var packages = 0
     private var downloadedBytes = 0L
 
-    fun synchronize(directory: String, key: String?, merge: (NativeIncrementalSyncPackage) -> Int,
+    fun synchronize(directory: String, key: String?, expectedType: String, merge: (NativeIncrementalSyncPackage) -> Int,
         capture: () -> NativeIncrementalSyncPackage): IncrementalSyncReport {
+        require(expectedType in setOf(ReadingAgentDelta.TYPE, VocabularyDelta.TYPE, NativeReaderPreferenceDelta.TYPE))
+        require(if (expectedType == ReadingAgentDelta.TYPE) ReadingAgentDelta.bookKey(key.orEmpty()) == key && key != null
+            else key == null) { "Incremental branch scope mismatch" }
         client.ensureDirectory(directory)
         val resources = client.resources(directory).filter { !it.directory && it.name.endsWith(".json") }
         require(resources.size <= 64) { "Incremental sync device limit exceeded" }
@@ -45,7 +48,7 @@ internal class NativeIncrementalSyncBranch(private val client: WebDavClient, pri
                 try {
                     val data = NativeIncrementalSyncPackage.decode(file.readText(Charsets.UTF_8))
                     require(data.deviceId + ".json" == resource.name && data.bookKey == key)
-                    require(data.type == if (key == null) VocabularyDelta.TYPE else ReadingAgentDelta.TYPE)
+                    require(data.type == expectedType)
                     conflicts += merge(data)
                     merged++
                 } catch (_: IOException) {
@@ -62,7 +65,14 @@ internal class NativeIncrementalSyncBranch(private val client: WebDavClient, pri
         val file = File(work, "upload.json")
         var uploaded = 0
         try {
-            file.writeText(capture().encode(), Charsets.UTF_8)
+            val captured = capture()
+            require(captured.type == expectedType && captured.bookKey == key && captured.deviceId == device) {
+                "Incremental capture scope mismatch"
+            }
+            // Validate the same envelope on both sides before publishing this device's branch.
+            val encoded = captured.encode()
+            NativeIncrementalSyncPackage.decode(encoded)
+            file.writeText(encoded, Charsets.UTF_8)
             try {
                 client.upload("$directory/$ownName", file,
                     own?.etag?.let { WebDavWriteCondition.Match(it) } ?: WebDavWriteCondition.Absent)
