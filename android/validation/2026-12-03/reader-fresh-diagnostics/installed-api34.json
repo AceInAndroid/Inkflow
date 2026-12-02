@@ -1,0 +1,14 @@
+{
+  "serial": "emulator-5554",
+  "api": "34",
+  "packages": {
+    "com.aceinandroid.inkflow": {
+      "artifact": "app-standard-debug.apk",
+      "sha256": "e7bc744a62a57c90a010c72e5af98878255d6e9ff670b8907d8cbf0046ae8f6e"
+    },
+    "com.aceinandroid.inkflow.test": {
+      "artifact": "app-standard-debug-androidTest.apk",
+      "sha256": "d584e735a3aaa353c4e633c810370a62fdcd6e38433f6d1612d0dafe28352197"
+    }
+  }
+}

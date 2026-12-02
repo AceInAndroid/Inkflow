@@ -609,35 +609,61 @@ class NativeReaderLifecycleTest {
     // file paths, or error messages: whitelist numeric page descriptions and report UI flags.
     private fun syntheticReaderUiState(fixtureTitle: String, chapterTitles: List<String>): String {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
-        val root = instrumentation.uiAutomation.rootInActiveWindow
+        val automation = instrumentation.uiAutomation
         val library = NativeLocaleContext(instrumentation.targetContext).getString(R.string.library)
-        val pages = mutableListOf<String>()
         val pagePattern = Regex("[0-9]+/[0-9]+")
-        var fixtureVisible = false
-        var libraryVisible = false
-        var progressIndicatorVisible = false
-        fun visit(node: AccessibilityNodeInfo?) {
-            if (node == null) return
-            val visible = node.isVisibleToUser
-            val description = node.contentDescription?.toString()
-            val chapterIndex = chapterTitles.indexOfFirst { description?.startsWith("$it, ") == true }
-            if (chapterIndex >= 0 && pages.size < 6) {
-                val suffix = description!!.removePrefix("${chapterTitles[chapterIndex]}, ")
-                val page = suffix.takeIf(pagePattern::matches) ?: "<unparsed>"
-                val bounds = Rect().also(node::getBoundsInScreen)
-                pages += "chapter=$chapterIndex page=$page visible=$visible bounds=$bounds"
+        fun snapshot(refresh: Boolean): String {
+            val root = automation.rootInActiveWindow
+            val deadline = SystemClock.uptimeMillis() + 750
+            val pages = mutableListOf<String>()
+            var visited = 0
+            var refreshFailures = 0
+            var bounded = false
+            var fixtureVisible = false
+            var libraryVisible = false
+            var progressIndicatorVisible = false
+            fun visit(node: AccessibilityNodeInfo?, depth: Int) {
+                if (node == null) return
+                if (visited >= 192 || depth > 16 || SystemClock.uptimeMillis() >= deadline) {
+                    bounded = true
+                    return
+                }
+                visited++
+                if (refresh && !node.refresh()) { refreshFailures++; return }
+                val visible = node.isVisibleToUser
+                val description = node.contentDescription?.toString()
+                val chapterIndex = chapterTitles.indexOfFirst { description?.startsWith("$it, ") == true }
+                if (chapterIndex >= 0 && pages.size < 6) {
+                    val suffix = description!!.removePrefix("${chapterTitles[chapterIndex]}, ")
+                    val page = suffix.takeIf(pagePattern::matches) ?: "<unparsed>"
+                    val bounds = Rect().also(node::getBoundsInScreen)
+                    pages += "chapter=$chapterIndex page=$page visible=$visible bounds=$bounds"
+                }
+                if (visible) {
+                    val text = node.text?.toString()
+                    fixtureVisible = fixtureVisible || text == fixtureTitle || description == fixtureTitle
+                    libraryVisible = libraryVisible || text == library || description == library
+                    progressIndicatorVisible = progressIndicatorVisible || node.className?.toString() == "android.widget.ProgressBar"
+                }
+                val childCount = node.childCount
+                if (childCount > 192) bounded = true
+                for (index in 0 until childCount.coerceAtMost(192)) {
+                    if (visited >= 192 || SystemClock.uptimeMillis() >= deadline) { bounded = true; break }
+                    visit(node.getChild(index), depth + 1)
+                }
             }
-            if (visible) {
-                val text = node.text?.toString()
-                fixtureVisible = fixtureVisible || text == fixtureTitle || description == fixtureTitle
-                libraryVisible = libraryVisible || text == library || description == library
-                progressIndicatorVisible = progressIndicatorVisible || node.className?.toString() == "android.widget.ProgressBar"
-            }
-            for (index in 0 until node.childCount) visit(node.getChild(index))
+            visit(root, 0)
+            return "root=${root != null} appRoot=${root?.packageName?.toString() == instrumentation.targetContext.packageName} " +
+                "windowId=${root?.windowId} visited=$visited bounded=$bounded refreshFailures=$refreshFailures " +
+                "fixtureVisible=$fixtureVisible libraryVisible=$libraryVisible " +
+                "progressIndicatorVisible=$progressIndicatorVisible pages=$pages"
         }
-        visit(root)
-        return "root=${root != null} fixtureVisible=$fixtureVisible libraryVisible=$libraryVisible " +
-            "progressIndicatorVisible=$progressIndicatorVisible pages=$pages"
+        val cached = runCatching { snapshot(refresh = false) }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+        val fresh = runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+            snapshot(refresh = true)
+        }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+        return "cached=[$cached] fresh=[$fresh]"
     }
 
     private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {

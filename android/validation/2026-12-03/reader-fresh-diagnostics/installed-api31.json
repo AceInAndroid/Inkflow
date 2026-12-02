@@ -1,0 +1,14 @@
+{
+  "serial": "emulator-5556",
+  "api": "31",
+  "packages": {
+    "com.aceinandroid.inkflow": {
+      "artifact": "app-fullOcr-debug.apk",
+      "sha256": "90206a481b53418c6c790a600874e16679b013943b7e1abcbfd113805033929f"
+    },
+    "com.aceinandroid.inkflow.test": {
+      "artifact": "app-fullOcr-debug-androidTest.apk",
+      "sha256": "aaee5f652238e00a35c2bf0a29e3db4c3d830f5b419a65df0f3fc353e830a60f"
+    }
+  }
+}
