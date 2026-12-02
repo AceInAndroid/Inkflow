@@ -4,6 +4,9 @@ import android.content.ContentValues
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import java.io.IOException
+import java.security.MessageDigest
+import com.aceinandroid.inkflow.ai.NativeReaderPreferenceState
+import com.aceinandroid.inkflow.core.ai.ReaderPreferenceRegister
 
 /** Persistent reset barriers. Absence is never a reset and markers contain no preference value or witness. */
 internal object NativePortableProfileResets {
@@ -58,15 +61,40 @@ internal object NativePortableProfileResets {
         apply(db, markers)
     }
 
-    /** Sticky against every legacy/unversioned row, including clocks in the future.
-     * A future explicit decision needs a versioned register that acknowledges the reset;
-     * timestamp-only rows cannot clear it. Native decision/reset writers remain disabled.
-     */
+    /** Legacy rows cannot clear a fence. Complete registered states use the same reset merge. */
     fun apply(db: SQLiteDatabase, markers: List<Marker> = read(db)) {
         if (markers.isEmpty() || !NativePortableDatabaseSnapshot.validateProfileTable(db)) return
-        markers.map { it.key }.distinct().forEach { key ->
-            db.delete("tb_reader_profile_items", "profile_key COLLATE BINARY = ?", arrayOf(key))
+        markers.groupBy { it.key }.forEach { (key, barriers) ->
+            val state = db.rawQuery("SELECT * FROM tb_reader_profile_items WHERE profile_key COLLATE BINARY = ?",
+                arrayOf(key)).use { row ->
+                if (!row.moveToFirst()) return@forEach
+                val parsed = NativeReaderPreferenceState.parse(key,
+                    row.getString(row.getColumnIndexOrThrow("value_json")))
+                if (parsed != null) NativeReaderPreferenceState.validateProjection(row, parsed)
+                parsed
+            }
+            if (state?.register == null) {
+                db.delete("tb_reader_profile_items", "profile_key COLLATE BINARY = ?", arrayOf(key))
+            } else {
+                val registers = listOf(state.register) + barriers.map(::register)
+                val winner = registers.reduce(ReaderPreferenceRegister::merge)
+                val portable = NativeReaderPreferenceState.create(key, winner,
+                    maxOf(state.observedCounter!!, barriers.maxOf { it.at }))
+                require(db.update("tb_reader_profile_items", NativeReaderPreferenceState.values(portable),
+                    "profile_key COLLATE BINARY = ?", arrayOf(key)) == 1) { "Cannot apply profile reset" }
+            }
         }
+    }
+
+    /** Stable evidence-free bridge; the legacy. namespace is reserved, not a native device ID. */
+    internal fun register(marker: Marker): ReaderPreferenceRegister.Record {
+        val digest = MessageDigest.getInstance("SHA-256").digest(marker.device.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it.toInt() and 255) }
+        return ReaderPreferenceRegister.decode(mapOf(
+            "kind" to ReaderPreferenceRegister.KIND, "schemaVersion" to ReaderPreferenceRegister.SCHEMA_VERSION,
+            "key" to marker.key, "revision" to mapOf("counter" to marker.at, "deviceId" to "legacy.$digest"),
+            "operation" to "reset", "effective" to null, "acknowledgedReset" to null,
+        ))
     }
 
     private fun identity(value: String) = value.length in 1..128 && value.none {

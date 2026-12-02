@@ -1,0 +1,664 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest:
+INSTRUMENTATION_STATUS: test=stateAndProjectionAreDetachedFromReturnedMapsAndContentValues
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stateAndProjectionAreDetachedFromReturnedMapsAndContentValues
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=everyDerivedProjectionColumnIsValidatedWithItsScalarType
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=everyDerivedProjectionColumnIsValidatedWithItsScalarType
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=localObservationMustActuallyBeCandidate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=localObservationMustActuallyBeCandidate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyValuesAreNotImplicitlyUpgradedOrGivenWitnesses
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyValuesAreNotImplicitlyUpgradedOrGivenWitnesses
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$j70pTeMdeJsg5Gw0NENhxS6xZoM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.withRow(NativeReaderPreferenceStateTest.kt:212)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax(NativeReaderPreferenceStateTest.kt:201)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Unterminated object at line 1 column 42
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.nextInObject(JsonReader.java:649)
+	at android.util.JsonReader.peek(JsonReader.java:351)
+	at android.util.JsonReader.hasNext(JsonReader.java:321)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec$Parser.value(NativeReaderPreferenceRegisterCodec.kt:106)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:23)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.validateProjection(NativeReaderPreferenceState.kt:123)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$pCd8Dp9QS2AsiNRUstzuuHqgArM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 39 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax(com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest):
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$j70pTeMdeJsg5Gw0NENhxS6xZoM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.withRow(NativeReaderPreferenceStateTest.kt:212)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax(NativeReaderPreferenceStateTest.kt:201)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Unterminated object at line 1 column 42
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.nextInObject(JsonReader.java:649)
+	at android.util.JsonReader.peek(JsonReader.java:351)
+	at android.util.JsonReader.hasNext(JsonReader.java:321)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec$Parser.value(NativeReaderPreferenceRegisterCodec.kt:106)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:23)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.validateProjection(NativeReaderPreferenceState.kt:123)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$pCd8Dp9QS2AsiNRUstzuuHqgArM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 39 more
+
+INSTRUMENTATION_STATUS: test=projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=observedCounterCannotRegressOrUseNonIntegralEncoding
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=observedCounterCannotRegressOrUseNonIntegralEncoding
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=keyMismatchFailsAtContainerRegisterAndCandidateBoundaries
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=keyMismatchFailsAtContainerRegisterAndCandidateBoundaries
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=candidateAfterExpiredRejectionIsStrippedWithoutRenewingItsExpiry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=candidateAfterExpiredRejectionIsStrippedWithoutRenewingItsExpiry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownRegisterOperationRemainsOpaqueAndNonExecutable
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownRegisterOperationRemainsOpaqueAndNonExecutable
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resetCanRetainNewLocalObservationsButPortableResetCannotLeakThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resetCanRetainNewLocalObservationsButPortableResetCannotLeakThem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resetIsAnInertCandidateProjectionAndSurvivesPortableProjection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resetIsAnInertCandidateProjectionAndSurvivesPortableProjection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=completeDecisionAndProjectionRoundTripThroughRealV22SQLite
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=completeDecisionAndProjectionRoundTripThroughRealV22SQLite
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownStateVersionAndExtraFieldsRoundTripOpaqueWithoutAuthority
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownStateVersionAndExtraFieldsRoundTripOpaqueWithoutAuthority
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rawEnvelopeUsesTheSameStrictJsonBoundary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary(NativeReaderPreferenceStateTest.kt:158)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Expected EOF at line 1 column 421
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.peek(JsonReader.java:358)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:24)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.parse(NativeReaderPreferenceState.kt:38)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary$lambda$0(NativeReaderPreferenceStateTest.kt:158)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$rfCqKy59ezpKnuzbwX42tO50r5g(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 35 more
+
+INSTRUMENTATION_STATUS: stream=
+Error in rawEnvelopeUsesTheSameStrictJsonBoundary(com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest):
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary(NativeReaderPreferenceStateTest.kt:158)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Expected EOF at line 1 column 421
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.peek(JsonReader.java:358)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:24)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.parse(NativeReaderPreferenceState.kt:38)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary$lambda$0(NativeReaderPreferenceStateTest.kt:158)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$rfCqKy59ezpKnuzbwX42tO50r5g(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 35 more
+
+INSTRUMENTATION_STATUS: test=rawEnvelopeUsesTheSameStrictJsonBoundary
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=candidateOnlyStateHasNoPortableRowOrConfirmedInstruction
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=candidateOnlyStateHasNoPortableRowOrConfirmedInstruction
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=candidateCannotOverrideConfirmedOrUnexpiredRejectedDecision
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=candidateCannotOverrideConfirmedOrUnexpiredRejectedDecision
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest:
+INSTRUMENTATION_STATUS: test=expiredRejectionUndoRetainsOriginalDecisionAndExpiry
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=expiredRejectionUndoRetainsOriginalDecisionAndExpiry
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=trailingTokensAndCommentsReject
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=trailingTokensAndCommentsReject
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownKindVersionKeyAndOperationRoundTripWithoutExecution
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownKindVersionKeyAndOperationRoundTripWithoutExecution
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=depthAndNodeBudgetsMatchCoreExactly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=depthAndNodeBudgetsMatchCoreExactly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=injectionRemainsDataAndOnlyExactVocabularyProducesFixedHints
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=injectionRemainsDataAndOnlyExactVocabularyProducesFixedHints
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=int64ExtremesRemainExactIncludingRevisionAndDecisionTimes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=int64ExtremesRemainExactIncludingRevisionAndDecisionTimes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=supportedDecisionAndResetRoundTrip
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=supportedDecisionAndResetRoundTrip
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidNumbersAndNonIntegerCoreFieldsReject
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidNumbersAndNonIntegerCoreFieldsReject
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=duplicateKeysRejectAtEveryLevelIncludingEscapedAliasesAndNulls
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateKeysRejectAtEveryLevelIncludingEscapedAliasesAndNulls
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=strictUtf8RawByteLimitIncludesWhitespaceAndMultibyteText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=strictUtf8RawByteLimitIncludesWhitespaceAndMultibyteText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=malformedGrammarAndNonObjectRootsReject
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=malformedGrammarAndNonObjectRootsReject
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=recordsAndEncodedSnapshotsDetachMutableInput
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=recordsAndEncodedSnapshotsDetachMutableInput
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=canonicalEncodingSortsRecursivelyAndSafelyEscapesStrings
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=canonicalEncodingSortsRecursivelyAndSafelyEscapesStrings
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=androidLeniencyLoopholesAndInvalidUnicodeReject
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=androidLeniencyLoopholesAndInvalidUnicodeReject
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=objectArrayKeyAndStringBudgetsMatchCore
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodecTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=objectArrayKeyAndStringBudgetsMatchCore
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest:
+INSTRUMENTATION_STATUS: test=markerMappingIsStableExactAndHasNoValueOrEvidence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=markerMappingIsStableExactAndHasNoValueOrEvidence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=highCounterWithoutAcknowledgementCannotRestoreAResetPreference
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=highCounterWithoutAcknowledgementCannotRestoreAResetPreference
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=acknowledgedExplicitDecisionSurvivesRepeatedLegacyFenceApplication
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=34
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=acknowledgedExplicitDecisionSurvivesRepeatedLegacyFenceApplication
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resetWithLocalCandidateBecomesEvidenceFreeAndRetainsMaximumFence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=35
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resetWithLocalCandidateBecomesEvidenceFreeAndRetainsMaximumFence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=malformedProjectionAndUnknownPrivacyStateFailBeforeFenceCanDiscardThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=36
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=malformedProjectionAndUnknownPrivacyStateFailBeforeFenceCanDiscardThem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=aNewerUnacknowledgedFenceWinsWithoutRenewingDecisionTimes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=37
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=aNewerUnacknowledgedFenceWinsWithoutRenewingDecisionTimes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=futureLegacyDecisionIsStillDeletedAndAbsenceDoesNotCreateState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativePortablePreferenceStateResetTest
+INSTRUMENTATION_STATUS: current=38
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=38
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=futureLegacyDecisionIsStillDeletedAndAbsenceDoesNotCreateState
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 0.241
+There were 2 failures:
+1) projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax(com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest)
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$j70pTeMdeJsg5Gw0NENhxS6xZoM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda12.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.withRow(NativeReaderPreferenceStateTest.kt:212)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax(NativeReaderPreferenceStateTest.kt:201)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Unterminated object at line 1 column 42
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.nextInObject(JsonReader.java:649)
+	at android.util.JsonReader.peek(JsonReader.java:351)
+	at android.util.JsonReader.hasNext(JsonReader.java:321)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec$Parser.value(NativeReaderPreferenceRegisterCodec.kt:106)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:23)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.validateProjection(NativeReaderPreferenceState.kt:123)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.projectionWitnessJsonAlsoRejectsAndroidPermissiveSyntax$lambda$0$0(NativeReaderPreferenceStateTest.kt:202)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$pCd8Dp9QS2AsiNRUstzuuHqgArM(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda14.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 39 more
+2) rawEnvelopeUsesTheSameStrictJsonBoundary(com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest)
+java.lang.AssertionError: unexpected exception type thrown; expected:<java.lang.IllegalArgumentException> but was:<android.util.MalformedJsonException>
+	at org.junit.Assert.assertThrows(Assert.java:1020)
+	at org.junit.Assert.assertThrows(Assert.java:981)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary(NativeReaderPreferenceStateTest.kt:158)
+	... 32 trimmed
+Caused by: android.util.MalformedJsonException: Expected EOF at line 1 column 421
+	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+	at android.util.JsonReader.peek(JsonReader.java:358)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceRegisterCodec.parseObject(NativeReaderPreferenceRegisterCodec.kt:24)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceState.parse(NativeReaderPreferenceState.kt:38)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.rawEnvelopeUsesTheSameStrictJsonBoundary$lambda$0(NativeReaderPreferenceStateTest.kt:158)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest.$r8$lambda$rfCqKy59ezpKnuzbwX42tO50r5g(Unknown Source:0)
+	at com.aceinandroid.inkflow.ai.NativeReaderPreferenceStateTest$$ExternalSyntheticLambda16.run(D8$$SyntheticClass:0)
+	at org.junit.Assert.assertThrows(Assert.java:1001)
+	... 35 more
+
+FAILURES!!!
+Tests run: 38,  Failures: 2
+
+
+INSTRUMENTATION_CODE: -1

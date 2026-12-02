@@ -1,5 +1,7 @@
 package com.aceinandroid.inkflow
 
+import android.content.ContentValues
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteDatabaseCorruptException
 import android.database.DatabaseErrorHandler
@@ -7,6 +9,7 @@ import android.os.Build
 import android.util.JsonReader
 import android.util.JsonToken
 import androidx.core.database.sqlite.transaction
+import com.aceinandroid.inkflow.ai.NativeReaderPreferenceState
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -111,17 +114,7 @@ internal object NativePortableDatabaseSnapshot {
                 if (!it.moveToFirst() || it.getInt(0) != 1) throw IOException("Cannot erase private snapshot data")
             }
             db.transaction {
-                if (profile) {
-                    db.rawQuery("""SELECT 1 FROM tb_reader_profile_items
-                        WHERE typeof(profile_key) != 'text' OR typeof(value_json) != 'text'
-                        OR status NOT IN ('candidate', 'confirmed', 'rejected') LIMIT 1""", null).use {
-                        if (it.moveToFirst()) throw IOException("Incompatible profile decision")
-                    }
-                    db.delete("tb_reader_profile_items", "status = 'candidate'", null)
-                    db.execSQL("""UPDATE tb_reader_profile_items SET evidence_count = 0,
-                        evidence_sessions_json = '[]',
-                        confidence = CASE status WHEN 'confirmed' THEN 1 ELSE 0 END""")
-                }
+                if (profile) sanitizeProfile(db)
                 NativePortableProfileResets.apply(db, profileResets)
                 if (actions) removeProfileActions(db)
             }
@@ -131,6 +124,49 @@ internal object NativePortableDatabaseSnapshot {
                 if (!it.moveToFirst() || it.getString(0) != "ok" || it.moveToNext())
                     throw IOException("Portable database is corrupt")
             }
+        }
+    }
+
+    /** Validate complete known rows before stripping candidates or applying legacy reset fences. */
+    private fun sanitizeProfile(db: SQLiteDatabase) {
+        val projection = mutableListOf<Pair<String, ContentValues?>>()
+        db.rawQuery("SELECT * FROM tb_reader_profile_items", null).use { rows ->
+            val keyIndex = rows.getColumnIndexOrThrow("profile_key")
+            val valueIndex = rows.getColumnIndexOrThrow("value_json")
+            val statusIndex = rows.getColumnIndexOrThrow("status")
+            while (rows.moveToNext()) {
+                if (rows.getType(keyIndex) != Cursor.FIELD_TYPE_STRING ||
+                    rows.getType(valueIndex) != Cursor.FIELD_TYPE_STRING ||
+                    rows.getString(statusIndex) !in setOf("candidate", "confirmed", "rejected"))
+                    throw IOException("Incompatible profile decision")
+                val key = rows.getString(keyIndex)
+                val raw = rows.getString(valueIndex)
+                val values = try {
+                    val state = NativeReaderPreferenceState.parse(key, raw)
+                    if (state != null) {
+                        require(state.isSupported) { "Unknown preference state privacy layout" }
+                        NativeReaderPreferenceState.validateProjection(rows, state)
+                        NativeReaderPreferenceState.portable(state)?.let(NativeReaderPreferenceState::values)
+                    } else if (rows.getString(statusIndex) == "candidate") null
+                    else ContentValues().apply {
+                        // Legacy values remain opaque; only their existing local witness projection is erased.
+                        put("evidence_count", 0)
+                        put("evidence_sessions_json", "[]")
+                        put("confidence", if (rows.getString(statusIndex) == "confirmed") 1.0 else 0.0)
+                    }
+                } catch (error: Exception) {
+                    throw IOException("Incompatible preference state; portable export refused", error)
+                }
+                projection += key to values
+            }
+        }
+        // Never delete by status: a registered reset deliberately projects as an inert candidate.
+        for ((key, values) in projection) {
+            val where = "profile_key COLLATE BINARY = ?"
+            val count = if (values == null) db.delete("tb_reader_profile_items", where, arrayOf(key))
+                else db.updateWithOnConflict("tb_reader_profile_items", values, where, arrayOf(key),
+                    SQLiteDatabase.CONFLICT_ABORT)
+            if (count != 1) throw IOException("Cannot project portable preference row")
         }
     }
 

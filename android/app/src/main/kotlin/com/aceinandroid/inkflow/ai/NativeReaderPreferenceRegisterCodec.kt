@@ -11,21 +11,26 @@ internal object NativeReaderPreferenceRegisterCodec {
     private val number = Regex("-?(?:0|[1-9][0-9]*)(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?")
     private const val delimiters = "{}[]:, \t\r\n"
 
-    fun parse(text: String): ReaderPreferenceRegister.Record {
+    fun parse(text: String): ReaderPreferenceRegister.Record = ReaderPreferenceRegister.decode(parseObject(text))
+
+    /** The same strict raw boundary is shared by the containing v22 state envelope. */
+    fun parseObject(text: String): Map<String, Any?> {
         checkBytes(text)
         checkLexemes(text)
         return JsonReader(StringReader(text)).use { reader ->
             reader.isLenient = false
-            require(reader.peek() == JsonToken.BEGIN_OBJECT) { "Expected preference register object" }
+            require(reader.peek() == JsonToken.BEGIN_OBJECT) { "Expected preference object" }
             val fields = Parser(reader).value(0)
-            require(reader.peek() == JsonToken.END_DOCUMENT) { "Trailing preference register data" }
+            require(reader.peek() == JsonToken.END_DOCUMENT) { "Trailing preference data" }
             @Suppress("UNCHECKED_CAST")
-            ReaderPreferenceRegister.decode(fields as Map<String, Any?>)
+            (fields as Map<String, Any?>)
         }
     }
 
-    fun encode(record: ReaderPreferenceRegister.Record): String = buildString {
-        appendJson(ReaderPreferenceRegister.encode(record))
+    fun encode(record: ReaderPreferenceRegister.Record): String = encodeObject(ReaderPreferenceRegister.encode(record))
+
+    fun encodeObject(fields: Map<String, Any?>): String = buildString {
+        appendJson(ReaderProfileCodec.snapshot(fields))
     }.also(::checkBytes)
 
     private fun checkBytes(text: String) {

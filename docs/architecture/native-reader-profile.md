@@ -1,9 +1,11 @@
 # Native ReaderProfile foundation (C5, preliminary)
 
-Status: pure shared-core foundation, validated by parent integration71/75. This
-slice adds no production callers, persistence, UI, model calls, dependency or sync
-format. The initial source-only handoff was followed by the tests recorded below.
-It does not complete C5 or change the master roadmap's status.
+Status: shared-core rules plus native atomic state/whole-database transport binding.
+Native collection, authorized decision/reset/undo writers, global delta, gateway
+adoption and UI remain disabled or pending. Historical foundation results and the
+December 3 increments are recorded below; they do not complete C5 or M6.
+Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
+The complete default suite retains an unresolved API 31 reader startup timeout.
 
 ## Requirements and existing boundaries
 
@@ -354,3 +356,53 @@ critical section used by whole-library export, restore and interrupted recovery.
 Future profile writers must acquire it from their initial local-state capture through
 commit; restore retains it through live replacement and rollback. It does not grant
 authorization, replace SyncGate or cover existing unrelated writers automatically.
+
+### Atomic v22 state binding contract
+
+The native state and portable transport integration reuses `tb_reader_profile_items.value_json` for a bounded
+`inkflow-reader-preference-state` schema-1 envelope. Its exact fields are `kind`,
+`schemaVersion`, `key`, `register`, `observedCounter` and `candidate`. The complete
+versioned register is evidence-free; candidate is the separate existing local
+ReaderProfileCodec candidate, including its real session witnesses. The observed
+counter retains the maximum revision encountered, even when that operation loses.
+It must never be lowered by merge, decision or undo. No second table or schema
+migration is required. The envelope's key must equal its containing SQLite key.
+
+A candidate can coexist with a reset or with an expired rejection (candidate
+creation must be at or after the original rejection expiry), but not a confirmed
+choice. It never overrides a committed decision in prompt context. Candidate-only
+state has no portable row. A portable committed state is reconstructed with
+`candidate = null` and its original effective decision timestamps/expiry. Reset is
+represented by a register with no effective decision and an inert candidate-status
+SQLite projection with zero confidence/witnesses/timestamps; it is never fabricated
+as a confirmed value or a 90-day rejection. The register, observed ceiling and all
+projection columns must be written in one SQLite transaction under the shared
+library gate. Declared projections that disagree with a known envelope fail closed.
+
+Only this reserved exact kind is interpreted. Existing plain value maps remain
+legacy decisions and are not silently upgraded or given fabricated witnesses.
+Unknown state versions/fields and unknown register kinds/operations remain opaque
+and non-executable. A future-version state cannot be exported by pretending to
+understand its privacy layout: fail without modifying its source. Known state
+transport must reconstruct its portable projection and remove the candidate before
+any whole-database snapshot, incremental package or journal reaches a transport.
+The existing legacy reset fence still applies until the corresponding complete
+registered state explicitly acknowledges the observed reset. For this bridge a legacy
+marker maps deterministically to a reset revision: counter = its positive `deleted_at`,
+device ID = `legacy.` plus lowercase SHA-256 of the exact UTF-8 marker device ID.
+The `legacy.` device namespace is reserved for this conversion. This operation has
+no wall-clock decision time and does not manufacture a value or a witness. Every
+observed marker participates in the register merge and durable counter ceiling;
+its original tombstone remains portable. A later explicit decision must acknowledge
+the greatest mapped reset. Unversioned rows remain subject to sticky deletion and
+are never converted to a registered decision. Registered state takes precedence
+over unversioned decisions, including a registered reset against a future legacy
+clock. Import retains the maximum observed counter from both complete states,
+even when one register loses, and reconstructs only evidence-free projections.
+
+This binding contract is not a writer, authorization grant, sync rollout or prompt
+adoption. Those call sites must be integrated and verified together before native
+preference collection is enabled. Prompt projection uses confirmed supported
+register decisions with exact closed vocabulary values, deterministic fixed hints
+and actual adopted-key audit. Unknown/duplicate keys and interruption-tolerance
+values never contribute prompt instructions or request authority.

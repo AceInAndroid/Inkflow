@@ -1,0 +1,189 @@
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :app:assembleStandardDebug :app:assembleFullOcrDebug :app:assembleStandardDebugAndroidTest :app:assembleFullOcrDebugAndroidTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:preFullOcrDebugAndroidTestBuild SKIPPED
+> Task :app:preStandardDebugAndroidTestBuild SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :app:generateStandardDebugAndroidTestResValues UP-TO-DATE
+> Task :core:processJvmMainResources SKIPPED
+> Task :app:mergeStandardDebugNativeDebugMetadata NO-SOURCE
+> Task :app:javaPreCompileStandardDebugAndroidTest UP-TO-DATE
+> Task :app:prepareFullOfflineAssets UP-TO-DATE
+> Task :app:mapStandardDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateStandardDebugResValues UP-TO-DATE
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :app:checkStandardDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestManifest UP-TO-DATE
+> Task :app:createStandardDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestManifest UP-TO-DATE
+> Task :app:checkStandardDebugAarMetadata UP-TO-DATE
+> Task :app:extractDeepLinksStandardDebug UP-TO-DATE
+> Task :app:mergeStandardDebugShaders UP-TO-DATE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :app:mapStandardDebugSourceSetPaths UP-TO-DATE
+> Task :app:desugarStandardDebugFileDependencies UP-TO-DATE
+> Task :app:compileStandardDebugShaders NO-SOURCE
+> Task :app:generateStandardDebugAssets UP-TO-DATE
+> Task :app:mergeStandardDebugResources UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:processStandardDebugMainManifest UP-TO-DATE
+> Task :app:mergeStandardDebugJniLibFolders UP-TO-DATE
+> Task :app:validateSigningStandardDebug UP-TO-DATE
+> Task :app:processStandardDebugManifest UP-TO-DATE
+> Task :app:checkStandardDebugDuplicateClasses UP-TO-DATE
+> Task :app:writeStandardDebugAppMetadata UP-TO-DATE
+> Task :app:processStandardDebugManifestForPackage UP-TO-DATE
+> Task :app:mergeFullOcrDebugNativeDebugMetadata NO-SOURCE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:generateFullOcrDebugBuildConfig UP-TO-DATE
+> Task :app:writeStandardDebugSigningConfigVersions UP-TO-DATE
+> Task :app:generateFullOcrDebugResValues UP-TO-DATE
+> Task :app:checkFullOcrDebugAarMetadata UP-TO-DATE
+> Task :app:mapFullOcrDebugSourceSetPaths UP-TO-DATE
+> Task :app:mergeExtDexStandardDebug UP-TO-DATE
+> Task :app:generateFullOcrDebugResources UP-TO-DATE
+> Task :app:createFullOcrDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:packageFullOcrDebugResources UP-TO-DATE
+> Task :app:extractDeepLinksFullOcrDebug UP-TO-DATE
+> Task :app:parseFullOcrDebugLocalResources UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebug UP-TO-DATE
+> Task :app:mergeFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugShaders UP-TO-DATE
+> Task :app:processFullOcrDebugMainManifest UP-TO-DATE
+> Task :app:compileFullOcrDebugShaders NO-SOURCE
+> Task :app:generateFullOcrDebugAssets UP-TO-DATE
+> Task :app:processFullOcrDebugManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifestForPackage UP-TO-DATE
+> Task :app:checkFullOcrDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarFullOcrDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexFullOcrDebug UP-TO-DATE
+> Task :app:processFullOcrDebugResources UP-TO-DATE
+> Task :app:processStandardDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugJniLibFolders UP-TO-DATE
+> Task :app:validateSigningFullOcrDebug UP-TO-DATE
+> Task :app:writeFullOcrDebugAppMetadata UP-TO-DATE
+> Task :app:writeFullOcrDebugSigningConfigVersions UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestShaders UP-TO-DATE
+> Task :app:checkStandardDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:desugarStandardDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:compileStandardDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeExtDexStandardDebugAndroidTest UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:compressStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:validateSigningStandardDebugAndroidTest UP-TO-DATE
+> Task :app:writeStandardDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResValues UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestShaders UP-TO-DATE
+> Task :app:mapFullOcrDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:compileFullOcrDebugAndroidTestShaders NO-SOURCE
+> Task :app:mergeFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:desugarFullOcrDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:mergeExtDexFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:validateSigningFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:writeFullOcrDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeStandardDebugAssets UP-TO-DATE
+> Task :app:compressStandardDebugAssets UP-TO-DATE
+> Task :app:mergeFullOcrDebugAssets UP-TO-DATE
+> Task :app:compressFullOcrDebugAssets UP-TO-DATE
+
+> Task :app:configureCMakeDebug[arm64-v8a]
+[CXX5304] Observed package id 'ndk;21.1.6352462' in inconsistent location '/Users/bingzhang/Library/Android/sdk/ndk/21.0.6113669' (Expected '/Users/bingzhang/Library/Android/sdk/ndk/21.1.6352462')
+[CXX5304] Observed package id 'ndk;21.1.6352462' in inconsistent location '/Users/bingzhang/Library/Android/sdk/ndk/21.0.6113669' (Expected '/Users/bingzhang/Library/Android/sdk/ndk/21.1.6352462')
+
+> Task :app:configureCMakeDebug[armeabi-v7a]
+> Task :app:configureCMakeDebug[x86]
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[arm64-v8a]
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[x86]
+> Task :app:buildCMakeDebug[armeabi-v7a]
+> Task :core:compileKotlinJvm
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses
+> Task :core:jvmJar
+> Task :app:mergeFullOcrDebugNativeLibs UP-TO-DATE
+> Task :app:mergeStandardDebugNativeLibs UP-TO-DATE
+> Task :app:stripStandardDebugDebugSymbols UP-TO-DATE
+> Task :app:stripFullOcrDebugDebugSymbols UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:mergeFullOcrDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripStandardDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:stripFullOcrDebugAndroidTestDebugSymbols NO-SOURCE
+
+> Task :app:compileFullOcrDebugKotlin FAILED
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceRegisterCodec.kt:33:39 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceState.kt:26:56 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceState.kt:44:39 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+
+> Task :app:compileStandardDebugKotlin FAILED
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceRegisterCodec.kt:33:39 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceState.kt:26:56 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+e: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeReaderPreferenceState.kt:44:39 Cannot access 'fun snapshot(fields: Map<String, Any?>): Map<String, Any?>': it is internal in 'com.aceinandroid.inkflow.core.ai.ReaderProfileCodec'.
+
+> Task :core:compileTestKotlinJvm
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/AiRequestPreflightTest.kt:19:37 The corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileFullOcrDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileStandardDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 4s
+105 actionable tasks: 14 executed, 91 up-to-date
+Configuration cache entry stored.

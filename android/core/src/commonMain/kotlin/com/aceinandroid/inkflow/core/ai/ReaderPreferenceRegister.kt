@@ -125,7 +125,8 @@ object ReaderPreferenceRegister {
     }
 
     fun decide(key: String, effective: Decision, deviceId: String,
-               observed: List<Record> = emptyList(), acknowledgedReset: Revision? = null): Record {
+               observed: List<Record> = emptyList(), acknowledgedReset: Revision? = null,
+               observedCounter: Long = 0): Record {
         requireObserved(key, observed)
         val fence = observed.mapNotNull {
             if (it.operation == Operation.RESET) it.revision else it.acknowledgedReset
@@ -133,25 +134,26 @@ object ReaderPreferenceRegister {
         require(fence == null || acknowledgedReset != null && acknowledgedReset >= fence) {
             "Decision must acknowledge the observed reset"
         }
-        return create(key, next(deviceId, observed, acknowledgedReset), Operation.DECISION,
+        return create(key, next(deviceId, observed, acknowledgedReset, observedCounter), Operation.DECISION,
             effective, acknowledgedReset)
     }
 
-    fun reset(key: String, deviceId: String, observed: List<Record> = emptyList()): Record {
+    fun reset(key: String, deviceId: String, observed: List<Record> = emptyList(),
+              observedCounter: Long = 0): Record {
         requireObserved(key, observed)
-        return create(key, next(deviceId, observed), Operation.RESET, null, null)
+        return create(key, next(deviceId, observed, observedCounter = observedCounter), Operation.RESET, null, null)
     }
 
     /** A proposal only: caller must verify the authorized action's current hash and undo lifetime. */
     fun undo(current: Record, previous: Record?, deviceId: String,
-             observed: List<Record> = emptyList()): Record {
+             observed: List<Record> = emptyList(), observedCounter: Long = 0): Record {
         val all = observed + listOfNotNull(current, previous)
         requireObserved(current.key, all)
-        val effective = previous?.effective ?: return reset(current.key, deviceId, all)
+        val effective = previous?.effective ?: return reset(current.key, deviceId, all, observedCounter)
         val fence = all.mapNotNull {
             if (it.operation == Operation.RESET) it.revision else it.acknowledgedReset
         }.maxOrNull()
-        return decide(current.key, effective, deviceId, all, fence)
+        return decide(current.key, effective, deviceId, all, fence, observedCounter)
     }
 
     private fun create(key: String, revision: Revision, operation: Operation,
@@ -161,8 +163,11 @@ object ReaderPreferenceRegister {
         "effective" to effective?.fields(), "acknowledgedReset" to acknowledgedReset?.fields(),
     ))
 
-    private fun next(deviceId: String, observed: List<Record>, acknowledged: Revision? = null): Revision {
-        val ceiling = maxOf(observed.maxOfOrNull { it.revision!!.counter } ?: 0, acknowledged?.counter ?: 0)
+    private fun next(deviceId: String, observed: List<Record>, acknowledged: Revision? = null,
+        observedCounter: Long = 0): Revision {
+        require(observedCounter >= 0) { "Invalid observed preference counter" }
+        val ceiling = maxOf(observed.maxOfOrNull { it.revision!!.counter } ?: 0,
+            acknowledged?.counter ?: 0, observedCounter)
         require(ceiling < Long.MAX_VALUE) { "Preference revision counter exhausted" }
         return Revision(ceiling + 1, deviceId)
     }

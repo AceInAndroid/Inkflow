@@ -101,8 +101,9 @@ object ReaderProfileCodec {
 
     fun encode(record: ReaderProfileRecord): Map<String, Any?> = record.fieldsCopy()
 
+    /** Bounded detached JSON fields for native state envelopes; grants no profile authority. */
     @Suppress("UNCHECKED_CAST")
-    internal fun snapshot(fields: Map<String, Any?>): Map<String, Any?> =
+    fun snapshot(fields: Map<String, Any?>): Map<String, Any?> =
         Budget().copy(fields, 0) as Map<String, Any?>
 
     private class Budget {
