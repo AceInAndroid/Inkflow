@@ -90,7 +90,10 @@ class NativeReaderLifecycleTest {
                     "chapterLength=$chapterLength lifecycle=${launched.state} gate=$gate persisted=[$persisted] ui=[$ui]", failure)
             }
 
+            val originalSessionId = requireNotNull(NativeReadingSessions.activeFor(book.id)).id
             repeat(2) { cycle ->
+                assertEquals("Foreground cycle created a new reading-session witness",
+                    originalSessionId, NativeReadingSessions.activeFor(book.id)?.id)
                 val previousOffset = store.textOffset(book.id, chapterIndex)
                 instrumentation.waitForIdleSync()
                 launched.onActivity { activity ->
@@ -124,6 +127,8 @@ class NativeReaderLifecycleTest {
                     NativeSyncIntegration.gate.state().activity == SyncGate.Activity.BACKGROUND &&
                         store.all().single { it.id == book.id }.updatedAt != before.updatedAt
                 }
+                assertEquals("Background reader must not supply an active session", null,
+                    NativeReadingSessions.activeFor(book.id))
                 val after = store.all().single { it.id == book.id }
                 assertTrue("Backgrounding must not mark a partly read TXT complete: ${after.progress}", after.progress < 1.0)
                 assertEquals("Backgrounding changed the reading progress", expectedProgress, after.progress, 0.000000001)
@@ -278,6 +283,7 @@ class NativeReaderLifecycleTest {
                 firstText.text.substring(minOf(savedOffset, persistedOffset), maxOf(savedOffset, persistedOffset))
                     .all(Char::isWhitespace))
 
+            val originalSessionId = requireNotNull(NativeReadingSessions.activeFor(book.id)).id
             launched.recreate()
             waitUntil("recreation restored the previous chapter's last page and exact CFI") {
                 readerPage(first.title) == lastPage &&
@@ -303,6 +309,21 @@ class NativeReaderLifecycleTest {
             instrumentation.waitForIdleSync()
             assertEquals(lastPage, readerPage(first.title))
             assertEquals(saved.cfi, store.all().single { it.id == book.id }.cfi)
+            assertEquals("Activity recreation created a new reading-session witness",
+                originalSessionId, NativeReadingSessions.activeFor(book.id)?.id)
+            launched.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            waitUntil("closing the reader revoked its active session") {
+                NativeReadingSessions.activeFor(book.id) == null &&
+                    findNode { it.isVisibleToUser && it.isEditable } != null
+            }
+            openLibraryBook(launched, title, navigateToLibrary = false)
+            waitUntil("explicit reopening restored the last page with a new session") {
+                readerPage(first.title) == lastPage && NativeReadingSessions.activeFor(book.id) != null
+            }
+            assertTrue("Explicit reopening must create a distinct reading-session witness",
+                originalSessionId != NativeReadingSessions.activeFor(book.id)?.id)
+            assertEquals("New session must keep the exact EPUB location", saved.cfi,
+                store.all().single { it.id == book.id }.cfi)
         } finally {
             try {
                 scenario?.close()
@@ -404,17 +425,20 @@ class NativeReaderLifecycleTest {
         }
     }
 
-    private fun openLibraryBook(scenario: ActivityScenario<MainActivity>, title: String) {
+    private fun openLibraryBook(scenario: ActivityScenario<MainActivity>, title: String,
+        navigateToLibrary: Boolean = true) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.waitForIdleSync()
         val library = NativeLocaleContext(instrumentation.targetContext).getString(R.string.library)
-        waitUntil("home navigation ready") {
-            findNode { it.isVisibleToUser && it.text?.toString() == library } != null &&
-                findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null
+        if (navigateToLibrary) {
+            waitUntil("home navigation ready") {
+                findNode { it.isVisibleToUser && it.text?.toString() == library } != null &&
+                    findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null
+            }
+            var libraryNode = findNode { it.isVisibleToUser && it.text?.toString() == library }
+            while (libraryNode != null && !libraryNode.isClickable) libraryNode = libraryNode.parent
+            assertTrue("Cannot open library tab", libraryNode?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true)
         }
-        var libraryNode = findNode { it.isVisibleToUser && it.text?.toString() == library }
-        while (libraryNode != null && !libraryNode.isClickable) libraryNode = libraryNode.parent
-        assertTrue("Cannot open library tab", libraryNode?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true)
         waitUntil("library search ready after splash") {
             findNode { it.isVisibleToUser && it.isEditable } != null &&
                 findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null

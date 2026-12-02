@@ -1,0 +1,63 @@
+{
+  "api31-initial": {
+    "passed": 106,
+    "conditionalSkipped": 3,
+    "failed": 1,
+    "runnerTotal": 110,
+    "completed": true
+  },
+  "api31-final": {
+    "passed": 107,
+    "conditionalSkipped": 3,
+    "failed": 0,
+    "runnerTotal": 110,
+    "completed": true
+  },
+  "api34-initial": {
+    "passed": 108,
+    "conditionalSkipped": 1,
+    "failed": 1,
+    "runnerTotal": 110,
+    "completed": true
+  },
+  "api34-final": {
+    "passed": 109,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "runnerTotal": 110,
+    "completed": true
+  },
+  "core": {
+    "tests": 379,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standardUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcrUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "standardLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  },
+  "initialFailure": "Both APIs: new reopening test clicked the Library header after already returning to Library. Final helper reuses that observed Library state, preserving the initial navigation predicate. Original failure retained; no production behavior or wait duration changed for correction.",
+  "limits": [
+    "No profile collection, persistence writer, undo UI, sync register integration or prompt adoption enabled.",
+    "Actual Android process-death restoration of new session identity not yet exercised; Activity recreation and language/background restoration passed.",
+    "Pixel8 two-hour run remains on earlier c5743a49 mystery-reader APK pair.",
+    "Shared gate only protects callers that acquire it; future profile writers must hold it through local capture and commit."
+  ]
+}

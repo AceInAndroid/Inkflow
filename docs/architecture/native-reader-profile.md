@@ -290,8 +290,8 @@ merged-union bounds, duplicate device fences, unknown versions, expired rejectio
 source immutability and staged rollback require real SQLite fixture coverage.
 
 This is the full-snapshot boundary only. Global incremental delta integration,
-atomic versioned register/projection binding, authenticated sessions, shared
-capture-to-live-replacement serialization, authorized decisions and 30-day undo
+atomic versioned register/projection binding, authenticated collection, future writers acquiring the shared
+capture-to-live-replacement gate, authorized decisions and 30-day undo
 are still required before native writers are enabled. In particular, undo needs
 an operation revision independent of the effective decision's original time;
 restoring an expired rejection must not renew `rejected_until` or loosen legacy
@@ -329,5 +329,28 @@ projection and reset acknowledgement, then extend staged import and the global d
 branch together. The current sticky legacy fence must not remove a valid future
 acknowledged projection, nor may a missing/mismatched register be interpreted as
 reset. Existing legacy expiry validation remains strict until that binding is
-validated. Shared restore serialization, authentic reading sessions, global action
+validated. The shared restore gate and native saveable reader identity are now available as
+described below; actual process-death identity validation, global action
 history/hash-safe undo, adopted-key audit and explicit UI remain pending.
+
+
+### Native reader lifetime and shared library serialization
+
+One explicit book opening defines a device-local reading session. The reader owns
+one UUID in its saveable state, independent of chat IDs, individual interactions,
+page turns and sync generations. Background/resume and language/rotation/saved-state
+restoration retain that ID. Closing the reader removes its saveable scope; explicitly
+opening the same book again creates a fresh ID. A runtime handle is resolved only
+for the resumed reader of the exact book. Pause/disposal revokes it, and a delayed
+old handle cannot revoke the replacement handle. Handles and saved-state IDs grant
+no mutation or model authority and never enter portable backup/sync. Native profile
+collection still remains disabled, including Beta-off behavior; a future action
+must validate the active handle together with the existing explicit authorization.
+
+The duration tracker owns handle resume/pause/close alongside its existing monotonic
+reading-time accounting; no profile evidence is collected by those lifecycle events.
+`NativeLibraryMutationGate` exposes the same process-wide synchronous, reentrant
+critical section used by whole-library export, restore and interrupted recovery.
+Future profile writers must acquire it from their initial local-state capture through
+commit; restore retains it through live replacement and rollback. It does not grant
+authorization, replace SyncGate or cover existing unrelated writers automatically.

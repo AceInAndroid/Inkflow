@@ -11,17 +11,21 @@ class ReadingSessionTracker(
     private val store: BookStore,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
     private val wallClock: () -> Long = System::currentTimeMillis,
+    readingSessionId: String = NativeReadingSessions.newId(),
 ) {
+    internal val identity = NativeReadingSessions.open(bookId, readingSessionId)
     private var startedAt: Long? = null
     private var startedWallAt = 0L
 
     fun resume() {
         if (startedAt != null) return
+        identity.resume()
         startedAt = clock()
         startedWallAt = wallClock()
     }
 
     fun pause() {
+        identity.pause()
         val start = startedAt ?: return
         startedAt = null
         splitReadingDuration(startedWallAt, (clock() - start).coerceAtLeast(0)).forEach { day ->
@@ -30,7 +34,9 @@ class ReadingSessionTracker(
         }
     }
 
-    fun close() = pause()
+    fun close() {
+        try { pause() } finally { identity.close() }
+    }
 }
 
 internal fun splitReadingDuration(startMillis: Long, elapsedMillis: Long): List<ReadingDay> {

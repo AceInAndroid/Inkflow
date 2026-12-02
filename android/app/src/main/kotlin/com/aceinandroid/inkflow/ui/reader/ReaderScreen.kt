@@ -149,6 +149,7 @@ import com.aceinandroid.inkflow.ReaderNarrationDialog
 import com.aceinandroid.inkflow.ReaderSearchDialog
 import com.aceinandroid.inkflow.ReaderTocDialog
 import com.aceinandroid.inkflow.ReadingNoteWorkspaceStore
+import com.aceinandroid.inkflow.NativeReadingSessions
 import com.aceinandroid.inkflow.ReadingSessionTracker
 import com.aceinandroid.inkflow.StoredAnnotation
 import com.aceinandroid.inkflow.StoredBook
@@ -234,6 +235,9 @@ fun ReaderScreen(
     openNarrationInitially: Boolean = false,
 ) {
     val context = LocalContext.current
+    // One explicit book opening is one reading session. SavedState retains it through
+    // language/rotation/process restoration; leaving the reader drops this saveable scope.
+    val readingSessionId = rememberSaveable(book.id) { NativeReadingSessions.newId() }
     val appearanceStore = remember(context) { ReaderAppearanceStore(context) }
     var appearance by remember { mutableStateOf(appearanceStore.load()) }
     ReaderSystemBars(appearance)
@@ -249,6 +253,7 @@ fun ReaderScreen(
             appColorScheme = appColorScheme,
             initialOffset = initialOffset,
             openNarrationInitially = openNarrationInitially,
+            readingSessionId = readingSessionId,
             onAppearanceChange = { updated ->
                 appearance = updated
                 appearanceStore.save(updated)
@@ -294,6 +299,7 @@ private fun ReaderContent(
     appColorScheme: androidx.compose.material3.ColorScheme,
     initialOffset: Int?,
     openNarrationInitially: Boolean,
+    readingSessionId: String,
     onAppearanceChange: (ReaderAppearance) -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -319,7 +325,9 @@ private fun ReaderContent(
     val lifecycleOwner = LocalLifecycleOwner.current
     var readingGeneration by remember(book.id) { mutableStateOf<Long?>(null) }
     var pendingPositionWrite by remember(book.id) { mutableStateOf<Job?>(null) }
-    val readingSession = remember(book.id) { ReadingSessionTracker(book.id, store) }
+    val readingSession = remember(book.id, readingSessionId) {
+        ReadingSessionTracker(book.id, store, readingSessionId = readingSessionId)
+    }
     val narrator = remember(book.id) { NarrationPlayback.obtain(context, book.id) }
     val narrationPrefix = "book:${book.id}:chapter:"
     fun narrationSourceChapter(id: String?): Int? = id?.takeIf { it.startsWith(narrationPrefix) }

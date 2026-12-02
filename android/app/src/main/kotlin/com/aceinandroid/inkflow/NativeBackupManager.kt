@@ -22,7 +22,7 @@ class NativeBackupManager(context: Context) {
     private val directories = listOf("file", "cover", "font", "bgimg")
     private val nativeFontName = Regex("[0-9a-f-]{36}\\.(ttf|otf|ttc)")
 
-    fun export(uri: Uri, store: BookStore) = synchronized(lock) {
+    fun export(uri: Uri, store: BookStore) = NativeLibraryMutationGate.withLock {
         recoverInterruptedLocked()
         store.close()
         if (!database.isFile) throw IOException("Library database is missing")
@@ -53,7 +53,7 @@ class NativeBackupManager(context: Context) {
         }
     }
 
-    fun restore(uri: Uri, store: BookStore, preserveLocalPreferences: Boolean = false) = synchronized(lock) {
+    fun restore(uri: Uri, store: BookStore, preserveLocalPreferences: Boolean = false) = NativeLibraryMutationGate.withLock {
         recoverInterruptedLocked()
         delete(stage)
         delete(rollback)
@@ -107,7 +107,7 @@ class NativeBackupManager(context: Context) {
         }
     }
 
-    fun recoverInterrupted() = synchronized(lock) { recoverInterruptedLocked() }
+    fun recoverInterrupted() = NativeLibraryMutationGate.withLock { recoverInterruptedLocked() }
 
     private fun recoverInterruptedLocked() {
         if (!marker.exists()) {
@@ -328,9 +328,5 @@ class NativeBackupManager(context: Context) {
 
     private fun File.mkdirsOrThrow() {
         if (!isDirectory && !mkdirs()) throw IOException("Cannot create backup directory")
-    }
-
-    private companion object {
-        val lock = Any()
     }
 }

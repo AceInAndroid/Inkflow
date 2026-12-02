@@ -313,6 +313,7 @@ class NativeAppLanguageTest {
                     val page = readerDescription(chapter.title)?.substringAfter(", ")?.substringBefore("/")?.toIntOrNull()
                     page != null && page > 1 && NativeSyncIntegration.gate.state().activity == SyncGate.Activity.ACTIVE_READING
                 }
+                val originalSessionId = requireNotNull(NativeReadingSessions.activeFor(book.id)).id
                 captureReaderEvidence("middle-chapter")
                 // Persist an actual page turn before comparing offsets, rather than the requested resume offset.
                 val resumedOffset = store.textOffset(book.id, chapterIndex)
@@ -353,6 +354,8 @@ class NativeAppLanguageTest {
                     val visible = requireVisibleSourceAnchor(scenario, chapter.title, chapterText, offsetBefore)
                     println("Language source anchor ${language.tag}: anchor=$offsetBefore visible=$visible")
                     captureReaderEvidence("after-${language.tag}", "anchor=$offsetBefore visible=$visible before=$anchorBefore")
+                    assertEquals("Language switch created a distinct reading-session witness",
+                        originalSessionId, NativeReadingSessions.activeFor(book.id)?.id)
                     assertEquals("Language switch lost the exact offset", offsetBefore, store.textOffset(book.id, chapterIndex))
                     val after = store.all().single { it.id == book.id }
                     assertEquals("Language switch changed chapter", before.position, after.position)
