@@ -1,0 +1,703 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -jobs 2 -project /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.xhdZ1j/InkflowNative.xcodeproj -scheme PrivateEPUB -destination "platform=iOS Simulator,id=37385ADC-DA89-4B00-9E67-50285CFAD465" -parallel-testing-enabled NO -derivedDataPath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.xhdZ1j/derived -resultBundlePath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.xhdZ1j/external-37385ADC-DA89-4B00-9E67-50285CFAD465.xcresult -clonedSourcePackagesDirPath /Users/bingzhang/Library/Caches/InkflowValidation/SourcePackages -onlyUsePackageVersionsFromResolvedFile "-only-testing:PrivateEPUBUITests/ExternalDocumentTests" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+Writing result bundle at path:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.xhdZ1j/external-37385ADC-DA89-4B00-9E67-50285CFAD465.xcresult
+
+2026-12-03 05:03:55.198646+0800 PrivateEPUBUITests-Runner[83798:8363804] [Default] Running tests...
+2026-12-03 05:03:55.236690+0800 PrivateEPUBUITests-Runner[83798:8363804] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-03 05:03:55.239298+0800 PrivateEPUBUITests-Runner[83798:8363952] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-03 05:03:55.280848+0800 PrivateEPUBUITests-Runner[83798:8363946] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[83798]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b2bc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac6c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 05:03:57.876.
+Test Suite 'PrivateEPUBUITests.xctest' started at 2026-12-03 05:03:57.876.
+Test Suite 'ExternalDocumentTests' started at 2026-12-03 05:03:57.876.
+Test Case '-[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch]' started.
+    t =     0.00s Start Test at 2026-12-03 05:03:57.877
+    t =     0.19s Set Up
+    t =     0.20s Open com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7
+    t =     0.20s     Launch com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7
+2026-12-03 05:03:58.125 xcodebuild[83760:8363381] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 05:03:58.125 xcodebuild[83760:8363381] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.09s         Setting up automation session
+    t =     1.71s         Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =     3.32s Checking existence of `"Library" Button`
+    t =     3.44s Checking existence of `"Library" StaticText`
+    t =     3.47s Terminate com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7:83829
+    t =     4.55s Open com.apple.DocumentsApp
+    t =     4.56s     Launch com.apple.DocumentsApp
+    t =     4.70s         Setting up automation session
+    t =     5.23s         Wait for com.apple.DocumentsApp to idle
+    t =     7.46s Waiting 2.0s for "QLOverlayDoneButtonAccessibilityIdentifier" Button to exist
+    t =     8.51s     Checking `Expect predicate `existsNoRetry == 1` for object "QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     8.51s         Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     8.59s         Capturing element debug description
+    t =     9.47s     Checking `Expect predicate `existsNoRetry == 1` for object "QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     9.47s         Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     9.52s         Capturing element debug description
+    t =     9.52s     Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     9.55s Collecting debug information to assist test failure triage
+    t =     9.55s     Requesting snapshot of accessibility hierarchy for app with pid 83857
+    t =     9.60s Waiting 3.0s for Any (First Match) to exist
+    t =    10.63s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.64s         Checking existence of `Any (First Match)`
+    t =    10.72s         Capturing element debug description
+    t =    11.66s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.66s         Checking existence of `Any (First Match)`
+    t =    11.69s         Capturing element debug description
+    t =    12.60s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    12.60s         Checking existence of `Any (First Match)`
+    t =    12.63s         Capturing element debug description
+    t =    12.63s     Checking existence of `Any (First Match)`
+    t =    12.66s Collecting debug information to assist test failure triage
+    t =    12.66s     Requesting snapshot of accessibility hierarchy for app with pid 83857
+    t =    12.70s Waiting 3.0s for "Browse" Button to exist
+    t =    13.73s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    13.73s         Checking existence of `"Browse" Button`
+    t =    13.75s Tap "Browse" Button
+    t =    13.75s     Wait for com.apple.DocumentsApp to idle
+    t =    13.75s     Find the "Browse" Button
+    t =    13.76s     Check for interrupting elements affecting "Browse" Button
+    t =    13.79s         Wait for com.apple.springboard to idle
+    t =    13.84s     Synthesize event
+    t =    14.24s     Wait for com.apple.DocumentsApp to idle
+    t =    15.25s Waiting 3.0s for Any (First Match) to exist
+    t =    16.30s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    16.30s         Checking existence of `Any (First Match)`
+    t =    16.33s Find the Any (First Match)
+    t =    16.37s Tap "On My iPad" StaticText
+    t =    16.37s     Wait for com.apple.DocumentsApp to idle
+    t =    16.37s     Find the "On My iPad" StaticText
+    t =    16.39s     Check for interrupting elements affecting "On My iPad" StaticText
+    t =    16.44s         Wait for com.apple.springboard to idle
+    t =    16.46s     Synthesize event
+    t =    16.76s     Wait for com.apple.DocumentsApp to idle
+    t =    16.76s Waiting 10.0s for Cell (First Match) to exist
+    t =    17.80s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    17.80s         Checking existence of `Cell (First Match)`
+    t =    17.83s Find the Cell (First Match)
+    t =    17.86s Tap "InkflowExternalPages, txt" Cell
+    t =    17.86s     Wait for com.apple.DocumentsApp to idle
+    t =    17.86s     Find the "InkflowExternalPages, txt" Cell
+    t =    17.88s     Check for interrupting elements affecting "InkflowExternalPages, txt" Cell
+    t =    17.91s         Wait for com.apple.springboard to idle
+    t =    17.92s     Synthesize event
+    t =    18.22s     Wait for com.apple.DocumentsApp to idle
+    t =    18.59s Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to become Running Foreground
+    t =    20.60s Waiting 5.0s for "Share" Button to exist
+    t =    21.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Share" Button`
+    t =    21.65s         Checking existence of `"Share" Button`
+    t =    21.66s Tap "Share" Button
+    t =    21.66s     Wait for com.apple.DocumentsApp to idle
+    t =    21.66s     Find the "Share" Button
+    t =    21.67s     Check for interrupting elements affecting "QLOverlayDefaultActionButtonAccessibilityIdentifier" Button
+    t =    21.77s         Wait for com.apple.springboard to idle
+    t =    21.79s     Synthesize event
+    t =    22.07s     Wait for com.apple.DocumentsApp to idle
+    t =    23.56s Find the Application 'com.apple.DocumentsApp'
+    t =    23.77s Added attachment named 'Files share sheet InkflowExternalPages'
+    t =    23.77s Checking existence of `Any (First Match)`
+    t =    23.88s Find the Any (First Match)
+    t =    23.97s Checking existence of `"shareCell" Cell`
+    t =    24.07s Find the "shareCell" Cell
+    t =    24.16s Find the Application 'com.apple.DocumentsApp'
+    t =    24.32s Added attachment named 'Files registered TXT destination InkflowExternalPages'
+    t =    24.32s Tap "shareCell" Cell
+    t =    24.32s     Wait for com.apple.DocumentsApp to idle
+    t =    24.33s     Find the "shareCell" Cell
+    t =    24.42s     Check for interrupting elements affecting "shareCell" Cell
+    t =    24.49s         Wait for com.apple.springboard to idle
+    t =    24.53s     Synthesize event
+    t =    24.83s     Wait for com.apple.DocumentsApp to idle
+    t =    25.62s Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to become Running Foreground
+    t =    25.62s Waiting 10.0s for "Imported" StaticText to exist
+    t =    26.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Imported" StaticText`
+    t =    26.63s         Checking existence of `"Imported" StaticText`
+    t =    26.77s Checking existence of `"InkflowExternalPages.txt" StaticText`
+    t =    26.80s Checking existence of `"Close reader" Button`
+    t =    26.83s Find the Target Application 'com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7'
+    t =    26.94s Added attachment named 'External TXT cold handoff results'
+    t =    26.94s Tap "Start reading" Button
+    t =    26.94s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    26.94s     Find the "Start reading" Button
+    t =    26.97s     Check for interrupting elements affecting "Start reading" Button
+    t =    26.99s         Wait for com.apple.springboard to idle
+    t =    27.00s     Synthesize event
+    t =    27.29s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    27.77s Waiting 10.0s for TextView (First Match) to exist
+    t =    28.78s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    28.78s         Checking existence of `TextView (First Match)`
+    t =    28.83s Find the TextView (First Match)
+    t =    28.85s Find the "Next page" Button
+    t =    28.89s Tap "Next page" Button
+    t =    28.89s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    28.89s     Find the "Next page" Button
+    t =    28.93s     Check for interrupting elements affecting "Next page" Button
+    t =    28.97s         Wait for com.apple.springboard to idle
+    t =    28.98s     Synthesize event
+    t =    29.27s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    30.32s Checking `Expect predicate `value != "Inkflow external synthetic paragraph 001. Marker 001 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 002. Marker 002 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 003. Marker 003 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 004. Marker 004 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 005. Marker 005 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 006. Marker 006 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 007. Marker 007 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 008. Marker 008 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output "` for object "Inkflow external synthetic paragraph 001. Marker 001 belongs only to this paragraph. The system Files document handoff copies th" TextView`
+    t =    30.32s     Find the "Inkflow external synthetic paragraph 001. Marker 001 belongs only to this paragraph. The system Files document handoff copies th" TextView
+    t =    30.35s Find the "or network response is used.
+
+Inkflow external synthetic paragraph 009. Marker 009 belongs only to this paragraph. The system Fi" TextView
+    t =    30.37s Find the "Next page" Button
+    t =    30.41s Tap "Next page" Button
+    t =    30.41s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    30.42s     Find the "Next page" Button
+    t =    30.46s     Check for interrupting elements affecting "Next page" Button
+    t =    30.49s         Wait for com.apple.springboard to idle
+    t =    30.50s     Synthesize event
+    t =    30.80s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    31.90s Checking `Expect predicate `value != "or network response is used.
+
+Inkflow external synthetic paragraph 009. Marker 009 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 010. Marker 010 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 011. Marker 011 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 012. Marker 012 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 013. Marker 013 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 014. Marker 014 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 015. Marker 015 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.
+
+Inkflow external synthetic paragraph 016. Marker 016 belongs only to this paragraph. The "` for object "or network response is used.
+
+Inkflow external synthetic paragraph 009. Marker 009 belongs only to this paragraph. The system Fi" TextView`
+    t =    31.90s     Find the "or network response is used.
+
+Inkflow external synthetic paragraph 009. Marker 009 belongs only to this paragraph. The system Fi" TextView
+    t =    31.91s Find the "system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while tur" TextView
+    t =    31.92s Tap "Go to page" Button
+    t =    31.92s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    31.93s     Find the "Go to page" Button
+    t =    31.97s     Check for interrupting elements affecting "Go to page" Button
+    t =    32.00s         Wait for com.apple.springboard to idle
+    t =    32.02s     Synthesize event
+    t =    32.31s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    33.14s Waiting 5.0s for "Go to page" Alert to exist
+    t =    34.18s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    34.18s         Checking existence of `"Go to page" Alert`
+    t =    34.28s Find the TextField (First Match)
+    t =    34.30s Tap "Cancel" Button
+    t =    34.30s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    34.30s     Find the "Cancel" Button
+    t =    34.35s     Check for interrupting elements affecting "Cancel" Button
+    t =    34.40s         Wait for com.apple.springboard to idle
+    t =    34.42s     Synthesize event
+    t =    34.71s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    35.01s Find the Target Application 'com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7'
+    t =    35.14s Added attachment named 'External TXT real page three'
+    t =    35.14s Open com.apple.DocumentsApp
+    t =    35.14s     Launch com.apple.DocumentsApp
+    t =    35.14s         Terminate com.apple.DocumentsApp:83857
+    t =    36.35s         Setting up automation session
+    t =    36.81s         Wait for com.apple.DocumentsApp to idle
+    t =    38.33s Waiting 2.0s for "QLOverlayDoneButtonAccessibilityIdentifier" Button to exist
+    t =    39.35s     Checking `Expect predicate `existsNoRetry == 1` for object "QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =    39.35s         Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =    39.39s Find the "QLOverlayDoneButtonAccessibilityIdentifier" Button
+    t =    39.42s Tap "QLOverlayDoneButtonAccessibilityIdentifier" Button
+    t =    39.42s     Wait for com.apple.DocumentsApp to idle
+    t =    39.44s     Find the "QLOverlayDoneButtonAccessibilityIdentifier" Button
+    t =    39.45s     Check for interrupting elements affecting "QLOverlayDoneButtonAccessibilityIdentifier" Button
+    t =    39.54s         Wait for com.apple.springboard to idle
+    t =    39.56s     Synthesize event
+    t =    39.85s     Wait for com.apple.DocumentsApp to idle
+    t =    40.77s Waiting 3.0s for Any (First Match) to exist
+    t =    41.81s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    41.81s         Checking existence of `Any (First Match)`
+    t =    41.85s Waiting 3.0s for Any (First Match) to exist
+    t =    42.91s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    42.91s         Checking existence of `Any (First Match)`
+    t =    42.95s Find the Any (First Match)
+    t =    42.99s Tap "On My iPad" StaticText
+    t =    42.99s     Wait for com.apple.DocumentsApp to idle
+    t =    42.99s     Find the "On My iPad" StaticText
+    t =    43.01s     Check for interrupting elements affecting "On My iPad" StaticText
+    t =    43.03s         Wait for com.apple.springboard to idle
+    t =    43.06s     Synthesize event
+    t =    43.35s     Wait for com.apple.DocumentsApp to idle
+    t =    43.36s Waiting 10.0s for Cell (First Match) to exist
+    t =    44.40s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    44.40s         Checking existence of `Cell (First Match)`
+    t =    44.44s Find the Cell (First Match)
+    t =    44.47s Tap "InkflowExternalSecond, txt" Cell
+    t =    44.47s     Wait for com.apple.DocumentsApp to idle
+    t =    44.48s     Find the "InkflowExternalSecond, txt" Cell
+    t =    44.50s     Check for interrupting elements affecting "InkflowExternalSecond, txt" Cell
+    t =    44.52s         Wait for com.apple.springboard to idle
+    t =    44.53s     Synthesize event
+    t =    44.81s     Wait for com.apple.DocumentsApp to idle
+    t =    46.01s Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to become Running Foreground
+    t =    48.02s Waiting 5.0s for "Share" Button to exist
+    t =    49.05s     Checking `Expect predicate `existsNoRetry == 1` for object "Share" Button`
+    t =    49.05s         Checking existence of `"Share" Button`
+    t =    49.08s Tap "Share" Button
+    t =    49.08s     Wait for com.apple.DocumentsApp to idle
+    t =    49.08s     Find the "Share" Button
+    t =    49.10s     Check for interrupting elements affecting "QLOverlayDefaultActionButtonAccessibilityIdentifier" Button
+    t =    49.14s         Wait for com.apple.springboard to idle
+    t =    49.16s     Synthesize event
+    t =    49.45s     Wait for com.apple.DocumentsApp to idle
+    t =    50.33s Find the Application 'com.apple.DocumentsApp'
+    t =    50.49s Added attachment named 'Files share sheet InkflowExternalSecond'
+    t =    50.49s Checking existence of `Any (First Match)`
+    t =    50.57s Find the Any (First Match)
+    t =    50.64s Checking existence of `"shareCell" Cell`
+    t =    50.70s Find the "shareCell" Cell
+    t =    50.77s Find the Application 'com.apple.DocumentsApp'
+    t =    50.92s Added attachment named 'Files registered TXT destination InkflowExternalSecond'
+    t =    50.92s Tap "shareCell" Cell
+    t =    50.92s     Wait for com.apple.DocumentsApp to idle
+    t =    50.92s     Find the "shareCell" Cell
+    t =    50.99s     Check for interrupting elements affecting "shareCell" Cell
+    t =    51.04s         Wait for com.apple.springboard to idle
+    t =    51.07s     Synthesize event
+    t =    51.36s     Wait for com.apple.DocumentsApp to idle
+    t =    52.08s Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to become Running Foreground
+    t =    52.08s Waiting 10.0s for "Close reader" Button to exist
+    t =    53.11s     Checking `Expect predicate `existsNoRetry == 1` for object "Close reader" Button`
+    t =    53.11s         Checking existence of `"Close reader" Button`
+    t =    53.22s Find the TextView (First Match)
+    t =    53.24s Tap "Go to page" Button
+    t =    53.24s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    53.24s     Find the "Go to page" Button
+    t =    53.31s     Check for interrupting elements affecting "Go to page" Button
+    t =    53.36s         Wait for com.apple.springboard to idle
+    t =    53.38s     Synthesize event
+    t =    53.43s         Scroll element to visible
+    t =    53.43s         Find the "Go to page" Button
+    t =    53.56s         Computed hit point {-1, -1} after scrolling to visible
+    t =    53.84s     Wait for com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7 to idle
+    t =    54.62s Waiting 5.0s for "Go to page" Alert to exist
+    t =    55.71s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    55.71s         Checking existence of `"Go to page" Alert`
+    t =    55.82s         Capturing element debug description
+    t =    56.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    56.65s         Checking existence of `"Go to page" Alert`
+    t =    56.75s         Capturing element debug description
+    t =    57.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    57.70s         Checking existence of `"Go to page" Alert`
+    t =    57.80s         Capturing element debug description
+    t =    58.64s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    58.64s         Checking existence of `"Go to page" Alert`
+    t =    58.74s         Capturing element debug description
+    t =    59.63s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    59.63s         Checking existence of `"Go to page" Alert`
+    t =    59.74s         Capturing element debug description
+    t =    59.74s     Checking existence of `"Go to page" Alert`
+    t =    59.81s Collecting debug information to assist test failure triage
+    t =    59.81s     Requesting snapshot of accessibility hierarchy for app with pid 83963
+    t =    59.96s Requesting snapshot of accessibility hierarchy for app with pid 83963
+    t =    60.28s Requesting snapshot of accessibility hierarchy for app with pid 83963
+/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.xhdZ1j/UITests.swift:130: error: -[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch] : XCTAssertTrue failed - Attributes: Application, 0x10a5d5b80, pid: 83963, label: 'Inkflow TXT 20158BE7'
+Element subtree:
+ →Application, 0x10a5d5b80, pid: 83963, label: 'Inkflow TXT 20158BE7'
+    Window (Main), 0x10a5d5cc0, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x10a5d5e00, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x10a5d5f40, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x10a5d6080, {{0.0, 0.0}, {820.0, 1180.0}}
+          Other, 0x10a5d61c0, {{0.0, 0.0}, {820.0, 1180.0}}
+            Other, 0x10a5d6300, {{0.0, 0.0}, {820.0, 1180.0}}
+              Other, 0x10a5d6440, {{0.0, 0.0}, {820.0, 1180.0}}
+                Other, 0x10a5d6580, {{0.0, 0.0}, {820.0, 1180.0}}
+                  Other, 0x10a5d66c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                    Other, 0x10a5d6800, {{10.0, 32.0}, {320.0, 1138.0}}
+                      Other, 0x10a5d6940, {{10.0, 32.0}, {320.0, 1138.0}}
+                        Other, 0x10a5d6a80, {{10.0, 32.0}, {320.0, 1138.0}}
+                          NavigationBar, 0x10a5d6bc0, {{10.0, 32.0}, {320.0, 54.0}}, identifier: 'Inkflow'
+                            StaticText, 0x10a5d6d00, {{147.0, 43.5}, {58.0, 21.0}}, label: 'Inkflow'
+                            Button, 0x10a5d6e40, {{271.5, 36.0}, {54.5, 36.0}}, label: 'Hide Sidebar'
+                          Other, 0x10a5d6f80, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x10a5d70c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                              Other, 0x10a5d7200, {{10.0, 32.0}, {320.0, 1138.0}}
+                                Other, 0x10a5d7340, {{10.0, 32.0}, {320.0, 1138.0}}
+                                  CollectionView, 0x10a5d7480, {{10.0, 32.0}, {320.0, 1138.0}}, label: 'Sidebar'
+                                    Other, 0x10a5d75c0, {{-6.0, -2190.0}, {352.0, 4718.0}}
+                                    Other, 0x10a5d7700, {{10.0, 32.0}, {320.0, 1138.0}}
+                                      Other, 0x10a5d7840, {{10.0, 32.0}, {320.0, 108.8}}
+                                    Other, 0x10a5d7980, {{10.0, 32.0}, {320.0, 1138.0}}
+                                    Cell, 0x10a5d7ac0, {{26.0, 86.0}, {288.0, 52.0}}
+                                      Other, 0x10a5d7c00, {{26.0, 86.0}, {288.0, 52.0}}
+                                      Other, 0x10a5d7d40, {{26.0, 86.0}, {288.0, 52.0}}
+                                        Other, 0x10a5d7e80, {{26.0, 86.0}, {288.0, 52.0}}
+                                          Other, 0x10a621e00, {{26.0, 86.0}, {288.0, 52.0}}
+                                            Image, 0x11728c000, {{41.5, 101.0}, {25.5, 22.5}}, identifier: 'house', label: 'Home'
+                                            StaticText, 0x11728c140, {{26.0, 86.0}, {288.0, 52.0}}, label: 'Home'
+                                    Cell, 0x11728c280, {{26.0, 138.0}, {288.0, 52.0}}, Selected
+                                      Other, 0x11728c3c0, {{26.0, 138.0}, {288.0, 52.0}}
+                                        Other, 0x11728c500, {{26.0, 138.0}, {288.0, 52.0}}
+                                          Other, 0x11728c640, {{26.0, 138.0}, {288.0, 52.0}}
+                                      Other, 0x11728c780, {{26.0, 138.0}, {288.0, 52.0}}
+                                        Other, 0x11728c8c0, {{26.0, 138.0}, {288.0, 52.0}}
+                                          Other, 0x11728ca00, {{26.0, 138.0}, {288.0, 52.0}}
+                                            Image, 0x11728cb40, {{40.5, 152.0}, {27.0, 24.0}}, identifier: 'books.vertical', label: 'books.vertical', Selected
+                                            StaticText, 0x11728cc80, {{26.0, 138.0}, {288.0, 52.0}}, label: 'Library', Selected
+                                    Cell, 0x11728cdc0, {{26.0, 190.0}, {288.0, 52.0}}
+                                      Other, 0x11728cf00, {{26.0, 190.0}, {288.0, 52.0}}
+                                      Other, 0x11728d040, {{26.0, 190.0}, {288.0, 52.0}}
+                                        Other, 0x11728d180, {{26.0, 190.0}, {288.0, 52.0}}
+                                          Other, 0x11728d2c0, {{26.0, 190.0}, {288.0, 52.0}}
+                                            Image, 0x11728d400, {{43.0, 205.0}, {22.0, 22.0}}, identifier: 'person.crop.circle', label: 'Account'
+                                            StaticText, 0x11728d540, {{26.0, 190.0}, {288.0, 52.0}}, label: 'Me'
+                                    Other, 0x11728d680, {{297.0, 86.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x11728d7c0, {{324.0, 680.0}, {3.0, 160.0}}
+                                    Other, 0x11728d900, {{297.0, 86.0}, {30.0, 757.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x11728da40, {{324.0, 680.0}, {3.0, 160.0}}
+                          Other, 0x11728db80, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x11728dcc0, {{10.0, 32.0}, {320.0, 1138.0}}
+                      Other, 0x11728de00, {{10.0, 32.0}, {320.0, 1138.0}}
+                        Other, 0x11728df40, {{10.0, 32.0}, {320.0, 1138.0}}
+                          Other, 0x11728e080, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x11728e1c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                              Other, 0x11728e300, {{10.0, 32.0}, {320.0, 1138.0}}
+                                Other, 0x11728e440, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x11728e580, {{10.0, 32.0}, {320.0, 1138.0}}
+                              Other, 0x11728e6c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                    Other, 0x11728e800, {{0.0, 0.0}, {820.0, 1180.0}}
+                      Other, 0x11728e940, {{0.0, 0.0}, {820.0, 1180.0}}
+                        NavigationBar, 0x11728ea80, {{0.0, 32.0}, {820.0, 106.0}}, identifier: 'Library'
+                          Button, 0x11728ebc0, {{470.0, 36.0}, {36.0, 36.0}}, label: 'Import'
+                          SearchField, 0x11728ed00, {{526.0, 32.0}, {280.0, 44.0}}, label: 'Search books', placeholderValue: 'Search books', Keyboard Focused, Focused
+                            Image, 0x11728ee40, {{538.0, 44.5}, {20.5, 18.5}}, identifier: 'magnifyingglass', label: 'Search'
+                        Other, 0x11728ef80, {{0.0, 0.0}, {820.0, 1180.0}}
+                          Other, 0x11728f0c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                            Other, 0x11728f200, {{0.0, 0.0}, {820.0, 1180.0}}
+                              Other, 0x11728f340, {{0.0, 0.0}, {820.0, 1180.0}}
+                                ScrollView, 0x11728f480, {{0.0, 0.0}, {820.0, 1180.0}}
+                                  Other, 0x11728f5c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                                    Other, 0x11728f700, {{0.0, 0.0}, {820.0, 140.8}}
+                                  Other, 0x11728f840, {{0.0, 0.0}, {820.0, 1180.0}}
+                                  Other, 0x11728f980, {{0.0, 386.0}, {820.0, 290.0}}
+                                    Other, 0x11728fac0, {{346.0, 402.0}, {458.0, 257.5}}
+                                      Button, 0x11728fc00, {{346.0, 402.0}, {140.5, 257.5}}, label: 'InkflowExternalSecond, TXT, 0%', value: 0%
+                                        Image, 0x11728fd40, {{402.5, 459.0}, {28.0, 36.0}}, identifier: 'text.book.closed', label: 'text.book.closed'
+                                        StaticText, 0x11728fe80, {{346.0, 560.0}, {131.0, 42.5}}, label: 'InkflowExternalSecond'
+                                        StaticText, 0x117290000, {{346.0, 610.5}, {23.5, 14.5}}, label: 'TXT'
+                                        ProgressIndicator, 0x117290140, {{346.0, 633.0}, {140.5, 4.0}}, value: 0%
+                                          ProgressIndicator, 0x117290280, {{346.0, 623.0}, {140.5, 24.0}}, value: 0%
+                                        StaticText, 0x1172903c0, {{346.0, 645.0}, {19.0, 14.5}}, label: '0%'
+                                      Button, 0x117290500, {{504.5, 402.0}, {141.0, 257.5}}, label: 'InkflowExternalPages, TXT, 23%', value: 23%
+                                        Image, 0x117290640, {{561.0, 459.0}, {28.0, 36.0}}, identifier: 'text.book.closed', label: 'text.book.closed'
+                                        StaticText, 0x117290780, {{504.7, 560.0}, {131.0, 42.5}}, label: 'InkflowExternalPages'
+                                        StaticText, 0x1172908c0, {{504.7, 610.5}, {23.5, 14.5}}, label: 'TXT'
+                                        ProgressIndicator, 0x117290a00, {{504.5, 633.0}, {141.0, 4.0}}, value: 23%
+                                          ProgressIndicator, 0x117290b40, {{504.5, 623.0}, {141.0, 24.0}}, value: 23%
+                                        StaticText, 0x117290c80, {{504.7, 645.0}, {26.0, 14.5}}, label: '23%'
+                                      Button, 0x117290dc0, {{663.5, 456.0}, {140.5, 150.0}}, label: 'Import'
+                                        Image, 0x117290f00, {{697.5, 523.5}, {14.0, 14.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x117291040, {{697.5, 520.5}, {74.2, 20.5}}, label: 'Import'
+                                  Other, 0x117291180, {{787.0, 386.0}, {30.0, 457.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x1172912c0, {{814.0, 556.0}, {3.0, 284.0}}
+                                  Other, 0x117291400, {{787.0, 386.0}, {30.0, 457.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x117291540, {{814.0, 556.0}, {3.0, 284.0}}
+                                ScrollView, 0x117291680, {{0.0, 0.0}, {820.0, 378.0}}
+                                  Other, 0x1172917c0, {{0.0, 0.0}, {820.0, 378.0}}
+                                    Other, 0x117291900, {{0.0, 0.0}, {820.0, 140.8}}
+                                  Other, 0x117291a40, {{0.0, 0.0}, {820.0, 378.0}}
+                                  Other, 0x117291b80, {{0.0, 138.0}, {820.0, 186.0}}
+                                    StaticText, 0x117291cc0, {{346.0, 154.0}, {111.5, 20.5}}, label: 'Import results'
+                                    StaticText, 0x117291e00, {{346.0, 190.5}, {209.5, 20.5}}, label: 'InkflowExternalSecond.txt'
+                                    StaticText, 0x117291f40, {{346.0, 215.0}, {62.5, 18.0}}, label: 'Imported'
+                                    Button, 0x117292080, {{346.0, 237.0}, {123.0, 34.5}}, label: 'Start reading'
+                                    Button, 0x1172921c0, {{346.0, 287.5}, {114.5, 20.5}}, label: 'Dismiss results'
+                                  Other, 0x117292300, {{787.0, 138.0}, {30.0, 240.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x117292440, {{814.0, 195.0}, {3.0, 180.0}}
+                                  Other, 0x117292580, {{787.0, 138.0}, {30.0, 240.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                    Other, 0x1172926c0, {{814.0, 195.0}, {3.0, 180.0}}
+                            Other, 0x117292800, {{0.0, 0.0}, {820.0, 1180.0}}
+                              Other, 0x117292940, {{0.0, 0.0}, {820.0, 1180.0}}
+                                Other, 0x117292a80, {{0.0, 0.0}, {820.0, 1180.0}}
+                        Other, 0x117292bc0, {{0.0, 0.0}, {820.0, 1180.0}}
+                          Other, 0x117292d00, {{0.0, 0.0}, {820.0, 1180.0}}
+                  Other, 0x117292e40, {{0.0, 0.0}, {820.0, 1180.0}}
+                    Other, 0x117292f80, {{0.0, 0.0}, {820.0, 1180.0}}
+    Window, 0x1172930c0, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x117293200, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x117293340, {{0.0, 0.0}, {820.0, 1180.0}}
+          Other, 0x117293480, {{0.0, 0.0}, {820.0, 1180.0}}
+            Other, 0x1172935c0, {{0.0, 0.0}, {820.0, 1180.0}}
+              Other, 0x117293700, {{0.0, 0.0}, {820.0, 1180.0}}
+                Other, 0x117293840, {{0.0, 0.0}, {820.0, 1180.0}}
+                  Other, 0x117293980, {{0.0, 0.0}, {820.0, 1180.0}}
+                    Other, 0x117293ac0, {{10.0, 32.0}, {320.0, 1138.0}}
+                      Other, 0x117293c00, {{10.0, 32.0}, {320.0, 1138.0}}
+                        Other, 0x117293d40, {{10.0, 32.0}, {320.0, 1138.0}}
+                          NavigationBar, 0x117293e80, {{10.0, 32.0}, {320.0, 54.0}}, identifier: 'Inkflow'
+                            StaticText, 0x117294000, {{147.0, 43.5}, {58.0, 21.0}}, label: 'Inkflow'
+                            Button, 0x117294140, {{271.5, 36.0}, {54.5, 36.0}}, label: 'Hide Sidebar'
+                          Other, 0x117294280, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x1172943c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                              Other, 0x117294500, {{10.0, 32.0}, {320.0, 1138.0}}
+                                Other, 0x117294640, {{10.0, 32.0}, {320.0, 1138.0}}
+                                  CollectionView, 0x117294780, {{10.0, 32.0}, {320.0, 1138.0}}, label: 'Sidebar'
+                                    Other, 0x1172948c0, {{-6.0, -2190.0}, {352.0, 4718.0}}
+                                    Other, 0x117294a00, {{10.0, 32.0}, {320.0, 1138.0}}
+                                      Other, 0x117294b40, {{10.0, 32.0}, {320.0, 108.8}}
+                                    Other, 0x117294c80, {{10.0, 32.0}, {320.0, 1138.0}}
+                                    Cell, 0x117294dc0, {{26.0, 86.0}, {288.0, 52.0}}
+                                      Other, 0x117294f00, {{26.0, 86.0}, {288.0, 52.0}}
+                                      Other, 0x117295040, {{26.0, 86.0}, {288.0, 52.0}}
+                                        Other, 0x117295180, {{26.0, 86.0}, {288.0, 52.0}}
+                                          Other, 0x1172952c0, {{26.0, 86.0}, {288.0, 52.0}}
+                                            Image, 0x117295400, {{41.5, 101.0}, {25.5, 22.5}}, identifier: 'house', label: 'Home'
+                                            StaticText, 0x117295540, {{26.0, 86.0}, {288.0, 52.0}}, label: 'Home'
+                                    Cell, 0x117295680, {{26.0, 138.0}, {288.0, 52.0}}, Selected
+                                      Other, 0x1172957c0, {{26.0, 138.0}, {288.0, 52.0}}
+                                        Other, 0x117295900, {{26.0, 138.0}, {288.0, 52.0}}
+                                          Other, 0x117295a40, {{26.0, 138.0}, {288.0, 52.0}}
+                                      Other, 0x117295b80, {{26.0, 138.0}, {288.0, 52.0}}
+                                        Other, 0x117295cc0, {{26.0, 138.0}, {288.0, 52.0}}
+                                          Other, 0x117295e00, {{26.0, 138.0}, {288.0, 52.0}}
+                                            Image, 0x117295f40, {{40.5, 152.0}, {27.0, 24.0}}, identifier: 'books.vertical', label: 'books.vertical', Selected
+                                            StaticText, 0x117296080, {{26.0, 138.0}, {288.0, 52.0}}, label: 'Library', Selected
+                                    Cell, 0x1172961c0, {{26.0, 190.0}, {288.0, 52.0}}
+                                      Other, 0x117296300, {{26.0, 190.0}, {288.0, 52.0}}
+                                      Other, 0x117296440, {{26.0, 190.0}, {288.0, 52.0}}
+                                        Other, 0x117296580, {{26.0, 190.0}, {288.0, 52.0}}
+                                          Other, 0x1172966c0, {{26.0, 190.0}, {288.0, 52.0}}
+                                            Image, 0x117296800, {{43.0, 205.0}, {22.0, 22.0}}, identifier: 'person.crop.circle', label: 'Account'
+                                            StaticText, 0x117296940, {{26.0, 190.0}, {288.0, 52.0}}, label: 'Me'
+                                    Other, 0x117296a80, {{297.0, 86.0}, {30.0, 1062.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x117296bc0, {{324.0, 997.0}, {3.0, 148.0}}
+                                    Other, 0x117296d00, {{297.0, 86.0}, {30.0, 1062.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                      Other, 0x117296e40, {{324.0, 997.0}, {3.0, 148.0}}
+                          Other, 0x117296f80, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x1172970c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                      Other, 0x117297200, {{10.0, 32.0}, {320.0, 1138.0}}
+                        Other, 0x117297340, {{10.0, 32.0}, {320.0, 1138.0}}
+                          Other, 0x117297480, {{10.0, 32.0}, {320.0, 1138.0}}
+                            Other, 0x1172975c0, {{10.0, 32.0}, {320.0, 1138.0}}
+                              Other, 0x117297700, {{10.0, 32.0}, {320.0, 1138.0}}
+                                Other, 0x117297840, {{10.0, 32.0}, {320.0, 1138.0}}
+                    Other, 0x117297980, {{0.0, 0.0}, {820.0, 1180.0}}
+                      Other, 0x117297ac0, {{0.0, 0.0}, {820.0, 1180.0}}
+                        NavigationBar, 0x117297c00, {{0.0, 32.0}, {820.0, 106.0}}, identifier: 'Library'
+                          Button, 0x117297d40, {{510.0, 36.0}, {36.0, 36.0}}, label: 'Import'
+                          SearchField, 0x117297e80, {{566.0, 32.0}, {240.0, 44.0}}, label: 'Search books', placeholderValue: 'Search books'
+                            Image, 0x117298000, {{578.0, 44.5}, {20.5, 18.5}}, identifier: 'magnifyingglass', label: 'Search'
+                          StaticText, 0x117298140, {{350.0, 89.5}, {111.5, 41.0}}, label: 'Library'
+                        Other, 0x117298280, {{0.0, 0.0}, {820.0, 1180.0}}
+                          Other, 0x1172983c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                            Other, 0x117298500, {{0.0, 0.0}, {820.0, 1180.0}}
+                              Other, 0x117298640, {{0.0, 0.0}, {820.0, 1180.0}}
+                                ScrollView, 0x117298780, {{0.0, 0.0}, {820.0, 1180.0}}
+                                  Other, 0x1172988c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                                    Other, 0x117298a00, {{0.0, 0.0}, {820.0, 140.8}}
+                                  Other, 0x117298b40, {{0.0, 0.0}, {820.0, 1180.0}}
+                                  Other, 0x117298c80, {{0.0, 386.0}, {820.0, 290.0}}
+                                    Other, 0x117298dc0, {{346.0, 402.0}, {458.0, 257.5}}
+                                      Button, 0x117298f00, {{346.0, 402.0}, {140.5, 257.5}}, label: 'InkflowExternalSecond, TXT, 0%', value: 0%
+                                        Image, 0x117299040, {{402.5, 459.0}, {28.0, 36.0}}, identifier: 'text.book.closed', label: 'text.book.closed'
+                                        StaticText, 0x117299180, {{346.0, 560.0}, {131.0, 42.5}}, label: 'InkflowExternalSecond'
+                                        StaticText, 0x1172992c0, {{346.0, 610.5}, {23.5, 14.5}}, label: 'TXT'
+                                        ProgressIndicator, 0x117299400, {{346.0, 633.0}, {140.5, 4.0}}, value: 0%
+                                          ProgressIndicator, 0x117299540, {{0.0, 0.0}, {0.0, 0.0}}, value: 0%
+                                            Other, 0x117299680, {{0.0, 0.0}, {0.0, 0.0}}
+                                              Image, 0x1172997c0, {{0.0, 0.0}, {0.0, 0.0}}
+                                              Image, 0x117299900, {{0.0, 0.0}, {0.0, 0.0}}
+                                        StaticText, 0x117299a40, {{346.0, 645.0}, {19.0, 14.5}}, label: '0%'
+                                      Button, 0x117299b80, {{504.5, 402.0}, {141.0, 257.5}}, label: 'InkflowExternalPages, TXT, 23%', value: 23%
+                                        Image, 0x117299cc0, {{561.0, 459.0}, {28.0, 36.0}}, identifier: 'text.book.closed', label: 'text.book.closed'
+                                        StaticText, 0x117299e00, {{504.7, 560.0}, {131.0, 42.5}}, label: 'InkflowExternalPages'
+                                        StaticText, 0x117299f40, {{504.7, 610.5}, {23.5, 14.5}}, label: 'TXT'
+                                        ProgressIndicator, 0x11729a080, {{504.5, 633.0}, {141.0, 4.0}}, value: 23%
+                                          ProgressIndicator, 0x11729a1c0, {{346.0, 623.0}, {140.5, 24.0}}, value: 23%
+                                        StaticText, 0x11729a300, {{504.7, 645.0}, {26.0, 14.5}}, label: '23%'
+                                      Button, 0x11729a440, {{663.5, 456.0}, {140.5, 150.0}}, label: 'Import'
+                                        Image, 0x11729a580, {{697.5, 523.5}, {14.0, 14.0}}, identifier: 'plus', label: 'Add'
+                                        StaticText, 0x11729a6c0, {{697.5, 520.5}, {74.2, 20.5}}, label: 'Import'
+                                  Other, 0x11729a800, {{787.0, 386.0}, {30.0, 762.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x11729a940, {{787.0, 386.0}, {30.0, 762.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                ScrollView, 0x11729aa80, {{0.0, 0.0}, {820.0, 378.0}}
+                                  Other, 0x11729abc0, {{0.0, 0.0}, {820.0, 378.0}}
+                                    Other, 0x11729ad00, {{0.0, 0.0}, {820.0, 140.8}}
+                                  Other, 0x11729ae40, {{0.0, 0.0}, {820.0, 378.0}}
+                                  Other, 0x11729af80, {{0.0, 138.0}, {820.0, 186.0}}
+                                    StaticText, 0x11729b0c0, {{346.0, 154.0}, {111.5, 20.5}}, label: 'Import results'
+                                    StaticText, 0x11729b200, {{346.0, 190.5}, {198.5, 20.5}}, label: 'InkflowExternalPages.txt'
+                                    StaticText, 0x11729b340, {{346.0, 215.0}, {62.5, 18.0}}, label: 'Imported'
+                                    Button, 0x11729b480, {{346.0, 237.0}, {123.0, 34.5}}, label: 'Start reading'
+                                    Button, 0x11729b5c0, {{346.0, 287.5}, {114.5, 20.5}}, label: 'Dismiss results'
+                                  Other, 0x11729b700, {{787.0, 86.0}, {30.0, 292.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                  Other, 0x11729b840, {{787.0, 86.0}, {30.0, 292.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x11729b980, {{0.0, 0.0}, {820.0, 1180.0}}
+                          Other, 0x11729bac0, {{0.0, 0.0}, {820.0, 1180.0}}
+                  Other, 0x11729bc00, {{0.0, 0.0}, {820.0, 1180.0}}
+                    Other, 0x11729bd40, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x11729be80, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x1172a0000, {{0.0, 0.0}, {820.0, 1180.0}}
+          Other, 0x1172a0140, {{0.0, 0.0}, {820.0, 1180.0}}
+            Other, 0x1172a0280, {{0.0, 0.0}, {820.0, 1180.0}}
+              NavigationBar, 0x1172a03c0, {{0.0, 32.0}, {820.0, 54.0}}, identifier: 'InkflowExternalPages'
+                Button, 0x1172a0500, {{14.0, 36.0}, {36.0, 36.0}}, identifier: 'xmark', label: 'Close reader'
+                StaticText, 0x1172a0640, {{324.0, 43.5}, {171.5, 21.0}}, label: 'InkflowExternalPages'
+                Button, 0x1172a0780, {{770.0, 36.0}, {36.0, 36.0}}, label: 'Go to page'
+              Other, 0x1172a08c0, {{0.0, 0.0}, {820.0, 1180.0}}
+                Other, 0x1172a0a00, {{0.0, 0.0}, {820.0, 1180.0}}
+                  Other, 0x1172a0b40, {{0.0, 0.0}, {820.0, 1180.0}}
+                    Other, 0x1172a0c80, {{0.0, 0.0}, {820.0, 1180.0}}
+                      TextView, 0x1172a0dc0, {{0.0, 86.0}, {820.0, 973.0}}, value: system Files docum...
+                        TextView, 0x1172a0f00, {{20.0, 110.0}, {763.5, 71.6}}, label: 'system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a1040, {{20.0, 205.5}, {776.2, 95.5}}, label: 'Inkflow external synthetic paragraph 017. Marker 017 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a1180, {{20.0, 324.8}, {780.3, 95.5}}, label: 'Inkflow external synthetic paragraph 018. Marker 018 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a12c0, {{20.0, 444.1}, {780.3, 95.5}}, label: 'Inkflow external synthetic paragraph 019. Marker 019 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a1400, {{20.0, 563.5}, {783.4, 95.5}}, label: 'Inkflow external synthetic paragraph 020. Marker 020 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a1540, {{20.0, 682.8}, {779.0, 95.5}}, label: 'Inkflow external synthetic paragraph 021. Marker 021 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a1680, {{20.0, 802.1}, {784.7, 95.5}}, label: 'Inkflow external synthetic paragraph 022. Marker 022 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        TextView, 0x1172a17c0, {{20.0, 921.5}, {783.4, 95.5}}, label: 'Inkflow external synthetic paragraph 023. Marker 023 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                        Other, 0x1172a1900, {{787.0, 86.0}, {30.0, 973.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                        Other, 0x1172a1a40, {{0.0, 1026.0}, {820.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                      Button, 0x1172a1b80, {{16.0, 1075.0}, {152.5, 34.5}}, label: 'Previous page'
+                        Image, 0x1172a1cc0, {{29.0, 1084.5}, {8.5, 14.5}}, identifier: 'chevron.left', label: 'Back'
+                        StaticText, 0x1172a1e00, {{16.0, 1075.0}, {152.5, 34.5}}, label: 'Previous page'
+                      StaticText, 0x1172a1f40, {{408.2, 1085.0}, {33.5, 14.5}}, label: 'Text page'
+                      Button, 0x1172a2080, {{681.5, 1075.0}, {122.5, 34.5}}, label: 'Next page'
+                        Image, 0x1172a21c0, {{696.5, 1084.5}, {8.5, 14.5}}, identifier: 'chevron.right', label: 'Forward'
+                        StaticText, 0x1172a2300, {{681.5, 1075.0}, {122.5, 34.5}}, label: 'Next page'
+                      Button, 0x1172a2440, {{16.0, 1122.5}, {35.5, 25.0}}, identifier: 'textformat.size.smaller', label: 'Smaller type'
+                      Button, 0x1172a2580, {{59.5, 1120.5}, {38.5, 28.5}}, identifier: 'textformat.size.larger', label: 'Larger type'
+                      Button, 0x1172a26c0, {{581.0, 1117.5}, {102.0, 34.5}}, label: 'Listen'
+                        Image, 0x1172a2800, {{595.5, 1127.0}, {19.0, 15.0}}, identifier: 'speaker.wave.2', label: 'Volume High'
+                        StaticText, 0x1172a2940, {{581.0, 1117.5}, {102.0, 34.5}}, label: 'Listen'
+                      Button, 0x1172a2a80, {{691.0, 1117.5}, {113.0, 34.5}}, label: 'Context'
+                        Image, 0x1172a2bc0, {{705.0, 1127.0}, {17.0, 14.5}}, identifier: 'text.quote', label: 'Lyrics'
+                        StaticText, 0x1172a2d00, {{691.0, 1117.5}, {113.0, 34.5}}, label: 'Context'
+              Other, 0x1172a2e40, {{0.0, 0.0}, {820.0, 1180.0}}
+                Other, 0x1172a2f80, {{0.0, 0.0}, {820.0, 1180.0}}
+    Window, 0x1172a30c0, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x1172a3200, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x1172a3340, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x1172a3480, {{0.0, 843.0}, {820.0, 337.0}}
+          Other, 0x1172a35c0, {{0.0, 843.0}, {820.0, 337.0}}, identifier: 'inputView'
+    Window, 0x1172a3700, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x1172a3840, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x1172a3980, {{0.0, 0.0}, {820.0, 1180.0}}
+    Window, 0x1172a3ac0, {{0.0, 0.0}, {820.0, 1180.0}}
+      Other, 0x1172a3c00, {{0.0, 0.0}, {820.0, 1180.0}}
+        Other, 0x1172a3d40, {{0.0, 843.0}, {820.0, 337.0}}
+          Other, 0x1172a3e80, {{0.0, 843.0}, {820.0, 55.0}}, identifier: 'SystemInputAssistantView'
+            Other, 0x1172ac000, {{0.0, 843.0}, {820.0, 55.0}}
+              Other, 0x1172ac140, {{0.0, 843.0}, {152.0, 49.0}}, identifier: 'LeftButtonBar'
+                Other, 0x1172ac280, {{28.0, 843.0}, {124.0, 49.0}}
+                  Other, 0x1172ac3c0, {{28.0, 844.0}, {114.0, 49.0}}
+                    Other, 0x1172ac500, {{28.0, 844.0}, {22.0, 49.0}}
+                      Button, 0x1172ac640, {{28.0, 844.0}, {22.0, 49.0}}, identifier: 'assistantUndo', label: 'undo', Disabled
+                    Other, 0x1172ac780, {{74.0, 844.0}, {22.0, 49.0}}
+                      Button, 0x1172ac8c0, {{74.0, 844.0}, {22.0, 49.0}}, identifier: 'assistantRedo', label: 'Redo', Disabled
+                    Other, 0x1172aca00, {{120.0, 844.0}, {22.0, 49.0}}
+                      Button, 0x1172acb40, {{120.0, 844.0}, {22.0, 49.0}}, identifier: 'assistantPaste:forEvent:', label: 'Paste', Disabled
+              Other, 0x1172acc80, {{152.0, 849.0}, {516.0, 49.0}}, identifier: 'CenterPageView'
+                Other, 0x1172acdc0, {{152.0, 249.0}, {516.0, 1249.0}}
+                  ScrollView, 0x1172acf00, {{152.0, 849.0}, {516.0, 49.0}}
+                Other, 0x1172ad040, {{152.0, 849.0}, {516.0, 49.0}}
+                  Other, 0x1172ad180, {{152.0, 849.0}, {516.0, 49.0}}, label: 'Typing Predictions'
+                    Other, 0x1172ad2c0, {{152.0, 849.0}, {516.0, 49.0}}
+                      Other, 0x1172ad400, {{152.0, 849.0}, {516.0, 49.0}}
+                        Other, 0x1172ad540, {{152.0, 849.0}, {172.0, 49.0}}
+                        Other, 0x1172ad680, {{324.0, 849.0}, {172.0, 49.0}}
+                        Other, 0x1172ad7c0, {{496.0, 849.0}, {172.0, 49.0}}
+              Other, 0x1172ad900, {{668.0, 843.0}, {152.0, 49.0}}, identifier: 'RightButtonBar'
+                Other, 0x1172ada40, {{668.0, 843.0}, {124.0, 49.0}}
+          Other, 0x1172adb80, {{0.0, 843.0}, {820.0, 337.0}}
+            Other, 0x1172adcc0, {{0.0, 843.0}, {820.0, 337.0}}
+              Other, 0x1172ade00, {{0.0, 843.0}, {820.0, 337.0}}
+          Other, 0x1172adf40, {{0.0, 898.0}, {820.0, 279.0}}
+            Keyboard, 0x1172ae080, {{0.0, 898.0}, {820.0, 279.0}}
+              Other, 0x1172ae1c0, {{0.0, 898.0}, {820.0, 279.0}}
+                Other, 0x1172ae300, {{0.0, 898.0}, {820.0, 279.0}}, identifier: 'UIKeyboardLayoutStar Preview'
+                  Key, 0x1172ae440, {{87.0, 905.0}, {65.0, 64.0}}, label: 'Q'
+                  Key, 0x1172ae580, {{152.0, 905.0}, {65.0, 64.0}}, label: 'W'
+                  Key, 0x1172ae6c0, {{217.0, 905.0}, {65.0, 64.0}}, label: 'E'
+                  Key, 0x1172ae800, {{282.0, 905.0}, {65.0, 64.0}}, label: 'R'
+                  Key, 0x1172ae940, {{347.0, 905.0}, {65.0, 64.0}}, label: 'T'
+                  Key, 0x1172aea80, {{412.0, 905.0}, {65.0, 64.0}}, label: 'Y'
+                  Key, 0x1172aebc0, {{477.0, 905.0}, {65.0, 64.0}}, label: 'U'
+                  Key, 0x1172aed00, {{542.0, 905.0}, {65.0, 64.0}}, label: 'I'
+                  Key, 0x1172aee40, {{607.0, 905.0}, {65.0, 64.0}}, label: 'O'
+                  Key, 0x1172aef80, {{672.0, 905.0}, {65.0, 64.0}}, label: 'P'
+                  Key, 0x1172af0c0, {{6.0, 969.0}, {100.5, 63.5}}, identifier: 'caps-lock', label: 'Caps Lock'
+                  Key, 0x1172af200, {{106.5, 969.0}, {65.0, 63.5}}, label: 'A'
+                  Key, 0x1172af340, {{171.5, 969.0}, {65.0, 63.5}}, label: 'S'
+                  Key, 0x1172af480, {{236.5, 969.0}, {65.0, 63.5}}, label: 'D'
+                  Key, 0x1172af5c0, {{301.5, 969.0}, {65.0, 63.5}}, label: 'F'
+                  Key, 0x1172af700, {{366.5, 969.0}, {65.0, 63.5}}, label: 'G'
+                  Key, 0x1172af840, {{431.5, 969.0}, {65.0, 63.5}}, label: 'H'
+                  Key, 0x1172af980, {{496.5, 969.0}, {65.0, 63.5}}, label: 'J'
+                  Key, 0x1172afac0, {{561.5, 969.0}, {65.0, 63.5}}, label: 'K'
+                  Key, 0x1172afc00, {{626.5, 969.0}, {65.0, 63.5}}, label: 'L'
+                  Key, 0x1172afd40, {{136.0, 1032.5}, {65.0, 64.0}}, label: 'Z'
+                  Key, 0x1172afe80, {{201.0, 1032.5}, {65.0, 64.0}}, label: 'X'
+                  Key, 0x1172b8000, {{266.0, 1032.5}, {65.0, 64.0}}, label: 'C'
+                  Key, 0x1172b8140, {{331.0, 1032.5}, {65.0, 64.0}}, label: 'V'
+                  Key, 0x1172b8280, {{396.0, 1032.5}, {64.5, 64.0}}, label: 'B'
+                  Key, 0x1172b83c0, {{460.5, 1032.5}, {65.0, 64.0}}, label: 'N'
+                  Key, 0x1172b8500, {{525.5, 1032.5}, {65.0, 64.0}}, label: 'M'
+                  Button, 0x1172b8640, {{6.0, 1096.5}, {69.0, 63.5}}, identifier: 'emoji', label: 'Emoji'
+                  Button, 0x1172b8780, {{143.5, 1096.5}, {69.0, 63.5}}, identifier: 'dictation', label: 'Dictate'
+                  Button, 0x1172b88c0, {{6.0, 905.0}, {81.0, 64.0}}, identifier: 'tab', label: 'Tab'
+                  Key, 0x1172b8a00, {{737.0, 905.0}, {81.0, 64.0}}, identifier: 'delete', label: 'delete'
+                  Button, 0x1172b8b40, {{691.5, 969.0}, {126.5, 63.5}}, identifier: 'Search', label: 'search', Disabled
+                  Button, 0x1172b8c80, {{6.0, 1032.5}, {130.0, 64.0}}, identifier: 'shift', label: 'shift', Selected
+                  Key, 0x1172b8dc0, {{590.5, 1032.5}, {65.0, 64.0}}, label: ','
+                  Key, 0x1172b8f00, {{655.5, 1032.5}, {65.0, 64.0}}, label: '.'
+                  Key, 0x1172b9040, {{720.5, 1032.5}, {97.5, 64.0}}, label: 'shift', Selected
+                  Key, 0x1172b9180, {{75.0, 1096.5}, {68.5, 63.5}}, identifier: 'more', label: 'numbers'
+                  Key, 0x1172b92c0, {{212.5, 1096.5}, {410.0, 63.5}}, label: ' '
+                  Key, 0x1172b9400, {{622.5, 1096.5}, {97.5, 63.5}}, identifier: 'more', label: 'numbers'
+                  Button, 0x1172b9540, {{720.0, 1096.5}, {98.0, 63.5}}, label: 'Hide keyboard'
+Path to element:
+ →Application, 0x10a5d5b80, pid: 83963, label: 'Inkflow TXT 20158BE7'
+Query chain:
+ →Find: Target Application 'com.inkflow.native.validation.external7FE01CA2F9ED4A4683E09A0A20158BE7'
+  Output: {
+    Application, 0x1172b9680, pid: 83963, label: 'Inkflow TXT 20158BE7'
+  }
+
+    t =    60.65s Tear Down
+Test Case '-[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch]' failed (61.099 seconds).
+Test Suite 'ExternalDocumentTests' failed at 2026-12-03 05:04:58.977.
+	 Executed 1 test, with 1 failure (0 unexpected) in 61.099 (61.101) seconds
+Test Suite 'PrivateEPUBUITests.xctest' failed at 2026-12-03 05:04:58.978.
+	 Executed 1 test, with 1 failure (0 unexpected) in 61.099 (61.101) seconds
+Test Suite 'Selected tests' failed at 2026-12-03 05:04:58.978.
+	 Executed 1 test, with 1 failure (0 unexpected) in 61.099 (61.102) seconds
+2026-12-03 05:05:10.309 xcodebuild[83760:8363381] [MT] IDETestOperationsObserverDebug: 80.597 elapsed -- Testing started completed.
+2026-12-03 05:05:10.309 xcodebuild[83760:8363381] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 05:05:10.309 xcodebuild[83760:8363381] [MT] IDETestOperationsObserverDebug: 80.597 sec, +80.597 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.xhdZ1j/external-37385ADC-DA89-4B00-9E67-50285CFAD465.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

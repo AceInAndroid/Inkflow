@@ -1,0 +1,244 @@
+Fetching https://github.com/weichsel/ZIPFoundation.git from cache
+Fetched https://github.com/weichsel/ZIPFoundation.git from cache (0.02s)
+Creating working copy for https://github.com/weichsel/ZIPFoundation.git
+Working copy of https://github.com/weichsel/ZIPFoundation.git resolved at 0.9.21
+Building for debugging...
+[0/9] Write sources
+[0/9] Copying PrivacyInfo.xcprivacy
+[0/9] Write sources
+[4/9] /private/tmp/inkflow-foundation-tests.6ehUDJ/.build/arm64-apple-macosx/debug/InkflowFoundationChecksPackageTests.derived/runner.swift
+[5/9] Write sources
+[6/9] Write swift-version--58304C5D6DBC2206.txt
+[8/33] Emitting module ZIPFoundation
+[9/33] Compiling ZIPFoundation Archive+MemoryFile.swift
+[10/33] Compiling ZIPFoundation Archive+Progress.swift
+[11/33] Compiling ZIPFoundation Archive+Reading.swift
+[12/35] Compiling ZIPFoundation Archive+ReadingDeprecated.swift
+[13/35] Compiling ZIPFoundation Archive+Writing.swift
+[14/35] Compiling ZIPFoundation Archive+WritingDeprecated.swift
+[15/35] Compiling ZIPFoundation Shims.swift
+[16/35] Compiling ZIPFoundation String+ZIP.swift
+[17/35] Compiling ZIPFoundation Entry+Serialization.swift
+[18/35] Compiling ZIPFoundation Entry+ZIP64.swift
+[19/35] Compiling ZIPFoundation Data+CompressionDeprecated.swift
+[20/35] Compiling ZIPFoundation Data+Serialization.swift
+[21/35] Compiling ZIPFoundation Date+ZIP.swift
+[22/35] Compiling ZIPFoundation Archive+BackingConfiguration.swift
+[23/35] Compiling ZIPFoundation Archive+Deprecated.swift
+[24/35] Compiling ZIPFoundation Archive+Helpers.swift
+[25/35] Compiling ZIPFoundation Archive+ZIP64.swift
+[26/35] Compiling ZIPFoundation Archive.swift
+[27/35] Compiling ZIPFoundation Data+Compression.swift
+[28/35] Compiling ZIPFoundation FileManager+ZIP.swift
+[29/35] Compiling ZIPFoundation FileManager+ZIPDeprecated.swift
+[30/35] Compiling ZIPFoundation Entry.swift
+[31/35] Compiling ZIPFoundation Error+ZIP.swift
+[32/35] Compiling ZIPFoundation URL+ZIP.swift
+[33/35] Compiling ZIPFoundation resource_bundle_accessor.swift
+[34/45] Compiling InkflowNative EpubRaster.swift
+[35/45] Compiling InkflowNative EpubXML.swift
+[36/45] Compiling InkflowNative EpubModels.swift
+[37/45] Compiling InkflowNative EpubSearch.swift
+[38/45] Emitting module InkflowNative
+[39/45] Compiling InkflowNative InterfaceStrings.swift
+[40/45] Compiling InkflowNative LibraryStore.swift
+[41/45] Compiling InkflowNative ReadingLocation.swift
+[42/45] Compiling InkflowNative AppPreferences.swift
+[43/45] Compiling InkflowNative EpubArchive.swift
+[44/51] Compiling InkflowNativeTests LibraryRecoveryTests.swift
+[45/51] Compiling InkflowNativeTests HomeLibraryTests.swift
+[46/51] Compiling InkflowNativeTests EpubSearchTests.swift
+[47/51] Compiling InkflowNativeTests AppPreferencesTests.swift
+[48/51] Emitting module InkflowNativeTests
+[49/51] Compiling InkflowNativeTests EpubTests.swift
+[50/53] Compiling InkflowFoundationChecksPackageTests runner.swift
+[51/53] Emitting module InkflowFoundationChecksPackageTests
+[51/53] Write Objects.LinkFileList
+[52/53] Linking InkflowFoundationChecksPackageTests
+Build complete! (16.06s)
+Test Suite 'All tests' started at 2026-12-03 04:54:35.098.
+Test Suite 'InkflowFoundationChecksPackageTests.xctest' started at 2026-12-03 04:54:35.100.
+Test Suite 'AppPreferencesTests' started at 2026-12-03 04:54:35.100.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testAutomaticReevaluatesSystemInputsAndManualChoiceRemainsFixed]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testAutomaticReevaluatesSystemInputsAndManualChoiceRemainsFixed]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testDefaultsAndAllHomeStylesRoundTrip]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testDefaultsAndAllHomeStylesRoundTrip]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testHiddenHomeSectionsCannotLeaveDanglingScrollTargets]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testHiddenHomeSectionsCannotLeaveDanglingScrollTargets]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testNavigationSearchAndScrollTargetsSurvivePreferenceReload]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testNavigationSearchAndScrollTargetsSurvivePreferenceReload]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testPreferencesAreIsolatedBetweenDeviceStores]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testPreferencesAreIsolatedBetweenDeviceStores]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testSettingsPersistWithoutTranslatingUserMotto]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testSettingsPersistWithoutTranslatingUserMotto]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testUnknownNavigationStateCannotRestoreAnInvalidDestination]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testUnknownNavigationStateCannotRestoreAnInvalidDestination]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.AppPreferencesTests testUnknownPreferencesFallBackAndHomeResetKeepsLanguageAndTheme]' started.
+Test Case '-[InkflowNativeTests.AppPreferencesTests testUnknownPreferencesFallBackAndHomeResetKeepsLanguageAndTheme]' passed (0.001 seconds).
+Test Suite 'AppPreferencesTests' passed at 2026-12-03 04:54:35.112.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.012 (0.012) seconds
+Test Suite 'EpubSearchTests' started at 2026-12-03 04:54:35.112.
+Test Case '-[InkflowNativeTests.EpubSearchTests testBackgroundCancellationDoesNotMoveReaderOrPersistedPosition]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testBackgroundCancellationDoesNotMoveReaderOrPersistedPosition]' passed (0.005 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testEditedCancelledAndOutOfOrderSearchGenerationsCannotPublishStaleResults]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testEditedCancelledAndOutOfOrderSearchGenerationsCannotPublishStaleResults]' passed (0.007 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testLiteralWholeBookMatchesRespectCaseOverlapAndChapterBoundaries]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testLiteralWholeBookMatchesRespectCaseOverlapAndChapterBoundaries]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testRealImportSearchCancelSelectionAndProcessReopenPreserveCanonicalLocation]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testRealImportSearchCancelSelectionAndProcessReopenPreserveCanonicalLocation]' passed (0.008 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testRepeatedSpineHasDistinctStableOccurrenceIdentityAndExactAnchors]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testRepeatedSpineHasDistinctStableOccurrenceIdentityAndExactAnchors]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testResultScanQueryAndSnippetBudgetsRemainBounded]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testResultScanQueryAndSnippetBudgetsRemainBounded]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testStaleProjectionArchiveHashAndForgedRangeAreRefused]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testStaleProjectionArchiveHashAndForgedRangeAreRefused]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.EpubSearchTests testUnicodeGraphemesAndChapterEndCannotCreatePartialCharacterAnchors]' started.
+Test Case '-[InkflowNativeTests.EpubSearchTests testUnicodeGraphemesAndChapterEndCannotCreatePartialCharacterAnchors]' passed (0.000 seconds).
+Test Suite 'EpubSearchTests' passed at 2026-12-03 04:54:35.136.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.023 (0.023) seconds
+Test Suite 'EpubTests' started at 2026-12-03 04:54:35.136.
+Test Case '-[InkflowNativeTests.EpubTests testActualEncryptedRequiredArchiveIsRefused]' started.
+Test Case '-[InkflowNativeTests.EpubTests testActualEncryptedRequiredArchiveIsRefused]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testAsyncImportPersistsRestoresRepairsAndDeduplicatesConcurrently]' started.
+Test Case '-[InkflowNativeTests.EpubTests testAsyncImportPersistsRestoresRepairsAndDeduplicatesConcurrently]' passed (0.020 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testCancellationDuringStagingCleansTransactionAndAllowsNextImport]' started.
+Test Case '-[InkflowNativeTests.EpubTests testCancellationDuringStagingCleansTransactionAndAllowsNextImport]' passed (0.145 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testCancellationOfLargeCSSReleasesSerialImportAndCleansStaging]' started.
+Test Case '-[InkflowNativeTests.EpubTests testCancellationOfLargeCSSReleasesSerialImportAndCleansStaging]' passed (0.051 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testCancelledAndMixedImportsPreserveSuccessfulPeers]' started.
+Test Case '-[InkflowNativeTests.EpubTests testCancelledAndMixedImportsPreserveSuccessfulPeers]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testChapterAndLoadGenerationsRefuseStaleResultsAndCallbacks]' started.
+Test Case '-[InkflowNativeTests.EpubTests testChapterAndLoadGenerationsRefuseStaleResultsAndCallbacks]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testCSSAdversarialCommentAndRuleInputsUseBoundedForwardScans]' started.
+Test Case '-[InkflowNativeTests.EpubTests testCSSAdversarialCommentAndRuleInputsUseBoundedForwardScans]' passed (0.885 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testEncryptionFixedLayoutUnknownMediaAndMissingSpineFailClosed]' started.
+Test Case '-[InkflowNativeTests.EpubTests testEncryptionFixedLayoutUnknownMediaAndMissingSpineFailClosed]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testEntitiesAndExcessiveDepthAreRejected]' started.
+Test Case '-[InkflowNativeTests.EpubTests testEntitiesAndExcessiveDepthAreRejected]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testEPUB2And3ReadSpineNavigationAndOriginalUnicode]' started.
+Test Case '-[InkflowNativeTests.EpubTests testEPUB2And3ReadSpineNavigationAndOriginalUnicode]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testExplicitEqualForegroundAndBackgroundCannotExposeInvisibleText]' started.
+Test Case '-[InkflowNativeTests.EpubTests testExplicitEqualForegroundAndBackgroundCannotExposeInvisibleText]' passed (0.012 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testFailedIndexCommitRollsBackOnlyNewEPUB]' started.
+Test Case '-[InkflowNativeTests.EpubTests testFailedIndexCommitRollsBackOnlyNewEPUB]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testHiddenTextNeverEntersCanonicalChapterOrFragments]' started.
+Test Case '-[InkflowNativeTests.EpubTests testHiddenTextNeverEntersCanonicalChapterOrFragments]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testHTMLRootVisibilityAndUnsafeStylesFailClosedBeforeBodyProjection]' started.
+Test Case '-[InkflowNativeTests.EpubTests testHTMLRootVisibilityAndUnsafeStylesFailClosedBeforeBodyProjection]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testImagesCannotLoadRemoteOrHiddenResourcesOrCollapseVisibility]' started.
+Test Case '-[InkflowNativeTests.EpubTests testImagesCannotLoadRemoteOrHiddenResourcesOrCollapseVisibility]' passed (0.005 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testImageValidationFailureLeavesExistingLibraryTransactionUnchanged]' started.
+Test Case '-[InkflowNativeTests.EpubTests testImageValidationFailureLeavesExistingLibraryTransactionUnchanged]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testInlineAndExternalSVGOnlyWrapAValidatedCompleteLocalRaster]' started.
+Test Case '-[InkflowNativeTests.EpubTests testInlineAndExternalSVGOnlyWrapAValidatedCompleteLocalRaster]' passed (0.007 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testListOrderIsPreservedAndSemanticMarkupIsNotFlattened]' started.
+Test Case '-[InkflowNativeTests.EpubTests testListOrderIsPreservedAndSemanticMarkupIsNotFlattened]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testOnlyPresentationStylesCanBeSimplified]' started.
+Test Case '-[InkflowNativeTests.EpubTests testOnlyPresentationStylesCanBeSimplified]' passed (0.005 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testPageCSSOnlyAllowsValidatedSpacingAndCannotIntroduceHiddenOrGeneratedContent]' started.
+Test Case '-[InkflowNativeTests.EpubTests testPageCSSOnlyAllowsValidatedSpacingAndCannotIntroduceHiddenOrGeneratedContent]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testPathsRejectTraversalRemoteAndCanonicalDuplicates]' started.
+Test Case '-[InkflowNativeTests.EpubTests testPathsRejectTraversalRemoteAndCanonicalDuplicates]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testRasterIllustrationsUseStableUTF16ObjectsWithAltTextAndImageIdentity]' started.
+Test Case '-[InkflowNativeTests.EpubTests testRasterIllustrationsUseStableUTF16ObjectsWithAltTextAndImageIdentity]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testRepeatedSpineCachesHiddenSourceAndSharedCSSButRetainsOccurrenceIdentityAndBudget]' started.
+Test Case '-[InkflowNativeTests.EpubTests testRepeatedSpineCachesHiddenSourceAndSharedCSSButRetainsOccurrenceIdentityAndBudget]' passed (0.036 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testRequiredRasterIntegrityTypeAndExpansionLimitsAreEnforced]' started.
+Test Case '-[InkflowNativeTests.EpubTests testRequiredRasterIntegrityTypeAndExpansionLimitsAreEnforced]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testRequiredResourceCRCIsActuallyChecked]' started.
+Test Case '-[InkflowNativeTests.EpubTests testRequiredResourceCRCIsActuallyChecked]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testRequiredStylesheetCRCAndRepeatedProjectionBudgetAreChecked]' started.
+Test Case '-[InkflowNativeTests.EpubTests testRequiredStylesheetCRCAndRepeatedProjectionBudgetAreChecked]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testResourceAndExpansionBudgetsRejectBeforeCommit]' started.
+Test Case '-[InkflowNativeTests.EpubTests testResourceAndExpansionBudgetsRejectBeforeCommit]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testSignedSpacingCannotBypassOtherCSSValidation]' started.
+Test Case '-[InkflowNativeTests.EpubTests testSignedSpacingCannotBypassOtherCSSValidation]' passed (0.020 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testSignedSpacingPreservesCanonicalTextFragmentsAndRastersAcrossStyleSources]' started.
+Test Case '-[InkflowNativeTests.EpubTests testSignedSpacingPreservesCanonicalTextFragmentsAndRastersAcrossStyleSources]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testSpacingRequiresFiniteVerifiableLengthsAndNonnegativePaddingEverywhere]' started.
+Test Case '-[InkflowNativeTests.EpubTests testSpacingRequiresFiniteVerifiableLengthsAndNonnegativePaddingEverywhere]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testStableUnicodeAnchorsDistinguishRepeatedSpineOccurrences]' started.
+Test Case '-[InkflowNativeTests.EpubTests testStableUnicodeAnchorsDistinguishRepeatedSpineOccurrences]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testSVGWithoutViewBoxRequiresBothExplicitMatchingViewportDimensions]' started.
+Test Case '-[InkflowNativeTests.EpubTests testSVGWithoutViewBoxRequiresBothExplicitMatchingViewportDimensions]' passed (0.011 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testUnsafeOrUnrepresentableBodyFailsClosed]' started.
+Test Case '-[InkflowNativeTests.EpubTests testUnsafeOrUnrepresentableBodyFailsClosed]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.EpubTests testV1TextOnlyAnchorsMigrateButV1ImagesAndFutureProjectionRejectSafely]' started.
+Test Case '-[InkflowNativeTests.EpubTests testV1TextOnlyAnchorsMigrateButV1ImagesAndFutureProjectionRejectSafely]' passed (0.002 seconds).
+Test Suite 'EpubTests' passed at 2026-12-03 04:54:36.385.
+	 Executed 34 tests, with 0 failures (0 unexpected) in 1.246 (1.249) seconds
+Test Suite 'ExternalTXTImportTests' started at 2026-12-03 04:54:36.385.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testBusyPickerThenExternalDeliveryRetainsScopesUntilFIFOConsumption]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testBusyPickerThenExternalDeliveryRetainsScopesUntilFIFOConsumption]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationBeforeConsumptionReleasesEntireFirstBatch]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationBeforeConsumptionReleasesEntireFirstBatch]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationReleasesActiveScopeAndDoesNotDropPendingExternalFiles]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationReleasesActiveScopeAndDoesNotDropPendingExternalFiles]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationSkipsSamePickerBatchButKeepsIndependentExternalDelivery]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testCancellationSkipsSamePickerBatchButKeepsIndependentExternalDelivery]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testDamagedIndexIsUntouchedByExternalDeliveryAndQueueCanRestartAfterIdle]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testDamagedIndexIsUntouchedByExternalDeliveryAndQueueCanRestartAfterIdle]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testDuplicateDeliveryPreservesLiveReadingIdentityProgressAndPreferences]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testDuplicateDeliveryPreservesLiveReadingIdentityProgressAndPreferences]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testExternalEntryRejectsNetworkActionAndOtherFormatsBeforeAccessOrImport]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testExternalEntryRejectsNetworkActionAndOtherFormatsBeforeAccessOrImport]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testFailedIndexCommitRollsBackQueuedCopyAndLeavesLibraryAndSourceIntact]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testFailedIndexCommitRollsBackQueuedCopyAndLeavesLibraryAndSourceIntact]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testMissingAndInvalidSourcesReleaseAccessAndContinueWithoutChangingExistingBook]' started.
+Test Case '-[InkflowNativeTests.ExternalTXTImportTests testMissingAndInvalidSourcesReleaseAccessAndContinueWithoutChangingExistingBook]' passed (0.002 seconds).
+Test Suite 'ExternalTXTImportTests' passed at 2026-12-03 04:54:36.402.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 0.017 (0.018) seconds
+Test Suite 'HomeLibraryTests' started at 2026-12-03 04:54:36.402.
+Test Case '-[InkflowNativeTests.HomeLibraryTests testHomeUsesPersistedRecencyAndRemovesDeletedBooks]' started.
+Test Case '-[InkflowNativeTests.HomeLibraryTests testHomeUsesPersistedRecencyAndRemovesDeletedBooks]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.HomeLibraryTests testOldIndexWithoutRecencyRetainsAnchorsAndUsesOnlyExistingProgress]' started.
+Test Case '-[InkflowNativeTests.HomeLibraryTests testOldIndexWithoutRecencyRetainsAnchorsAndUsesOnlyExistingProgress]' passed (0.001 seconds).
+Test Suite 'HomeLibraryTests' passed at 2026-12-03 04:54:36.406.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.004 (0.004) seconds
+Test Suite 'InterfaceLanguageTests' started at 2026-12-03 04:54:36.406.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testEveryInterfaceKeyHasFourNonemptyTranslations]' started.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testEveryInterfaceKeyHasFourNonemptyTranslations]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testExplicitTimeZonePrecedesLanguagesWithoutGuessingOffsetsOrPrefixes]' started.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testExplicitTimeZonePrecedesLanguagesWithoutGuessingOffsetsOrPrefixes]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testManualChoicesOverrideEverySystemSignal]' started.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testManualChoicesOverrideEverySystemSignal]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testRawPreferredLanguagesUseFirstSupportedBaseAndEnglishFallback]' started.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testRawPreferredLanguagesUseFirstSupportedBaseAndEnglishFallback]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testRegionPrecedesTimeZoneAndRawLanguage]' started.
+Test Case '-[InkflowNativeTests.InterfaceLanguageTests testRegionPrecedesTimeZoneAndRawLanguage]' passed (0.000 seconds).
+Test Suite 'InterfaceLanguageTests' passed at 2026-12-03 04:54:36.407.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'LibraryRecoveryTests' started at 2026-12-03 04:54:36.407.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testBatchImportContinuesAfterFailuresAndNeverInventsReadingHistory]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testBatchImportContinuesAfterFailuresAndNeverInventsReadingHistory]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testDuplicateIDsAndUnsafePathsPreserveIndexAndRejectMutations]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testDuplicateIDsAndUnsafePathsPreserveIndexAndRejectMutations]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testExplicitReimportRepairsMissingCopyWithoutLosingPosition]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testExplicitReimportRepairsMissingCopyWithoutLosingPosition]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testFailedIndexWriteRollsBackCopiedFiles]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testFailedIndexWriteRollsBackCopiedFiles]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testNormalizedAndLegacyDuplicatesRetainIdentityPositionAndFont]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testNormalizedAndLegacyDuplicatesRetainIdentityPositionAndFont]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testPDFImportLoadAndStoredPageUseRealDocument]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testPDFImportLoadAndStoredPageUseRealDocument]' passed (0.084 seconds).
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testPersistedBoundsAndRemovalUseOwnedIdentity]' started.
+Test Case '-[InkflowNativeTests.LibraryRecoveryTests testPersistedBoundsAndRemovalUseOwnedIdentity]' passed (0.002 seconds).
+Test Suite 'LibraryRecoveryTests' passed at 2026-12-03 04:54:36.501.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.094 (0.094) seconds
+Test Suite 'ReadingLocationTests' started at 2026-12-03 04:54:36.501.
+Test Case '-[InkflowNativeTests.ReadingLocationTests testAppOwnedFailuresResolveInCurrentLanguage]' started.
+Test Case '-[InkflowNativeTests.ReadingLocationTests testAppOwnedFailuresResolveInCurrentLanguage]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.ReadingLocationTests testPageNumbersAcceptDecimalScriptsAndRejectInvalidOrOutOfRangeInput]' started.
+Test Case '-[InkflowNativeTests.ReadingLocationTests testPageNumbersAcceptDecimalScriptsAndRejectInvalidOrOutOfRangeInput]' passed (0.000 seconds).
+Test Case '-[InkflowNativeTests.ReadingLocationTests testTXTResumeOffsetsClampWithoutSplittingComposedCharacters]' started.
+Test Case '-[InkflowNativeTests.ReadingLocationTests testTXTResumeOffsetsClampWithoutSplittingComposedCharacters]' passed (0.000 seconds).
+Test Suite 'ReadingLocationTests' passed at 2026-12-03 04:54:36.502.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'InkflowFoundationChecksPackageTests.xctest' passed at 2026-12-03 04:54:36.502.
+	 Executed 76 tests, with 0 failures (0 unexpected) in 1.396 (1.403) seconds
+Test Suite 'All tests' passed at 2026-12-03 04:54:36.502.
+	 Executed 76 tests, with 0 failures (0 unexpected) in 1.396 (1.404) seconds
+◇ Test run started.
+↳ Testing Library Version: 1743
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

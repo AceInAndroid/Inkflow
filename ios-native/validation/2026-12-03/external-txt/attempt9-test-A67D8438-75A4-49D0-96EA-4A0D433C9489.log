@@ -1,0 +1,534 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -jobs 2 -project /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.rG5ufk/InkflowNative.xcodeproj -scheme PrivateEPUB -destination "platform=iOS Simulator,id=A67D8438-75A4-49D0-96EA-4A0D433C9489" -parallel-testing-enabled NO -derivedDataPath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.rG5ufk/derived -resultBundlePath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-external-txt.rG5ufk/external-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult -clonedSourcePackagesDirPath /Users/bingzhang/Library/Caches/InkflowValidation/SourcePackages -onlyUsePackageVersionsFromResolvedFile "-only-testing:PrivateEPUBUITests/ExternalDocumentTests" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+Writing result bundle at path:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.rG5ufk/external-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult
+
+2026-12-03 05:15:35.246291+0800 PrivateEPUBUITests-Runner[88956:8393337] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 05:15:35.681.
+Test Suite 'PrivateEPUBUITests.xctest' started at 2026-12-03 05:15:35.681.
+Test Suite 'ExternalDocumentTests' started at 2026-12-03 05:15:35.681.
+Test Case '-[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch]' started.
+    t =     0.00s Start Test at 2026-12-03 05:15:35.682
+    t =     0.02s Set Up
+    t =     0.03s Open com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3
+    t =     0.03s     Launch com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3
+2026-12-03 05:15:35.738 xcodebuild[88944:8393002] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 05:15:35.738 xcodebuild[88944:8393002] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.46s         Setting up automation session
+objc[88956]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108c38310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108d70398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.13s         Wait for com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3 to idle
+    t =     2.57s Checking existence of `"Library" Button`
+    t =     2.67s Terminate com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3:88961
+    t =     3.76s Open com.apple.DocumentsApp
+    t =     3.76s     Launch com.apple.DocumentsApp
+    t =     3.76s         Terminate com.apple.DocumentsApp:87138
+    t =     4.88s         Setting up automation session
+    t =     5.35s         Wait for com.apple.DocumentsApp to idle
+    t =     6.75s Waiting 2.0s for "QLOverlayDoneButtonAccessibilityIdentifier" Button to exist
+    t =     7.80s     Checking `Expect predicate `existsNoRetry == 1` for object "QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     7.80s         Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     7.87s         Capturing element debug description
+    t =     8.76s     Checking `Expect predicate `existsNoRetry == 1` for object "QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     8.76s         Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     8.81s         Capturing element debug description
+    t =     8.82s     Checking existence of `"QLOverlayDoneButtonAccessibilityIdentifier" Button`
+    t =     8.84s Collecting debug information to assist test failure triage
+    t =     8.84s     Requesting snapshot of accessibility hierarchy for app with pid 88977
+    t =     8.89s Waiting 3.0s for Any (First Match) to exist
+    t =     9.96s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.96s         Checking existence of `Any (First Match)`
+    t =    10.00s Waiting 3.0s for Any (First Match) to exist
+    t =    11.05s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.05s         Checking existence of `Any (First Match)`
+    t =    11.09s Find the Any (First Match)
+    t =    11.12s Tap "On My iPhone" StaticText
+    t =    11.12s     Wait for com.apple.DocumentsApp to idle
+    t =    11.12s     Find the "On My iPhone" StaticText
+    t =    11.14s     Check for interrupting elements affecting "On My iPhone" StaticText
+    t =    11.17s     Synthesize event
+    t =    11.46s     Wait for com.apple.DocumentsApp to idle
+    t =    11.47s Waiting 10.0s for Cell (First Match) to exist
+    t =    12.53s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    12.53s         Checking existence of `Cell (First Match)`
+    t =    12.57s Find the Cell (First Match)
+    t =    12.60s Tap "InkflowExternalPages, txt" Cell
+    t =    12.60s     Wait for com.apple.DocumentsApp to idle
+    t =    12.60s     Find the "InkflowExternalPages, txt" Cell
+    t =    12.62s     Check for interrupting elements affecting "InkflowExternalPages, txt" Cell
+    t =    12.64s     Synthesize event
+    t =    12.93s     Wait for com.apple.DocumentsApp to idle
+    t =    13.27s Wait for com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3 to become Running Foreground
+    t =    15.28s Waiting 5.0s for "Share" Button to exist
+    t =    16.34s     Checking `Expect predicate `existsNoRetry == 1` for object "Share" Button`
+    t =    16.34s         Checking existence of `"Share" Button`
+    t =    16.47s Tap "Share" Button
+    t =    16.47s     Wait for com.apple.DocumentsApp to idle
+    t =    16.47s     Find the "Share" Button
+    t =    16.54s     Check for interrupting elements affecting "QLOverlayDefaultActionButtonAccessibilityIdentifier" Button
+    t =    16.59s     Synthesize event
+    t =    16.88s     Wait for com.apple.DocumentsApp to idle
+    t =    17.73s Find the Application 'com.apple.DocumentsApp'
+    t =    17.89s Added attachment named 'Files share sheet InkflowExternalPages'
+    t =    17.89s Checking existence of `Any (First Match)`
+    t =    18.00s Waiting 3.0s for ScrollView (First Match) to exist
+    t =    19.06s     Checking `Expect predicate `existsNoRetry == 1` for object ScrollView (First Match)`
+    t =    19.06s         Checking existence of `ScrollView (First Match)`
+    t =    19.14s Swipe left ScrollView (First Match)
+    t =    19.14s     Wait for com.apple.DocumentsApp to idle
+    t =    19.15s     Find the ScrollView (First Match)
+    t =    19.23s     Check for interrupting elements affecting ScrollView
+    t =    19.30s     Synthesize event
+    t =    19.75s     Wait for com.apple.DocumentsApp to idle
+    t =    19.75s Checking existence of `Any (First Match)`
+    t =    19.86s Find the Any (First Match)
+    t =    19.95s Checking existence of `"shareCell" Cell`
+    t =    20.04s Find the "shareCell" Cell
+    t =    20.13s Find the Application 'com.apple.DocumentsApp'
+    t =    20.29s Added attachment named 'Files registered TXT destination InkflowExternalPages'
+    t =    20.29s Tap "shareCell" Cell
+    t =    20.29s     Wait for com.apple.DocumentsApp to idle
+    t =    20.30s     Find the "shareCell" Cell
+    t =    20.39s     Check for interrupting elements affecting "shareCell" Cell
+    t =    20.46s     Synthesize event
+    t =    20.76s     Wait for com.apple.DocumentsApp to idle
+    t =    20.76s Wait for com.inkflow.native.validation.externalE72C6BA75D4E4520A080354DC42E2BE3 to become Running Foreground
+    t =    30.77s Requesting snapshot of accessibility hierarchy for app with pid 88977
+    t =    31.22s Requesting snapshot of accessibility hierarchy for app with pid 88977
+/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.rG5ufk/UITests.swift:120: error: -[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch] : XCTAssertTrue failed - Attributes: Application, 0x115283c00, pid: 88977, label: 'Files'
+Element subtree:
+ →Application, 0x115283c00, pid: 88977, label: 'Files'
+    Window (Main), 0x115283980, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x115283ac0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1151f8a00, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1151f9a40, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x115285540, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115285400, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x115286a80, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115285b80, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x115285a40, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x115285680, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'Browse View'
+                    Other, 0x1152861c0, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115058000, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x115058140, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x115058280, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x1150583c0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage, Title: On My iPhone'
+                            NavigationBar, 0x115058500, {{0.0, 62.0}, {402.0, 114.0}}, identifier: 'FullDocumentManagerViewControllerNavigationBar'
+                              Button, 0x115058640, {{16.0, 62.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Browse'
+                              StaticText, 0x115058780, {{146.0, 73.7}, {109.7, 20.7}}, label: 'On My iPhone'
+                              Button, 0x1150588c0, {{346.0, 66.0}, {36.0, 36.0}}, identifier: 'OverflowBarButtonItem', label: 'More'
+                              SearchField, 0x115058a00, {{16.0, 117.0}, {370.0, 44.0}}, label: 'Search', placeholderValue: 'Search'
+                                Button, 0x115058b40, {{352.7, 128.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                                Image, 0x115058c80, {{28.0, 129.0}, {20.7, 19.3}}, identifier: 'magnifyingglass', label: 'Search'
+                                Button, 0x115058dc0, {{352.7, 128.0}, {17.3, 22.0}}, identifier: 'Dictate', label: 'Dictate'
+                            Other, 0x115058f00, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115059040, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x115059180, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x1150592c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    ScrollView, 0x115059400, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x115059540, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x115059680, {{0.0, 0.0}, {402.0, 225.8}}
+                                        Other, 0x1150597c0, {{0.0, 726.2}, {402.0, 147.8}}
+                                      Other, 0x115059900, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x115059a40, {{0.0, 0.0}, {402.0, 225.8}}
+                                          Image, 0x115059b80, {{-120.0, -221.0}, {642.0, 442.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x115059cc0, {{0.0, 0.0}, {402.0, 161.0}}
+                                          Other, 0x115059e00, {{0.0, 0.0}, {402.0, 225.8}}
+                                            Other, 0x115059f40, {{0.0, 0.0}, {402.0, 225.8}}
+                                          Other, 0x11505a080, {{0.0, 0.0}, {402.0, 225.8}}
+                                            Other, 0x11505a1c0, {{0.0, 0.0}, {402.0, 225.8}}
+                                          Other, 0x11505a300, {{0.0, 0.0}, {402.0, 225.8}}
+                                            Other, 0x11505a440, {{0.0, 0.0}, {402.0, 225.8}}
+                                            Other, 0x11505a580, {{0.0, 0.0}, {402.0, 225.8}}
+                                        Other, 0x11505a6c0, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Image, 0x11505a800, {{-120.0, 731.0}, {642.0, 286.0}}, identifier: 'AdditionalDimmingOverlay'
+                                          Other, 0x11505a940, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11505aa80, {{0.0, 726.2}, {402.0, 147.8}}
+                                          Other, 0x11505abc0, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11505ad00, {{0.0, 726.2}, {402.0, 147.8}}
+                                            Other, 0x11505ae40, {{0.0, 726.2}, {402.0, 147.8}}
+                                      CollectionView, 0x11505af80, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'File View', value: Icon Mode
+                                        Cell, 0x11505b0c0, {{10.0, 186.0}, {122.0, 189.7}}, identifier: 'InkflowExternalPages, txt', label: 'InkflowExternalPages, txt, 5:15 AM, 29 KB'
+                                          Other, 0x11505b200, {{10.0, 186.0}, {122.0, 189.7}}
+                                          Other, 0x11505b340, {{10.0, 186.0}, {122.0, 189.7}}
+                                            Other, 0x11505b480, {{29.0, 190.0}, {84.0, 84.0}}
+                                              Image, 0x11505b5c0, {{39.7, 190.0}, {63.0, 84.0}}
+                                              Other, 0x11505b700, {{39.7, 190.0}, {63.0, 84.0}}
+                                            Other, 0x11505b840, {{13.0, 279.0}, {116.0, 75.7}}
+                                              StaticText, 0x11505b980, {{13.0, 279.0}, {116.0, 40.0}}, label: 'InkflowExternalPages'
+                                              StaticText, 0x11505bac0, {{13.0, 322.0}, {116.0, 14.3}}, label: '5:15 AM'
+                                              StaticText, 0x11505bc00, {{13.0, 340.3}, {116.0, 14.3}}, label: '29 KB'
+                                        Cell, 0x11505bd40, {{140.0, 186.0}, {122.0, 189.7}}, identifier: 'InkflowExternalSecond, txt', label: 'InkflowExternalSecond, txt, 5:15 AM, 69 bytes'
+                                          Other, 0x11505be80, {{140.0, 186.0}, {122.0, 189.7}}
+                                          Other, 0x115234000, {{140.0, 186.0}, {122.0, 189.7}}
+                                            Other, 0x115234140, {{159.0, 190.0}, {84.0, 84.0}}
+                                              Image, 0x115234280, {{169.7, 190.0}, {63.0, 84.0}}
+                                              Other, 0x1152343c0, {{169.7, 190.0}, {63.0, 84.0}}
+                                            Other, 0x115234500, {{143.0, 279.0}, {116.0, 75.7}}
+                                              StaticText, 0x115234640, {{143.0, 279.0}, {116.0, 40.0}}, label: 'InkflowExternalSecond'
+                                              StaticText, 0x115234780, {{143.0, 322.0}, {116.0, 14.3}}, label: '5:15 AM'
+                                              StaticText, 0x1152348c0, {{143.0, 340.3}, {116.0, 14.3}}, label: '69 bytes'
+                                        Other, 0x115234a00, {{0.0, 753.0}, {402.0, 38.0}}
+                                          Other, 0x115234b40, {{0.0, 753.0}, {402.0, 38.0}}, identifier: 'DOCItemCollectionViewFooterViewIdentifier'
+                                            StaticText, 0x115234c80, {{174.0, 753.0}, {54.0, 18.0}}, label: '2 items'
+                                        Other, 0x115234dc0, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x115234f00, {{396.0, 536.3}, {3.0, 251.7}}
+                                        Other, 0x115235040, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                          Other, 0x115235180, {{396.0, 536.3}, {3.0, 251.7}}
+                                      Other, 0x1152352c0, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115235400, {{396.0, 781.0}, {3.0, 7.0}}
+                                      Other, 0x115235540, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                        Other, 0x115235680, {{330.0, 785.0}, {7.0, 3.0}}
+                                      Other, 0x1152357c0, {{369.0, 176.0}, {30.0, 615.0}}, label: 'Vertical scroll bar, 1 page', value: 0%
+                                        Other, 0x115235900, {{396.0, 781.0}, {3.0, 7.0}}
+                                      Other, 0x115235a40, {{62.0, 758.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                        Other, 0x115235b80, {{330.0, 785.0}, {7.0, 3.0}}
+                            Other, 0x115235cc0, {{0.0, 0.0}, {402.0, 874.0}}
+                              Other, 0x115235e00, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x115235f40, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x115236080, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x1152361c0, {{0.0, 791.0}, {402.0, 83.0}}
+                Other, 0x115236300, {{0.0, 0.0}, {402.0, 874.0}}
+                  TabBar, 0x115236440, {{0.0, 791.0}, {402.0, 83.0}}, identifier: 'DOC.browsingModeTabBar', label: 'Tab Bar'
+                    Other, 0x115236580, {{64.0, 791.0}, {274.0, 62.0}}
+                      Other, 0x1152366c0, {{64.0, 791.0}, {94.0, 54.0}}
+                      Other, 0x115236800, {{64.0, 791.0}, {274.0, 62.0}}
+                        Button, 0x115236940, {{68.0, 795.0}, {94.0, 54.0}}, label: 'Recents'
+                          Image, 0x115236a80, {{101.0, 801.3}, {27.3, 27.3}}, identifier: 'clock.fill', label: 'clock'
+                        Button, 0x115236bc0, {{154.0, 795.0}, {94.0, 54.0}}, label: 'Shared'
+                          Image, 0x115236d00, {{185.0, 800.3}, {35.0, 27.0}}, identifier: 'folder.fill.badge.person.crop', label: 'Shared Folder'
+                        Button, 0x115236e40, {{240.0, 795.0}, {94.0, 54.0}}, label: 'Browse', Selected
+                          Image, 0x115236f80, {{271.0, 802.3}, {32.0, 25.0}}, identifier: 'folder.fill', label: 'move'
+                      Other, 0x1152370c0, {{240.0, 795.0}, {94.0, 54.0}}
+                        Other, 0x115237200, {{240.0, 795.0}, {94.0, 54.0}}
+                          Other, 0x115237340, {{240.0, 795.0}, {94.0, 54.0}}
+                          Other, 0x115237480, {{240.0, 795.0}, {94.0, 54.0}}
+                            Other, 0x1152375c0, {{240.0, 795.0}, {94.0, 54.0}}
+                              Other, 0x115237700, {{240.0, 795.0}, {94.0, 54.0}}
+                                Other, 0x115237840, {{240.0, 795.0}, {94.0, 54.0}}
+                              Other, 0x115237980, {{240.0, 795.0}, {94.0, 54.0}}
+                            Other, 0x115237ac0, {{240.0, 795.0}, {94.0, 54.0}}
+                Other, 0x115237c00, {{0.0, 791.0}, {402.0, 83.0}}
+                  Other, 0x115237d40, {{0.0, 791.0}, {402.0, 83.0}}
+                    Other, 0x115237e80, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x11523c000, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x11523c140, {{0.0, 791.0}, {402.0, 83.0}}
+                          Other, 0x11523c280, {{0.0, 791.0}, {402.0, 83.0}}
+                      Other, 0x11523c3c0, {{0.0, 791.0}, {402.0, 83.0}}
+                        Other, 0x11523c500, {{0.0, 791.0}, {402.0, 83.0}}
+      Other, 0x11523c640, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11523c780, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'QLPreviewControllerView'
+          Other, 0x11523c8c0, {{0.0, 0.0}, {402.0, 874.0}}
+            NavigationBar, 0x11523ca00, {{0.0, 62.0}, {402.0, 54.0}}, identifier: 'InkflowExternalPages'
+              Button, 0x11523cb40, {{20.0, 66.0}, {36.0, 36.0}}, identifier: 'QLOverlayListButtonAccessibilityIdentifier', label: 'List'
+              Button, 0x11523cc80, {{102.0, 73.7}, {172.0, 20.7}}, label: 'InkflowExternalPages, Actions Menu'
+              Button, 0x11523cdc0, {{346.0, 66.0}, {36.0, 36.0}}, identifier: 'QLOverlayDoneButtonAccessibilityIdentifier', label: 'close'
+            Other, 0x11523cf00, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x11523d040, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x11523d180, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x11523d2c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x11523d400, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x11523d540, {{0.0, 0.0}, {402.0, 874.0}}
+                        Other, 0x11523d680, {{0.0, 0.0}, {402.0, 874.0}}
+                          Other, 0x11523d7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                            Other, 0x11523d900, {{0.0, 0.0}, {804.0, 1748.0}}
+                              Other, 0x11523da40, {{0.0, 0.0}, {402.0, 874.0}}
+                                Other, 0x11523db80, {{0.0, 0.0}, {402.0, 874.0}}
+                                  Other, 0x11523dcc0, {{0.0, 0.0}, {402.0, 874.0}}
+                                    Other, 0x11523de00, {{0.0, 0.0}, {402.0, 874.0}}
+                                      Other, 0x11523df40, {{0.0, 0.0}, {402.0, 874.0}}
+                                        Other, 0x11523e080, {{0.0, 0.0}, {402.0, 874.0}}
+                                          Other, 0x11523e1c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                            Other, 0x11523e300, {{0.0, 0.0}, {402.0, 874.0}}
+                                              Other, 0x11523e440, {{0.0, 0.0}, {402.0, 874.0}}
+                                                Other, 0x11523e580, {{0.0, 0.0}, {402.0, 874.0}}
+                                                  Other, 0x11523e6c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                    ScrollView, 0x11523e800, {{0.0, 0.0}, {402.0, 874.0}}
+                                                      Other, 0x11523e940, {{-20.0, 0.0}, {442.0, 874.0}}
+                                                        Other, 0x11523ea80, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                        Other, 0x11523ebc0, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                      Other, 0x11523ed00, {{-20.0, 0.0}, {442.0, 874.0}}
+                                                        Other, 0x11523ee40, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                          Image, 0x11523ef80, {{-140.0, -166.0}, {682.0, 332.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                          Other, 0x11523f0c0, {{-20.0, 0.0}, {442.0, 106.0}}
+                                                          Other, 0x11523f200, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                            Other, 0x11523f340, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                          Other, 0x11523f480, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                            Other, 0x11523f5c0, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                          Other, 0x11523f700, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                            Other, 0x11523f840, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                            Other, 0x11523f980, {{-20.0, 0.0}, {442.0, 180.8}}
+                                                        Other, 0x11523fac0, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                          Image, 0x11523fc00, {{-140.0, 738.0}, {682.0, 272.0}}, identifier: 'AdditionalDimmingOverlay'
+                                                          Other, 0x11523fd40, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                            Other, 0x11523fe80, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                          Other, 0x115240000, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                            Other, 0x115240140, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                            Other, 0x115240280, {{-20.0, 733.2}, {442.0, 140.8}}
+                                                      Other, 0x1152403c0, {{0.0, 0.0}, {402.0, 874.0}}
+                                                        Other, 0x115240500, {{0.0, 0.0}, {402.0, 874.0}}
+                                                          Other, 0x115240640, {{0.0, 0.0}, {402.0, 874.0}}
+                                                            TextView, 0x115240780, {{0.0, 0.0}, {402.0, 874.0}}, value: Inkflow external s...
+                                                              TextView, 0x1152408c0, {{5.0, 124.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 001. Marker 001 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115240a00, {{5.0, 224.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 002. Marker 002 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115240b40, {{5.0, 324.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 003. Marker 003 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115240c80, {{5.0, 424.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 004. Marker 004 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115240dc0, {{5.0, 525.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 005. Marker 005 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115240f00, {{5.0, 625.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 006. Marker 006 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241040, {{5.0, 725.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 007. Marker 007 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241180, {{5.0, 825.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 008. Marker 008 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152412c0, {{5.0, 925.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 009. Marker 009 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241400, {{5.0, 1026.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 010. Marker 010 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241540, {{5.0, 1126.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 011. Marker 011 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241680, {{5.0, 1226.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 012. Marker 012 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152417c0, {{5.0, 1326.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 013. Marker 013 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241900, {{5.0, 1427.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 014. Marker 014 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241a40, {{5.0, 1527.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 015. Marker 015 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241b80, {{5.0, 1627.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 016. Marker 016 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241cc0, {{5.0, 1727.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 017. Marker 017 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241e00, {{5.0, 1828.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 018. Marker 018 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115241f40, {{5.0, 1928.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 019. Marker 019 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242080, {{5.0, 2028.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 020. Marker 020 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152421c0, {{5.0, 2128.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 021. Marker 021 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242300, {{5.0, 2229.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 022. Marker 022 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242440, {{5.0, 2329.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 023. Marker 023 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242580, {{5.0, 2429.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 024. Marker 024 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152426c0, {{5.0, 2529.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 025. Marker 025 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242800, {{5.0, 2630.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 026. Marker 026 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242940, {{5.0, 2730.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 027. Marker 027 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242a80, {{5.0, 2830.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 028. Marker 028 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242bc0, {{5.0, 2930.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 029. Marker 029 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242d00, {{5.0, 3031.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 030. Marker 030 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242e40, {{5.0, 3131.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 031. Marker 031 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115242f80, {{5.0, 3231.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 032. Marker 032 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152430c0, {{5.0, 3331.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 033. Marker 033 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243200, {{5.0, 3432.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 034. Marker 034 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243340, {{5.0, 3532.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 035. Marker 035 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243480, {{5.0, 3632.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 036. Marker 036 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152435c0, {{5.0, 3732.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 037. Marker 037 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243700, {{5.0, 3833.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 038. Marker 038 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243840, {{5.0, 3933.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 039. Marker 039 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243980, {{5.0, 4033.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 040. Marker 040 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243ac0, {{5.0, 4133.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 041. Marker 041 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243c00, {{5.0, 4233.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 042. Marker 042 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243d40, {{5.0, 4334.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 043. Marker 043 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115243e80, {{5.0, 4434.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 044. Marker 044 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264000, {{5.0, 4534.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 045. Marker 045 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264140, {{5.0, 4634.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 046. Marker 046 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264280, {{5.0, 4735.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 047. Marker 047 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152643c0, {{5.0, 4835.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 048. Marker 048 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264500, {{5.0, 4935.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 049. Marker 049 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264640, {{5.0, 5035.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 050. Marker 050 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264780, {{5.0, 5136.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 051. Marker 051 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152648c0, {{5.0, 5236.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 052. Marker 052 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264a00, {{5.0, 5336.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 053. Marker 053 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264b40, {{5.0, 5436.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 054. Marker 054 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264c80, {{5.0, 5537.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 055. Marker 055 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264dc0, {{5.0, 5637.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 056. Marker 056 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115264f00, {{5.0, 5737.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 057. Marker 057 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265040, {{5.0, 5837.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 058. Marker 058 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265180, {{5.0, 5938.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 059. Marker 059 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152652c0, {{5.0, 6038.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 060. Marker 060 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265400, {{5.0, 6138.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 061. Marker 061 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265540, {{5.0, 6238.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 062. Marker 062 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265680, {{5.0, 6339.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 063. Marker 063 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152657c0, {{5.0, 6439.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 064. Marker 064 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265900, {{5.0, 6539.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 065. Marker 065 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265a40, {{5.0, 6639.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 066. Marker 066 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265b80, {{5.0, 6740.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 067. Marker 067 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265cc0, {{5.0, 6840.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 068. Marker 068 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265e00, {{5.0, 6940.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 069. Marker 069 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115265f40, {{5.0, 7040.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 070. Marker 070 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266080, {{5.0, 7141.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 071. Marker 071 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152661c0, {{5.0, 7241.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 072. Marker 072 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266300, {{5.0, 7341.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 073. Marker 073 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266440, {{5.0, 7441.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 074. Marker 074 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266580, {{5.0, 7541.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 075. Marker 075 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152666c0, {{5.0, 7642.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 076. Marker 076 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266800, {{5.0, 7742.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 077. Marker 077 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266940, {{5.0, 7842.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 078. Marker 078 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266a80, {{5.0, 7942.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 079. Marker 079 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266bc0, {{5.0, 8043.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 080. Marker 080 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266d00, {{5.0, 8143.4}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 081. Marker 081 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266e40, {{5.0, 8243.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 082. Marker 082 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115266f80, {{5.0, 8343.9}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 083. Marker 083 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152670c0, {{5.0, 8444.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 084. Marker 084 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267200, {{5.0, 8544.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 085. Marker 085 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267340, {{5.0, 8644.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 086. Marker 086 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267480, {{5.0, 8744.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 087. Marker 087 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1152675c0, {{5.0, 8845.1}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 088. Marker 088 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267700, {{5.0, 8945.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 089. Marker 089 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267840, {{5.0, 9045.6}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 090. Marker 090 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267980, {{5.0, 9145.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 091. Marker 091 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267ac0, {{5.0, 9246.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 092. Marker 092 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267c00, {{5.0, 9346.3}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 093. Marker 093 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267d40, {{5.0, 9446.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 094. Marker 094 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115267e80, {{5.0, 9546.8}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 095. Marker 095 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115488000, {{5.0, 9647.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 096. Marker 096 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115488140, {{5.0, 9747.2}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 097. Marker 097 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115488280, {{5.0, 9847.5}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 098. Marker 098 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x1154883c0, {{5.0, 9947.7}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 099. Marker 099 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              TextView, 0x115488500, {{5.0, 10048.0}, {386.0, 83.5}}, label: 'Inkflow external synthetic paragraph 100. Marker 100 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.'
+                                                              Other, 0x115488640, {{369.0, 116.0}, {30.0, 672.0}}, label: 'Vertical scroll bar, 16 pages', value: 0%
+                                                                Other, 0x115488780, {{396.0, 119.0}, {3.0, 56.3}}
+                                                              Other, 0x1154888c0, {{0.0, 755.0}, {402.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%
+                                                                Other, 0x115488a00, {{3.0, 782.0}, {393.0, 3.0}}
+            Other, 0x115488b40, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x115488c80, {{0.0, 0.0}, {402.0, 874.0}}
+                Toolbar, 0x115488dc0, {{0.0, 788.0}, {402.0, 86.0}}, identifier: 'Toolbar', label: 'Toolbar'
+                  Other, 0x115488f00, {{28.0, 798.0}, {346.0, 48.0}}
+                    Other, 0x115489040, {{28.0, 798.0}, {346.0, 48.0}}
+                      Other, 0x115489180, {{28.0, 798.0}, {0.0, 0.0}}
+                        Other, 0x1154892c0, {{28.0, 798.0}, {48.0, 48.0}}
+                          Other, 0x115489400, {{28.0, 798.0}, {48.0, 48.0}}
+                            Other, 0x115489540, {{33.0, 803.0}, {38.0, 38.0}}
+                              Other, 0x115489680, {{33.0, 803.0}, {38.0, 38.0}}
+                                Button, 0x1154897c0, {{33.0, 803.0}, {38.0, 38.0}}, identifier: 'QLTextItemViewControllerBarSearchRightButtonAccessibilityIdentifier', label: 'Search'
+                        Other, 0x115489900, {{326.0, 798.0}, {48.0, 48.0}}
+                          Other, 0x115489a40, {{326.0, 798.0}, {48.0, 48.0}}
+                            Other, 0x115489b80, {{331.0, 803.0}, {38.0, 38.0}}
+                              Other, 0x115489cc0, {{331.0, 803.0}, {38.0, 38.0}}
+                                Button, 0x115489e00, {{331.0, 803.0}, {38.0, 38.0}}, identifier: 'QLOverlayDefaultActionButtonAccessibilityIdentifier', label: 'Share'
+      Other, 0x115489f40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x11548a080, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'PopoverDismissRegion', label: 'dismiss popup'
+        Popover, 0x11548a1c0, {{9.0, 482.0}, {384.0, 382.7}}
+          Other, 0x11548a300, {{9.0, 482.0}, {384.0, 382.7}}
+            Other, 0x11548a440, {{9.0, 482.0}, {384.0, 382.7}}
+              Other, 0x11548a580, {{9.0, 482.0}, {384.0, 382.7}}, identifier: 'ActivityListView'
+                Other, 0x11548a6c0, {{9.0, 482.0}, {384.0, 382.7}}, identifier: 'ShareSheet.RemoteContainerView'
+                  Other, 0x11548a800, {{9.0, 482.0}, {384.0, 382.7}}
+                    Other, 0x11548a940, {{9.0, 482.0}, {384.0, 382.7}}
+                      Other, 0x11548aa80, {{9.0, 482.0}, {384.0, 382.7}}
+                        Other, 0x11548abc0, {{9.0, 482.0}, {384.0, 382.7}}
+                          Other, 0x11548ad00, {{9.0, 482.0}, {384.0, 382.7}}
+                            Other, 0x11548ae40, {{9.0, 482.0}, {384.0, 382.7}}
+                              Other, 0x11548af80, {{9.0, 482.0}, {384.0, 382.7}}
+                                Other, 0x11548b0c0, {{9.0, 482.0}, {384.0, 382.7}}
+                                  NavigationBar, 0x11548b200, {{9.0, 482.0}, {384.0, 104.3}}, identifier: 'UIActivityContentView'
+                                    Image, 0x11548b340, {{33.3, 506.3}, {44.8, 64.0}}
+                                    Other, 0x11548b480, {{93.1, 519.3}, {275.5, 18.0}}, identifier: 'LP.CaptionBar.TopCaption', label: 'InkflowExternalPages'
+                                    Other, 0x11548b5c0, {{93.1, 537.3}, {275.5, 20.0}}, identifier: 'LP.CaptionBar.BottomCaption', label: 'Text Document · 29 KB'
+                                  Other, 0x11548b700, {{9.0, 482.0}, {384.0, 382.7}}
+                                    Other, 0x11548b840, {{9.0, 482.0}, {384.0, 382.7}}
+                                      Other, 0x11548b980, {{9.0, 482.0}, {384.0, 382.7}}, identifier: 'shareSheet.activity.contentView'
+                                        CollectionView, 0x11548bac0, {{9.0, 482.0}, {384.0, 382.7}}, identifier: 'activityCollectionView'
+                                          Other, 0x11548bc00, {{9.0, 482.0}, {384.0, 382.7}}
+                                            Other, 0x11548bd40, {{9.0, 482.0}, {384.0, 159.1}}
+                                          Other, 0x11548be80, {{9.0, 482.0}, {384.0, 382.7}}
+                                          ScrollView, 0x115494000, {{27.3, 586.3}, {347.3, 139.0}}
+                                            Cell, 0x115494140, {{-54.0, 104.3}, {82.0, 138.3}}, identifier: 'shareCell', label: 'Inkflow TXT 6A43075C'
+                                              Other, 0x115494280, {{-54.0, 104.3}, {82.0, 138.3}}
+                                                Other, 0x1154943c0, {{-54.0, 196.3}, {82.0, 30.3}}
+                                                  StaticText, 0x115494500, {{-54.0, 196.3}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Inkflow TXT 6A43075C'
+                                                  StaticText, 0x115494640, {{-54.0, 196.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115494780, {{-54.0, 196.3}, {82.0, 30.3}}
+                                                Image, 0x1154948c0, {{-47.0, 120.3}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x115494a00, {{43.3, 586.3}, {82.0, 138.3}}, identifier: 'shareCell', label: 'Inkflow TXT BB30FB36'
+                                              Other, 0x115494b40, {{43.3, 586.3}, {82.0, 138.3}}
+                                                Other, 0x115494c80, {{43.3, 678.3}, {82.0, 30.3}}
+                                                  StaticText, 0x115494dc0, {{43.3, 678.3}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Inkflow TXT BB30FB36'
+                                                  StaticText, 0x115494f00, {{43.3, 678.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115495040, {{43.3, 678.3}, {82.0, 30.3}}
+                                                Image, 0x115495180, {{50.3, 602.3}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x1154952c0, {{131.7, 586.3}, {82.0, 138.3}}, identifier: 'shareCell', label: 'Inkflow TXT C42E2BE3'
+                                              Other, 0x115495400, {{131.7, 586.3}, {82.0, 138.3}}
+                                                Other, 0x115495540, {{131.7, 678.3}, {82.0, 30.3}}
+                                                  StaticText, 0x115495680, {{131.7, 678.3}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Inkflow TXT C42E2BE3'
+                                                  StaticText, 0x1154957c0, {{131.7, 678.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115495900, {{131.7, 678.3}, {82.0, 30.3}}
+                                                Image, 0x115495a40, {{138.7, 602.3}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x115495b80, {{220.0, 586.3}, {82.0, 138.3}}, identifier: 'shareCell', label: 'Inkflow TXT Test'
+                                              Other, 0x115495cc0, {{220.0, 586.3}, {82.0, 138.3}}
+                                                Other, 0x115495e00, {{220.0, 678.3}, {82.0, 30.3}}
+                                                  StaticText, 0x115495f40, {{220.0, 678.3}, {82.0, 30.3}}, identifier: 'cellTitleLabel', label: 'Inkflow TXT Test'
+                                                  StaticText, 0x115496080, {{220.0, 678.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x1154961c0, {{220.0, 678.3}, {82.0, 30.3}}
+                                                Image, 0x115496300, {{227.0, 602.3}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                            Cell, 0x115496440, {{308.3, 586.3}, {82.0, 122.3}}, identifier: 'shareCell', label: 'More'
+                                              Other, 0x115496580, {{308.3, 586.3}, {82.0, 122.3}}
+                                                Other, 0x1154966c0, {{308.3, 678.3}, {82.0, 14.3}}
+                                                  StaticText, 0x115496800, {{308.3, 678.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'More'
+                                                  StaticText, 0x115496940, {{308.3, 678.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115496a80, {{308.3, 678.3}, {82.0, 14.3}}
+                                                Image, 0x115496bc0, {{315.3, 602.3}, {68.0, 68.0}}, identifier: 'activityImageView'
+                                          ScrollView, 0x115496d00, {{27.3, 726.3}, {347.3, 138.3}}
+                                            Cell, 0x115496e40, {{27.3, 726.3}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Copy'
+                                              Other, 0x115496f80, {{27.3, 726.3}, {82.0, 138.3}}
+                                                Other, 0x1154970c0, {{27.3, 818.3}, {82.0, 14.3}}
+                                                  StaticText, 0x115497200, {{27.3, 818.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Copy'
+                                                  StaticText, 0x115497340, {{27.3, 818.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115497480, {{27.3, 818.3}, {82.0, 14.3}}
+                                                Other, 0x1154975c0, {{33.3, 742.3}, {70.0, 70.0}}
+                                                Image, 0x115497700, {{52.3, 759.0}, {32.0, 36.7}}, identifier: 'activityImageView', label: 'copy'
+                                            Cell, 0x115497840, {{115.7, 726.3}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Print'
+                                              Other, 0x115497980, {{115.7, 726.3}, {82.0, 138.3}}
+                                                Other, 0x115497ac0, {{115.7, 818.3}, {82.0, 14.3}}
+                                                  StaticText, 0x115497c00, {{115.7, 818.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Print'
+                                                  StaticText, 0x115497d40, {{115.7, 818.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x115497e80, {{115.7, 818.3}, {82.0, 14.3}}
+                                                Other, 0x1154a0000, {{121.7, 742.3}, {70.0, 70.0}}
+                                                Image, 0x1154a0140, {{140.7, 761.7}, {32.0, 32.0}}, identifier: 'activityImageView', label: 'print'
+                                            Cell, 0x1154a0280, {{204.0, 726.3}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Add Tags'
+                                              Other, 0x1154a03c0, {{204.0, 726.3}, {82.0, 138.3}}
+                                                Other, 0x1154a0500, {{204.0, 818.3}, {82.0, 14.3}}
+                                                  StaticText, 0x1154a0640, {{204.0, 818.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Add Tags'
+                                                  StaticText, 0x1154a0780, {{204.0, 818.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x1154a08c0, {{204.0, 818.3}, {82.0, 14.3}}
+                                                Other, 0x1154a0a00, {{210.0, 742.3}, {70.0, 70.0}}
+                                                Image, 0x1154a0b40, {{223.3, 755.7}, {43.3, 43.3}}, identifier: 'activityImageView'
+                                            Cell, 0x1154a0c80, {{292.3, 726.3}, {82.0, 138.3}}, identifier: 'actionGroupCell', label: 'Save to Files'
+                                              Other, 0x1154a0dc0, {{292.3, 726.3}, {82.0, 138.3}}
+                                                Other, 0x1154a0f00, {{292.3, 818.3}, {82.0, 14.3}}
+                                                  StaticText, 0x1154a1040, {{292.3, 818.3}, {82.0, 14.3}}, identifier: 'cellTitleLabel', label: 'Save to Files'
+                                                  StaticText, 0x1154a1180, {{292.3, 818.3}, {32.7, 30.3}}, identifier: 'cellTitleLabel', label: 'Apple Inc'
+                                                  Other, 0x1154a12c0, {{292.3, 818.3}, {82.0, 14.3}}
+                                                Other, 0x1154a1400, {{298.3, 742.3}, {70.0, 70.0}}
+                                                Image, 0x1154a1540, {{311.7, 755.7}, {43.3, 43.3}}, identifier: 'activityImageView'
+                                          Other, 0x1154a1680, {{33.3, 725.3}, {335.3, 1.0}}, identifier: 'collectionView.footerView'
+                                        Other, 0x1154a17c0, {{33.3, 586.3}, {335.3, 1.0}}
+                                  Other, 0x1154a1900, {{9.0, 482.0}, {384.0, 382.7}}
+                                    Other, 0x1154a1a40, {{9.0, 482.0}, {384.0, 382.7}}
+          Other, 0x1154a1b80, {{9.0, 482.0}, {384.0, 382.7}}
+            Other, 0x1154a1cc0, {{9.0, 482.0}, {384.0, 382.7}}
+              Other, 0x1154a1e00, {{9.0, 482.0}, {384.0, 382.7}}
+                Other, 0x1154a1f40, {{9.0, 482.0}, {384.0, 382.7}}
+                  Other, 0x1154a2080, {{9.0, 482.0}, {384.0, 382.7}}
+                    Other, 0x1154a21c0, {{9.0, 482.0}, {375.0, 560.0}}
+                Other, 0x1154a2300, {{9.0, 482.0}, {384.0, 382.7}}
+                  Other, 0x1154a2440, {{9.0, 482.0}, {375.0, 560.0}}
+Path to element:
+ →Application, 0x115283c00, pid: 88977, label: 'Files'
+Query chain:
+ →Find: Application 'com.apple.DocumentsApp'
+  Output: {
+    Application, 0x1154a2580, pid: 88977, label: 'Files'
+  }
+
+    t =    31.41s Tear Down
+Test Case '-[PrivateEPUBUITests.ExternalDocumentTests testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch]' failed (31.761 seconds).
+Test Suite 'ExternalDocumentTests' failed at 2026-12-03 05:16:07.443.
+	 Executed 1 test, with 1 failure (0 unexpected) in 31.761 (31.762) seconds
+Test Suite 'PrivateEPUBUITests.xctest' failed at 2026-12-03 05:16:07.443.
+	 Executed 1 test, with 1 failure (0 unexpected) in 31.761 (31.762) seconds
+Test Suite 'Selected tests' failed at 2026-12-03 05:16:07.444.
+	 Executed 1 test, with 1 failure (0 unexpected) in 31.761 (31.763) seconds
+2026-12-03 05:16:18.749 xcodebuild[88944:8393002] [MT] IDETestOperationsObserverDebug: 44.576 elapsed -- Testing started completed.
+2026-12-03 05:16:18.749 xcodebuild[88944:8393002] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 05:16:18.749 xcodebuild[88944:8393002] [MT] IDETestOperationsObserverDebug: 44.576 sec, +44.576 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-external-txt.rG5ufk/external-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
