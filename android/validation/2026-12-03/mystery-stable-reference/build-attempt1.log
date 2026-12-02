@@ -1,0 +1,229 @@
+Reusing configuration cache.
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :app:preStandardDebugUnitTestBuild UP-TO-DATE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :app:createStandardDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:generateStandardDebugResValues UP-TO-DATE
+> Task :app:javaPreCompileStandardDebugUnitTest UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:prepareFullOfflineAssets UP-TO-DATE
+> Task :app:generateFullOcrDebugBuildConfig UP-TO-DATE
+> Task :app:preFullOcrDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateFullOcrDebugResValues UP-TO-DATE
+> Task :app:extractDeepLinksStandardDebug UP-TO-DATE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugUnitTest UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebug UP-TO-DATE
+> Task :app:createFullOcrDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:generateFullOcrDebugResources UP-TO-DATE
+> Task :app:extractDeepLinksFullOcrDebug UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:packageFullOcrDebugResources UP-TO-DATE
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :core:compileTestKotlinJvm UP-TO-DATE
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses UP-TO-DATE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:parseFullOcrDebugLocalResources UP-TO-DATE
+> Task :app:mapStandardDebugSourceSetPaths UP-TO-DATE
+> Task :app:mergeStandardDebugResources UP-TO-DATE
+> Task :app:mapFullOcrDebugSourceSetPaths UP-TO-DATE
+> Task :app:checkStandardDebugAarMetadata UP-TO-DATE
+> Task :app:mergeFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeStandardDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkFullOcrDebugAarMetadata UP-TO-DATE
+> Task :app:desugarStandardDebugFileDependencies UP-TO-DATE
+> Task :app:mergeStandardDebugShaders UP-TO-DATE
+> Task :app:compileStandardDebugShaders NO-SOURCE
+> Task :app:generateStandardDebugAssets UP-TO-DATE
+> Task :app:configureCMakeDebug[armeabi-v7a]
+> Task :app:configureCMakeDebug[arm64-v8a]
+> Task :app:configureCMakeDebug[x86]
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[armeabi-v7a]
+> Task :app:mergeStandardDebugJniLibFolders UP-TO-DATE
+> Task :app:buildCMakeDebug[x86]
+> Task :app:processStandardDebugMainManifest UP-TO-DATE
+> Task :app:validateSigningStandardDebug UP-TO-DATE
+> Task :app:writeStandardDebugAppMetadata UP-TO-DATE
+> Task :app:mergeFullOcrDebugNativeDebugMetadata NO-SOURCE
+> Task :app:processStandardDebugManifest UP-TO-DATE
+> Task :app:writeStandardDebugSigningConfigVersions UP-TO-DATE
+> Task :app:mergeFullOcrDebugShaders UP-TO-DATE
+> Task :app:processStandardDebugManifestForPackage UP-TO-DATE
+> Task :app:compileFullOcrDebugShaders NO-SOURCE
+> Task :app:generateFullOcrDebugAssets UP-TO-DATE
+> Task :app:mergeStandardDebugAssets UP-TO-DATE
+> Task :app:compressStandardDebugAssets UP-TO-DATE
+> Task :app:desugarFullOcrDebugFileDependencies UP-TO-DATE
+> Task :app:mergeFullOcrDebugJniLibFolders UP-TO-DATE
+> Task :app:buildCMakeDebug[arm64-v8a]
+> Task :app:validateSigningFullOcrDebug UP-TO-DATE
+> Task :app:writeFullOcrDebugAppMetadata UP-TO-DATE
+> Task :app:writeFullOcrDebugSigningConfigVersions UP-TO-DATE
+> Task :app:preStandardDebugAndroidTestBuild SKIPPED
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:mergeFullOcrDebugAssets UP-TO-DATE
+> Task :app:compressFullOcrDebugAssets UP-TO-DATE
+> Task :app:mergeStandardDebugNativeLibs UP-TO-DATE
+> Task :app:stripStandardDebugDebugSymbols UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResValues UP-TO-DATE
+> Task :app:checkStandardDebugDuplicateClasses UP-TO-DATE
+> Task :app:mapStandardDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:checkStandardDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:javaPreCompileStandardDebugAndroidTest UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestShaders UP-TO-DATE
+> Task :app:compileStandardDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processStandardDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugNativeLibs UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressStandardDebugAndroidTestAssets UP-TO-DATE
+> Task :app:desugarStandardDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:processFullOcrDebugMainManifest UP-TO-DATE
+> Task :app:stripFullOcrDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningStandardDebugAndroidTest UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:checkFullOcrDebugDuplicateClasses UP-TO-DATE
+> Task :app:processFullOcrDebugManifest UP-TO-DATE
+> Task :app:writeStandardDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:preFullOcrDebugAndroidTestBuild SKIPPED
+> Task :app:processStandardDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifestForPackage UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestManifest UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mapFullOcrDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripStandardDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:checkStandardDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestShaders UP-TO-DATE
+> Task :app:compileFullOcrDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:compressFullOcrDebugAndroidTestAssets UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :app:mergeExtDexStandardDebug UP-TO-DATE
+> Task :app:desugarFullOcrDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :app:validateSigningFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:writeFullOcrDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :app:stripFullOcrDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:mergeExtDexFullOcrDebug UP-TO-DATE
+> Task :app:mergeExtDexFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:mergeExtDexStandardDebugAndroidTest UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeLibDexStandardDebugAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexFullOcrDebugAndroidTest UP-TO-DATE
+> Task :app:mergeLibDexFullOcrDebug
+> Task :app:mergeLibDexStandardDebug
+> Task :app:compileStandardDebugKotlin
+> Task :app:compileFullOcrDebugKotlin
+> Task :app:processStandardDebugJavaRes
+> Task :app:processFullOcrDebugJavaRes
+> Task :app:compileFullOcrDebugJavaWithJavac UP-TO-DATE
+> Task :app:compileStandardDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleStandardDebugClassesToRuntimeJar
+> Task :app:bundleFullOcrDebugClassesToRuntimeJar
+> Task :app:bundleStandardDebugClassesToCompileJar
+> Task :app:generateStandardDebugLintReportModel
+> Task :app:bundleFullOcrDebugClassesToCompileJar
+> Task :app:compileFullOcrDebugUnitTestKotlin
+> Task :app:compileFullOcrDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processFullOcrDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:mergeFullOcrDebugJavaResource
+> Task :app:mergeStandardDebugJavaResource
+> Task :app:compileStandardDebugUnitTestKotlin
+> Task :app:compileStandardDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processStandardDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestLintModel
+> Task :app:generateStandardDebugUnitTestLintModel
+> Task :app:generateFullOcrDebugLintReportModel
+> Task :app:compileFullOcrDebugAndroidTestKotlin
+> Task :app:compileStandardDebugAndroidTestKotlin
+> Task :core:jvmTest
+> Task :app:processStandardDebugAndroidTestJavaRes UP-TO-DATE
+> Task :app:compileFullOcrDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestJavaResource UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestJavaRes UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestJavaResource UP-TO-DATE
+> Task :app:compileStandardDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestLintModel
+> Task :app:generateFullOcrDebugUnitTestLintModel
+> Task :app:dexBuilderFullOcrDebug
+> Task :app:dexBuilderStandardDebug
+> Task :app:mergeProjectDexStandardDebug
+> Task :app:mergeStandardDebugGlobalSynthetics UP-TO-DATE
+> Task :app:packageStandardDebug
+> Task :app:createStandardDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleStandardDebug
+> Task :app:mergeFullOcrDebugGlobalSynthetics UP-TO-DATE
+> Task :app:dexBuilderStandardDebugAndroidTest
+> Task :app:mergeProjectDexFullOcrDebug
+> Task :app:testStandardDebugUnitTest
+> Task :app:mergeStandardDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:testFullOcrDebugUnitTest
+> Task :app:mergeProjectDexStandardDebugAndroidTest
+> Task :app:packageStandardDebugAndroidTest
+> Task :app:createStandardDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:assembleStandardDebugAndroidTest
+> Task :app:packageFullOcrDebug
+> Task :app:assembleFullOcrDebug
+> Task :app:createFullOcrDebugApkListingFileRedirect UP-TO-DATE
+> Task :app:dexBuilderFullOcrDebugAndroidTest
+> Task :app:mergeFullOcrDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :app:mergeProjectDexFullOcrDebugAndroidTest
+> Task :app:packageFullOcrDebugAndroidTest
+> Task :app:assembleFullOcrDebugAndroidTest
+> Task :app:createFullOcrDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+> Task :app:lintAnalyzeStandardDebugUnitTest
+> Task :app:lintAnalyzeFullOcrDebugUnitTest
+> Task :app:lintAnalyzeStandardDebugAndroidTest
+> Task :app:lintAnalyzeFullOcrDebugAndroidTest
+> Task :app:lintAnalyzeStandardDebug
+
+> Task :app:lintReportStandardDebug
+Wrote HTML report to file:///Users/bingzhang/Documents/code/anx-reader/android/app/build/reports/lint-results-standardDebug.html
+
+> Task :app:lintStandardDebug
+> Task :app:lintAnalyzeFullOcrDebug
+
+> Task :app:lintReportFullOcrDebug
+Wrote HTML report to file:///Users/bingzhang/Documents/code/anx-reader/android/app/build/reports/lint-results-fullOcrDebug.html
+
+> Task :app:lintFullOcrDebug
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 37s
+173 actionable tasks: 56 executed, 117 up-to-date
+Configuration cache entry reused.

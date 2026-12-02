@@ -36,6 +36,10 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 按书籍特征选择案件线、家庭线、历史线、科幻世界观线或人物成长线；对应轨道尚无数据时，
 时间线安全回退为全部故事线。
 
+### 原生跨响应悬念引用（2026-12-03）
+
+ATLAS 的 `existingMysteryRefs` 显式引用原始悬念ID，复用已注册网关/上下文、任务、Evidence、动作事务及既有投影。目录限制任务授权章节、当前真实已读范围和相同work/arc，写入前重校验；本次不关联未读悬念，也不按标题或语义自动归并。旧输出、旧任务和未知数据处理规则保留。代码入口与真实覆盖限度见[原生契约](native-ai-contract.md#explicit-stable-mystery-references--december-3-extension)及[本批验收](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md)。
+
 ## 阅读选区交互更新（2026-11）
 
 - `Prefs.swipeToTurnPage` 默认 false，与翻页动画分离；配置经 `configureSelection`

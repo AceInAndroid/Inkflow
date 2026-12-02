@@ -1,0 +1,9 @@
+test_accepts_only_bounded_cold_open_claim (__main__.ValidationTests.test_accepts_only_bounded_cold_open_claim) ... ok
+test_post_stop_rejects_failed_stale_or_changed_checkpoint (__main__.ValidationTests.test_post_stop_rejects_failed_stale_or_changed_checkpoint) ... ok
+test_rejects_graceful_exit_or_reused_process_and_session (__main__.ValidationTests.test_rejects_graceful_exit_or_reused_process_and_session) ... ok
+test_rejects_identity_model_profile_and_anchor_failures (__main__.ValidationTests.test_rejects_identity_model_profile_and_anchor_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

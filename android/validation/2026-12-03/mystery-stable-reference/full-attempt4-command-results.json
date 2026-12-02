@@ -1,0 +1,40 @@
+{
+  "commands": {
+    "api31": [
+      "adb",
+      "-s",
+      "emulator-5556",
+      "shell",
+      "am",
+      "instrument",
+      "-w",
+      "-r",
+      "com.aceinandroid.inkflow.test/androidx.test.runner.AndroidJUnitRunner"
+    ],
+    "api34": [
+      "adb",
+      "-s",
+      "emulator-5554",
+      "shell",
+      "am",
+      "instrument",
+      "-w",
+      "-r",
+      "com.aceinandroid.inkflow.test/androidx.test.runner.AndroidJUnitRunner"
+    ]
+  },
+  "results": [
+    {
+      "label": "api31",
+      "exitCode": 0,
+      "normalEnd": false,
+      "crashed": false
+    },
+    {
+      "label": "api34",
+      "exitCode": 0,
+      "normalEnd": true,
+      "crashed": false
+    }
+  ]
+}

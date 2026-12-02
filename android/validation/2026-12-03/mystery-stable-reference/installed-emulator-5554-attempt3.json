@@ -1,0 +1,16 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "34",
+  "packages": [
+    {
+      "package": "com.aceinandroid.inkflow",
+      "sha256": "6936e220628e141aa812ab6a9385eb01c9256cef38e62b028bfc6b0cc8344f0a",
+      "path": "/data/app/~~pJqf5qvLpkmZnghY6F607g==/com.aceinandroid.inkflow-Mw2L4mMb_i05TDvgKFIoQA==/base.apk"
+    },
+    {
+      "package": "com.aceinandroid.inkflow.test",
+      "sha256": "6e80d4e60a757ced7c204e8023d817280807c335ff8cb8e1ed5da9317681a10b",
+      "path": "/data/app/~~HPAa3zYz7NeRnk9PlDXLCg==/com.aceinandroid.inkflow.test-wUGmiBKmlNETlooD1yBwuA==/base.apk"
+    }
+  ]
+}

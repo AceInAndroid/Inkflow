@@ -268,7 +268,11 @@ class NativeMysteryResolutionUiDeviceTest {
                     check(name.startsWith(isolated.root.name + "-")) { "fixture_preference_ownership" }
                     isolated.baseContext.deleteSharedPreferences(name)
                 }
-                isolated.root.deleteRecursively()
+                // The runner's live Application still owns bootstrap as its base Context.
+                // Configuration callbacks may access it between cases; only the per-case root
+                // can be deleted here. Clear the synthetic bootstrap preferences above.
+                if (isolated === context) check(isolated.root.deleteRecursively())
+                else check(isolated.root.isDirectory)
             }
         }
     }

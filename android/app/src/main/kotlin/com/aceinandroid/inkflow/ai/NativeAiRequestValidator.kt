@@ -76,6 +76,10 @@ internal class NativeAiRequestValidator(private val store: BookStore) {
 
     /** Canonical persisted text only. Caller-supplied context cannot label arbitrary text as verified. */
     fun context(request: AiRequest): List<BookContextNode> {
+        if (request.workload == "reading.atlas" && request.generationAuthorization != null) {
+            val catalog = NativeGenerationMysteryCatalog(store)
+            return catalog.context(catalog.capture(request))
+        }
         val bookId = request.bookId ?: return emptyList()
         val book = store.all().firstOrNull { it.id == bookId } ?: return emptyList()
         if (request.snapshot.bookTitle != book.title) return emptyList()

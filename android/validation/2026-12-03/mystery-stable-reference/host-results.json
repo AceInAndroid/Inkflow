@@ -1,0 +1,34 @@
+{
+  "core": {
+    "tests": 411,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcr": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "lint-standard": {
+    "severity": {
+      "Warning": 137,
+      "Hint": 5
+    },
+    "MissingTranslation": 0
+  },
+  "lint-fullOcr": {
+    "severity": {
+      "Warning": 137,
+      "Hint": 5
+    },
+    "MissingTranslation": 0
+  }
+}

@@ -1,0 +1,10 @@
+Starting a Gradle Daemon, 1 busy and 1 incompatible Daemons could not be reused, use --status for details
+Reusing configuration cache.
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlinIosSimulatorArm64
+> Task :core:linkDebugFrameworkIosSimulatorArm64
+
+BUILD SUCCESSFUL in 13s
+3 actionable tasks: 3 executed
+Configuration cache entry reused.

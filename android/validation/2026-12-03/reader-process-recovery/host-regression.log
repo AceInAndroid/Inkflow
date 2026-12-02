@@ -1,0 +1,18 @@
+test_changed_post_stop_reader_identity_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_changed_post_stop_reader_identity_is_persisted_as_failure) ... ok
+test_cleanup_stop_error_prevents_success_and_live_fixture_deletion (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_stop_error_prevents_success_and_live_fixture_deletion) ... ok
+test_cleanup_stop_interrupt_is_persisted_without_deleting_live_fixture (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_stop_interrupt_is_persisted_without_deleting_live_fixture) ... ok
+test_cleanup_stop_timeout_is_persisted_without_deleting_live_fixture (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_stop_timeout_is_persisted_without_deleting_live_fixture) ... ok
+test_cleanup_wait_error_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_wait_error_is_persisted_as_failure) ... ok
+test_cleanup_wait_interrupt_is_persisted_as_interrupted (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_wait_interrupt_is_persisted_as_interrupted) ... ok
+test_cleanup_wait_timeout_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_cleanup_wait_timeout_is_persisted_as_failure) ... ok
+test_keyboard_interrupt_at_final_hash_is_persisted_as_interrupted (test_reader_process_recovery.ProcessRecoveryHostTests.test_keyboard_interrupt_at_final_hash_is_persisted_as_interrupted) ... ok
+test_owned_cleanup_error_prevents_success (test_reader_process_recovery.ProcessRecoveryHostTests.test_owned_cleanup_error_prevents_success) ... ok
+test_ready_followed_by_failed_report_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_ready_followed_by_failed_report_is_persisted_as_failure) ... ok
+test_recovery_timeout_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_recovery_timeout_is_persisted_as_failure) ... ok
+test_stale_post_stop_heartbeat_is_persisted_as_failure (test_reader_process_recovery.ProcessRecoveryHostTests.test_stale_post_stop_heartbeat_is_persisted_as_failure) ... ok
+test_success_requires_final_hash_and_owned_cleanup (test_reader_process_recovery.ProcessRecoveryHostTests.test_success_requires_final_hash_and_owned_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.018s
+
+OK

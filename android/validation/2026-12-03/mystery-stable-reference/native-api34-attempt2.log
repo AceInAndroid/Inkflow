@@ -1,0 +1,548 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest:
+INSTRUMENTATION_STATUS: test=duplicateIdsRejectWholeResponseAcrossKinds
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateIdsRejectWholeResponseAcrossKinds
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=crossResponseAndChapterLinksKeepOriginalIdsAndUseGatewayContextActionUndoAndProjection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=crossResponseAndChapterLinksKeepOriginalIdsAndUseGatewayContextActionUndoAndProjection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleUnknownCrossBookAndUnscopedReferencesFailBeforeWritesAndCheckpoint
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleUnknownCrossBookAndUnscopedReferencesFailBeforeWritesAndCheckpoint
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=stableReferenceSchemaIsSeparateStrictAndAtlasOnly
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=stableReferenceSchemaIsSeparateStrictAndAtlasOnly
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=duplicateOrExcessiveReferencesRejectWholeResponse
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=duplicateOrExcessiveReferencesRejectWholeResponse
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyAtlasAndUnlinkedRowsNeverGuessReferencesFromTitlesOrEvidence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyAtlasAndUnlinkedRowsNeverGuessReferencesFromTitlesOrEvidence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=legacyTaskGrantStaysReadBoundedAndUnknownOrPausedTaskFailsClosedWithoutPayloadRewrite
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=legacyTaskGrantStaysReadBoundedAndUnknownOrPausedTaskFailsClosedWithoutPayloadRewrite
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=explicitLinksResolveForwardAndBackwardWithoutChangingEvidence
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=explicitLinksResolveForwardAndBackwardWithoutChangingEvidence
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=referencesOnMysteriesCharactersAndRelationshipsAreRejected
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=referencesOnMysteriesCharactersAndRelationshipsAreRejected
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=mysteryFieldsAreAtlasOnlyAndLegacyOtherKindsStillParse
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=mysteryFieldsAreAtlasOnlyAndLegacyOtherKindsStillParse
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=optionalFieldsRequireExactJsonTypesIncludingArrayElements
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=optionalFieldsRequireExactJsonTypesIncludingArrayElements
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=malformedReferencesUseOneSameProviderCorrection
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=malformedReferencesUseOneSameProviderCorrection
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=catalogIntersectsTaskChaptersWithVerifiedReaderVisibilityAndPreservesUnknownRows
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=catalogIntersectsTaskChaptersWithVerifiedReaderVisibilityAndPreservesUnknownRows
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=failedReferenceCorrectionCannotWriteOrCheckpoint
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=failedReferenceCorrectionCannotWriteOrCheckpoint
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=acceptsIdentifierLengthBoundaryAndDistinctExplicitTargets
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=15
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=acceptsIdentifierLengthBoundaryAndDistinctExplicitTargets
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=orphanAndWrongKindTargetsRejectWholeResponse
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=16
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=orphanAndWrongKindTargetsRejectWholeResponse
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unknownKindsOrForgedEvidenceRejectEvenWithValidLinks
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=17
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unknownKindsOrForgedEvidenceRejectEvenWithValidLinks
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=invalidIdentifiersAndReferenceIdentifiersAreNotTrimmedOrCoerced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ai.NativeAtlasGenerationReferencesTest
+INSTRUMENTATION_STATUS: current=18
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=invalidIdentifiersAndReferenceIdentifiersAreNotTrimmedOrCoerced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest:
+INSTRUMENTATION_STATUS: test=expiryAndConcurrentRemoteEditDoNotEraseNewerData
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=19
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=expiryAndConcurrentRemoteEditDoNotEraseNewerData
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=concurrentPayloadAndTombstoneChangesBlockUndo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=20
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=concurrentPayloadAndTombstoneChangesBlockUndo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=editedSourceAndFutureDecisionOrArtifactSchemaArePreserved
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=21
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=editedSourceAndFutureDecisionOrArtifactSchemaArePreserved
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=undoIsPortableNewerStateAndRestoresExactOpaquePayload
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=22
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=undoIsPortableNewerStateAndRestoresExactOpaquePayload
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resolutionAtLaterCursorDoesNotLeakWhenRevisitingEarlierText
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=23
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resolutionAtLaterCursorDoesNotLeakWhenRevisitingEarlierText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=authorizationStalePreviewOtherBookAndUnreadSourcesCannotMutate
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=24
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=authorizationStalePreviewOtherBookAndUnreadSourcesCannotMutate
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=confirmedDecisionSurvivesDatabaseReopenWithoutChangingSavedPosition
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=25
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmedDecisionSurvivesDatabaseReopenWithoutChangingSavedPosition
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=incrementalSyncRemapsLocalBookIdAndUndoWinsOverPreviouslySentState
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=26
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=incrementalSyncRemapsLocalBookIdAndUndoWinsOverPreviouslySentState
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=confirmResolveReopenAndUndoPreservePayloadAndReadingCursor
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=27
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=confirmResolveReopenAndUndoPreservePayloadAndReadingCursor
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=completionArchiveRoundTripsDecisionAndLegacyStoryWithoutDecisionField
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=28
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=completionArchiveRoundTripsDecisionAndLegacyStoryWithoutDecisionField
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=portableDecisionCodecRejectsCoercionsUnknownVersionsAndUnknownFields
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=29
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=portableDecisionCodecRejectsCoercionsUnknownVersionsAndUnknownFields
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=zipRestoreKeepsReaderDecisionAndUnknownPayloadMetadata
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=30
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=zipRestoreKeepsReaderDecisionAndUnknownPayloadMetadata
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=generatedResponseLocalLinksBecomeStableIdsAndStayIdempotent
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryActionsDeviceTest
+INSTRUMENTATION_STATUS: current=31
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=generatedResponseLocalLinksBecomeStableIdsAndStayIdempotent
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest:
+INSTRUMENTATION_STATUS: test=chineseCompactConfirmationAndHistoryUndo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: mysteryResolutionUiEvidence={"locale":"zh","sdk":34,"viewportDp":360,"fontScale":1.3,"applicationRequests":0,"exactPositionUnchanged":true,"historyCount":3}
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest
+INSTRUMENTATION_STATUS: current=32
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=chineseCompactConfirmationAndHistoryUndo
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=englishCompactConfirmationAndHistoryUndo
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest
+INSTRUMENTATION_STATUS: current=33
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=35
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:562)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	... 1 more
+Caused by: java.io.FileNotFoundException: /data/user/0/com.aceinandroid.inkflow/cache/reader-stability-bootstrap-bc07f651-4444-4c74-ba8d-7d688c5223f5/preference-names.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:574)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:236)
+	at kotlin.io.FilesKt__FileReadWriteKt.appendText(FileReadWrite.kt:150)
+	at kotlin.io.FilesKt__FileReadWriteKt.appendText$default(FileReadWrite.kt:149)
+	at com.aceinandroid.inkflow.ReaderStabilityContext.getSharedPreferences(NativeReaderStabilityRunner.kt:164)
+	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:221)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.preferences(NativeLocaleController.kt:110)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.refresh(NativeLocaleController.kt:75)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.refresh$default(NativeLocaleController.kt:71)
+	at com.aceinandroid.inkflow.localization.NativeLocaleApplication.onConfigurationChanged(NativeLocaleApplication.kt:29)
+	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:242)
+	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:216)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3906)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	... 3 more
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+	at libcore.io.IoBridge.open(IoBridge.java:560)
+	... 23 more
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing englishCompactConfirmationAndHistoryUndo(com.aceinandroid.inkflow.NativeMysteryResolutionUiDeviceTest):
+java.lang.RuntimeException: java.lang.reflect.InvocationTargetException
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:562)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+Caused by: java.lang.reflect.InvocationTargetException
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+	... 1 more
+Caused by: java.io.FileNotFoundException: /data/user/0/com.aceinandroid.inkflow/cache/reader-stability-bootstrap-bc07f651-4444-4c74-ba8d-7d688c5223f5/preference-names.txt: open failed: ENOENT (No such file or directory)
+	at libcore.io.IoBridge.open(IoBridge.java:574)
+	at java.io.FileOutputStream.<init>(FileOutputStream.java:236)
+	at kotlin.io.FilesKt__FileReadWriteKt.appendText(FileReadWrite.kt:150)
+	at kotlin.io.FilesKt__FileReadWriteKt.appendText$default(FileReadWrite.kt:149)
+	at com.aceinandroid.inkflow.ReaderStabilityContext.getSharedPreferences(NativeReaderStabilityRunner.kt:164)
+	at android.content.ContextWrapper.getSharedPreferences(ContextWrapper.java:221)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.preferences(NativeLocaleController.kt:110)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.refresh(NativeLocaleController.kt:75)
+	at com.aceinandroid.inkflow.localization.NativeLocaleController.refresh$default(NativeLocaleController.kt:71)
+	at com.aceinandroid.inkflow.localization.NativeLocaleApplication.onConfigurationChanged(NativeLocaleApplication.kt:29)
+	at android.app.ConfigurationController.performConfigurationChanged(ConfigurationController.java:242)
+	at android.app.ConfigurationController.handleConfigurationChanged(ConfigurationController.java:216)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3906)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:103)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:139)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:96)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2443)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:205)
+	at android.os.Looper.loop(Looper.java:294)
+	at android.app.ActivityThread.main(ActivityThread.java:8177)
+	... 3 more
+Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+	at libcore.io.Linux.open(Native Method)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:8063)
+	at libcore.io.IoBridge.open(IoBridge.java:560)
+	... 23 more
+
+INSTRUMENTATION_STATUS: test=englishCompactConfirmationAndHistoryUndo
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

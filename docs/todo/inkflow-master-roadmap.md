@@ -94,9 +94,9 @@
 | I5 | 动画/亮度/书签/表格公式/双字体/自动阅读 | R4/R6 v0.4；R7 v0.6 | 依各 R 项部分实现/待实现 |
 | C1 | AI 大纲与安全 Wiki 联动；选章/全书已授权任务接入统一成果目录 | A5、S3；v0.5 | 已实现原生安全大纲投影、目录入口、本地搜索及来源/既有生成链路；core 13项及93双API各9项大纲UI、94各3项范围确认取消通过；99双API真实EPUB来源跳转/返回AI/精确CFI与进度恢复通过，零模型调用；全量94的6项UI失败已有99定向回归（API31 9通过/2平台跳过，API34 11通过），99全量各保留1项首页可见性用例失败，100各4项首页定向回归通过；12月1日新一轮双 API 默认全量套件各报告 423 项、零失败（计数含条件跳过），整包门禁仍有缺口 |
 | C2 | 零键盘检视、四问题、章节自测、难点与五级知识卡复习 | 既有 v22 成果/动作；v0.5 | 本地目标、经选区验证的难点、来源验证知识卡复习及 30 天冲突安全撤销已有分项回归；不启用 AI 教练，完整闭环及知识卡增量同步仍缺 |
-| C3 | 完成归档、可执行下一行动、悬念→线索→揭示闭环 | C2、统一 Artifact；v0.5 | 归档 core/v22 动作与明确预览/确认/重开 UI 已接入；integration65 两 API 动作14项、投影6项及四语紧凑UI9项通过，完整顺序回归均无失败；含异本地ID增量传输/ZIP恢复/撤销；下一行动跨入口执行已接入，final78对应两API各9项真实UI通过、零模型调用；API31完整回归325通过/49跳过/0失败；12月3日新增显式同响应悬念关联生成、用户确认解决/重开和30天冲突安全撤销；双API各57项及四语紧凑UI各4项通过，包含ZIP/异本地ID增量同步及撤销；跨响应/跨章节生成关联与完整小说质量验收仍缺 |
+| C3 | 完成归档、可执行下一行动、悬念→线索→揭示闭环 | C2、统一 Artifact；v0.5 | 归档 core/v22 动作与明确预览/确认/重开 UI 已接入；integration65 两 API 动作14项、投影6项及四语紧凑UI9项通过，完整顺序回归均无失败；含异本地ID增量传输/ZIP恢复/撤销；下一行动跨入口执行已接入，final78对应两API各9项真实UI通过、零模型调用；API31完整回归325通过/49跳过/0失败；12月3日新增显式同响应悬念关联生成、用户确认解决/重开和30天冲突安全撤销；双API各57项及四语紧凑UI各4项通过，包含ZIP/异本地ID增量同步及撤销；后续已接入同书已读范围内的显式稳定ID跨响应/跨章节引用，双API各35/35（含四语确认/撤销UI）通过，范围/并发变化/未知类型/旧任务拒绝均有定向回归；首轮不合法测试状态和API34测试目录过早清理崩溃均保留，修正后重跑见[跨响应验收](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md)；未读目标关联、真实模型质量及完整小说闭环验收仍缺 |
 | C4 | Token 按能力/书/模型归因、本机健康度；真实/估算分开 | gateway usage；v0.5 | 成功请求日志及八维归因已有分项测试；本机失败/取消/未结束/重试观测和已暴露 HTTP 状态已接入，73双API组件各44项通过；77 API34完整回归329通过/45跳过/0失败，真实两协议诊断通过；失败 token、价格及完整 UI 验收仍缺 |
-| C5 | 三会话证据后偏好候选、用户确认才生效、跨设备 confirmed/rejected | C2、既有 Profile 边界；v0.6 | 部分实现：闭合词表/register、v22 原子状态、全局确认/拒绝/重置/30天冲突安全撤销、ZIP/full WebDAV及独立增量分支已接入；本机默认关闭开关、解释详略明确确认UI及聊天/解释每次attempt采用键审计现已接入，双API偏好98项与四语1.8倍字号真实UI各7项通过，完整625项回归双API各553通过/72条件跳过/零失败。本批增加本机门控的单次列表/段落选择：真实reader UUID绑定，注册网关接受后采集，同会话去重，三会话候选与显式确认入口、200条本地历史上限已接入；[行为观察验收](../../android/validation/2026-12-03/preference-observation/acceptance.md)记录分层验证，attempt3完整651项双API各573通过/78条件跳过/零失败，实际recreate保留UUID及经书架重开生成新UUID通过。后续[三会话UI验收](../../android/validation/2026-12-03/preference-promotion/acceptance.md)已在双API各1/1通过真实reader会话采集→设置显式批准→第四次实际请求采用（宿主移除/重入阅读器，非完整书架导航）；实际进程死亡、跨书采用和真实多设备交换仍缺；见[当前契约](../architecture/native-reader-profile.md)、[显式使用验收](../../android/validation/2026-12-03/preference-adoption/acceptance.md)、[增量传输/阅读门禁](../../android/validation/2026-12-03/preference-delta-reader-load/acceptance.md)。历史分项与失败保留在各报告，不放行C5/M6 |
+| C5 | 三会话证据后偏好候选、用户确认才生效、跨设备 confirmed/rejected | C2、既有 Profile 边界；v0.6 | 部分实现：闭合词表/register、v22 原子状态、全局确认/拒绝/重置/30天冲突安全撤销、ZIP/full WebDAV及独立增量分支已接入；本机默认关闭开关、解释详略明确确认UI及聊天/解释每次attempt采用键审计现已接入，双API偏好98项与四语1.8倍字号真实UI各7项通过，完整625项回归双API各553通过/72条件跳过/零失败。本批增加本机门控的单次列表/段落选择：真实reader UUID绑定，注册网关接受后采集，同会话去重，三会话候选与显式确认入口、200条本地历史上限已接入；[行为观察验收](../../android/validation/2026-12-03/preference-observation/acceptance.md)记录分层验证，attempt3完整651项双API各573通过/78条件跳过/零失败，实际recreate保留UUID及经书架重开生成新UUID通过。后续[三会话UI验收](../../android/validation/2026-12-03/preference-promotion/acceptance.md)已在双API完整相关UI各14/14通过（包含新增链路）真实reader会话采集→设置显式批准→第四次实际请求采用（宿主移除/重入阅读器，非完整书架导航）；前台进程终止后冷开已在双API验证新UUID、精确CFI、Beta被动零采集/零请求，见[进程恢复验收](../../android/validation/2026-12-03/reader-process-recovery/acceptance.md)；任务SavedState自动恢复、跨书采用和真实多设备交换仍缺；见[当前契约](../architecture/native-reader-profile.md)、[显式使用验收](../../android/validation/2026-12-03/preference-adoption/acceptance.md)、[增量传输/阅读门禁](../../android/validation/2026-12-03/preference-delta-reader-load/acceptance.md)。历史分项与失败保留在各报告，不放行C5/M6 |
 | C6 | SwiftUI 三 Tab/四首页、iPad 双页/AI、Skill/备份对齐及运行验收 | 核心契约、v0.3–v0.6；v1.0 | 三 Tab/四首页/四语及 TXT/PDF 已有基础；SharedCore 已在 iPhone/iPad 真链接；EPUB 原生文本/图片、可取消搜索及有限有符号出版间距分别在两模拟器通过88项 XCTest；指定实书主机导入/打开/锚点恢复2项通过（66章/16处插图），11月30日修复TextKit插图视口反馈循环，两模拟器各13项回归通过，实书UI/后台/终止进程再开书精确位置恢复及插图像素证明已完成；此为独立source-only测试；12月3日iPad/iPhone系统Files真实导入与重启恢复各2/2通过，合成多页TXT真实翻至第3页后恢复整页文本及非零偏移（iPad4656/iPhone1565）；该测试不含SharedCore，本批在最终导入队列上重跑系统选择器双设备各2/2通过；外部TXT的Files Share真实交付双设备各1/1通过，覆盖阅读中第二本交付、重复导入及进程重启后第3页精确文本恢复，修复iPad多scene遮挡阅读；Foundation76/76通过；见[iOS外部TXT验收](../../ios-native/validation/2026-12-03/external-txt/acceptance.md)；后续Swift自动语言规则与Android12地区/138时区映射对齐，Foundation78/78及source-only编译通过（未做新系统事件UI验收），见[语言验收](../../ios-native/validation/2026-12-03/language-parity/acceptance.md)；其它格式/异常系统选取、真机及共享运行时完整对齐仍有缺口 |
 
 ## R1–R8 保留与阶段对照
@@ -120,7 +120,7 @@
 | v0.3 | U1–U4、I1、R1/R2、S4 的首页/主题备份部分 | 四首页一起可用；三 Tab 路由；位置恢复、四语/E-INK；UI 与 S1 同步验收 | 多项代码已实现待验收或部分实现，整包未放行 |
 | v0.4 | A1–A5、S2/S3、U5、I2–I5、R3–R6、v5 完整覆盖 | 三 scope 与查看全部严格隔离；同供应商一次纠正；双页/听读/Skill 链路齐全 | 多项代码已实现待验收或部分实现，整包未放行 |
 | v0.5 | C1–C4、教练/归档/复习/悬念闭环 | 依赖 v0.4 生成与安全投影；用户确认与撤销逐项可用 | 原生局部基础已有，整包待实现 |
-| v0.6 | R7、C5、真实 WebDAV/API/在线 TTS 与真机长读 | 不用离线夹具代替外部服务；四语母语审校单列缺口 | 部分实现/待完整验收；显式偏好使用已有接线，三会话采集及外部生态门禁未齐 |
+| v0.6 | R7、C5、真实 WebDAV/API/在线 TTS 与真机长读 | 不用离线夹具代替外部服务；四语母语审校单列缺口 | 部分实现/待完整验收；显式偏好使用已有接线，三会话采集、明确确认与采用已有分项验收，外部生态门禁未齐 |
 | v1.0 | C6、平台能力对齐、共享核心真链接/XCTest、升级与发布质量 | 每平台每能力有真实证据；缺能力明确列出 | 待实现/待平台验收 |
 
 ```mermaid
@@ -224,3 +224,10 @@ API31 FullOcr / API34 Standard 各43/43项定向测试通过。旧 plain legacy 
 冻结API31 FullOcr和API34 Standard各98项偏好/网关/同步、7项实际四语1.8倍字号设置UI、10项阅读通过/1条件跳过；完整625项各553通过/72条件跳过/零失败。主机core401、每flavor JVM303通过/1已有跳过、四APK与严格lint成功；每flavor137条警告（较前批多1条UseKtx建议），零缺译、无新增豁免。原始三次测试宿主失败、最终Activity关闭重开覆盖边界、APK/源码哈希及截图见[完整验收](../../android/validation/2026-12-03/preference-adoption/acceptance.md)。
 
 本批刷新Accessibility节点后的当前阅读门禁通过；旧初始等待失败的缓存/实际完成时刻原因仍未确证，不称为全部历史根因修复。真实三会话行为观察、实际进程死亡身份、多设备WebDAV、真机新构建长读/语音和M7平台对齐仍有独立缺口。
+
+
+## 显式稳定悬念引用与冷开恢复增量（2026-12-03）
+
+M5已读范围内跨响应稳定悬念引用双API专项各35/35通过；M6前台进程终止后冷开精确锚点、新UUID与Beta被动零采集/零请求双API通过。core411通过、每flavor JVM303通过/1既有跳过，四APK/严格lint成功，四语各961键一致，638项冻结源码复核一致。证据见[悬念引用](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md)与[冷开恢复](../../android/validation/2026-12-03/reader-process-recovery/acceptance.md)。
+
+完整默认657项API34为578通过/79条件跳过/零失败；API31为577通过/79条件跳过/1失败（首次切书架未找到Search books）。同包单项重放1/1通过，不足以确证首次失败根因，也不代替完整门禁。未读悬念目标、真实小说生成质量、任务SavedState自动恢复、当前构建两小时/真机生态、跨书偏好及多设备交换仍缺，M5/M6/M7及M0–M7整体继续进行。

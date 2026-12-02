@@ -1,0 +1,18 @@
+[
+  {
+    "path": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/reader-process-recovery-attempt1/app-standard-debug.apk",
+    "sha256": "824c09e8a4f2c5b34137cfb28c08c3283221b7453dcacb34077dfdb3dc546ee6"
+  },
+  {
+    "path": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/reader-process-recovery-attempt1/app-standard-debug-androidTest.apk",
+    "sha256": "d497978d9bc5644b9d334b9d635e8ad277862e4f95f9eeb14b6d284908964432"
+  },
+  {
+    "path": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/reader-process-recovery-attempt1/app-fullOcr-debug.apk",
+    "sha256": "00e0cce094bee517a0d2b64f974fa95bc75afc8f8d5d899219000bc7bbbfcd49"
+  },
+  {
+    "path": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/reader-process-recovery-attempt1/app-fullOcr-debug-androidTest.apk",
+    "sha256": "9fb1cb12f6651bb59e5b4595ae27590fa59ed81e6127876983fe8ab9e5a43505"
+  }
+]

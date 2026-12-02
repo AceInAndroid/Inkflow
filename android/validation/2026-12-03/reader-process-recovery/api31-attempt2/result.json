@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "runId": "64d07504-1c8b-4b7e-97ef-e7b51957b7b9",
+  "taskSavedStateRestorationCovered": false,
+  "meetsTwoHourGate": false,
+  "ownedFixtureCleaned": true,
+  "activeProcessStop": true,
+  "coldOpenNewReaderIdentity": true,
+  "exactAnchorRestored": true,
+  "betaEnabledPassiveCollection": 0,
+  "modelRequests": 0,
+  "installedApkSha256": [
+    "aabcd62b4463cb1b110ce7472c147387df6f515dfea65e6a331487fe281dd51a",
+    "391c2a440adc0bea6417b4b00b2df9c94f7c8cb38c6cf51497a9c5e00c89b28b"
+  ]
+}

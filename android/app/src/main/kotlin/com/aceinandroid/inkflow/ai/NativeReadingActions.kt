@@ -13,7 +13,8 @@ import java.util.UUID
 enum class NativeReadingUndoResult { UNDONE, ALREADY_UNDONE, CONFLICT, EXPIRED, MISSING, UNSUPPORTED }
 data class GeneratedBookMaterial(val kind: String, val title: String, val summary: String,
                                  val body: String, val evidence: ReadingEvidence, val relationship: BookRelationship? = null, val structure: ReadingStructureUnit? = null,
-                                 val localId: String? = null, val mysteryRefs: List<String> = emptyList())
+                                 val localId: String? = null, val mysteryRefs: List<String> = emptyList(),
+                                 val existingMysteryRefs: List<StableMysteryReference> = emptyList())
 data class ReadingActionRecord(val id: String, val targetId: String, val status: String, val createdAt: Long, val title: String = "", val kind: String = "")
 
 /** The native P1 validated mutation boundary. Every write and its undo journal share a transaction. */
@@ -80,10 +81,11 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
     /** Revalidate against the original chapter immediately before committing any AI result. */
     fun applyGenerated(bookId: Long, chunk: ReadingChunk, chapterText: String,
                        materials: List<GeneratedBookMaterial>, userAuthorized: Boolean,
-                       sessionId: String, boundary: Double): List<String> {
+                       sessionId: String, boundary: Double, generationRequest: AiRequest? = null,
+                       existingMysteries: List<BookMaterial> = emptyList()): List<String> {
         require(userAuthorized && sessionId.isNotBlank() && boundary.isFinite() && boundary in 0.0..1.0)
         require(materials.size <= 12 && chunk.endOffset <= chapterText.length)
-        GeneratedMysteryReferences.validate(materials)
+        GeneratedMysteryReferences.validate(materials, existingMysteries)
         materials.forEach { material ->
             require(material.kind in BookWikiProjector.categories && material.title.isNotBlank() && material.title.length <= 300)
             require(material.kind != "wiki.memory" && material.summary.length <= 3000 && material.body.length <= 12000)
@@ -100,6 +102,22 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         }
         return ReadingSql.transaction(db) {
             activeBook(bookId)
+            val stableRefs = materials.flatMap { it.existingMysteryRefs }
+            if (stableRefs.isNotEmpty()) {
+                val request = requireNotNull(generationRequest) { "Stable references require the original generation task" }
+                require(request.bookId == bookId && request.generationAuthorization?.taskId == sessionId &&
+                    request.generationAuthorization?.boundary == boundary && request.generationSource?.chunk == chunk)
+                val fresh = NativeGenerationMysteryCatalog(store).capture(request)
+                stableRefs.forEach { ref ->
+                    val original = existingMysteries.singleOrNull { it.id == ref.id }
+                    require(original != null && fresh.singleOrNull { it.id == ref.id } == original) {
+                        "Referenced mystery changed or is no longer authorized"
+                    }
+                }
+                materials.forEach { material ->
+                    StableMysteryReferences.resolve(bookId, material.existingMysteryRefs, fresh, material.structure)
+                }
+            }
             fun stableId(material: GeneratedBookMaterial): String {
                 val legacyIdentity = "$bookId:${chunk.id}:${material.kind}:${material.title}:${material.evidence.startOffset}"
                 // Explicit distinct IDs may represent different mysteries with identical titles and quotations.
@@ -160,8 +178,9 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                                 put("from", relation.from); put("to", relation.to); put("relation", relation.relation)
                             } }.apply { material.structure?.let { scope ->
                                 put("workId", scope.workId); put("arcId", scope.arcId); put("volumeId", scope.volumeId); put("sceneId", scope.sceneId)
-                            } }.apply { if (material.mysteryRefs.isNotEmpty()) {
-                                put("mysteryIds", JSONArray(material.mysteryRefs.map { references.getValue(it) }))
+                            } }.apply { if (material.mysteryRefs.isNotEmpty() || material.existingMysteryRefs.isNotEmpty()) {
+                                put("mysteryIds", JSONArray((material.mysteryRefs.map { references.getValue(it) } +
+                                    material.existingMysteryRefs.map { it.id }).distinct()))
                             } }.put("nativeSource", JSONObject()
                                 .put("chapterIndex", e.chapterIndex).put("endOffset", e.endOffset)).toString())
                         put("epistemic_status", "agentInference"); put("source_text_snapshot", e.exactText)

@@ -8,8 +8,13 @@ each gateway attempt records only the exact adopted keys. Fresh device acceptanc
 is recorded in [the explicit-use report](../../android/validation/2026-12-03/preference-adoption/acceptance.md).
 Android now collects the bounded accepted-send behavioral slice described below:
 one-shot bullets/prose choices in authenticated active reading sessions, through the
-same action/undo boundary. [Accepted-send observation validation](../../android/validation/2026-12-03/preference-observation/acceptance.md) records the original layered coverage; the [three-session UI report](../../android/validation/2026-12-03/preference-promotion/acceptance.md) adds actual reader disposal/reentry, settings approval and subsequent transport adoption. Process death and real multi-device exchange remain open. This does not establish iOS observation collection or
-complete C5/M6.
+same action/undo boundary. [Accepted-send observation validation](../../android/validation/2026-12-03/preference-observation/acceptance.md) records the original layered coverage; the [three-session UI report](../../android/validation/2026-12-03/preference-promotion/acceptance.md) adds actual reader disposal/reentry, settings approval and subsequent transport adoption.
+[Final process-recovery attempt3](../../android/validation/2026-12-03/reader-process-recovery/acceptance.md)
+proves exact-anchor cold opening with a new reader UUID after foreground process
+force-stop on two emulators, with Beta-enabled passive collection and model requests
+both zero. Android task SavedState restoration, the two-hour gate and real
+multi-device exchange remain open. This does not establish iOS observation
+collection or complete C5/M6.
 Earlier sections below describe their own historical slice, not the current caller graph.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
 Historical complete-suite failures remain recorded: API31 library navigation,
@@ -343,8 +348,10 @@ branch together. The current sticky legacy fence must not remove a valid future
 acknowledged projection, nor may a missing/mismatched register be interpreted as
 reset. Existing legacy expiry validation remains strict until that binding is
 validated. The shared restore gate and native saveable reader identity are now available as
-described below; actual process-death identity validation, global action
-history/hash-safe undo, adopted-key audit and explicit UI remain pending.
+described below; at this slice, actual process-death identity validation, global
+action history/hash-safe undo, adopted-key audit and explicit UI were pending.
+Later sections record their bounded follow-ups; the final cold-open recovery result
+below does not establish Android task SavedState restoration across process death.
 
 
 ### Native reader lifetime and shared library serialization
@@ -667,3 +674,41 @@ their empty adopted-key audits alone cannot prove an unconfirmed no-override
 transport scenario. Candidate exclusion is separately asserted on the exact native
 projection and covered by layered core/native tests. Real model response-format
 quality, cross-book UI adoption and multi-device exchange remain open.
+
+
+## Foreground process force-stop and cold-open recovery (December 3, 2026)
+
+The [final attempt3 report](../../android/validation/2026-12-03/reader-process-recovery/acceptance.md)
+records passes on API31 FullOcr and API34 Standard emulators using UUID-owned,
+synthetic three-chapter EPUBs in `NativeReaderStabilityRunner`. The actual ReaderScreen,
+native pagination, system keys, persisted chapter/CFI/offset and real active reading
+handles remain in the path. The host force-stops a still-resumed, focused reader,
+verifies the old PID is gone, then cold-opens the same persisted fixture in a new
+process. The initial recovered chapter/CFI/offset and anchor digest match exactly;
+a new reader lifetime receives a new UUID. Background/resume within each lifetime
+retains its UUID. This proves that cold-open boundary only; Android task SavedState
+automatic restoration and same-lifetime UUID continuation across process death
+remain unverified.
+
+API31 records 16 + 18 turns and 10461 + 10383 ms of measured active reading;
+API34 records 15 + 17 turns and 10007 + 10496 ms. Each records three
+background/resume cycles per process. Beta remains enabled, with no profile/action
+collection, transport attempts or model requests, unchanged usage and a calibrated
+zero-request loopback canary. Both results confirm run-owned fixture cleanup and
+explicitly set `taskSavedStateRestorationCovered=false` and `meetsTwoHourGate=false`.
+
+The [review closure](../../android/validation/2026-12-03/reader-process-recovery/review.md)
+records the superseded first-attempt false-pass risks and their checks: re-read the
+final atomic checkpoint after force-stop, validate its live-state/identity/heartbeat
+freshness, publish success only after final APK hashes and cleanup, and persist
+failure/interruption through guarded cleanup. The frozen final host regression has
+13 passing fault-injection tests; the new recovery validator and existing long-read
+validator each have four passing tests. Earlier results and failures remain retained.
+The first-stage instrumentation reports process termination because it is force-stopped;
+each subsequent recovery stage reports `OK (1 test)`.
+
+This isolated result does not establish the complete default test suite, two-hour
+reading, physical-device long reading/lock screen/Bluetooth/E-INK/foldable behavior,
+real cross-book adoption, multi-device exchange or a performance improvement.
+Complete-suite runner correction and results are tracked separately by the main
+acceptance task; C5/M6 and the overall milestones remain open.

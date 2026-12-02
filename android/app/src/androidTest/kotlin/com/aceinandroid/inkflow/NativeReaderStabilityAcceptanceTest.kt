@@ -44,6 +44,8 @@ import java.net.Socket
 import java.net.SocketTimeoutException
 import java.security.MessageDigest
 import java.util.UUID
+import java.util.zip.ZipEntry
+import java.util.zip.ZipOutputStream
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.concurrent.thread
 
@@ -94,6 +96,10 @@ class NativeReaderStabilityAcceptanceTest {
         val duration = requireNotNull(args.getString("stageSeconds")).toLong().also { require(it in 1..86400) } * 1000
         val cadence = (args.getString("turnIntervalMs") ?: "1000").toLong().also { require(it in 250..2000) }
         val backgroundEvery = (args.getString("backgroundEverySeconds") ?: "60").toLong().also { require(it in 1..300) } * 1000
+        val probeSessions = args.getString("probeReaderSessions") == "true"
+        val stopAtCheckpoint = args.getString("stopAtActiveCheckpoint") == "true"
+        require(!stopAtCheckpoint || probeSessions && stage == 0)
+        val synthetic = args.getString("syntheticSource") == "true"
         val root = File(target().cacheDir, "reader-stability-fixture-$id")
         val manifestPath = manifestFile(id)
         val report = JSONObject().put("version", 1).put("stageIndex", stage).put("status", "running")
@@ -130,7 +136,10 @@ class NativeReaderStabilityAcceptanceTest {
             val fixture = ReaderStabilityContext(target(), root)
             val db = BookStore(fixture)
             store = db
-            val source = File(target().cacheDir, "validation-book.epub")
+            val source = if (synthetic) File(root, "process-recovery-source.epub").also {
+                if (stage == 0) syntheticSource(it)
+            } else File(target().cacheDir, "validation-book.epub")
+            report.put("syntheticSource", synthetic)
             check(source.isFile)
             val sourceHash = fileHash(source)
             val book: StoredBook
@@ -166,6 +175,14 @@ class NativeReaderStabilityAcceptanceTest {
                 report.put("expectedAnchorDigest", previous.getString("anchorDigest"))
             }
             check(fileHash(book.file) == sourceHash)
+            if (probeSessions) {
+                if (stage == 0) NativeAiStore(fixture).setReadingPreferencesEnabled(true)
+                check(NativeAiStore(fixture).readingPreferencesEnabled())
+                checkNoProfileCollection(db)
+                check(fixture.getSharedPreferences("native_ai_workspace", Context.MODE_PRIVATE)
+                    .getString(com.aceinandroid.inkflow.ai.NativeAiAttemptJournal.KEY, null) == null)
+                report.put("preferencesEnabled", true).put("passiveProfileUnchanged", true)
+            }
             val firstChapter = manifest.getInt("firstChapter")
             val lastChapter = manifest.getInt("lastChapter")
             report.put("sourceRegionChapters", lastChapter - firstChapter + 1)
@@ -305,6 +322,21 @@ class NativeReaderStabilityAcceptanceTest {
                 report.put("processRestoreMatched", true)
             }
             report.put("restoredAnchorDigest", page.anchorDigest(::digest))
+            val readerId = if (probeSessions) {
+                val active = requireNotNull(NativeReadingSessions.activeFor(book.id))
+                check(UUID.fromString(active.id).toString() == active.id)
+                if (stage > 0) check(active.id != manifest.getJSONObject("checkpoint").getString("readerSessionId"))
+                report.put("readerSessionId", active.id).put("newColdOpenIdentity", stage > 0)
+                active.id
+            } else null
+            fun checkReader() {
+                if (probeSessions) {
+                    check(NativeReadingSessions.activeFor(book.id)?.id == readerId)
+                    check(NativeAiStore(fixture).readingPreferencesEnabled())
+                    checkNoProfileCollection(db)
+                }
+            }
+            checkReader()
             phase = "keyboard_setup"
             val initialPage = page
             val keyboardSetup = JSONObject().put("keyCode", KeyEvent.KEYCODE_TAB).put("anchorUnchanged", false)
@@ -341,6 +373,7 @@ class NativeReaderStabilityAcceptanceTest {
             val wallDeadline = lastVerified + maxOf(180000L, duration * 3)
             phase = "reading"
             while (activeMs < duration || crossDown == 0 || crossUp == 0 || backgrounds == 0) {
+                checkReader()
                 check(SystemClock.elapsedRealtime() < wallDeadline)
                 check(canary.requests == 0 && usage(fixture) == usageBefore && usage(ReaderStabilityMount.bootstrap) == bootstrapUsageBefore)
                 if (page.chapter == firstChapter && page.page == 1) direction = 1
@@ -394,6 +427,7 @@ class NativeReaderStabilityAcceptanceTest {
                         if (!stopped) SystemClock.sleep(40)
                     }
                     check(stopped)
+                    if (probeSessions) check(NativeReadingSessions.activeFor(book.id) == null)
                     check(db.all().single().let { it.cfi == exact.cfi && it.position == exact.position })
                     instrumentation.runOnMainSync {
                         target().startActivity(Intent(target(), MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP))
@@ -402,6 +436,7 @@ class NativeReaderStabilityAcceptanceTest {
                         requireNotNull(textAt(exact.position).offsetForCfi(exact.cfi)), exact.cfi)) {
                         it.cfi == exact.cfi && it.chapter == exact.position && it.offset == requireNotNull(textAt(exact.position).offsetForCfi(exact.cfi))
                     }
+                    checkReader()
                     backgrounds++
                     check(page.cfi == exact.cfi)
                     lastVerified = SystemClock.elapsedRealtime()
@@ -422,8 +457,12 @@ class NativeReaderStabilityAcceptanceTest {
             phase = "checkpoint"
             val checkpointPage = page
             val exact = db.all().single()
-            launched.close()
-            scenario = null
+            checkReader()
+            if (!stopAtCheckpoint) {
+                launched.close()
+                scenario = null
+                if (probeSessions) check(NativeReadingSessions.activeFor(book.id) == null)
+            }
             instrumentation.waitForIdleSync()
             check(db.all().single().let { it.cfi == exact.cfi && it.position == exact.position })
             check(canary.requests == 0 && usage(fixture) == usageBefore && usage(ReaderStabilityMount.bootstrap) == bootstrapUsageBefore)
@@ -434,16 +473,39 @@ class NativeReaderStabilityAcceptanceTest {
                 .put("usageUnchanged", true).put("status", "passed").put("distinctChapters", seen.size)
             manifest.put("checkpoint", JSONObject().put("cfi", exact.cfi).put("chapter", exact.position)
                 .put("offset", checkpointPage.offset).put("anchorDigest", anchorDigest)
-                .put("pid", Process.myPid()).put("processStartTicks", processTicks()))
+                .put("pid", Process.myPid()).put("processStartTicks", processTicks())
+                .apply { if (readerId != null) put("readerSessionId", readerId) })
             manifest.getJSONArray("stages").put(reportFile(id, stage).name)
             manifest.put("nextStage", stage + 1)
             atomic(manifestPath, manifest)
+            if (stopAtCheckpoint) {
+                // The external host must terminate this still-resumed process. Never call
+                // finish/recreate or synthesize SavedState here; this is a cold-open test.
+                report.put("status", "ready_for_active_process_stop").put("readerActiveAtCheckpoint", true)
+                    .put("activeReadingMs", activeMs).put("turnCount", turns)
+                val stopDeadline = SystemClock.elapsedRealtime() + 30000
+                var heartbeat = 0
+                while (SystemClock.elapsedRealtime() < stopDeadline) {
+                    checkReader()
+                    check(canary.requests == 0 && usage(fixture) == usageBefore)
+                    launched.onActivity {
+                        check(it.hasWindowFocus() && it.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
+                    }
+                    report.put("checkpointHeartbeat", ++heartbeat)
+                        .put("activeProcessCheckElapsedMs", SystemClock.elapsedRealtime())
+                    atomic(reportFile(id, stage), report)
+                    SystemClock.sleep(100)
+                }
+                error("Host did not terminate active process within checkpoint deadline")
+            }
         } catch (caught: Throwable) {
             problem = caught
             report.put("status", "failed").put("exceptionCategory", caught.javaClass.simpleName).put("phase", phase)
             report.put("failureLine", caught.stackTrace.firstOrNull {
                 it.className.startsWith(NativeReaderStabilityAcceptanceTest::class.java.name)
             }?.lineNumber ?: -1)
+            // In the active-stop probe the host must see failure before Activity cleanup starts.
+            if (stopAtCheckpoint) runCatching { atomic(reportFile(id, stage), report) }
         } finally {
             fun close(action: () -> Unit) {
                 try { action() } catch (caught: Throwable) {
@@ -472,9 +534,35 @@ class NativeReaderStabilityAcceptanceTest {
         if (problem != null) throw AssertionError("phase=${report.optString("phase")} exceptionCategory=${report.optString("exceptionCategory")}")
     }
 
+    private fun checkNoProfileCollection(store: BookStore) {
+        for (table in listOf("tb_reader_profile_items", "tb_agent_actions"))
+            store.readableDatabase.rawQuery("SELECT COUNT(*) FROM $table", null).use {
+                check(it.moveToFirst() && it.getLong(0) == 0L)
+            }
+    }
+
+    private fun syntheticSource(file: File) {
+        ZipOutputStream(file.outputStream()).use { zip ->
+            fun entry(path: String, text: String) {
+                zip.putNextEntry(ZipEntry(path)); zip.write(text.toByteArray(Charsets.UTF_8)); zip.closeEntry()
+            }
+            entry("META-INF/container.xml", """<container><rootfiles><rootfile full-path="OPS/book.opf"/></rootfiles></container>""")
+            val items = (1..3).joinToString("") { """<item id="c$it" href="c$it.xhtml" media-type="application/xhtml+xml"/>""" }
+            val spine = (1..3).joinToString("") { """<itemref idref="c$it"/>""" }
+            entry("OPS/book.opf", """<package><metadata><title>Process recovery fixture</title></metadata><manifest>$items</manifest><spine>$spine</spine></package>""")
+            for (chapter in 1..3) {
+                val body = (1..24).joinToString("") { line ->
+                    "<p>Chapter $chapter paragraph $line: The quiet library window faces a tree. Each page has a stable source anchor for recovery.</p>"
+                }
+                entry("OPS/c$chapter.xhtml", "<html><body><h1>Chapter $chapter</h1>$body</body></html>")
+            }
+        }
+    }
+
     private fun usage(context: Context): String {
         val all = context.getSharedPreferences("native_ai_workspace", Context.MODE_PRIVATE).all
-        return listOf("token_usage", "usage_journal_v2", "legacy_usage_snapshot", "usage_accounting_incomplete")
+        return listOf("token_usage", "usage_journal_v2", "legacy_usage_snapshot", "usage_accounting_incomplete",
+            com.aceinandroid.inkflow.ai.NativeAiAttemptJournal.KEY)
             .joinToString("|") { "$it=${all[it]}" }
     }
     private fun memory(turns: Int, active: Long, requests: Int): JSONObject {

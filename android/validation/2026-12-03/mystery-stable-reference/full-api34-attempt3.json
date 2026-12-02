@@ -1,0 +1,18 @@
+{
+  "passed": 2,
+  "conditionalSkipped": 0,
+  "failed": 2,
+  "terminalCases": 4,
+  "completed": false,
+  "durationSeconds": null,
+  "failures": {
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.removalHidesBookAndDeletesOnlyItsImportedFile": "java.lang.AssertionError",
+    "com.aceinandroid.inkflow.BookshelfGroupsUiTest.createsAndRenamesFolderFromBookshelf": "java.lang.IllegalStateException: Check failed."
+  },
+  "cases": {
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.reimportRestoresMissingBodyAtOriginalPathAndKeepsReadingState": 0,
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.removalHidesBookAndDeletesOnlyItsImportedFile": -2,
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.epubCoverIsImportedDisplayedAndRemovedWithBook": 0,
+    "com.aceinandroid.inkflow.BookshelfGroupsUiTest.createsAndRenamesFolderFromBookshelf": -2
+  }
+}

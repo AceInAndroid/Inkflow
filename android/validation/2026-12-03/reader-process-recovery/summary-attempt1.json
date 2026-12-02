@@ -1,0 +1,32 @@
+{
+  "baseCommit": "63946a3a",
+  "productionChanged": false,
+  "taskSavedStateRestorationCovered": false,
+  "physicalDeviceTouched": false,
+  "cases": {
+    "api31": {
+      "beforeActiveMs": 10511,
+      "afterActiveMs": 10171,
+      "beforeTurns": 18,
+      "afterTurns": 16,
+      "beforePid": 30728,
+      "afterPid": 31005,
+      "differentReaderIds": true,
+      "backgroundRestores": 6,
+      "exactAnchorMatch": true,
+      "requestCount": 0
+    },
+    "api34": {
+      "beforeActiveMs": 10107,
+      "afterActiveMs": 10305,
+      "beforeTurns": 16,
+      "afterTurns": 17,
+      "beforePid": 31204,
+      "afterPid": 31495,
+      "differentReaderIds": true,
+      "backgroundRestores": 6,
+      "exactAnchorMatch": true,
+      "requestCount": 0
+    }
+  }
+}

@@ -229,7 +229,18 @@ the retained viewport while a fresh safe projection loads; no permission or full
 
 `NativeReadingActions.setMysteryResolution` reuses the authorized mutation boundary, checks the displayed material against the actual saved cursor and exact Evidence, and writes the v22 Artifact payload plus journal atomically. Resolve/reopen require explicit confirmation. Undo keeps the existing conflict/hash/30-day checks and updates the restored Artifact timestamp monotonically so portable sync cannot resurrect the abandoned decision. It never restores other devices' action journals or moves reading progress. No database migration or parallel model pipeline is introduced.
 
-ATLAS optional response-local IDs and mystery references are validated both at parse and action boundaries. A reference must identify a mystery in that same response and story scope; persisted links use stable artifact IDs. Legacy output without these fields remains valid. This increment does not establish cross-response generation links.
+ATLAS optional response-local IDs and mystery references are validated both at parse and action boundaries. A reference must identify a mystery in that same response and story scope; persisted links use stable artifact IDs. Legacy output without these fields remains valid. That original increment covered response-local links; the following extension adds explicit references to previously persisted mysteries.
+
+
+### Explicit stable mystery references — December 3 extension
+
+ATLAS clue/event output may add `existingMysteryRefs: [{"version": 1, "id": "original-artifact-id"}]`. These are separate from response-local IDs. Unknown versions/fields, duplicate targets and combined reference counts above12 are rejected; an arbitrary string or matching title is never a link or permission grant. Other task kinds cannot use these fields.
+
+`NativeGenerationMysteryCatalog` is the reusable read-only adapter for this boundary. It captures at most12 entries/3200 characters from the intersection of the current confirmed task chapters, the reader's actual saved/captured boundary, and the same work/arc. Candidates must be known active v22 artifacts without tombstones, and their exact source/Evidence must still resolve. The catalog is supplied as ordinary bounded context through `AiContextAssembler`; gateway preflight recaptures it and rejects stale context. Whole-book generation permission does not widen this catalog to unread mysteries in this increment.
+
+Parsing validates the versioned IDs against that frozen catalog through shared `StableMysteryReferences`. `NativeReadingActions.applyGenerated` revalidates the original running task/revision/source and recaptures the catalog inside the existing transaction before writes. Changed, foreign-book, out-of-scope or unknown targets fail closed without checkpoint advancement. Persistent `mysteryIds` contain original artifact IDs, so existing projection/ZIP/delta/undo formats remain applicable; the referenced mystery is not rewritten. No database version, task payload version, provider path, automatic semantic merge or reader-triggered request is added. Legacy task grants keep READ_BOUNDARY semantics; unknown payloads and paused tasks remain inert.
+
+The [stable-reference acceptance](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md) separates core/native contract tests, four-language UI checks and complete-suite results. The new cross-chapter integration test uses an injected executor plus actual validator/assembler/actions and does not by itself prove real HTTP transport or provider quality. Unread target linking and full novel-quality acceptance remain open.
 
 
 ## Native explicit preference adoption — December3 extension

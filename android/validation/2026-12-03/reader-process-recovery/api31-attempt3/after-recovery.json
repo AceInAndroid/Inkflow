@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "stageIndex": 1,
+  "status": "passed",
+  "pid": 32615,
+  "processStartTicks": 2262236,
+  "startedEpochMs": 1796251933490,
+  "startUptimeMs": 22623102,
+  "startElapsedMs": 22623102,
+  "targetActiveMs": 10000,
+  "bootstrap": "reader-stability-bootstrap-5e9adb34-0a27-428d-af51-b13fa2214cb3",
+  "activeReadingMs": 10383,
+  "turnCount": 18,
+  "requestCount": 0,
+  "forwardChapterCrossings": 2,
+  "backwardChapterCrossings": 1,
+  "backgroundRestores": 3,
+  "processRestoreMatched": true,
+  "canaryCalibrated": true,
+  "diagnostics": {
+    "version": 1,
+    "pageWait": {
+      "kind": "backward_page",
+      "expected": {
+        "chapter": 2,
+        "page": 6,
+        "total": 7,
+        "start": 2071,
+        "end": 2503,
+        "offset": 2072,
+        "cfiDigest": "e22b77d3adac9a25bb6182ac8b9a557651c81e5e4b2330e3da0eb04c9fd83449",
+        "anchorDigest": "b55e0fd5edcfdb4e502f4ee5e98419fb5c67aa0bb6e84f93f19d07a7da3c1bb3"
+      },
+      "startedElapsedMs": 22636506,
+      "elapsedMs": 201,
+      "polls": 5,
+      "droppedObservations": 0,
+      "timedOut": false,
+      "completed": true,
+      "observations": [
+        {
+          "observed": {
+            "reason": "excerpt_not_at_saved_offset",
+            "savedChapter": 2,
+            "cfiDigest": "81b8fd57265300479de0c35f9549a9f254e90cf7f4b5feeaae6979fa3a6a34ae",
+            "anchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6",
+            "cfiChapter": 2,
+            "offset": 1612,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "roots": 1,
+            "pendingRoots": 0,
+            "shownRoots": 1,
+            "candidatesSeen": 1,
+            "candidates": [
+              {
+                "page": 6,
+                "total": 7,
+                "titleMatches": true,
+                "textLength": 432,
+                "positiveBounds": true,
+                "start": -1,
+                "reason": "excerpt_not_at_saved_offset"
+              }
+            ]
+          },
+          "accepted": false,
+          "reason": "excerpt_not_at_saved_offset",
+          "polls": 1,
+          "firstElapsedMs": 7,
+          "lastElapsedMs": 7
+        },
+        {
+          "observed": {
+            "reason": "source_page_matched",
+            "savedChapter": 2,
+            "cfiDigest": "81b8fd57265300479de0c35f9549a9f254e90cf7f4b5feeaae6979fa3a6a34ae",
+            "anchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6",
+            "cfiChapter": 2,
+            "offset": 1612,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "roots": 1,
+            "pendingRoots": 0,
+            "shownRoots": 1,
+            "candidatesSeen": 1,
+            "candidates": [
+              {
+                "page": 5,
+                "total": 7,
+                "titleMatches": true,
+                "textLength": 459,
+                "positiveBounds": true,
+                "start": 1612
+              }
+            ],
+            "page": {
+              "chapter": 2,
+              "page": 5,
+              "total": 7,
+              "start": 1612,
+              "end": 2071,
+              "offset": 1612,
+              "cfiDigest": "81b8fd57265300479de0c35f9549a9f254e90cf7f4b5feeaae6979fa3a6a34ae",
+              "anchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6"
+            }
+          },
+          "accepted": true,
+          "reason": "stabilizing",
+          "polls": 4,
+          "firstElapsedMs": 51,
+          "lastElapsedMs": 201
+        }
+      ]
+    },
+    "keyboardSetup": {
+      "keyCode": 61,
+      "anchorUnchanged": true,
+      "beforeTouchMode": false,
+      "beforeWindowFocus": true,
+      "afterTouchMode": false,
+      "afterWindowFocus": true
+    },
+    "lastObservation": {
+      "reason": "source_page_matched",
+      "savedChapter": 2,
+      "cfiDigest": "81b8fd57265300479de0c35f9549a9f254e90cf7f4b5feeaae6979fa3a6a34ae",
+      "anchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6",
+      "cfiChapter": 2,
+      "offset": 1612,
+      "windowFocus": true,
+      "handlerInstalled": true,
+      "roots": 1,
+      "pendingRoots": 0,
+      "shownRoots": 1,
+      "candidatesSeen": 1,
+      "candidates": [
+        {
+          "page": 5,
+          "total": 7,
+          "titleMatches": true,
+          "textLength": 459,
+          "positiveBounds": true,
+          "start": 1612
+        }
+      ],
+      "page": {
+        "chapter": 2,
+        "page": 5,
+        "total": 7,
+        "start": 1612,
+        "end": 2071,
+        "offset": 1612,
+        "cfiDigest": "81b8fd57265300479de0c35f9549a9f254e90cf7f4b5feeaae6979fa3a6a34ae",
+        "anchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6"
+      }
+    },
+    "keyDispatch": {
+      "setupKey": {
+        "sequence": 0,
+        "keyCode": 61,
+        "injectionStartedElapsedMs": 22624332,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 22624332,
+            "observedElapsedMs": 22624333,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 22624339,
+            "observedElapsedMs": 22624339,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": false,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 22624340
+      },
+      "firstKey": {
+        "sequence": 1,
+        "keyCode": 92,
+        "injectionStartedElapsedMs": 22624798,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 22624799,
+            "observedElapsedMs": 22624799,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": true,
+            "handlerReturned": true,
+            "handlerConsumed": true
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 22624800,
+            "observedElapsedMs": 22624801,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 22624801
+      },
+      "lastKey": {
+        "sequence": 18,
+        "keyCode": 92,
+        "injectionStartedElapsedMs": 22636502,
+        "injectionReturned": true,
+        "injectionThrew": false,
+        "callbackInstalled": true,
+        "eventsSeen": 2,
+        "droppedEvents": 0,
+        "events": [
+          {
+            "action": 0,
+            "repeatCount": 0,
+            "eventTimeMs": 22636502,
+            "observedElapsedMs": 22636504,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": true,
+            "handlerReturned": true,
+            "handlerConsumed": true
+          },
+          {
+            "action": 1,
+            "repeatCount": 0,
+            "eventTimeMs": 22636504,
+            "observedElapsedMs": 22636505,
+            "windowFocus": true,
+            "handlerInstalled": true,
+            "callbackReturned": true,
+            "windowConsumed": true,
+            "handlerInvoked": false,
+            "handlerReturned": false,
+            "handlerConsumed": null
+          }
+        ],
+        "injectionFinishedElapsedMs": 22636505
+      }
+    }
+  },
+  "syntheticSource": true,
+  "expectedAnchorDigest": "cdf3505e2b17f6ba4b5391848d2b43e1b6c1218ac85c5c414a722b6778e28c4d",
+  "preferencesEnabled": true,
+  "passiveProfileUnchanged": true,
+  "sourceRegionChapters": 3,
+  "restoredAnchorDigest": "cdf3505e2b17f6ba4b5391848d2b43e1b6c1218ac85c5c414a722b6778e28c4d",
+  "readerSessionId": "fa94d93e-5bcf-4993-bd31-44c1f3e0a702",
+  "newColdOpenIdentity": true,
+  "lastTurn": {
+    "chapter": 2,
+    "previousChapter": 2,
+    "page": 5,
+    "start": 1612,
+    "end": 2071,
+    "offset": 1612
+  },
+  "distinctChapters": 3,
+  "samples": [
+    {
+      "uptimeMs": 22625263,
+      "elapsedMs": 22625263,
+      "totalPssKiB": 215898,
+      "nativeHeapBytes": 18056912,
+      "turnCount": 1,
+      "activeReadingMs": 715,
+      "requestCount": 0
+    },
+    {
+      "uptimeMs": 22637108,
+      "elapsedMs": 22637108,
+      "totalPssKiB": 216711,
+      "nativeHeapBytes": 15803296,
+      "turnCount": 18,
+      "activeReadingMs": 10383,
+      "requestCount": 0
+    }
+  ],
+  "checkpointAnchorDigest": "5e9f911e7ce0cfcff395676782cedc43e5edbe0870090fa09ea6ac80120e89d6",
+  "usageUnchanged": true,
+  "finishedEpochMs": 1796251947482,
+  "endUptimeMs": 22637094,
+  "endElapsedMs": 22637094
+}

@@ -1,0 +1,15 @@
+{
+  "passed": 4,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 4,
+  "completed": true,
+  "durationSeconds": 7.374,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.reimportRestoresMissingBodyAtOriginalPathAndKeepsReadingState": 0,
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.removalHidesBookAndDeletesOnlyItsImportedFile": 0,
+    "com.aceinandroid.inkflow.BookStoreRemovalTest.epubCoverIsImportedDisplayedAndRemovedWithBook": 0,
+    "com.aceinandroid.inkflow.BookshelfGroupsUiTest.createsAndRenamesFolderFromBookshelf": 0
+  }
+}

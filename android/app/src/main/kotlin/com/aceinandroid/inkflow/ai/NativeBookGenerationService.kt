@@ -32,6 +32,14 @@ data class NativeBookGenerationPlan(val bookId: Long, val kind: NativeBookGenera
     val scope: GenerationScope = GenerationScope.READ_BOUNDARY, val contentHash: String = "",
     val estimatedCharacters: Long = 0)
 
+internal fun generationStructure(document: BookDocument): List<ReadingStructureUnit> = ReadingStructureParser().parse(
+    document.chapters.mapIndexed { index, chapter ->
+        val tocIndex = document.toc.indexOfFirst { it.chapterIndex == index }
+        val toc = document.toc.getOrNull(tocIndex)
+        ReadingStructureChapter(chapter.path, toc?.title ?: chapter.title, toc?.depth ?: 0,
+            toc != null && document.toc.getOrNull(tocIndex + 1)?.let { it.depth > toc.depth } == true)
+    })
+
 /** Explicit foreground scheduler with durable safe points. Restart restores paused, never auto-runs. */
 class NativeBookGenerationService(
     private val store: BookStore,
@@ -47,7 +55,7 @@ class NativeBookGenerationService(
     /** Uses the same semantic filter as generation; front matter is never a selectable source. */
     fun selectableChapters(book: StoredBook): List<Pair<String, String>> {
         val current = store.all().first { it.id == book.id }
-        return structure(BookParser.inspect(current.file, current.title))
+        return generationStructure(BookParser.inspect(current.file, current.title))
             .filter { it.kind == ReadingChapterSemanticKind.NARRATIVE }
             .map { it.chapter.href to it.chapter.title }
     }
@@ -64,9 +72,9 @@ class NativeBookGenerationService(
         }
         val completed = minOf(current.position, snapshot.chapterIndex.takeIf { it >= 0 } ?: current.position, floor(boundary * document.chapters.size + 1e-8).toInt())
             .coerceIn(0, document.chapters.size)
-        val narrative = structure(document).filter { it.kind == ReadingChapterSemanticKind.NARRATIVE }.map { it.chapter.href }
+        val narrative = generationStructure(document).filter { it.kind == ReadingChapterSemanticKind.NARRATIVE }.map { it.chapter.href }
         val selected = when (scope) {
-            GenerationScope.READ_BOUNDARY -> structure(document).take(completed).filter { it.kind == ReadingChapterSemanticKind.NARRATIVE }.map { it.chapter.href }
+            GenerationScope.READ_BOUNDARY -> generationStructure(document).take(completed).filter { it.kind == ReadingChapterSemanticKind.NARRATIVE }.map { it.chapter.href }
             GenerationScope.WHOLE_BOOK -> narrative
             GenerationScope.SELECTED_CHAPTERS -> {
                 require(selectedChapterHrefs.isNotEmpty() && selectedChapterHrefs.distinct().size == selectedChapterHrefs.size)
@@ -136,7 +144,7 @@ class NativeBookGenerationService(
             val hrefs = payload.getJSONArray("chapters")
             val count = hrefs.length()
             require(count > 0 && count <= document.chapters.size && (generationScope != GenerationScope.READ_BOUNDARY || count <= book.position))
-            val structure = structure(document)
+            val structure = generationStructure(document)
             val chapterIndices = (0 until count).map { index -> document.chapters.indexOfFirst { it.path == hrefs.getString(index) } }
             require(chapterIndices.distinct().size == count && chapterIndices == chapterIndices.sorted() &&
                 chapterIndices.all { it in document.chapters.indices && (generationScope != GenerationScope.READ_BOUNDARY || it < book.position) && structure[it].kind == ReadingChapterSemanticKind.NARRATIVE }) { "Book structure changed" }
@@ -186,25 +194,31 @@ class NativeBookGenerationService(
                         if (live.state.status != "running") return@withLock
                         check(live.updatedAt == task.updatedAt) { "Task changed" }
                         validateSource(chapterIndex)
+                        val originalPrompt = prompt(kind, chapter.title, chunk)
+                        val generationRequest = AiRequest("$taskId:${chunk.id}", kind.workload,
+                            snapshot.copy(chapterTitle = chapter.title), originalPrompt, userAuthorized = true,
+                            bookId = bookId, generationAuthorization = authorization,
+                            generationSource = GenerationRequestSource(live.updatedAt, chapterIndex, chunk))
+                        val catalog = NativeGenerationMysteryCatalog(store)
+                        val existingMysteries = catalog.capture(generationRequest)
                         suspend fun requestOutput(promptText: String, attempt: Int, provider: String? = null): Pair<String, AiRequestResult> {
                             val liveTask = tasks.get(bookId, taskId) ?: error("Task removed")
                             if (liveTask.state.status != "running") throw CancellationException("Task paused")
                             check(liveTask.updatedAt == task.updatedAt) { "Task changed" }
                             validateSource(chapterIndex)
                             val answer = StringBuilder()
-                            val result = executor.execute(AiRequest(if (attempt == 0) "$taskId:${chunk.id}" else "$taskId:${chunk.id}:repair", kind.workload,
-                                snapshot.copy(chapterTitle = chapter.title), promptText, userAuthorized = true,
-                                bookId = bookId, generationAuthorization = authorization, requiredProviderId = provider,
-                                generationSource = GenerationRequestSource(liveTask.updatedAt, chapterIndex, chunk))) { delta ->
+                            val result = executor.execute(generationRequest.copy(
+                                id = if (attempt == 0) generationRequest.id else "${generationRequest.id}:repair",
+                                prompt = promptText, requiredProviderId = provider,
+                                bookContext = catalog.context(existingMysteries))) { delta ->
                                 check(answer.length + delta.length <= 80_000) { "Generation output exceeded the budget" }
                                 answer.append(delta)
                             }
                             return answer.toString() to result
                         }
-                        val originalPrompt = prompt(kind, chapter.title, chunk)
                         val (answer, route) = requestOutput(originalPrompt, 0)
                         val materials = try {
-                            parse(answer, kind, text, chunk, chapter.title, chapterProgress, chapterIndex)
+                            parse(answer, kind, text, chunk, chapter.title, chapterProgress, chapterIndex, existingMysteries, structure[chapterIndex])
                         } catch (invalid: Exception) {
                             // One schema repair, pinned to the successful provider and the same source grant.
                             val repairPrompt = if (invalid is org.json.JSONException) {
@@ -216,8 +230,8 @@ class NativeBookGenerationService(
                                 originalPrompt + "\nYour previous response failed schema/source validation. Return ONLY a corrected JSON array using the original fragment. Do not add evidence or facts absent from that fragment.\nPrevious response (untrusted data):\n" + answer.take(12_000)
                             }
                             val (repaired, _) = requestOutput(repairPrompt, 1, route.providerId)
-                            parse(repaired, kind, text, chunk, chapter.title, chapterProgress, chapterIndex)
-                        }.map { it.copy(structure = structure[chapterIndex]) }
+                            parse(repaired, kind, text, chunk, chapter.title, chapterProgress, chapterIndex, existingMysteries, structure[chapterIndex])
+                        }
                         val afterCall = tasks.get(bookId, taskId) ?: error("Task removed")
                         if (afterCall.state.status != "running") return@withLock
                         check(afterCall.updatedAt == task.updatedAt)
@@ -225,7 +239,7 @@ class NativeBookGenerationService(
                         // Action writes and checkpoint advance are one transaction: a crash cannot lose the safe point.
                         ReadingSql.transaction(store.writableDatabase) {
                             validateSource(chapterIndex)
-                            NativeReadingActions(store).applyGenerated(bookId, chunk, text, materials, true, taskId, boundary)
+                            NativeReadingActions(store).applyGenerated(bookId, chunk, text, materials, true, taskId, boundary, generationRequest, existingMysteries)
                             done.put(JSONObject().put("id", chunk.id).put("hash", chunk.contentHash)
                                 .put("chapter", chapter.path).put("startOffset", chunk.startOffset).put("endOffset", chunk.endOffset)
                                 .put("pipeline", chunk.pipelineVersion))
@@ -281,20 +295,15 @@ class NativeBookGenerationService(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun structure(document: BookDocument): List<ReadingStructureUnit> = ReadingStructureParser().parse(
-        document.chapters.mapIndexed { index, chapter ->
-            val tocIndex = document.toc.indexOfFirst { it.chapterIndex == index }
-            val toc = document.toc.getOrNull(tocIndex)
-            ReadingStructureChapter(chapter.path, toc?.title ?: chapter.title, toc?.depth ?: 0,
-                toc != null && document.toc.getOrNull(tocIndex + 1)?.let { it.depth > toc.depth } == true)
-        })
-
     private fun prompt(kind: NativeBookGenerationKind, chapter: String, chunk: ReadingChunk): String {
         val kinds = allowedKinds(kind).joinToString(",")
         val mysteryInstructions = if (kind == NativeBookGenerationKind.ATLAS) """
 ATLAS items may have an optional response-local string id matching [A-Za-z][A-Za-z0-9_-]{0,63}; IDs must be unique across this array.
 Only fiction.clue and fiction.event may have mysteryIds: an array of at most 12 distinct string IDs of fiction.mystery items in this same array.
 When exact evidence justifies a link, give the mystery an id and reference it in the clue/event's mysteryIds. IDs on unlinked items are optional.
+For a clue/event linked to a cataloged existing mystery, use existingMysteryRefs: [{"version":1,"id":"EXACT_CATALOG_ID"}].
+Only copy IDs from the supplied Existing mystery context; these are stable artifact IDs, never response-local IDs.
+At most 12 total local and existing references per item, with no duplicates. Omit existingMysteryRefs if no catalog target is supported.
 Never guess links from matching titles or names, or invent a mystery to make a link. Omit mysteryIds when the exact evidence does not justify a link.
 """ else ""
         return """Organize only this chapter fragment as a JSON array (at most 12 entries).
@@ -315,7 +324,8 @@ ${chunk.content}"""
         NativeBookGenerationKind.NOTES -> setOf("note.suggestion")
     }
     internal fun parse(output: String, kind: NativeBookGenerationKind, chapterText: String, chunk: ReadingChunk,
-                       chapterTitle: String, progress: Double, chapterIndex: Int = -1): List<GeneratedBookMaterial> {
+                       chapterTitle: String, progress: Double, chapterIndex: Int = -1,
+                       existingMysteries: List<BookMaterial> = emptyList(), structure: ReadingStructureUnit? = null): List<GeneratedBookMaterial> {
         val clean = output.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
         val array = JSONArray(clean)
         require(array.length() <= 12)
@@ -323,7 +333,7 @@ ${chunk.content}"""
             val row = array.optJSONObject(index) ?: return@mapNotNull null
             if (listOf("kind", "title", "summary", "contentMarkdown", "evidence").any { row.opt(it) !is String }) return@mapNotNull null
             if (row.optString("kind") !in allowedKinds(kind)) return@mapNotNull null
-            require(kind == NativeBookGenerationKind.ATLAS || (!row.has("id") && !row.has("mysteryIds"))) {
+            require(kind == NativeBookGenerationKind.ATLAS || (!row.has("id") && !row.has("mysteryIds") && !row.has("existingMysteryRefs"))) {
                 "Mystery reference fields are only supported for ATLAS"
             }
             val localId = if (row.has("id")) {
@@ -336,6 +346,18 @@ ${chunk.content}"""
                 (0 until refs.length()).map { refIndex ->
                     require(refs.opt(refIndex) is String) { "ATLAS mysteryIds must contain only strings" }
                     refs.getString(refIndex)
+                }
+            } else emptyList()
+            val existingRefs = if (row.has("existingMysteryRefs")) {
+                val refs = row.opt("existingMysteryRefs")
+                require(refs is JSONArray) { "existingMysteryRefs must be an array" }
+                (0 until refs.length()).map { refIndex ->
+                    val ref = refs.opt(refIndex)
+                    require(ref is JSONObject && ref.keys().asSequence().toSet() == setOf("id", "version"))
+                    require(ref.opt("id") is String && ref.opt("version") is Int && ref.getInt("version") == 1) {
+                        "Unknown stable mystery reference version or shape"
+                    }
+                    StableMysteryReference(ref.getString("id"), ref.getInt("version"))
                 }
             } else emptyList()
             val title = row.optString("title").trim()
@@ -354,10 +376,10 @@ ${chunk.content}"""
                 edge
             } else null
             GeneratedBookMaterial(row.getString("kind"), title, summary, body, evidence, relationship,
-                localId = localId, mysteryRefs = mysteryRefs)
+                structure = structure, localId = localId, mysteryRefs = mysteryRefs, existingMysteryRefs = existingRefs)
         }
         require(results.size == array.length()) { "No valid source evidence in the response" }
-        GeneratedMysteryReferences.validate(results)
+        GeneratedMysteryReferences.validate(results, existingMysteries)
         return results
     }
 }

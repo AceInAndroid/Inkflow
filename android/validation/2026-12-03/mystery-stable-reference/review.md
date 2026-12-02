@@ -1,0 +1,7 @@
+# 独立安全/正确性复核
+
+范围：StableMysteryReference及测试、NativeGenerationMysteryCatalog、GeneratedMysteryReferences、NativeAiRequestValidator、NativeBookGenerationService、NativeReadingActions与对应NativeAtlasGenerationReferencesTest。不涉及Stability/host变更。
+
+结论：未发现新增明确阻断问题。生产构造器沿用registered gateway，catalog经既有validator/assembler；授权章节、真实阅读边界、原文Evidence、同书/work/arc、active/schema/tombstone门禁有效；事务内重新捕获并逐项比较目标，保留原ID及既有动作/undo。没有普通阅读发模型入口，未知/旧payload未重写，paused task拒绝，最多一次同provider纠正路径保留。
+
+复核仅为源码检查，没有独立运行Android或真机。新增跨响应用例使用注入executor，不能单独证明实际HTTP、模型质量或并发时序。主代理另行运行构建及双API，详见acceptance。测试状态改为retracted在复核时已确认，后续UI临时目录清理修正由主代理根据真实崩溃栈实施。

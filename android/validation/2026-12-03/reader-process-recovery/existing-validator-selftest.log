@@ -1,0 +1,9 @@
+test_reject_crash_anr_stall_or_resource_limit (__main__.GateTests.test_reject_crash_anr_stall_or_resource_limit) ... ok
+test_reject_missing_restart_anchor_or_zero_model_evidence (__main__.GateTests.test_reject_missing_restart_anchor_or_zero_model_evidence) ... ok
+test_smoke_cannot_satisfy_gate (__main__.GateTests.test_smoke_cannot_satisfy_gate) ... ok
+test_two_hours_require_measured_reading (__main__.GateTests.test_two_hours_require_measured_reading) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
