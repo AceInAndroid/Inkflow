@@ -114,3 +114,12 @@ Native collection, authorized profile writers/global history/30-day undo, increm
 冻结 **c5743a49 Standard** 在 Pixel8 / Android17 / API37 上完成两段有效阅读 **7,200,925ms、5,353次翻页、284次正向/282次反向跨章、118次前后台恢复及1次真实进程终止后的精确锚点恢复**。校准的模型请求探针为零、用量不变，退出历史中崩溃/ANR均为零。236份内存样本的峰值PSS为 **336.25MiB**，native heap为38.60MiB；既定门槛1024MiB，不作无泄漏或前后性能改善结论。
 
 范围是指定《纳瓦尔宝典》的7章区域及实际阅读键导航，不代表66章遍历、人工触摸或TTS验证。主机最终验证再次通过；605项冻结源码哈希均与c5743a49对应。完成后已核验并清理测试专有目录和私有输入副本，保留用户原书、书库和偏好。**该门禁只归属c5743a49，后续偏好/会话构建不继承结果**；M0–M7整阶段仍未放行。详见 [完整验收](validation/2026-12-03/reader-stability-pixel8-2h/acceptance.md)。
+
+
+## M6 全局偏好动作与真机语音跟进（2026-12-03）
+
+内部偏好确认/拒绝/重置、全局历史与30天冲突安全撤销已接入既有 NativeReadingActions 日志、事务与恢复锁。使用v22表、null book_id和闭合值域；显式授权与完整状态/重置屏障 expectation 缺一不可。撤销生成更高版本，保留原拒绝到期时间，不删除状态或回退counter；未知/旧不透明数据拒绝隐式升级。22项新增SQLite及85项相关回归在API31 FullOcr、API34 Standard均 **107/107** 通过。core393、两个flavor JVM各303通过/1跳过，四APK及严格lint通过、零缺译。完整默认套件仍在执行，结果另列；已有API31阅读入口超时不由定向通过解释。详见[动作验收](validation/2026-12-03/preference-actions/acceptance.md)。
+
+Pixel8真实系统TTS原始回调3/3通过。原媒体套件4通过/1条件跳过/1失败，冻结源行号确认失败发生在首次等待PAUSED，尚未发Resume；此前进度描述已更正。启动PREPARING通知第一个按钮是Stop，原测试只等标题便按索引点击，存在明确测试就绪缺陷；原失败实际动作未记录，不能作确定归因。原包单项及6项重跑通过；增加失败时的有界状态/动作诊断后，新组合包 **8通过/1条件跳过/零失败**，未放宽断言或超时。原失败保留，锁屏/实体Bluetooth仍未验证。详见[真机语音验收](validation/2026-12-03/tts-pixel8/acceptance.md)。
+
+偏好采集/Beta开关、UI授权接线、global delta及gateway采用审计仍待实现；本批后端分项通过不代表M6或M0–M7整体交付。

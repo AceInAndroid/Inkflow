@@ -1,8 +1,9 @@
 # Native ReaderProfile foundation (C5, preliminary)
 
 Status: shared-core rules plus native atomic state/whole-database transport binding.
-Native collection, authorized decision/reset/undo writers, global delta, gateway
-adoption and UI remain disabled or pending. Historical foundation results and the
+Authorized confirm/reject/reset/history/30-day undo now have an internal adapter
+through NativeReadingActions. Native collection, production UI/authorization wiring,
+global delta, gateway adoption/audit remain disabled or pending. Historical foundation results and the
 December 3 increments are recorded below; they do not complete C5 or M6.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
 The complete default suite retains an unresolved API 31 reader startup timeout.
@@ -406,3 +407,10 @@ preference collection is enabled. Prompt projection uses confirmed supported
 register decisions with exact closed vocabulary values, deterministic fixed hints
 and actual adopted-key audit. Unknown/duplicate keys and interruption-tolerance
 values never contribute prompt instructions or request authority.
+
+
+## December3: global authorized native action adapter
+
+`NativeReadingActions.readerPreferences` now exposes an internal global preference boundary using its existing snapshot/journal callbacks. Profile actions carry null book_id and a typed closed action metadata format; book-scoped undo refuses them. Capture/history/decision/reset/undo share `NativeLibraryMutationGate` with restore and transact atomically. Explicit authorization and exact row-plus-reset expectation precede writes. Thirty-day undo revalidates current hash, projection, reset markers and original action semantics, then calls the core reducer to create a higher operation revision. Rejection expiry is preserved, not renewed. Legacy/opaque rows remain inert and cannot be silently converted by this writer.
+
+Twenty-two new SQLite cases and85 related actions/import/reset regressions pass107/107 per API31 FullOcr and API34 Standard. Core393, each flavor JVM303 passed/1 skipped, four APKs and strict lint pass. Independent static review reports no concrete finding; it did not run tests. [Detailed acceptance](../../android/validation/2026-12-03/preference-actions/acceptance.md) retains scope, exact build hashes and full-suite follow-up status. This adapter has **no production UI/collection/gateway caller**; it does not enable behavioral collection or complete C5/M6. Global incremental sync, authenticated collection/Beta gate, adopted-key audit and UI remain open. Existing full-snapshot sanitation removes both profile journal snapshots and witnesses, now also verified with actual writer records.

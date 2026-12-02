@@ -19,6 +19,12 @@ data class ReadingActionRecord(val id: String, val targetId: String, val status:
 /** The native P1 validated mutation boundary. Every write and its undo journal share a transaction. */
 class NativeReadingActions(private val store: BookStore, private val clock: () -> Long = System::currentTimeMillis) {
     private val db get() = store.writableDatabase
+    /** Global profile decisions reuse this boundary's snapshots and journal, never a book scope. */
+    internal val readerPreferences: NativeReaderPreferenceActions by lazy {
+        NativeReaderPreferenceActions(store, clock,
+            capture = { key -> snapshot(listOf(Scope("tb_reader_profile_items", "profile_key", key))) },
+            record = { key, before, after, kind, now -> journal("profile", key, null, before, after, "profile.$kind", now) })
+    }
     private data class Scope(val table: String, val key: String, val value: String, val restore: Boolean = true)
     private val allowed = mapOf(
         "tb_book_wiki_entries" to "id", "tb_book_wiki_entry_sources" to "entry_id",
@@ -710,6 +716,9 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
     fun undo(actionId: String): NativeReadingUndoResult = ReadingSql.transaction(db) {
         val action = ReadingSql.rows(db, "tb_agent_actions", "id = ?", arrayOf(actionId)).singleOrNull()
             ?: return@transaction NativeReadingUndoResult.MISSING
+        // Global preferences require their own explicit authorization and expectation under the restore gate.
+        if (action.optString("action_type") == "profile" || action.optString("session_id").startsWith("native.reading:profile."))
+            return@transaction NativeReadingUndoResult.UNSUPPORTED
         if (!action.getString("session_id").startsWith("native.reading:")) return@transaction NativeReadingUndoResult.UNSUPPORTED
         if (action.getString("status") == "undone") return@transaction NativeReadingUndoResult.ALREADY_UNDONE
         if (clock() >= action.getLong("expires_at")) return@transaction NativeReadingUndoResult.EXPIRED
@@ -807,18 +816,20 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
             }
         }
     }
-    private fun journal(type: String, target: String, bookId: Long, before: JSONObject,
+    private fun journal(type: String, target: String, bookId: Long?, before: JSONObject,
                         after: JSONObject, session: String, now: Long): String {
         val id = UUID.randomUUID().toString()
         db.insertOrThrow("tb_agent_actions", null, ContentValues().apply {
-            put("id", id); put("action_type", type); put("target_id", target); put("book_id", bookId)
+            put("id", id); put("action_type", type); put("target_id", target); if (bookId == null) putNull("book_id") else put("book_id", bookId)
             put("before_snapshot", before.toString()); put("after_snapshot", after.toString()); put("after_hash", ReadingSql.hash(after))
             put("status", "applied"); put("session_id", "native.reading:$session"); put("created_at", now)
             put("expires_at", now + 30L * 24 * 60 * 60 * 1000)
         })
-        db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ?", arrayOf(now.toString()))
+        // Profile journal cleanup is itself a global mutation: only its gated writer may do it.
+        db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ?" +
+            if (type == "profile") "" else " AND action_type != 'profile'", arrayOf(now.toString()))
         db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
-            WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%'
+            WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%' AND action_type != 'profile'
             ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
         return id
     }

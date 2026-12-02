@@ -96,8 +96,57 @@ class NativeNarratorDeviceTest {
         fun active() = notifications.activeNotifications.firstOrNull {
             it.notification.extras.getString(Notification.EXTRA_TITLE) == "Narration test"
         }?.notification
+        val trace = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val traceStarted = SystemClock.uptimeMillis()
+        fun record(event: String) = synchronized(trace) {
+            if (trace.size < 48) trace += "${SystemClock.uptimeMillis() - traceStarted}:$event"
+        }
+        fun label(action: Notification.Action): String = when (action.title?.toString()) {
+            context.getString(R.string.pause) -> "pause"
+            context.getString(R.string.play) -> "play"
+            context.getString(R.string.stop) -> "stop"
+            else -> "other"
+        }
+        fun sendControl(index: Int, phase: String) {
+            // Observe and send from the exact same snapshot, retaining the original index
+            // selection for this diagnostic. Arbitrary notification content is never stored.
+            val notification = requireNotNull(active())
+            val actions = notification.actions
+            record("$phase state=${narrator.state} actions=${actions.map(::label)} " +
+                "chosen=${label(actions[index])} ownPlayback=${NarrationPlayback.current() === narrator}")
+            actions[index].actionIntent.send()
+        }
+        var removeListener: (() -> Unit)? = null
+        instrumentation.runOnMainSync {
+            removeListener = narrator.addStateListener { record("state=$it") }
+        }
+        fun requireState(expected: NarrationState) {
+            val matched = waitForState(narrator, expected)
+            if (matched) return
+            // Only inspect the notification after the original wait has failed. Do not
+            // retry a command or reinterpret a later snapshot as a passing assertion.
+            val notification = active()
+            val summary = runCatching {
+                val text = notification?.extras?.getString(Notification.EXTRA_TEXT)
+                val phase = when (text) {
+                    context.getString(R.string.narration_paused) -> "paused"
+                    context.getString(R.string.narration_playing) -> "playing"
+                    context.getString(R.string.narration_preparing) -> "preparing"
+                    null -> "absent"
+                    else -> "other"
+                }
+                val controls = notification?.actions.orEmpty().map { action ->
+                    val command = label(action)
+                    "$command(ownCreator=${action.actionIntent.creatorPackage == context.packageName})"
+                }
+                "phase=$phase controls=$controls"
+            }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+            val events = synchronized(trace) { trace.toList() }
+            assertTrue("Media control expected=$expected actual=${narrator.state} " +
+                "notification=[$summary] trace=$events", matched)
+        }
         try {
-            assertTrue(waitForState(narrator, NarrationState.READY))
+            requireState(NarrationState.READY)
             instrumentation.runOnMainSync {
                 narrator.play("A long text for notification controls. ".repeat(300))
                 NarrationPlaybackService.start(context, "Narration test")
@@ -105,21 +154,22 @@ class NativeNarratorDeviceTest {
             val deadline = SystemClock.uptimeMillis() + 5000
             while (active() == null && SystemClock.uptimeMillis() < deadline) SystemClock.sleep(50)
             assertTrue("Foreground media notification missing", active() != null)
-            active()!!.actions[0].actionIntent.send()
-            assertTrue(waitForState(narrator, NarrationState.PAUSED))
+            sendControl(0, "sendPause")
+            requireState(NarrationState.PAUSED)
             assertEquals(context.getString(R.string.narration_paused),
                 active()?.extras?.getString(Notification.EXTRA_TEXT))
-            active()!!.actions[0].actionIntent.send()
-            assertTrue(waitForState(narrator, NarrationState.PLAYING))
+            sendControl(0, "sendResume")
+            requireState(NarrationState.PLAYING)
             assertEquals(context.getString(R.string.narration_playing),
                 active()?.extras?.getString(Notification.EXTRA_TEXT))
-            active()!!.actions[1].actionIntent.send()
-            assertTrue(waitForState(narrator, NarrationState.READY))
+            sendControl(1, "sendStop")
+            requireState(NarrationState.READY)
             val stopDeadline = SystemClock.uptimeMillis() + 5000
             while (active() != null && SystemClock.uptimeMillis() < stopDeadline) SystemClock.sleep(50)
             assertTrue("Media notification remained after stop", active() == null)
         } finally {
             instrumentation.runOnMainSync {
+                removeListener?.invoke()
                 narrator.stop()
                 NarrationPlaybackService.stop(context)
                 NarrationPlayback.releaseIfIdle(-9001L)

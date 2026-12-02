@@ -1,0 +1,72 @@
+{
+  "tts-callbacks": {
+    "passed": 3,
+    "conditionalSkipped": 0,
+    "failed": 0,
+    "durationSeconds": 3.113,
+    "cases": {
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.explicitStopRetainsReturnTargetAndReplacesItOnNextPlay": 0,
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.naturalChaptersPreserveOriginalSourceTimerAndCallbackIdentity": 0,
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.openingNarratorDoesNotStartPlaybackOrInventPosition": 0
+    }
+  },
+  "tts-device": {
+    "passed": 4,
+    "conditionalSkipped": 1,
+    "failed": 1,
+    "durationSeconds": 23.795,
+    "cases": {
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.selectedVoicePersistsAcrossNarrators": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completionOnlyFiresAfterNaturalEnd": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe": -4,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.playbackCanPauseResumeStopAndClose": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completedPlaybackClearsForegroundNotification": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.foregroundMediaControlsPauseResumeAndStop": -2
+    }
+  },
+  "tts-controls-replay": {
+    "passed": 1,
+    "conditionalSkipped": 0,
+    "failed": 0,
+    "durationSeconds": 0.553,
+    "cases": {
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.foregroundMediaControlsPauseResumeAndStop": 0
+    }
+  },
+  "tts-device-replay": {
+    "passed": 5,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "durationSeconds": 13.343,
+    "cases": {
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.selectedVoicePersistsAcrossNarrators": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completionOnlyFiresAfterNaturalEnd": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe": -4,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.playbackCanPauseResumeStopAndClose": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completedPlaybackClearsForegroundNotification": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.foregroundMediaControlsPauseResumeAndStop": 0
+    }
+  },
+  "originalFailurePhase": "PAUSED assertion at frozen NativeNarratorDeviceTest.kt:109, before paused-text assertion or resume send. Prior commentary misidentified it as resume; this correction follows exact frozen line inspection.",
+  "originalCause": "Unproven. Initial PREPARING notification exposes Stop at index0 while PLAYING exposes Pause at index0; old test waited only for title. Original log shows PLAYING -> BUFFERING -> session destroyed, consistent with Stop, but selected PendingIntent was not recorded.",
+  "releaseGate": "OPEN: original physical media-control failure retained; green replays alone are not a causal fix or lockscreen/Bluetooth acceptance.",
+  "diagnosticPair": {
+    "runnerTotal": 9,
+    "passed": 8,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "durationSeconds": 16.233,
+    "cases": {
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.selectedVoicePersistsAcrossNarrators": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completionOnlyFiresAfterNaturalEnd": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.noSystemEngineBecomesUnavailableAndPlaybackControlsRemainSafe": -4,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.playbackCanPauseResumeStopAndClose": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.completedPlaybackClearsForegroundNotification": 0,
+      "com.aceinandroid.inkflow.NativeNarratorDeviceTest.foregroundMediaControlsPauseResumeAndStop": 0,
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.explicitStopRetainsReturnTargetAndReplacesItOnNextPlay": 0,
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.naturalChaptersPreserveOriginalSourceTimerAndCallbackIdentity": 0,
+      "com.aceinandroid.inkflow.NarrationPlaybackCallbacksTest.openingNarratorDoesNotStartPlaybackOrInventPosition": 0
+    }
+  },
+  "diagnosticPairProvenance": "../preference-actions/provenance.json: final combined frozen Standard app/test pair; original failure not reproduced; new diagnostic trace not emitted on success"
+}

@@ -1,0 +1,9 @@
+{
+  "commit": "c5743a49395aeb59ceb799936e1685c6bb2c7ef0",
+  "device": "Pixel8",
+  "api": 37,
+  "appSha256": "a056f4072bc99affcb2f9d34bf057ed25b52d934fe716d1915676908bea0628b",
+  "testSha256": "acbface7dacc51cad615c9b8b1dfe22e4834f1bb5a12fa6d369b239613fd3868",
+  "engine": "com.google.android.tts/com.google.android.apps.speech.tts.googletts.service.GoogleTtsService",
+  "scope": "Same installed frozen pair as preceding two-hour run. Online provider configuration disabled/restored by existing tests; production narration settings restored in finally. No model request."
+}

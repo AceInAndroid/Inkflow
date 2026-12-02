@@ -1,0 +1,28 @@
+{
+  "core": {
+    "tests": 393,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standard": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcr": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "standardLint": {
+    "errors": 0,
+    "missingTranslation": 0
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslation": 0
+  }
+}
