@@ -550,7 +550,7 @@
 
     <!-- Explicit, device-gated reading preferences. -->
     <string name="reader_preferences_beta">독서 선호 설정(베타)</string>
-    <string name="reader_preferences_scope">직접 확인한 설명 선호만 사용합니다. 독서 행동은 자동 수집하지 않습니다. 이 설정을 열거나 변경해도 모델을 호출하지 않습니다.</string>
+    <string name="reader_preferences_scope">베타가 켜져 있을 때 직접 선택하고 전송한 형식만 기기에 기록합니다. 세 독서 세션에서 같은 형식을 선택하면 후보가 되며 확인 후에만 선호로 사용합니다. 꺼져 있으면 수집하지 않습니다. 설정 조작은 모델을 호출하지 않습니다.</string>
     <string name="reader_preferences_off">이 기기에서 꺼져 있습니다. 저장한 선택은 유지되며 다시 켜면 사용할 수 있습니다.</string>
     <string name="reader_preferences_loading">저장한 선호 설정을 불러오는 중…</string>
     <string name="reader_preferences_retry">선호 설정 다시 불러오기</string>
@@ -586,4 +586,11 @@
     <string name="reader_preferences_undo_unavailable">이 작업은 더 이상 실행 취소할 수 없습니다. 현재 선택을 유지했습니다.</string>
     <string name="reader_preferences_failed">선호를 불러오거나 저장하지 못했습니다. 다시 불러온 후 시도하세요.</string>
     <string name="reader_preferences_timestamp">%1$s · %2$s</string>
+    <string name="reader_output_once">이번 답변만: 형식(선택 사항)</string>
+    <string name="reader_preferences_structure">답변 구조</string>
+    <string name="reader_preferences_bullets">글머리 기호 목록</string>
+    <string name="reader_preferences_prose">이어지는 문단</string>
+    <string name="reader_preferences_outline">개요</string>
+    <string name="reader_preferences_structure_waiting">서로 다른 세 번의 독서 세션에서 같은 형식을 선택하고 전송하면 선호 후보가 표시됩니다.</string>
+    <string name="reader_preferences_action_observe">전송한 답변 형식 관찰</string>
 </resources>

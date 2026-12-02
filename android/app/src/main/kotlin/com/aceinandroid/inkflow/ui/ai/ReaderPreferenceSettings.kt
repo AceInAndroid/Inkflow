@@ -42,7 +42,6 @@ import kotlinx.coroutines.withContext
 import java.text.DateFormat
 import java.util.Date
 
-private const val preferenceKey = "explanationDepth"
 private data class PreferenceView(
     val presentation: NativeReaderPreferencePresentation,
     val history: List<ReadingActionRecord>,
@@ -57,15 +56,16 @@ private data class PreferenceApproval(
 /** Local projection and explicit actions only. Opening this section never enters an AI gateway. */
 @Composable
 internal fun ReaderPreferenceSettings(books: BookStore) {
+    var preferenceKey by remember { mutableStateOf("explanationDepth") }
     val context = LocalContext.current
     val ai = remember(context) { NativeAiStore(context) }
     val actions = remember(books) { NativeReadingActions(books).readerPreferences }
     val scope = rememberCoroutineScope()
     var enabled by remember(books) { mutableStateOf<Boolean?>(null) }
-    var view by remember(books) { mutableStateOf<PreferenceView?>(null) }
-    var busy by remember(books) { mutableStateOf(true) }
+    var view by remember(books, preferenceKey) { mutableStateOf<PreferenceView?>(null) }
+    var busy by remember(books, preferenceKey) { mutableStateOf(true) }
     var message by remember(books) { mutableStateOf<Int?>(null) }
-    var approval by remember(books) { mutableStateOf<PreferenceApproval?>(null) }
+    var approval by remember(books, preferenceKey) { mutableStateOf<PreferenceApproval?>(null) }
     var historyOpen by remember(books) { mutableStateOf(false) }
 
     suspend fun refresh() {
@@ -95,7 +95,7 @@ internal fun ReaderPreferenceSettings(books: BookStore) {
             } finally { busy = false }
         }
     }
-    LaunchedEffect(actions, ai) {
+    LaunchedEffect(actions, ai, preferenceKey) {
         try { refresh() }
         catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) { message = R.string.reader_preferences_failed }
@@ -124,7 +124,17 @@ internal fun ReaderPreferenceSettings(books: BookStore) {
             } else {
                 if (enabled != true) Text(stringResource(R.string.reader_preferences_off),
                     style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.reader_preferences_depth), style = MaterialTheme.typography.titleSmall)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(enabled = !busy, onClick = { preferenceKey = "explanationDepth" }) {
+                        Text(stringResource(R.string.reader_preferences_depth))
+                    }
+                    TextButton(enabled = !busy, onClick = { preferenceKey = "outputStructure" },
+                        modifier = Modifier.testTag("reader_preferences_structure_tab")) {
+                        Text(stringResource(R.string.reader_preferences_structure))
+                    }
+                }
+                Text(stringResource(if (preferenceKey == "outputStructure") R.string.reader_preferences_structure
+                    else R.string.reader_preferences_depth), style = MaterialTheme.typography.titleSmall)
                 val choice = displayed.presentation.choice
                 val label = choice?.let { stringResource(choiceLabel(it)) }
                 Text(when (displayed.presentation.status) {
@@ -134,7 +144,11 @@ internal fun ReaderPreferenceSettings(books: BookStore) {
                     null -> stringResource(R.string.reader_preferences_default)
                 }, Modifier.testTag("reader_preferences_summary"))
                 // Stack controls so every label wraps at large font sizes and on narrow screens.
-                listOf("brief", "balanced", "detailed").forEach { option ->
+                val options = if (preferenceKey == "explanationDepth") listOf("brief", "balanced", "detailed")
+                    else listOfNotNull(choice.takeIf { displayed.presentation.status == ReaderProfileStatus.CANDIDATE })
+                if (preferenceKey == "outputStructure" && choice == null)
+                    Text(stringResource(R.string.reader_preferences_structure_waiting), style = MaterialTheme.typography.bodySmall)
+                options.forEach { option ->
                     OutlinedButton(modifier = Modifier.fillMaxWidth().testTag("reader_preference_$option"),
                         enabled = enabled == true && !busy, onClick = {
                             approval = PreferenceApproval(displayed.presentation.expectation, "confirm", option)
@@ -221,9 +235,13 @@ internal fun ReaderPreferenceSettings(books: BookStore) {
 private fun choiceLabel(choice: String): Int = when (choice) {
     "brief" -> R.string.reader_preferences_brief
     "detailed" -> R.string.reader_preferences_detailed
+    "bullets" -> R.string.reader_preferences_bullets
+    "prose" -> R.string.reader_preferences_prose
+    "outline" -> R.string.reader_preferences_outline
     else -> R.string.reader_preferences_balanced
 }
 private fun actionLabel(kind: String): Int = when (kind) {
+    "profile.observe" -> R.string.reader_preferences_action_observe
     "profile.reset" -> R.string.reader_preferences_action_reset
     "profile.reject" -> R.string.reader_preferences_action_reject
     else -> R.string.reader_preferences_action_confirm

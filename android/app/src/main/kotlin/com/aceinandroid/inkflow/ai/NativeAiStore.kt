@@ -12,9 +12,10 @@ class NativeAiStore(context: Context) {
 
     private val portable = context.applicationContext.getSharedPreferences("native_reading_skills", Context.MODE_PRIVATE)
 
-    /** Device-local opt-in; restoring/syncing a preference never enables its prompt use. */
+    /** Device-local opt-in for use/collection; restoring a preference never enables it. */
     fun readingPreferencesEnabled(): Boolean = prefs.getBoolean("reading_preferences_enabled", false)
-    fun setReadingPreferencesEnabled(enabled: Boolean) {
+    fun setReadingPreferencesEnabled(enabled: Boolean) = com.aceinandroid.inkflow.NativeLibraryMutationGate.withLock {
+        // Linearize disabling against the observer's final gate check and transaction.
         prefs.edit().putBoolean("reading_preferences_enabled", enabled).apply()
     }
 

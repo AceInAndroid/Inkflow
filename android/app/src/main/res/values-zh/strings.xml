@@ -345,7 +345,7 @@
 
     <!-- Explicit, device-gated reading preferences. -->
     <string name="reader_preferences_beta">阅读偏好（Beta）</string>
-    <string name="reader_preferences_scope">仅使用你明确确认的讲解偏好，不自动采集阅读行为。打开或更改这些设置不会调用模型。</string>
+    <string name="reader_preferences_scope">Beta 开启时，仅在你主动选择格式并发送后于本机记录观察。三个阅读会话选择同一格式才可建议，确认后才复用为偏好；关闭时零收集。设置操作不会调用模型。</string>
     <string name="reader_preferences_off">本设备已关闭。已保存的选择会保留，重新开启后可继续使用。</string>
     <string name="reader_preferences_loading">正在读取已保存的偏好…</string>
     <string name="reader_preferences_retry">重新读取偏好</string>
@@ -381,4 +381,11 @@
     <string name="reader_preferences_undo_unavailable">此操作已无法撤销。当前选择已保留。</string>
     <string name="reader_preferences_failed">无法读取或保存偏好。请重新读取后再试。</string>
     <string name="reader_preferences_timestamp">%1$s · %2$s</string>
+    <string name="reader_output_once">仅本次回答：格式（可选）</string>
+    <string name="reader_preferences_structure">回答结构</string>
+    <string name="reader_preferences_bullets">要点列表</string>
+    <string name="reader_preferences_prose">连贯段落</string>
+    <string name="reader_preferences_outline">提纲</string>
+    <string name="reader_preferences_structure_waiting">同一格式须在三个不同阅读会话中选择并发送后，才会出现偏好建议。</string>
+    <string name="reader_preferences_action_observe">已发送回答格式观察</string>
 </resources>

@@ -1,0 +1,17 @@
+{
+  "passed": 6,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 6,
+  "completed": true,
+  "durationSeconds": 59.958,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting": 0
+  }
+}

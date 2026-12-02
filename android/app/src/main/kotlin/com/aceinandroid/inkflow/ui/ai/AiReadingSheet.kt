@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
@@ -82,6 +83,7 @@ fun AiReadingSheet(
     queryBackState: QueryBackState? = null,
     onOpenQueryBackSource: ((BookMaterialSource, QueryBackAiAnchor) -> Unit)? = null,
     onQueryBackInvalidated: () -> Unit = {},
+    readingSessionId: String? = null,
 ) {
     val context = LocalContext.current
     val aiStore = remember(context) { NativeAiStore(context) }
@@ -102,6 +104,7 @@ fun AiReadingSheet(
     var executionStage by remember { mutableStateOf<AiExecutionStage?>(null) }
     var draft by rememberSaveable(bookId) { mutableStateOf("") }
     var streaming by remember { mutableStateOf(false) }
+    var nextOutputStructure by rememberSaveable(bookId, readingSessionId) { mutableStateOf<String?>(null) }
     var activeJob by remember { mutableStateOf<Job?>(null) }
     var settingsOpen by remember { mutableStateOf(false) }
     var sessionsOpen by remember { mutableStateOf(false) }
@@ -207,7 +210,8 @@ fun AiReadingSheet(
             aiStore.clearMessages(bookId)
         } else aiStore.saveMessages(bookId, current)
     }
-    fun sendPrompt(prompt: String, workload: String = "reading.chat", useAllContent: Boolean = false) {
+    fun sendPrompt(prompt: String, workload: String = "reading.chat", useAllContent: Boolean = false,
+        outputStructure: ReadingOutputStructure? = null) {
         if (prompt.isBlank() || streaming) return
         if (!snapshot.selectionWithinBoundary) { requestError = context.getString(R.string.ai_selection_boundary); return }
         requestError = null
@@ -218,6 +222,7 @@ fun AiReadingSheet(
         val selectedConfig = config
         val selectedSkill = skillId
         val selectedAgent = agentId
+        val selectedStructure = outputStructure.takeIf { workload in setOf("reading.chat", "reading.explain") }
         val requestView = viewAuthorization.takeIf { useAllContent && workload in setOf("reading.chat", "reading.explain") }
         allContentForNextSend = false
         val sourceBoundary = if (requestView != null) 1.0 else frozen.readingProgress
@@ -239,13 +244,15 @@ fun AiReadingSheet(
         messages = history + user + assistant
         persist(requestSession, messages, frozen, selectedSkill, selectedConfig)
         draft = ""
+        nextOutputStructure = null
         questionAnswer = null
         streaming = true
         activeJob = scope.launch {
             val buffer = StringBuilder()
             try {
                 val result = gateway.executeWithEvents(AiRequest(UUID.randomUUID().toString(), workload, frozen, user.content,
-                    history, selectedSkill, preferChinese, userAuthorized = true, bookId = bookId, bookViewAuthorization = requestView, agentId = selectedAgent), onEvent = { event ->
+                    history, selectedSkill, preferChinese, userAuthorized = true, bookId = bookId, bookViewAuthorization = requestView, agentId = selectedAgent,
+                    outputStructure = selectedStructure, readingSessionId = readingSessionId), onEvent = { event ->
                     when (event) {
                         is AiResponseEvent.Status -> executionStage = event.stage
                         is AiResponseEvent.Citation -> messages = messages.map { if (it.id == assistant.id)
@@ -419,11 +426,25 @@ fun AiReadingSheet(
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
                 snapshot.selectedText?.takeIf { it.isNotBlank() }?.let { Text(it.take(300), style = MaterialTheme.typography.bodySmall) }
+                if (initialQuickAction != AiQuickAction.TRANSLATE_SELECTION) {
+                    Text(stringResource(R.string.reader_output_once), style = MaterialTheme.typography.labelSmall)
+                    FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ReadingOutputStructure.entries.forEach { option ->
+                            FilterChip(selected = nextOutputStructure == option.choice, enabled = !streaming,
+                                modifier = Modifier.testTag("reader_output_${option.choice}"),
+                                onClick = { nextOutputStructure = option.choice.takeUnless { nextOutputStructure == it } },
+                                label = { Text(stringResource(if (option == ReadingOutputStructure.BULLETS)
+                                    R.string.reader_preferences_bullets else R.string.reader_preferences_prose)) })
+                        }
+                    }
+                }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     OutlinedTextField(value = draft, onValueChange = { draft = it }, modifier = Modifier.weight(1f), maxLines = 3,
                         placeholder = { Text(stringResource(R.string.ai_ask_placeholder)) })
                     if (streaming) IconButton(onClick = { activeJob?.cancel() }) { Icon(Icons.Default.Stop, stringResource(R.string.ai_stop)) }
-                    else IconButton(enabled = draft.isNotBlank(), onClick = { sendPrompt(draft, if (initialQuickAction == AiQuickAction.TRANSLATE_SELECTION) "reading.translate" else "reading.chat", allContentForNextSend) }) { Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.ai_send)) }
+                    else IconButton(enabled = draft.isNotBlank(), onClick = { sendPrompt(draft, if (initialQuickAction == AiQuickAction.TRANSLATE_SELECTION) "reading.translate" else "reading.chat",
+                        allContentForNextSend, ReadingOutputStructure.entries.firstOrNull { it.choice == nextOutputStructure }) }) { Icon(Icons.AutoMirrored.Filled.Send, stringResource(R.string.ai_send)) }
                 }
             }
         }

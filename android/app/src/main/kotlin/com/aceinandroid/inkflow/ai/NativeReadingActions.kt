@@ -825,12 +825,23 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
             put("status", "applied"); put("session_id", "native.reading:$session"); put("created_at", now)
             put("expires_at", now + 30L * 24 * 60 * 60 * 1000)
         })
-        // Profile journal cleanup is itself a global mutation: only its gated writer may do it.
-        db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ?" +
-            if (type == "profile") "" else " AND action_type != 'profile'", arrayOf(now.toString()))
-        db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
-            WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%' AND action_type != 'profile'
-            ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
+        if (type == "profile") {
+            // Only the gated global writer prunes this domain, in the state/journal transaction.
+            // Registers, revision ceilings and reset fences live independently of undo history.
+            val localProfiles = """action_type = 'profile' AND book_id IS NULL AND session_id IN (
+                'native.reading:profile.confirm', 'native.reading:profile.reject',
+                'native.reading:profile.reset', 'native.reading:profile.observe')"""
+            db.delete("tb_agent_actions", "$localProfiles AND expires_at < ?", arrayOf(now.toString()))
+            db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
+                WHERE $localProfiles ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
+        } else {
+            // Keep the existing book/coach/mystery policies; book writes never prune global profiles.
+            db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ? AND action_type != 'profile'",
+                arrayOf(now.toString()))
+            db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
+                WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%' AND action_type != 'profile'
+                ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
+        }
         return id
     }
 }

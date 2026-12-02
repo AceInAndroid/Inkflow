@@ -1,0 +1,237 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest:
+INSTRUMENTATION_STATUS: test=quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=proseIsObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:86)
+
+INSTRUMENTATION_STATUS: stream=
+Error in proseIsObservedOnlyAfterExplicitSendFromTheRealReader(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest):
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:86)
+
+INSTRUMENTATION_STATUS: test=proseIsObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffProseWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for real_reader_ai_sheet
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.access$await(NativeReaderPreferenceObservationUiTest.kt:78)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.openSheet(NativeReaderPreferenceObservationUiTest.kt:261)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.closeAndReopenSheet(NativeReaderPreferenceObservationUiTest.kt:266)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:102)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:92)
+
+INSTRUMENTATION_STATUS: stream=
+Error in betaOffStillSendsOneOffProseWithoutCollecting(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest):
+java.lang.AssertionError: Timed out waiting for real_reader_ai_sheet
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.access$await(NativeReaderPreferenceObservationUiTest.kt:78)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.openSheet(NativeReaderPreferenceObservationUiTest.kt:261)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.closeAndReopenSheet(NativeReaderPreferenceObservationUiTest.kt:266)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:102)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:92)
+
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffProseWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:83)
+
+INSTRUMENTATION_STATUS: stream=
+Error in bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest):
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:83)
+
+INSTRUMENTATION_STATUS: test=bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffBulletsWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=6
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:89)
+
+INSTRUMENTATION_STATUS: stream=
+Error in betaOffStillSendsOneOffBulletsWithoutCollecting(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest):
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:89)
+
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffBulletsWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 112.283
+There were 4 failures:
+1) proseIsObservedOnlyAfterExplicitSendFromTheRealReader(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest)
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:86)
+2) betaOffStillSendsOneOffProseWithoutCollecting(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest)
+java.lang.AssertionError: Timed out waiting for real_reader_ai_sheet
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.access$await(NativeReaderPreferenceObservationUiTest.kt:78)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.openSheet(NativeReaderPreferenceObservationUiTest.kt:261)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$Fixture.closeAndReopenSheet(NativeReaderPreferenceObservationUiTest.kt:266)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:102)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:92)
+3) bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest)
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader(NativeReaderPreferenceObservationUiTest.kt:83)
+4) betaOffStillSendsOneOffBulletsWithoutCollecting(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest)
+java.lang.AssertionError: Timed out waiting for enabled_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:504)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.click(NativeReaderPreferenceObservationUiTest.kt:485)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend$lambda$0(NativeReaderPreferenceObservationUiTest.kt:108)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$rcbw9j4a2PkBxKF9wAw6Ni_Ci10(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:343)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:300)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.acceptedSend(NativeReaderPreferenceObservationUiTest.kt:94)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting(NativeReaderPreferenceObservationUiTest.kt:89)
+
+FAILURES!!!
+Tests run: 6,  Failures: 4
+
+
+INSTRUMENTATION_CODE: -1

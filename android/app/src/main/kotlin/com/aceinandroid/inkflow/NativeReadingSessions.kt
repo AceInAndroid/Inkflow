@@ -22,6 +22,11 @@ internal object NativeReadingSessions {
 
     fun activeFor(bookId: Long): Session? = synchronized(lock) { active?.takeIf { it.bookId == bookId } }
 
+    /** Keep the active reader stable through a local observation commit. */
+    fun <T> withActive(bookId: Long, id: String, block: (Session) -> T): T? = synchronized(lock) {
+        active?.takeIf { it.bookId == bookId && it.id == id }?.let(block)
+    }
+
     class Session internal constructor(val bookId: Long, val id: String) {
         private var closed = false
 

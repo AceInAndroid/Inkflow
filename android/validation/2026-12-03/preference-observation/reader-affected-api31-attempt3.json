@@ -1,0 +1,20 @@
+{
+  "passed": 8,
+  "conditionalSkipped": 1,
+  "failed": 0,
+  "terminalCases": 9,
+  "completed": true,
+  "durationSeconds": 71.333,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubSourceVisitAndReturnRoundTripExactOffsetsAndCfis": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubExplicitDestinationsTakePrecedenceOverSavedOpeningCfi": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.backgroundingTxtAtMiddlePreservesProgressAndOffset": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.explicitlySelectedInstalledEpubBuildsEveryChapterLayout": -4,
+    "com.aceinandroid.inkflow.NativeVocabularyUiTest.savesSelectedEpubWordWithBookContext": 0,
+    "com.aceinandroid.inkflow.NativeVocabularyUiTest.savesSelectedTxtWordWithNativeChapterOffset": 0,
+    "com.aceinandroid.inkflow.NativeVocabularyUiTest.longWordLeavesRoomForPronunciationButton": 0,
+    "com.aceinandroid.inkflow.NativeVocabularyUiTest.opensSavedWordAndReviewsIt": 0
+  }
+}

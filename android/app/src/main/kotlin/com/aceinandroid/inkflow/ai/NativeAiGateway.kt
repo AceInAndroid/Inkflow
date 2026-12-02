@@ -4,7 +4,7 @@ import android.content.Context
 import com.aceinandroid.inkflow.core.ai.*
 
 /** Shared native entry point for explicit chat, translation and durable book tasks. */
-class NativeAiGateway(context: Context, private val bookStore: com.aceinandroid.inkflow.BookStore? = null) {
+class NativeAiGateway(private val context: Context, private val bookStore: com.aceinandroid.inkflow.BookStore? = null) {
     private val store = NativeAiStore(context)
     private val attempts = NativeAiAttemptJournal(context)
     suspend fun testProvider(provider: RegisteredAiProvider): AiRequestResult {
@@ -53,7 +53,11 @@ class NativeAiGateway(context: Context, private val bookStore: com.aceinandroid.
                     if (store.readingPreferencesEnabled() && localStore != null)
                         NativeReadingActions(localStore).readerPreferences.contextProjection()
                     else ReaderPreferenceContext.project(emptyList())
-                }), preflight, attempts.observer())
+                }), preflight, attempts.observer(), acceptanceObserver = localStore?.let {
+                    NativeReaderPreferenceObserver(it, store::readingPreferencesEnabled) {
+                        com.aceinandroid.inkflow.NativeProgressIdentity.getOrCreate(context)
+                    }
+                })
                     .execute(bounded) { delta ->
                         answer.append(delta)
                         onDelta(delta)

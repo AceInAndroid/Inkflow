@@ -543,7 +543,7 @@
 
     <!-- Explicit, device-gated reading preferences. -->
     <string name="reader_preferences_beta">読書の設定（ベータ）</string>
-    <string name="reader_preferences_scope">明示的に確認した説明の好みだけを使用します。読書行動は自動収集しません。この設定の表示や変更でモデルには接続しません。</string>
+    <string name="reader_preferences_scope">ベータがオンの間、明示的に選んで送信した形式を端末内に記録します。3回の読書セッションで同じ形式を選ぶと候補になり、確認後に好みとして使います。オフでは収集しません。設定操作はモデルを呼び出しません。</string>
     <string name="reader_preferences_off">この端末ではオフです。保存した選択は保持され、再びオンにすると使用できます。</string>
     <string name="reader_preferences_loading">保存した設定を読み込み中…</string>
     <string name="reader_preferences_retry">設定を再読み込み</string>
@@ -579,4 +579,11 @@
     <string name="reader_preferences_undo_unavailable">この操作は現在取り消せません。現在の選択を保持しました。</string>
     <string name="reader_preferences_failed">設定の読み込みまたは保存ができませんでした。再読み込みしてお試しください。</string>
     <string name="reader_preferences_timestamp">%1$s · %2$s</string>
+    <string name="reader_output_once">今回の回答のみ：形式（任意）</string>
+    <string name="reader_preferences_structure">回答の構成</string>
+    <string name="reader_preferences_bullets">箇条書き</string>
+    <string name="reader_preferences_prose">段落の文章</string>
+    <string name="reader_preferences_outline">アウトライン</string>
+    <string name="reader_preferences_structure_waiting">同じ形式を異なる3回の読書セッションで選び、送信すると好みの候補が表示されます。</string>
+    <string name="reader_preferences_action_observe">送信した回答形式の記録</string>
 </resources>

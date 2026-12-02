@@ -1,0 +1,22 @@
+{
+  "snapshot": "attempt3",
+  "sourceFilesVerified": 635,
+  "fullSuites": {
+    "31": {
+      "terminalCases": 651,
+      "passed": 573,
+      "conditionalSkipped": 78,
+      "failed": 0,
+      "completed": true,
+      "durationSeconds": 480.068
+    },
+    "34": {
+      "terminalCases": 651,
+      "passed": 573,
+      "conditionalSkipped": 78,
+      "failed": 0,
+      "completed": true,
+      "durationSeconds": 526.941
+    }
+  }
+}

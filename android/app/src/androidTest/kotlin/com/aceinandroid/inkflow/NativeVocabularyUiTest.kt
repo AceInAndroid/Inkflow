@@ -253,9 +253,10 @@ class NativeVocabularyUiTest {
     }
 
     private fun waitForContainingText(value: String): AccessibilityNodeInfo {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
         repeat(200) {
-            findContaining(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow,
-                value)?.let { return it }
+            if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+            findContaining(automation.rootInActiveWindow, value)?.let { return it }
             SystemClock.sleep(100)
         }
         error("Missing expected reader fixture text; visible=${visibleLabels()}")
@@ -278,7 +279,7 @@ class NativeVocabularyUiTest {
     }
 
     private fun findContaining(node: AccessibilityNodeInfo?, value: String): AccessibilityNodeInfo? {
-        if (node == null) return null
+        if (node == null || !node.refresh()) return null
         val selectable = node.className?.toString() == "android.widget.EditText" ||
             node.actionList.any { it.id == AccessibilityNodeInfo.ACTION_SET_SELECTION }
         if (selectable && node.text?.toString()?.contains(value) == true) return node

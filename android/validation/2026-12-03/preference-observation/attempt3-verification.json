@@ -1,0 +1,24 @@
+{
+  "frozenFiles": 635,
+  "sourceAllMatch": true,
+  "changedSinceAttempt2": [
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderLifecycleTest.kt",
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeVocabularyUiTest.kt"
+  ],
+  "lint": {
+    "standard": {
+      "severity": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "MissingTranslation": 0
+    },
+    "fullOcr": {
+      "severity": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "MissingTranslation": 0
+    }
+  }
+}

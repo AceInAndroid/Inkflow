@@ -6,7 +6,10 @@ explanation-depth confirmation/rejection/reset/history/30-day undo through
 NativeReadingActions. Explicit chat/explain can adopt confirmed typed preferences;
 each gateway attempt records only the exact adopted keys. Fresh device acceptance
 is recorded in [the explicit-use report](../../android/validation/2026-12-03/preference-adoption/acceptance.md).
-Behavioral observation collection remains absent. These increments do not complete C5 or M6.
+Android now collects the bounded accepted-send behavioral slice described below:
+one-shot bullets/prose choices in authenticated active reading sessions, through the
+same action/undo boundary. [Accepted-send observation validation](../../android/validation/2026-12-03/preference-observation/acceptance.md) separates gateway/reader UI checks from three-session reducer tests and lifecycle gaps. This does not establish iOS observation collection or
+complete C5/M6.
 Earlier sections below describe their own historical slice, not the current caller graph.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
 Historical complete-suite failures remain recorded: API31 library navigation,
@@ -515,9 +518,11 @@ The complete Android release gate remains open; focused passes do not override i
 Settings and the reading AI panel using their existing BookStore. The device-only
 `NativeAiStore.readingPreferencesEnabled` gate defaults off and is never portable.
 A disabled gate retains decisions. A malformed/opaque preference cannot prevent
-turning off this independent gate. The current UI offers explanationDepth only;
-other known confirmed keys may contribute only their existing fixed vocabulary.
-There is no observation writer, free-text prompt injection or implicit model send.
+turning off this independent gate. This preceding explicit-use snapshot offered
+explanationDepth only; the accepted-send increment below adds outputStructure
+candidate approval and an observation writer. Other known confirmed keys still
+contribute only their fixed vocabulary. There is no free-text prompt injection or
+implicit model send.
 
 `NativeReaderPreferenceActions.presentation` captures the displayed choice and its
 state/reset-fence expectation under the library mutation gate. A fresh local
@@ -545,3 +550,90 @@ proves persistence across Activity replacement. Its runner rejects Android's
 attached-window recreate path, so this suite does **not** establish configuration
 recreation or actual process-death persistence. Historical harness failures remain
 in the report rather than being recounted as passing product cases.
+
+
+## Android accepted-send format observations (December 3, 2026)
+
+This slice extends the existing registered request, context assembler, native action,
+local candidate and reading-session boundaries. It adds no provider, scheduler,
+SQLite schema, portable entity, free-text inference or automatic model request.
+Earlier no-observer statements describe the historical slices above.
+
+- `AiReadingSheet` offers an optional, initially unselected **this reply only**
+  bullets/prose choice. Only the explicit draft send forwards the typed
+  `ReadingOutputStructure` on `AiRequest`. Default suggested-question sends forward
+  no choice; quick-action/translation prefill, editing, choosing a chip, opening
+  settings and ordinary reading do not collect. A locally rejected send (blank,
+  already streaming, invalid selection or no provider configuration) cannot collect.
+  Accepted local submission consumes the choice; it is never an account preference.
+- `AiContextAssembler` maps the enum to fixed text only for authorized registered
+  `reading.chat`/`reading.explain` without generation authorization. This one-shot
+  instruction also works with Beta off, as an explicit request option. It overrides
+  any confirmed outputStructure hint for that response. The overridden key is
+  absent from `adoptedPreferenceKeys`; other confirmed keys keep their existing
+  adoption/filtering/audit behavior. Candidate values never enter confirmed context.
+- The collection event is **gateway transport admission**, not a draft callback or
+  response completion. After a configured route, explicit authorization, first
+  preflight and context assembly all succeed, `AiRequestGateway` mints an
+  `AcceptedAiRequest` and invokes its acceptance observer once, immediately before
+  the first transport attempt. Its constructor is internal to core; Android/UI
+  cannot mint an acceptance capability. Failed preflight/assembly, unauthorized or
+  unknown workloads, empty prompts and missing routes issue no capability. Fallback
+  attempts revalidate normally and never invoke this observer again. An admitted
+  send still counts if HTTP/streaming later fails or the user subsequently stops it;
+  successful response generation is not a condition for observing a sent choice.
+- `ReaderScreen` passes its existing `rememberSaveable(book.id)` UUID into the
+  sheet/request. This is the same ID supplied to `ReadingSessionTracker`, whose
+  `NativeReadingSessions` handle is active only while the reader is resumed.
+  Neither request IDs nor `AiSessionRepository` chat IDs supply session witnesses.
+  `NativeReaderPreferenceActions.observeAccepted` requires the exact active book
+  and reader UUID. The active-handle lock remains held through the commit, so pause,
+  replacement or delayed old-reader disposal cannot turn another reader into a
+  witness. Restoring the same SavedState UUID remains the same witness.
+- The default-off device gate is checked before collection and again under the
+  shared library mutation gate. Gate updates acquire that gate too, linearizing
+  disabling with the final check/commit. Beta off creates no candidate, observation
+  journal or observation device identity. Disabling retains existing decisions and
+  local evidence. It never authorizes transport.
+- `NativeReadingActions.readerPreferences` is the sole observation writer. It
+  reuses v22 projection validation, abort-on-conflict row writes, reset-fence
+  resolution and the same transaction as the global `profile.observe` journal.
+  The bounded local journal contains typed choice, request ID, book ID and the real
+  reader UUID, never question/answer/source text. Opaque/legacy state remains inert;
+  a failed observation rolls back and does not block an otherwise valid explicit
+  send. No UI writes a profile table.
+- A one-shot choice is behavioral evidence (`explicit = false`), even though choosing
+  it is deliberate. Same-value sends retain at most three distinct reading UUIDs;
+  duplicates and chat changes add none. A different choice starts a fresh witness
+  set. `presentation` exposes local candidates only when `canSuggest` is true.
+  The settings response-structure section has no candidate approval control before
+  this threshold. Reaching it creates only a suggestion; separate explicit approval
+  uses the existing confirm action. Confirmed decisions survive conflicting signals.
+  Rejection is key-wide for the original 90 days, and expiry starts fresh witnesses.
+- Reset, rejection, confirmation and undo remain on the same global action path.
+  Observation undo replays the closed typed reducer to validate its journal and
+  restores only the prior local candidate, preserving normalized registers/fences.
+  It deletes a candidate-only row if there was no prior candidate or register.
+  Decision/reset undo now also restores the captured prior candidate with its new
+  monotonic decision/reset revision. The existing hash/fence conflict checks,
+  explicit undo authorization and 30-day limit remain mandatory.
+- Action-history retention follows the existing separate domains, rather than a
+  shared 200-row budget. The gated profile writer expires and retains at most the
+  latest 200 device-local global `profile.confirm/reject/reset/observe` journals,
+  ordered by `created_at DESC, rowid DESC` (including ties). This runs in the same
+  state/journal transaction under `NativeLibraryMutationGate`. Unknown action types,
+  future/foreign session prefixes and book-scoped rows are outside this cleanup;
+  ordinary book actions cannot prune global profiles. Registers, observed revision
+  ceilings and retained tombstone reset fences do not depend on journal retention.
+  Pruned actions lose undo availability; the 30-day undo limit still applies to
+  retained actions. Existing book/coach/mystery retention domains remain separate.
+- Candidate-only state has no portable projection. Existing snapshot sanitization
+  removes observation journals and witness bytes, including free pages, and existing
+  delta capture excludes local candidates. Observation does not add synchronization.
+
+Verification is bounded to core contracts, isolated SQLite/device actions and the
+Android build checks reported by the implementing task. These tests use in-memory
+transport or local fixture data, without calling a model. They do not constitute
+end-to-end ReaderScreen UI, process-death, physical multi-device transport, final
+both-flavor release acceptance or M6 completion; the parent task owns final native
+integration acceptance. No iOS code or validation/roadmap report is changed here.

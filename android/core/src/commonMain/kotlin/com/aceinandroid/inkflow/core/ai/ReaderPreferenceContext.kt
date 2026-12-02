@@ -10,6 +10,7 @@ object ReaderPreferenceContext {
         private val storedHints = hints.toList()
         val adoptedKeys: List<String> get() = storedHints.map { it.first }
         val instructions: List<String> get() = storedHints.map { it.second }
+        internal fun excluding(key: String) = Projection(storedHints.filterNot { it.first == key })
     }
 
     fun project(records: Iterable<ReaderPreferenceRegister.Record>): Projection {

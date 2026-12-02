@@ -1,0 +1,22 @@
+{
+  "passed": 2,
+  "conditionalSkipped": 0,
+  "failed": 4,
+  "terminalCases": 6,
+  "completed": true,
+  "durationSeconds": 112.283,
+  "failures": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader": "java.lang.AssertionError: Timed out waiting for enabled_control",
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting": "java.lang.AssertionError: Timed out waiting for real_reader_ai_sheet",
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader": "java.lang.AssertionError: Timed out waiting for enabled_control",
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting": "java.lang.AssertionError: Timed out waiting for enabled_control"
+  },
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader": -2,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting": -2,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader": -2,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting": -2
+  }
+}

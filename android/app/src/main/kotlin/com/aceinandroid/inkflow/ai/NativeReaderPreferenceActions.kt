@@ -5,6 +5,11 @@ import android.database.MatrixCursor
 import android.database.sqlite.SQLiteDatabase
 import com.aceinandroid.inkflow.BookStore
 import com.aceinandroid.inkflow.NativeLibraryMutationGate
+import com.aceinandroid.inkflow.NativeReadingSessions
+import com.aceinandroid.inkflow.core.ai.AcceptedAiRequest
+import com.aceinandroid.inkflow.core.ai.ReaderPreferenceObservation
+import com.aceinandroid.inkflow.core.ai.ReaderPreferenceObservations
+import com.aceinandroid.inkflow.core.ai.ReadingOutputStructure
 import com.aceinandroid.inkflow.NativePortableProfileResets
 import com.aceinandroid.inkflow.core.ai.ReaderPreferenceContext
 import com.aceinandroid.inkflow.core.ai.ReaderPreferenceRegister
@@ -46,7 +51,7 @@ internal class NativeReaderPreferenceActions(
     fun presentation(key: String): NativeReaderPreferencePresentation = locked {
         val captured = current(key)
         val effective = winner(captured)?.effective
-        val candidate = captured.state?.candidate
+        val candidate = captured.state?.candidate?.takeIf { it.canSuggest }
         @Suppress("UNCHECKED_CAST")
         val candidateValue = candidate?.let { ReaderProfileCodec.encode(it)["value"] as Map<String, Any?> }
         NativeReaderPreferencePresentation(NativeReaderPreferenceExpectation(key, captured.hash),
@@ -105,13 +110,54 @@ internal class NativeReaderPreferenceActions(
             }
             val nextState = NativeReaderPreferenceState.create(expected.key, next, next.revision!!.counter)
             write(nextState, previous.state != null)
-            val after = strictObject(capture(expected.key).toString()).put("profileAction", JSONObject().put("version", 1)
-                .put("key", expected.key).put("kind", kind).put("deviceId", deviceId)
-                .put("beforeHash", ReadingSql.hash(previous.snapshot)).put("resetMarkers", markers(previous.markers)))
-            // Validate the serializable journal before any commit. Oversized/ambiguous snapshots roll back.
-            validateSnapshots(previous.snapshot.toString(), after.toString(), expected.key)
-            record(expected.key, previous.snapshot, after, kind, now)
+            journal(previous, expected.key, kind, deviceId, now)
         }
+    }
+
+    /** Only the gateway acceptance observer calls this; a request/chat ID cannot authenticate a reader. */
+    fun observeAccepted(accepted: AcceptedAiRequest, collectionEnabled: () -> Boolean, deviceId: () -> String): String? {
+        if (!collectionEnabled()) return null
+        val request = accepted.request
+        val bookId = request.bookId ?: return null
+        val sessionId = request.readingSessionId ?: return null
+        return NativeLibraryMutationGate.withLock {
+            NativeReadingSessions.withActive(bookId, sessionId) { active ->
+                val observation = ReaderPreferenceObservations.fromAccepted(request, collectionEnabled(), active.id)
+                    ?: return@withActive null
+                locked {
+                    val previous = current(observation.key)
+                    val now = clock()
+                    require(now >= 0 && now <= Long.MAX_VALUE - ttl)
+                    val next = observedState(previous.state, previous.markers.map(NativePortableProfileResets::register),
+                        observation, now) ?: return@locked null
+                    if (next.copyFields() == previous.state?.copyFields()) return@locked null
+                    val device = deviceId().also(::device)
+                    write(next, previous.state != null)
+                    journal(previous, observation.key, "observe", device, now, observation)
+                }
+            }
+        }
+    }
+
+    private fun observedState(previous: NativeReaderPreferenceState.State?, resets: List<ReaderPreferenceRegister.Record>,
+        observation: ReaderPreferenceObservation, now: Long): NativeReaderPreferenceState.State? {
+        val registers = listOfNotNull(previous?.register) + resets
+        val winner = registers.reduceOrNull(ReaderPreferenceRegister::merge)
+        val candidate = ReaderPreferenceObservations.record(previous?.candidate, winner?.effective, observation, now)
+            ?: return null
+        return NativeReaderPreferenceState.create(observation.key, winner,
+            maxOf(previous?.observedCounter ?: 0L, registers.maxOfOrNull { it.revision!!.counter } ?: 0L), candidate)
+    }
+
+    private fun journal(previous: Captured, key: String, kind: String, deviceId: String, now: Long,
+        observation: ReaderPreferenceObservation? = null): String {
+        val meta = JSONObject().put("version", 1).put("key", key).put("kind", kind).put("deviceId", deviceId)
+            .put("beforeHash", ReadingSql.hash(previous.snapshot)).put("resetMarkers", markers(previous.markers))
+        observation?.let { meta.put("observation", JSONObject().put("requestId", it.requestId).put("bookId", it.bookId)
+            .put("readingSessionId", it.readingSessionId).put("outputStructure", it.outputStructure.choice)) }
+        val after = strictObject(capture(key).toString()).put("profileAction", meta)
+        validateSnapshots(previous.snapshot.toString(), after.toString(), key)
+        return record(key, previous.snapshot, after, kind, now)
     }
 
     /** Global-only history. Unsupported/malformed records never become actionable entries. */
@@ -144,11 +190,22 @@ internal class NativeReaderPreferenceActions(
             if (current.hash != expected.hash || ReadingSql.hash(current.snapshot) != ReadingSql.hash(checked.afterStateSnapshot) ||
                 ReadingSql.hash(markers(current.markers)) != ReadingSql.hash(checked.metadata.getJSONArray("resetMarkers")))
                 return@locked NativeReadingUndoResult.CONFLICT
-            val next = runCatching {
-                ReaderPreferenceRegister.undo(requireNotNull(current.state?.register), checked.previous?.register,
-                    deviceId, current.markers.map(NativePortableProfileResets::register), current.state.observedCounter!!)
-            }.getOrNull() ?: return@locked NativeReadingUndoResult.UNSUPPORTED
-            write(NativeReaderPreferenceState.create(expected.key, next, next.revision!!.counter), true)
+            if (checked.metadata.getString("kind") == "observe") {
+                // Observations are local-only. Keep the normalized register/fences and restore only local witnesses.
+                val state = requireNotNull(current.state)
+                val candidate = checked.previous?.candidate
+                if (state.register == null && candidate == null)
+                    check(db.delete(table, "profile_key COLLATE BINARY = ?", arrayOf(expected.key)) == 1)
+                else write(NativeReaderPreferenceState.create(expected.key, state.register,
+                    state.observedCounter!!, candidate), true)
+            } else {
+                val next = runCatching {
+                    ReaderPreferenceRegister.undo(requireNotNull(current.state?.register), checked.previous?.register,
+                        deviceId, current.markers.map(NativePortableProfileResets::register), current.state.observedCounter!!)
+                }.getOrNull() ?: return@locked NativeReadingUndoResult.UNSUPPORTED
+                write(NativeReaderPreferenceState.create(expected.key, next, next.revision!!.counter,
+                    checked.previous?.candidate), true)
+            }
             check(db.update("tb_agent_actions", ContentValues().apply {
                 put("status", "undone"); put("undone_at", now)
             }, "id = ?", arrayOf(actionId)) == 1)
@@ -175,6 +232,14 @@ internal class NativeReaderPreferenceActions(
         // Replay only the closed decision/reset reducer; journal data never selects arbitrary tables/scopes.
         val observed = listOfNotNull(checked.previous?.register) + decodeMarkers(meta.getJSONArray("resetMarkers"), key)
         val ceiling = checked.previous?.observedCounter ?: 0L
+        if (meta.getString("kind") == "observe") {
+            val evidence = observation(meta.getJSONObject("observation"))
+            val replay = requireNotNull(observedState(checked.previous,
+                decodeMarkers(meta.getJSONArray("resetMarkers"), key), evidence, created))
+            require(replay.copyFields() == checked.next.copyFields())
+            require(checked.previous?.copyFields() != replay.copyFields())
+            return checked
+        }
         val expected = if (meta.getString("kind") == "reset")
             ReaderPreferenceRegister.reset(key, meta.getString("deviceId"), observed, ceiling)
         else {
@@ -199,16 +264,27 @@ internal class NativeReaderPreferenceActions(
         require(before.keys().asSequence().toSet() == setOf("nativeReadingVersion", "scopes"))
         require(after.keys().asSequence().toSet() == setOf("nativeReadingVersion", "scopes", "profileAction"))
         val meta = after.getJSONObject("profileAction")
-        require(meta.keys().asSequence().toSet() == setOf("version", "key", "kind", "deviceId", "beforeHash", "resetMarkers"))
-        require(integer(meta.get("version")) == 1L && meta.get("key") == key && meta.get("kind") in setOf("confirm", "reject", "reset"))
+        val observing = meta.optString("kind") == "observe"
+        val fields = setOf("version", "key", "kind", "deviceId", "beforeHash", "resetMarkers") +
+            if (observing) setOf("observation") else emptySet()
+        require(meta.keys().asSequence().toSet() == fields)
+        require(integer(meta.get("version")) == 1L && meta.get("key") == key && meta.get("kind") in setOf("confirm", "reject", "reset", "observe"))
+        if (observing) require(observation(meta.getJSONObject("observation")).key == key)
         device(meta.getString("deviceId"))
         require(meta.get("beforeHash") == ReadingSql.hash(before))
         decodeMarkers(meta.getJSONArray("resetMarkers"), key)
         val previous = stateFromSnapshot(before, key)
         val next = requireNotNull(stateFromSnapshot(after, key))
-        require(next.register != null)
+        require(observing || next.register != null)
         val afterState = JSONObject(after.toString()).apply { remove("profileAction") }
         return Checked(previous, next, meta, afterState)
+    }
+
+    private fun observation(raw: JSONObject): ReaderPreferenceObservation {
+        require(raw.keys().asSequence().toSet() == setOf("requestId", "bookId", "readingSessionId", "outputStructure"))
+        val structure = ReadingOutputStructure.entries.single { it.choice == raw.get("outputStructure") }
+        return ReaderPreferenceObservation(raw.getString("requestId"), integer(raw.get("bookId")),
+            raw.getString("readingSessionId"), structure)
     }
 
     private fun strictObject(raw: String): JSONObject = JSONObject(
@@ -281,7 +357,7 @@ internal class NativeReaderPreferenceActions(
         val values = NativeReaderPreferenceState.values(state)
         if (exists) check(db.updateWithOnConflict(table, values, "profile_key COLLATE BINARY = ?",
             arrayOf(state.key), SQLiteDatabase.CONFLICT_ABORT) == 1)
-        else check(db.insertOrThrow(table, null, values) != -1L)
+        else check(db.insertWithOnConflict(table, null, values, SQLiteDatabase.CONFLICT_ABORT) != -1L)
     }
 
     private fun integer(value: Any): Long {

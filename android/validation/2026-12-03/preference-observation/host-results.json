@@ -1,0 +1,39 @@
+{
+  "core": {
+    "tests": 408,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 408
+  },
+  "standard": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 303
+  },
+  "fullOcr": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 303
+  },
+  "standardLint": {
+    "severity": {
+      "Warning": 137,
+      "Hint": 5
+    },
+    "MissingTranslation": 0,
+    "path": "android/app/build/reports/lint-results-standardDebug.xml"
+  },
+  "fullOcrLint": {
+    "severity": {
+      "Warning": 137,
+      "Hint": 5
+    },
+    "MissingTranslation": 0,
+    "path": "android/app/build/reports/lint-results-fullOcrDebug.xml"
+  }
+}

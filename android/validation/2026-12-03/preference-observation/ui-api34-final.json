@@ -1,0 +1,24 @@
+{
+  "passed": 13,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 13,
+  "completed": true,
+  "durationSeconds": 171.769,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityReplacement": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime": 0
+  }
+}

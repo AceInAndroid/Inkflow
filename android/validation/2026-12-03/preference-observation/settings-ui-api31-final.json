@@ -1,0 +1,18 @@
+{
+  "passed": 7,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 7,
+  "completed": true,
+  "durationSeconds": 62.59,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityReplacement": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime": 0
+  }
+}

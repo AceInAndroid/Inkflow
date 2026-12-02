@@ -345,7 +345,7 @@
 
     <!-- Explicit, device-gated reading preferences. -->
     <string name="reader_preferences_beta">Reading preferences (Beta)</string>
-    <string name="reader_preferences_scope">Uses only explanation preferences you explicitly confirm. Reading behavior is not collected automatically. Opening or changing these settings does not contact a model.</string>
+    <string name="reader_preferences_scope">While Beta is on, a format you explicitly select and send is observed locally. The same choice in three reading sessions can become a suggestion; only confirmed preferences are reused. Off collects nothing. These settings never call a model.</string>
     <string name="reader_preferences_off">Off on this device. Saved choices are kept for when you enable this again.</string>
     <string name="reader_preferences_loading">Loading saved preferences…</string>
     <string name="reader_preferences_retry">Reload preferences</string>
@@ -381,4 +381,11 @@
     <string name="reader_preferences_undo_unavailable">This action is no longer available to undo. The current choice has been kept.</string>
     <string name="reader_preferences_failed">Could not load or save the preference. Reload and try again.</string>
     <string name="reader_preferences_timestamp">%1$s · %2$s</string>
+    <string name="reader_output_once">This reply only: format (optional)</string>
+    <string name="reader_preferences_structure">Response structure</string>
+    <string name="reader_preferences_bullets">Bullet points</string>
+    <string name="reader_preferences_prose">Connected prose</string>
+    <string name="reader_preferences_outline">Outline</string>
+    <string name="reader_preferences_structure_waiting">A format suggestion needs the same choice in three different reading sessions. Only a format you select and send counts.</string>
+    <string name="reader_preferences_action_observe">Sent response format observed</string>
 </resources>

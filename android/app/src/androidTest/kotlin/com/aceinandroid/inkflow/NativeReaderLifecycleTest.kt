@@ -667,13 +667,15 @@ class NativeReaderLifecycleTest {
     }
 
     private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
         fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            if (node == null) return null
+            if (node == null || !node.refresh()) return null
             if (predicate(node)) return node
             for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
             return null
         }
-        return find(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow)
+        return find(automation.rootInActiveWindow)
     }
 
     private fun waitUntil(description: String, condition: () -> Boolean) {

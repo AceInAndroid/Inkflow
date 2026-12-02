@@ -1,0 +1,6 @@
+{
+  "observedApk": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/preference-observation-attempt1/app-standard-observed-before-final-install.apk",
+  "sha256": "4dd303de179e792fbbe3238cb5a74dad43060b86686fe9541b164189d4c8971b",
+  "expectedFinal": "261fea793830ec3548d6f7f62ae79c47e1968b9cdebf50bed8549442518c86a0",
+  "resolution": "Initial runs kept as historical. Reinstall both final APKs and rerun API34 UI plus full suite before acceptance."
+}

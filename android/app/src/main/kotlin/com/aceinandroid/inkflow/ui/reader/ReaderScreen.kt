@@ -1619,6 +1619,7 @@ private fun ReaderContent(
     // AI/settings chrome follows the App theme independently of the book's paper skin.
     MaterialTheme(colorScheme = appColorScheme) {
         AiReadingSheet(
+            readingSessionId = readingSessionId,
             visible = aiSheetOpen,
             openMaterialsRequest = openMaterialsRequest,
             openMaterialsAsOutline = openMaterialsAsOutline,

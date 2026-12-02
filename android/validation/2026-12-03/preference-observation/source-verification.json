@@ -1,0 +1,7 @@
+{
+  "files": 635,
+  "matchedFinal": true,
+  "changedBetweenInitialAndFinal": [
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceObservationUiTest.kt"
+  ]
+}

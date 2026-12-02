@@ -1,0 +1,10 @@
+{
+  "com.aceinandroid.inkflow": {
+    "path": "/data/app/~~scxl2vsQ66cYEuNY0s3c9A==/com.aceinandroid.inkflow-8L1HKSPN-5Qzw0RUeaAZMg==/base.apk",
+    "sha256": "1fa122fd5975d5fe038e7b7931a7eb85cc3bf8ba17fc9af77ba572f82634271d"
+  },
+  "com.aceinandroid.inkflow.test": {
+    "path": "/data/app/~~jA_EVsoLfuLa_tnUUfpoOw==/com.aceinandroid.inkflow.test-9sos94J8xUG6hdDKIdJo9Q==/base.apk",
+    "sha256": "9f9e6e86a18f7461aad65e2b2e38e2ed8feaeab02dc0134b1035145a477421a5"
+  }
+}
