@@ -1,0 +1,92 @@
+{
+  "kind": "Harness cleanup/control-flow probes using local command stubs; no UI acceptance or real simulator commands",
+  "scriptSha256": "18f183efce3c0071060eff8de5337e883bff1520431c3d426b82ae27a9995387",
+  "probeDirectory": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker-final-probes.yf4b4c9w",
+  "scenarios": [
+    {
+      "scenario": "success",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": null,
+      "buildActions": [
+        "test"
+      ],
+      "jobsPerAction": 2,
+      "parallelTestingEnabled": false,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": null
+    },
+    {
+      "scenario": "xcode_failure",
+      "expectedExit": 65,
+      "actualExit": 65,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": null,
+      "buildActions": [
+        "test"
+      ],
+      "jobsPerAction": 2,
+      "parallelTestingEnabled": false,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": null
+    },
+    {
+      "scenario": "existing_second_fixture",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": true,
+      "buildActions": [],
+      "jobsPerAction": null,
+      "parallelTestingEnabled": null,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": null
+    },
+    {
+      "scenario": "existing_first_fixture",
+      "expectedExit": 1,
+      "actualExit": 1,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": true,
+      "buildActions": [],
+      "jobsPerAction": null,
+      "parallelTestingEnabled": null,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": null
+    },
+    {
+      "scenario": "two_destinations_sequential_build_reuse",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": null,
+      "buildActions": [
+        "test",
+        "test-without-building"
+      ],
+      "jobsPerAction": 2,
+      "parallelTestingEnabled": false,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": null
+    },
+    {
+      "scenario": "missing_provider_directory",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "ownedFixturesRemoved": true,
+      "preexistingFixturePreserved": null,
+      "buildActions": [],
+      "jobsPerAction": null,
+      "parallelTestingEnabled": null,
+      "multipageBytes": 30500,
+      "multipageSha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "diagnostic": "Files local provider is not initialized on probe-ipad; open Files on this isolated simulator, then retry."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+#!/bin/bash
+set -euo pipefail
+work=/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix
+device=A67D8438-75A4-49D0-96EA-4A0D433C9489
+provider=$(xcrun simctl get_app_container "$device" com.apple.DocumentsApp groups | awk -F '\t' '$1 == "group.com.apple.FileProvider.LocalStorage" { print $2 }')
+[[ -n "$provider" && -d "$provider/File Provider Storage" ]] || exit 2
+fixtures=()
+cleanup() { if [[ ${#fixtures[@]} -gt 0 ]]; then rm -f -- "${fixtures[@]}"; fi; }
+trap cleanup EXIT
+for name in InkflowPickerSample.txt InkflowPickerMultiPage.txt; do
+  target="$provider/File Provider Storage/$name"
+  (set -C; : > "$target")
+  fixtures+=("$target")
+  cat "$work/$name" > "$target"
+done
+xcodebuild test-without-building -jobs 2 -project "$work/InkflowNative.xcodeproj" -scheme PrivateEPUB \
+  -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
+  -derivedDataPath "$work/derived" -resultBundlePath "$work/picker-$device.xcresult" \
+  -clonedSourcePackagesDirPath "$HOME/Library/Caches/InkflowValidation/SourcePackages" \
+  -onlyUsePackageVersionsFromResolvedFile -only-testing:PrivateEPUBUITests/DocumentPickerTests \
+  CODE_SIGNING_ALLOWED=NO > "$work/test-$device.log" 2>&1

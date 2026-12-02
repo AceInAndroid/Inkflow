@@ -1,0 +1,482 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -jobs 2 -project /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/InkflowNative.xcodeproj -scheme PrivateEPUB -destination "platform=iOS Simulator,id=A67D8438-75A4-49D0-96EA-4A0D433C9489" -parallel-testing-enabled NO -derivedDataPath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/derived -resultBundlePath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/picker-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult -clonedSourcePackagesDirPath /Users/bingzhang/Library/Caches/InkflowValidation/SourcePackages -onlyUsePackageVersionsFromResolvedFile "-only-testing:PrivateEPUBUITests/DocumentPickerTests" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+Writing result bundle at path:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/picker-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult
+
+2026-12-03 01:43:09.999730+0800 PrivateEPUBUITests-Runner[12119:8031678] [Default] Running tests...
+objc[12119]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10bb00310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10b31c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 01:43:12.458.
+Test Suite 'PrivateEPUBUITests.xctest' started at 2026-12-03 01:43:12.458.
+Test Suite 'DocumentPickerTests' started at 2026-12-03 01:43:12.459.
+Test Case '-[PrivateEPUBUITests.DocumentPickerTests testImportMultipageTextFromLocalFilesAndRestoreNonzeroPosition]' started.
+    t =     0.00s Start Test at 2026-12-03 01:43:12.459
+    t =     0.13s Set Up
+    t =     0.13s Open com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+    t =     0.13s     Launch com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+2026-12-03 01:43:12.649 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 01:43:12.649 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.60s         Setting up automation session
+    t =     1.32s         Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     2.98s Checking existence of `"Library" StaticText`
+    t =     3.41s Tap "Library" Button
+    t =     3.41s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     3.41s     Find the "Library" Button
+    t =     3.56s     Check for interrupting elements affecting "books.vertical" Button
+    t =     3.68s     Synthesize event
+    t =     4.10s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     5.14s Tap "Import" Button
+    t =     5.14s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     5.14s     Find the "Import" Button
+    t =     5.20s     Check for interrupting elements affecting "Import" Button
+    t =     5.23s     Synthesize event
+    t =     5.52s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     6.35s Waiting 5.0s for Any (First Match) to exist
+    t =     7.40s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     7.40s         Checking existence of `Any (First Match)`
+    t =     7.70s         Capturing element debug description
+    t =     8.44s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.44s         Checking existence of `Any (First Match)`
+    t =     8.53s         Capturing element debug description
+    t =     9.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     9.37s         Checking existence of `Any (First Match)`
+    t =     9.45s         Capturing element debug description
+    t =    10.39s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    10.40s         Checking existence of `Any (First Match)`
+    t =    10.49s         Capturing element debug description
+    t =    11.36s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    11.36s         Checking existence of `Any (First Match)`
+    t =    11.43s         Capturing element debug description
+    t =    11.43s     Checking existence of `Any (First Match)`
+    t =    11.49s Collecting debug information to assist test failure triage
+    t =    11.49s     Requesting snapshot of accessibility hierarchy for app with pid 12153
+    t =    11.56s Waiting 10.0s for "Browse" Button to exist
+    t =    12.61s     Checking `Expect predicate `existsNoRetry == 1` for object "Browse" Button`
+    t =    12.62s         Checking existence of `"Browse" Button`
+    t =    12.70s Tap "Browse" Button
+    t =    12.70s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    12.70s     Find the "Browse" Button
+    t =    12.76s     Check for interrupting elements affecting "Browse" Button
+    t =    12.79s     Synthesize event
+    t =    13.09s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    13.09s Waiting 5.0s for Any (First Match) to exist
+    t =    14.16s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =    14.17s         Checking existence of `Any (First Match)`
+    t =    14.24s Tap Any (First Match)
+    t =    14.24s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    14.24s     Find the Any (First Match)
+    t =    14.30s     Check for interrupting elements affecting "On My iPhone" StaticText
+    t =    14.36s     Synthesize event
+    t =    14.67s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    14.68s Waiting 10.0s for Cell (First Match) to exist
+    t =    15.73s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =    15.73s         Checking existence of `Cell (First Match)`
+    t =    15.83s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    15.97s Added attachment named 'System Files local provider multipage fixture'
+    t =    15.97s Tap Cell (First Match)
+    t =    15.97s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    15.97s     Find the Cell (First Match)
+    t =    16.03s     Check for interrupting elements affecting "InkflowPickerMultiPage, txt" Cell
+    t =    16.07s     Synthesize event
+    t =    16.37s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    16.37s Checking existence of `"Open" Button`
+    t =    16.52s Find the "Open" Button
+    t =    16.60s Tap "Open" Button
+    t =    16.60s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    16.60s     Find the "Open" Button
+    t =    16.67s     Check for interrupting elements affecting "Open" Button
+    t =    16.72s     Synthesize event
+    t =    17.02s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    17.02s Waiting 10.0s for "Imported" StaticText to exist
+    t =    18.07s     Checking `Expect predicate `existsNoRetry == 1` for object "Imported" StaticText`
+    t =    18.07s         Checking existence of `"Imported" StaticText`
+    t =    18.11s Checking existence of `"InkflowPickerMultiPage.txt" StaticText`
+    t =    18.14s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    18.24s Added attachment named 'Multipage Files selection imported into Library'
+    t =    18.24s Tap "Start reading" Button
+    t =    18.24s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    18.24s     Find the "Start reading" Button
+    t =    18.26s     Check for interrupting elements affecting "Start reading" Button
+    t =    18.29s     Synthesize event
+    t =    18.58s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    19.02s Waiting 10.0s for TextView (First Match) to exist
+    t =    20.08s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    20.08s         Checking existence of `TextView (First Match)`
+    t =    20.14s Find the TextView (First Match)
+    t =    20.17s Find the "Inkflow synthetic paragraph 001. Marker 001 belongs only to this paragraph. This deterministic public fixture exercises real Fil" TextView
+    t =    20.19s Waiting 5.0s for "Text page" StaticText to exist
+    t =    21.25s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    21.25s         Checking existence of `"Text page" StaticText`
+    t =    21.32s Tap "Go to page" Button
+    t =    21.32s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    21.32s     Find the "Go to page" Button
+    t =    21.35s     Check for interrupting elements affecting "Go to page" Button
+    t =    21.39s     Synthesize event
+    t =    21.67s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    22.60s Waiting 5.0s for "Go to page" Alert to exist
+    t =    23.65s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    23.65s         Checking existence of `"Go to page" Alert`
+    t =    23.74s Find the TextField (First Match)
+    t =    23.77s Checking existence of `StaticText (First Match)`
+    t =    23.79s Find the StaticText (First Match)
+    t =    23.80s Tap "Cancel" Button
+    t =    23.80s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    23.80s     Find the "Cancel" Button
+    t =    23.85s     Check for interrupting elements affecting "Cancel" Button
+    t =    23.89s     Synthesize event
+    t =    24.18s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    24.84s Find the "Previous page" Button
+    t =    24.90s Find the "Next page" Button
+    t =    24.94s Find the "Previous page" Button
+    t =    24.98s Find the "Next page" Button
+    t =    25.01s Added attachment named 'Synthetic multipage position initial'
+    t =    25.01s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    25.11s Added attachment named 'Synthetic multipage reader initial'
+    t =    25.11s Tap "Next page" Button
+    t =    25.11s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    25.12s     Find the "Next page" Button
+    t =    25.15s     Check for interrupting elements affecting "Next page" Button
+    t =    25.18s     Synthesize event
+    t =    25.47s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    26.53s Checking `Expect predicate `value != "Inkflow synthetic paragraph 001. Marker 001 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber rivers meet silver hills while quiet readers turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 002. Marker 002 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber rivers meet silver hills while quiet readers turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 003. Marker 003 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber rivers meet silver hills while quiet readers "` for object "Inkflow synthetic paragraph 001. Marker 001 belongs only to this paragraph. This deterministic public fixture exercises real Fil" TextView`
+    t =    26.53s     Find the "Inkflow synthetic paragraph 001. Marker 001 belongs only to this paragraph. This deterministic public fixture exercises real Fil" TextView
+    t =    26.58s Find the "turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 004. M" TextView
+    t =    26.61s Find the "turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 004. M" TextView
+    t =    26.63s Waiting 5.0s for "Text page" StaticText to exist
+    t =    27.70s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    27.70s         Checking existence of `"Text page" StaticText`
+    t =    27.74s Tap "Go to page" Button
+    t =    27.74s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    27.74s     Find the "Go to page" Button
+    t =    27.78s     Check for interrupting elements affecting "Go to page" Button
+    t =    27.81s     Synthesize event
+    t =    28.10s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    28.94s Waiting 5.0s for "Go to page" Alert to exist
+    t =    29.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    29.98s         Checking existence of `"Go to page" Alert`
+    t =    30.03s Find the TextField (First Match)
+    t =    30.05s Checking existence of `StaticText (First Match)`
+    t =    30.06s Find the StaticText (First Match)
+    t =    30.08s Tap "Cancel" Button
+    t =    30.08s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    30.08s     Find the "Cancel" Button
+    t =    30.12s     Check for interrupting elements affecting "Cancel" Button
+    t =    30.17s     Synthesize event
+    t =    30.45s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    31.09s Tap "Next page" Button
+    t =    31.09s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    31.10s     Find the "Next page" Button
+    t =    31.16s     Check for interrupting elements affecting "Next page" Button
+    t =    31.19s     Synthesize event
+    t =    31.48s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    32.54s Checking `Expect predicate `value != "turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 004. Marker 004 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber rivers meet silver hills while quiet readers turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 005. Marker 005 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber rivers meet silver hills while quiet readers turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 006. Marker "` for object "turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 004. M" TextView`
+    t =    32.54s     Find the "turn another measured page. No private book, model output, or network response is used here.
+
+Inkflow synthetic paragraph 004. M" TextView
+    t =    32.59s Find the "006 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber ri" TextView
+    t =    32.62s Find the "006 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber ri" TextView
+    t =    32.64s Waiting 5.0s for "Text page" StaticText to exist
+    t =    33.68s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    33.68s         Checking existence of `"Text page" StaticText`
+    t =    33.75s Tap "Go to page" Button
+    t =    33.75s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    33.75s     Find the "Go to page" Button
+    t =    33.79s     Check for interrupting elements affecting "Go to page" Button
+    t =    33.82s     Synthesize event
+    t =    34.11s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    34.94s Waiting 5.0s for "Go to page" Alert to exist
+    t =    35.98s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    35.98s         Checking existence of `"Go to page" Alert`
+    t =    36.07s Find the TextField (First Match)
+    t =    36.09s Checking existence of `StaticText (First Match)`
+    t =    36.10s Find the StaticText (First Match)
+    t =    36.11s Tap "Cancel" Button
+    t =    36.11s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    36.12s     Find the "Cancel" Button
+    t =    36.16s     Check for interrupting elements affecting "Cancel" Button
+    t =    36.21s     Synthesize event
+    t =    36.50s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    37.09s Find the "Previous page" Button
+    t =    37.16s Find the "Next page" Button
+    t =    37.19s Find the "Previous page" Button
+    t =    37.23s Find the "Next page" Button
+    t =    37.26s Added attachment named 'Synthetic multipage position advanced'
+    t =    37.26s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    37.36s Added attachment named 'Synthetic multipage reader advanced'
+    t =    37.36s Tap "Close reader" Button
+    t =    37.36s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    37.36s     Find the "Close reader" Button
+    t =    37.40s     Check for interrupting elements affecting "xmark" Button
+    t =    37.43s     Synthesize event
+    t =    37.72s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    38.56s Waiting 5.0s for "InkflowPickerMultiPage.txt" StaticText to exist
+    t =    39.60s     Checking `Expect predicate `existsNoRetry == 1` for object "InkflowPickerMultiPage.txt" StaticText`
+    t =    39.60s         Checking existence of `"InkflowPickerMultiPage.txt" StaticText`
+    t =    39.66s Terminate com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715:12153
+    t =    40.73s Open com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+    t =    40.74s     Launch com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+2026-12-03 01:43:53.198 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 01:43:53.198 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    40.96s         Setting up automation session
+    t =    41.64s         Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    43.06s Checking existence of `"Library" StaticText`
+    t =    43.12s Tap "Library" StaticText
+    t =    43.12s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    43.12s     Find the "Library" StaticText
+    t =    43.14s     Check for interrupting elements affecting "Library" StaticText
+    t =    43.17s     Synthesize event
+    t =    43.46s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    43.47s Waiting 10.0s for Button (First Match) to exist
+    t =    44.51s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    44.52s         Checking existence of `Button (First Match)`
+    t =    44.55s Tap Button (First Match)
+    t =    44.55s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    44.56s     Find the Button (First Match)
+    t =    44.58s     Check for interrupting elements affecting "InkflowPickerMultiPage, TXT, 8%" Button
+    t =    44.60s     Synthesize event
+    t =    44.90s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    45.39s Waiting 10.0s for TextView (First Match) to exist
+    t =    46.42s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    46.42s         Checking existence of `TextView (First Match)`
+    t =    46.48s Find the TextView (First Match)
+    t =    46.51s Find the "006 belongs only to this paragraph. This deterministic public fixture exercises real Files selection and paged reading. Amber ri" TextView
+    t =    46.52s Waiting 5.0s for "Text page" StaticText to exist
+    t =    47.56s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    47.56s         Checking existence of `"Text page" StaticText`
+    t =    47.64s Tap "Go to page" Button
+    t =    47.64s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    47.65s     Find the "Go to page" Button
+    t =    47.69s     Check for interrupting elements affecting "Go to page" Button
+    t =    47.72s     Synthesize event
+    t =    48.01s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    48.84s Waiting 5.0s for "Go to page" Alert to exist
+    t =    49.89s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    49.89s         Checking existence of `"Go to page" Alert`
+    t =    49.96s Find the TextField (First Match)
+    t =    49.99s Checking existence of `StaticText (First Match)`
+    t =    50.00s Find the StaticText (First Match)
+    t =    50.01s Tap "Cancel" Button
+    t =    50.01s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    50.02s     Find the "Cancel" Button
+    t =    50.06s     Check for interrupting elements affecting "Cancel" Button
+    t =    50.12s     Synthesize event
+    t =    50.41s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    50.73s Find the "Previous page" Button
+    t =    50.76s Find the "Next page" Button
+    t =    50.80s Find the "Previous page" Button
+    t =    50.84s Find the "Next page" Button
+    t =    50.88s Added attachment named 'Synthetic multipage position restored'
+    t =    50.88s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    51.00s Added attachment named 'Synthetic multipage reader restored'
+    t =    51.00s Tap "Close reader" Button
+    t =    51.01s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    51.01s     Find the "Close reader" Button
+    t =    51.05s     Check for interrupting elements affecting "xmark" Button
+    t =    51.09s     Synthesize event
+    t =    51.39s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    52.22s Tear Down
+Test Case '-[PrivateEPUBUITests.DocumentPickerTests testImportMultipageTextFromLocalFilesAndRestoreNonzeroPosition]' passed (52.732 seconds).
+Test Case '-[PrivateEPUBUITests.DocumentPickerTests testImportTextFromLocalFilesAndRestorePosition]' started.
+    t =     0.00s Start Test at 2026-12-03 01:44:05.192
+    t =     0.02s Set Up
+    t =     0.02s Open com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+    t =     0.02s     Launch com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+    t =     0.02s         Terminate com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715:12340
+2026-12-03 01:44:06.310 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 01:44:06.310 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     1.32s         Setting up automation session
+    t =     2.21s         Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     3.71s Checking existence of `"Library" StaticText`
+    t =     3.78s Tap "Library" StaticText
+    t =     3.78s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     3.78s     Find the "Library" StaticText
+    t =     3.81s     Check for interrupting elements affecting "Library" StaticText
+    t =     3.85s     Synthesize event
+    t =     4.15s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     4.15s Tap "Import" Button
+    t =     4.15s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     4.16s     Find the "Import" Button
+    t =     4.20s     Check for interrupting elements affecting "Import" Button
+    t =     4.23s     Synthesize event
+    t =     4.52s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     5.36s Waiting 5.0s for Any (First Match) to exist
+    t =     6.38s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     6.38s         Checking existence of `Any (First Match)`
+    t =     7.07s Waiting 5.0s for Any (First Match) to exist
+    t =     8.10s     Checking `Expect predicate `existsNoRetry == 1` for object Any (First Match)`
+    t =     8.10s         Checking existence of `Any (First Match)`
+    t =     8.20s Tap Any (First Match)
+    t =     8.20s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     8.20s     Find the Any (First Match)
+    t =     8.29s     Check for interrupting elements affecting "On My iPhone" StaticText
+    t =     8.39s     Synthesize event
+    t =     8.69s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     8.69s Waiting 10.0s for Cell (First Match) to exist
+    t =     9.73s     Checking `Expect predicate `existsNoRetry == 1` for object Cell (First Match)`
+    t =     9.73s         Checking existence of `Cell (First Match)`
+    t =     9.81s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =     9.96s Added attachment named 'System Files local provider synthetic fixture'
+    t =     9.97s Tap Cell (First Match)
+    t =     9.97s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =     9.97s     Find the Cell (First Match)
+    t =    10.05s     Check for interrupting elements affecting "InkflowPickerSample, txt" Cell
+    t =    10.11s     Synthesize event
+    t =    10.41s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    10.42s Checking existence of `"Open" Button`
+    t =    10.51s Find the "Open" Button
+    t =    10.62s Tap "Open" Button
+    t =    10.62s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    10.63s     Find the "Open" Button
+    t =    10.76s     Check for interrupting elements affecting "Open" Button
+    t =    10.83s     Synthesize event
+    t =    11.14s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    11.23s Waiting 10.0s for "Imported" StaticText to exist
+    t =    12.27s     Checking `Expect predicate `existsNoRetry == 1` for object "Imported" StaticText`
+    t =    12.27s         Checking existence of `"Imported" StaticText`
+    t =    12.31s Checking existence of `"InkflowPickerSample.txt" StaticText`
+    t =    12.34s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    12.48s Added attachment named 'Files selection imported into Library'
+    t =    12.48s Tap "Start reading" Button
+    t =    12.48s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    12.49s     Find the "Start reading" Button
+    t =    12.52s     Check for interrupting elements affecting "Start reading" Button
+    t =    12.55s     Synthesize event
+    t =    12.85s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    13.28s Waiting 10.0s for TextView (First Match) to exist
+    t =    14.31s     Checking `Expect predicate `existsNoRetry == 1` for object TextView (First Match)`
+    t =    14.31s         Checking existence of `TextView (First Match)`
+    t =    14.36s Find the TextView (First Match)
+    t =    14.40s Waiting 5.0s for "Text page" StaticText to exist
+    t =    15.42s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    15.42s         Checking existence of `"Text page" StaticText`
+    t =    15.48s Find the "Previous page" Button
+    t =    15.53s Find the "Next page" Button
+    t =    15.58s Tap "Go to page" Button
+    t =    15.58s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    15.59s     Find the "Go to page" Button
+    t =    15.64s     Check for interrupting elements affecting "Go to page" Button
+    t =    15.69s     Synthesize event
+    t =    15.99s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    16.82s Waiting 5.0s for "Go to page" Alert to exist
+    t =    17.87s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    17.87s         Checking existence of `"Go to page" Alert`
+    t =    17.96s Find the TextField (First Match)
+    t =    17.99s Checking existence of `"1 – 1" StaticText`
+    t =    18.06s Tap "Cancel" Button
+    t =    18.06s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    18.06s     Find the "Cancel" Button
+    t =    18.13s     Check for interrupting elements affecting "Cancel" Button
+    t =    18.21s     Synthesize event
+    t =    18.51s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    18.88s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    19.03s Added attachment named 'Imported synthetic TXT reader at page 1'
+    t =    19.03s Tap "Close reader" Button
+    t =    19.03s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    19.03s     Find the "Close reader" Button
+    t =    19.09s     Check for interrupting elements affecting "xmark" Button
+    t =    19.14s     Synthesize event
+    t =    19.43s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    20.26s Waiting 5.0s for "InkflowPickerSample.txt" StaticText to exist
+    t =    21.29s     Checking `Expect predicate `existsNoRetry == 1` for object "InkflowPickerSample.txt" StaticText`
+    t =    21.29s         Checking existence of `"InkflowPickerSample.txt" StaticText`
+    t =    21.33s Terminate com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715:12505
+    t =    22.38s Open com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+    t =    22.38s     Launch com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715
+2026-12-03 01:44:27.574 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 01:44:27.574 xcodebuild[12058:8031044] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    22.60s         Setting up automation session
+    t =    23.65s         Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    25.23s Checking existence of `"Library" StaticText`
+    t =    25.30s Tap "Library" StaticText
+    t =    25.30s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    25.31s     Find the "Library" StaticText
+    t =    25.34s     Check for interrupting elements affecting "Library" StaticText
+    t =    25.39s     Synthesize event
+    t =    25.68s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    25.68s Waiting 10.0s for Button (First Match) to exist
+    t =    26.73s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    26.73s         Checking existence of `Button (First Match)`
+    t =    26.77s Tap Button (First Match)
+    t =    26.77s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    26.77s     Find the Button (First Match)
+    t =    26.81s     Check for interrupting elements affecting "InkflowPickerSample, TXT, 100%" Button
+    t =    26.84s     Synthesize event
+    t =    27.14s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    27.65s Waiting 10.0s for "A synthetic page selected in Files." TextView to exist
+    t =    28.68s     Checking `Expect predicate `existsNoRetry == 1` for object "A synthetic page selected in Files." TextView`
+    t =    28.68s         Checking existence of `"A synthetic page selected in Files." TextView`
+    t =    28.74s Find the "A synthetic page selected in Files." TextView
+    t =    28.77s Waiting 5.0s for "Text page" StaticText to exist
+    t =    29.78s     Checking `Expect predicate `existsNoRetry == 1` for object "Text page" StaticText`
+    t =    29.78s         Checking existence of `"Text page" StaticText`
+    t =    29.87s Find the "Previous page" Button
+    t =    29.92s Find the "Next page" Button
+    t =    29.96s Tap "Go to page" Button
+    t =    29.96s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    29.97s     Find the "Go to page" Button
+    t =    30.02s     Check for interrupting elements affecting "Go to page" Button
+    t =    30.07s     Synthesize event
+    t =    30.38s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    31.21s Waiting 5.0s for "Go to page" Alert to exist
+    t =    32.26s     Checking `Expect predicate `existsNoRetry == 1` for object "Go to page" Alert`
+    t =    32.26s         Checking existence of `"Go to page" Alert`
+    t =    32.35s Find the TextField (First Match)
+    t =    32.39s Checking existence of `"1 – 1" StaticText`
+    t =    32.46s Tap "Cancel" Button
+    t =    32.46s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    32.46s     Find the "Cancel" Button
+    t =    32.54s     Check for interrupting elements affecting "Cancel" Button
+    t =    32.63s     Synthesize event
+    t =    32.94s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    33.33s Find the Target Application 'com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715'
+    t =    33.50s Added attachment named 'Persisted synthetic TXT reader after relaunch'
+    t =    33.50s Tap "Close reader" Button
+    t =    33.50s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    33.50s     Find the "Close reader" Button
+    t =    33.55s     Check for interrupting elements affecting "xmark" Button
+    t =    33.59s     Synthesize event
+    t =    33.89s     Wait for com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715 to idle
+    t =    34.71s Tear Down
+Test Case '-[PrivateEPUBUITests.DocumentPickerTests testImportTextFromLocalFilesAndRestorePosition]' passed (34.986 seconds).
+Test Suite 'DocumentPickerTests' passed at 2026-12-03 01:44:40.178.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 87.718 (87.720) seconds
+Test Suite 'PrivateEPUBUITests.xctest' passed at 2026-12-03 01:44:40.179.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 87.718 (87.720) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 01:44:40.179.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 87.718 (87.721) seconds
+2026-12-03 01:44:40.530 xcodebuild[12058:8031044] [MT] IDETestOperationsObserverDebug: 95.760 elapsed -- Testing started completed.
+2026-12-03 01:44:40.530 xcodebuild[12058:8031044] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 01:44:40.530 xcodebuild[12058:8031044] [MT] IDETestOperationsObserverDebug: 95.760 sec, +95.760 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/picker-A67D8438-75A4-49D0-96EA-4A0D433C9489.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

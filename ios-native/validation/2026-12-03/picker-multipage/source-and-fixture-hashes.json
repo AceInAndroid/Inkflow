@@ -1,0 +1,48 @@
+{
+  "workDirectory": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix",
+  "appBundleId": "com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715",
+  "sourcesSha256": {
+    "ios-native/scripts/private_epub_ui/DocumentPickerTests.swift": "1154054c2bcd99a9eaf8279f7538d47e0b8b3652302ef4c8ecf831863290cc39",
+    "ios-native/scripts/validate_document_picker.sh": "18f183efce3c0071060eff8de5337e883bff1520431c3d426b82ae27a9995387",
+    "ios-native/scripts/private_epub_ui/make_project.rb": "d37dc58ed4400e8e6c4611714b2daa49ffca420e0903a88e37720bccc174e9f1"
+  },
+  "testedUITestsSha256": "1154054c2bcd99a9eaf8279f7538d47e0b8b3652302ef4c8ecf831863290cc39",
+  "originalSinglePageMethodUnchanged": true,
+  "initialRealRunnerScriptSha256": "40cdf358604f9c72c27a40cce534394d974d8d2407d4336173f6d271b96cfb59",
+  "scriptChangeAfterInitialInvocation": "Explicit missing Files local provider directory guard only; final script passes six stubbed probes. iPhone resumed with identical compiled app/UI tests using test-without-building.",
+  "fixtures": {
+    "InkflowPickerSample.txt": {
+      "bytes": 35,
+      "sha256": "49e07d579ec0d916582fad51092d332c0222f452766f126e6a88a7e06fd94598"
+    },
+    "InkflowPickerMultiPage.txt": {
+      "bytes": 30500,
+      "sha256": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca"
+    }
+  },
+  "binaries": {
+    "InkflowNative": "e2bb2633b3f41c34f4284bfbdbf6e2453f8c8d6529b475f36bcc9697bd22db8b",
+    "InkflowNative.debug.dylib": "0ca4803e560b47b35e888d644788b00d0cc9b1bb40fee56a48218a2b6f02fcd0"
+  },
+  "productionSwiftSnapshot": {
+    "InkflowNative/AppPreferences.swift": "9fee12c52b8bcaefd4f8aa8000820064c7f8a9f7bf8bfc52abb97ca2712802d9",
+    "InkflowNative/EpubArchive.swift": "037b81166c7b69221aa1b078edb589bc5c53075bd4897ad1488cccd9d3d386ac",
+    "InkflowNative/EpubModels.swift": "cc6ac554c60e0250b10047254f02bac214fd1fb06d82c72e75b1fc4328d970ba",
+    "InkflowNative/EpubRaster.swift": "eac3c2e5fbb701f48276ca6524127909a8b3277feffee00c793a6d9bba00e2ee",
+    "InkflowNative/EpubReaderView.swift": "b6f92437580c4fb602b6185a5e48d2110d132dcb87b664898f444f77143d0874",
+    "InkflowNative/EpubSearch.swift": "666ead40b3ca32041584a5396357438cf342a3ec54ca21f0705dd297bdb2d18a",
+    "InkflowNative/EpubXML.swift": "548be596ebfc7a4024b5d5e33ae759c611eff90e6ac0428aa85ed357ffd62c6b",
+    "InkflowNative/HomeView.swift": "71e61138ff52d60ed8345454ddc59fd5642cf3a135f9c5fa0b9eaabd5460d20c",
+    "InkflowNative/InkflowNativeApp.swift": "640563e970e524abe48bf40331194f2af71cf033e3e6546cde8b256a295885ff",
+    "InkflowNative/InterfaceStrings.swift": "50d247c53ffefd0e66a2831922ceab40e7d2393318c9c3557c68370fe78460be",
+    "InkflowNative/LibraryStore.swift": "bdfacc997cb603fafef7e70250e06ca1f2a40d99bcafa46ec078cf5fdd599f5d",
+    "InkflowNative/NativeReaderViews.swift": "17feb2453de7dd2e6c8bccfeac0094f070d915d7ff5394997e96b638ad033265",
+    "InkflowNative/NativeRootView.swift": "de687d501edaba3a842318c7f673efa69fbbfac261c7699e60ce4cd411e84394",
+    "InkflowNative/ReaderView.swift": "2eb656e76ee7575f655f125082ee433558ff94607ae8c7b7346e8b8e2e6e1ee9",
+    "InkflowNative/ReadingLocation.swift": "52429d319811a34128a2fc974b603ee3559c77cf20af4aa91bb73974a89c46ed",
+    "InkflowNative/SharedCoreBridge.swift": "b6fa93a302ad0407f311c932a10f3f361429b20839f3dbbd6703c7ea233e4871",
+    "InkflowNative/SpeechController.swift": "5a6406f08c4bae9097510a02fbc57b989f49b347174da4d13967543c615d0915",
+    "InkflowNative/TextPageLayout.swift": "7b834b668afc64ab110215efe4c43fd7d61e6b86f4d7fd7645e2b04c1edc9401"
+  },
+  "linkage": "Debug source-only app; otool has no InkflowCore/SharedCore linkage; no SharedCore acceptance claimed"
+}

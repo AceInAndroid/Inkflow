@@ -1,0 +1,57 @@
+{
+  "observation": "Only our two isolated picker simulators were shut down after validation; existing dedicated user iPad/iPhone were not used or modified.",
+  "devices": [
+    {
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+      "lastBootedAt": "2026-11-30T01:58:58Z",
+      "dataPath": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data",
+      "dataPathSize": 3252920320,
+      "logPath": "/Users/bingzhang/Library/Logs/CoreSimulator/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E",
+      "udid": "75AD4C60-8B3A-466B-8F5E-6C6DA798E70E",
+      "isAvailable": true,
+      "logPathSize": 573440,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+      "state": "Shutdown",
+      "name": "Inkflow M7 iPhone"
+    },
+    {
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+      "lastBootedAt": "2026-12-02T17:37:37Z",
+      "dataPath": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/A67D8438-75A4-49D0-96EA-4A0D433C9489/data",
+      "dataPathSize": 2012868608,
+      "logPath": "/Users/bingzhang/Library/Logs/CoreSimulator/A67D8438-75A4-49D0-96EA-4A0D433C9489",
+      "udid": "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+      "isAvailable": true,
+      "logPathSize": 180224,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+      "state": "Shutdown",
+      "name": "Inkflow M7 iPhone Picker Multipage 2026-12-03"
+    },
+    {
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+      "lastBootedAt": "2026-11-30T02:00:42Z",
+      "dataPath": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data",
+      "dataPathSize": 1988304896,
+      "logPath": "/Users/bingzhang/Library/Logs/CoreSimulator/22439CA5-0334-4DA2-962E-EB544555CA17",
+      "udid": "22439CA5-0334-4DA2-962E-EB544555CA17",
+      "isAvailable": true,
+      "logPathSize": 319488,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-A16",
+      "state": "Shutdown",
+      "name": "Inkflow M7 iPad"
+    },
+    {
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-26-4",
+      "lastBootedAt": "2026-12-02T17:37:47Z",
+      "dataPath": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/37385ADC-DA89-4B00-9E67-50285CFAD465/data",
+      "dataPathSize": 2330656768,
+      "logPath": "/Users/bingzhang/Library/Logs/CoreSimulator/37385ADC-DA89-4B00-9E67-50285CFAD465",
+      "udid": "37385ADC-DA89-4B00-9E67-50285CFAD465",
+      "isAvailable": true,
+      "logPathSize": 458752,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-A16",
+      "state": "Shutdown",
+      "name": "Inkflow M7 iPad Picker 2026-12-03"
+    }
+  ]
+}

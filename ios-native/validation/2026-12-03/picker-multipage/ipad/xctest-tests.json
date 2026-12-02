@@ -1,0 +1,62 @@
+{
+  "devices": [
+    {
+      "architecture": "arm64",
+      "deviceId": "37385ADC-DA89-4B00-9E67-50285CFAD465",
+      "deviceName": "Inkflow M7 iPad Picker 2026-12-03",
+      "modelName": "iPad (A16)",
+      "osBuildNumber": "23E244",
+      "osVersion": "26.4",
+      "platform": "iOS Simulator"
+    }
+  ],
+  "testNodes": [
+    {
+      "children": [
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "duration": "49秒",
+                  "durationInSeconds": 49.78399610519409,
+                  "name": "testImportMultipageTextFromLocalFilesAndRestoreNonzeroPosition()",
+                  "nodeIdentifier": "DocumentPickerTests/testImportMultipageTextFromLocalFilesAndRestoreNonzeroPosition()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests/DocumentPickerTests/testImportMultipageTextFromLocalFilesAndRestoreNonzeroPosition",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                },
+                {
+                  "duration": "33秒",
+                  "durationInSeconds": 33.43652904033661,
+                  "name": "testImportTextFromLocalFilesAndRestorePosition()",
+                  "nodeIdentifier": "DocumentPickerTests/testImportTextFromLocalFilesAndRestorePosition()",
+                  "nodeIdentifierURL": "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests/DocumentPickerTests/testImportTextFromLocalFilesAndRestorePosition",
+                  "nodeType": "Test Case",
+                  "result": "Passed"
+                }
+              ],
+              "name": "DocumentPickerTests",
+              "nodeIdentifierURL": "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests/DocumentPickerTests",
+              "nodeType": "Test Suite",
+              "result": "Passed"
+            }
+          ],
+          "name": "PrivateEPUBUITests",
+          "nodeIdentifierURL": "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests",
+          "nodeType": "UI test bundle",
+          "result": "Passed"
+        }
+      ],
+      "name": "PrivateEPUB",
+      "nodeType": "Test Plan",
+      "result": "Passed"
+    }
+  ],
+  "testPlanConfigurations": [
+    {
+      "configurationId": "1",
+      "configurationName": "Test Scheme Action"
+    }
+  ]
+}

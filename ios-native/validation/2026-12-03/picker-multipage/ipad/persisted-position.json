@@ -1,0 +1,47 @@
+{
+  "deviceId": "37385ADC-DA89-4B00-9E67-50285CFAD465",
+  "appBundleId": "com.inkflow.native.validation.picker1947C01BB0E741BC9774ADDA5D489715",
+  "indexRelativePath": "Documents/NativeLibrary/library.json",
+  "inspection": "Read-only after both real-picker methods; no seed/index/managed-file writes",
+  "indexSha256Before": "a7365923070f41bfa5a212f1c060c59ce800ab1d94c9cab3b3c110c8b6a92e90",
+  "indexSha256After": "a7365923070f41bfa5a212f1c060c59ce800ab1d94c9cab3b3c110c8b6a92e90",
+  "indexUnchangedDuringInspection": true,
+  "isolatedLibraryEntryCount": 2,
+  "books": [
+    {
+      "title": "InkflowPickerMultiPage",
+      "format": "txt",
+      "textOffset": 4656,
+      "progress": 0.2299672131147541,
+      "contentDigest": "530aee2efedcca04c2db19aa8542fcb1fce5d016ade891f15ae8452c608a77ca",
+      "fixture": "InkflowPickerMultiPage.txt",
+      "bytes": 30500,
+      "managedBytesEqualFixture": true,
+      "lastReadAtPresent": true,
+      "advancedPage": 3,
+      "restoredPage": 3,
+      "pageCount": 14,
+      "actualVisibleTextBytes": 2358,
+      "actualVisibleTextSha256": "5044861c9b9e38856f3572f7f29357434c4933eedc3f05e374a837895ad2fcbb",
+      "uniqueActualVisibleTextOffset": 4656,
+      "persistedOffsetEqualsActualVisibleTextOffset": true,
+      "advancedRestoredTextEqual": true,
+      "sourceSliceMatchesActualVisibleText": true
+    },
+    {
+      "title": "InkflowPickerSample",
+      "format": "txt",
+      "textOffset": 0,
+      "progress": 1,
+      "contentDigest": "49e07d579ec0d916582fad51092d332c0222f452766f126e6a88a7e06fd94598",
+      "fixture": "InkflowPickerSample.txt",
+      "bytes": 35,
+      "managedBytesEqualFixture": true,
+      "lastReadAtPresent": true
+    }
+  ],
+  "ownedProviderFixturesRemoved": {
+    "InkflowPickerSample.txt": true,
+    "InkflowPickerMultiPage.txt": true
+  }
+}

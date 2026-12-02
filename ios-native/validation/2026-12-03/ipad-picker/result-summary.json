@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "harnessDirectory": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp",
+  "testSourceSha256": "c601e83d1488f5bb8799e68957528c0e2ce1d047d4cae2caab15a2c4eec58102",
+  "device": {
+    "architecture": "arm64",
+    "deviceId": "37385ADC-DA89-4B00-9E67-50285CFAD465",
+    "deviceName": "Inkflow M7 iPad Picker 2026-12-03",
+    "modelName": "iPad (A16)",
+    "osBuildNumber": "23E244",
+    "osVersion": "26.4",
+    "platform": "iOS Simulator"
+  },
+  "xcode": "26.4 (17E192)",
+  "finalMethod": "DocumentPickerTests/testImportTextFromLocalFilesAndRestorePosition",
+  "finalExecutionSeconds": 49.50978410243988,
+  "attempts": [
+    {
+      "bundle": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/picker.xcresult",
+      "result": "Failed",
+      "totalTestCount": 1,
+      "passedTests": 0,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "note": "Original iPhone-only test queried Library as a button; iPad exposes a sidebar label."
+    },
+    {
+      "bundle": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/ipad-retry.xcresult",
+      "result": "Failed",
+      "totalTestCount": 1,
+      "passedTests": 0,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "note": "Initial local-location exists check raced picker presentation, then waited for absent Browse button. Failure hierarchy contained On My iPad."
+    },
+    {
+      "bundle": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/ipad-local-wait.xcresult",
+      "result": "Failed",
+      "totalTestCount": 1,
+      "passedTests": 0,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "note": "Runtime unexpectedly executed old testImportTextFromOnMyIPhone after the current test rebuilt. Installed and built binaries matched current symbols. Classified as stale runner execution, not current acceptance."
+    },
+    {
+      "bundle": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/ipad-current-method.xcresult",
+      "result": "Passed",
+      "totalTestCount": 1,
+      "passedTests": 1,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "note": "After uninstalling only the isolated UI runner, explicitly selected the current method with test-without-building; real import, reader, page bounds and relaunch passed."
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "Persisted synthetic TXT reader after relaunch_0_920DE2AE-DA0E-4C96-8CF8-9AE29F0043AE.png",
+      "localPath": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/final-attachments/CF161494-F9D0-4E68-86B7-1B4B1453471C.png",
+      "sha256": "d127b948bde494592b618e9c86e959e33df4d9e3cbfd86b2425c92e7f8c99b12",
+      "visuallyReviewed": true
+    },
+    {
+      "name": "Imported synthetic TXT reader at page 1_0_D386DF0A-0472-44FD-ACEA-CE6102EA8B6D.png",
+      "localPath": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/final-attachments/7E3FCC66-45C9-4B64-9552-D0B3CEB6CEC8.png",
+      "sha256": "d127b948bde494592b618e9c86e959e33df4d9e3cbfd86b2425c92e7f8c99b12",
+      "visuallyReviewed": true
+    },
+    {
+      "name": "Files selection imported into Library_0_E3F56CE5-D2F0-4AE9-BB10-EE9E7E41C77A.png",
+      "localPath": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/final-attachments/816CEDD7-C41F-46DE-ADCC-842A9E6B7174.png",
+      "sha256": "e111d7d188c11f6f54f5c728aa5a772e1e8c09fd921908ff910db3634a1a40d0",
+      "visuallyReviewed": true
+    },
+    {
+      "name": "System Files local provider synthetic fixture_0_96F98C6F-1D97-4AF1-9541-7B632CC5AE4C.png",
+      "localPath": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.hV4eJp/final-attachments/B2C26007-E266-4AF3-8EDD-E5C38370E0FA.png",
+      "sha256": "17167e84f13a21a2ae0c4cd4c1eeec6ad1d0a465ce547370e555c090ad2b6f90",
+      "visuallyReviewed": true
+    }
+  ],
+  "scope": "Single synthetic 35-byte TXT through system local Files provider; one-page first-position restoration only."
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "Current multipage enhancement only; preceding single-page iPad failures remain in ../ipad-picker/ and were not rerun or overwritten.",
+  "attempts": [
+    {
+      "invocation": "ios-native/scripts/validate_document_picker.sh 37385ADC-DA89-4B00-9E67-50285CFAD465 A67D8438-75A4-49D0-96EA-4A0D433C9489",
+      "exit": 1,
+      "ipadXcodebuildExit": 0,
+      "ipadPassed": 2,
+      "ipadFailed": 0,
+      "iphoneTestsStarted": false,
+      "phase": "iPhone fixture staging after iPad UI success",
+      "observedStderr": "ios-native/scripts/validate_document_picker.sh: line 16: /Users/bingzhang/Library/Developer/CoreSimulator/Devices/A67D8438-75A4-49D0-96EA-4A0D433C9489/data/Containers/Shared/AppGroup/156E01EA-A54C-4EF6-A582-CE31B39A9015/File Provider Storage/InkflowPickerSample.txt: No such file or directory",
+      "stderrProvenance": "Transcribed from the observed exec tool output; xcodebuild output separately retained in ipad/xcodebuild.log.",
+      "ownedIPadFixturesRemovedByExit": true,
+      "recovery": "Launch com.apple.DocumentsApp on the isolated iPhone; its local File Provider Storage directory appeared. Add explicit actionable directory guard to runner; final guard tested with local stubs."
+    },
+    {
+      "invocation": "/bin/bash /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-picker.2irNix/retry-iphone.sh",
+      "exit": 0,
+      "xcodeAction": "test-without-building",
+      "jobs": 2,
+      "parallelTesting": false,
+      "iphonePassed": 2,
+      "iphoneFailed": 0,
+      "ownedIPhoneFixturesRemovedByExit": true,
+      "recompiled": false,
+      "testSourceChanged": false
+    }
+  ],
+  "uiTestFailures": 0,
+  "stagingInterruptions": 1,
+  "buildInvocations": 1,
+  "testWithoutBuildingInvocations": 1,
+  "automaticTestRetries": 0,
+  "diagnostics": "Xcode emitted IDELaunchParametersSnapshot DebuggerVersionStore.StoreError/no debugger version messages in successful runs. They are retained in raw logs; no test failed."
+}
