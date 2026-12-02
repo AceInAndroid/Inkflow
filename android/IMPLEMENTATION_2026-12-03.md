@@ -155,3 +155,10 @@ Pixel8真实系统TTS原始回调3/3通过。原媒体套件4通过/1条件跳�
 原始测试宿主失败完整保留：ActivityResultRegistryOwner、Dialog使用真实Context导致隔离存储不一致、单向滚动及附着窗口recreate。最终UI使用隔离Application的真实偏好/生产语言控制器、原预算内双向滚动，并把持久化用例明确改为关闭重开Activity；不将它冒称为configuration recreation/进程死亡测试。阅读音量键仅加强刷新和有界初始诊断，100次poll/100ms sleep及原断言不变，不证明历史超时仅由缓存导致。
 
 [验收与可安装APK定位](validation/2026-12-03/preference-adoption/acceptance.md)包含精确case、命令、全部尝试、源码/APK SHA、截图与未覆盖项。本批未访问局域网模型，未进行此构建真机长读/锁屏/Bluetooth/多设备实时同步；M6与M0–M7整体目标继续进行。
+
+
+## M7增量：iOS系统外部TXT与阅读保护
+
+系统Files Share交付TXT复用既有导入队列；收件时申请安全访问，消费/取消后释放；同批取消不丢弃后来独立交付。结果不自动开书。修复真实iPad测试发现的新窗口遮挡原阅读器，源plist、三套构建设置和生成脚本统一单scene。
+
+最终Foundation76/76（新增9项），source-only app/XCTest编译链接通过；iPhone/iPad外部交付各1/1、原系统选择器各2/2通过，均零失败/跳过。均包含真实翻至第3页、进程终止重开后的同页文本；外部交付另覆盖阅读中收第二本和重复导入。十轮尝试的失败/中止记录保留，两个合成专用模拟器已关闭，未读用户实书或访问私网模型。此增量不等于SharedCore运行或M7全量对齐，见[iOS验收](../ios-native/validation/2026-12-03/external-txt/acceptance.md)。

@@ -40,7 +40,7 @@ end
         'INFOPLIST_FILE' => 'InkflowNative/Info.plist',
         'INFOPLIST_KEY_CFBundleDisplayName' => 'Inkflow Native',
         'INFOPLIST_KEY_UILaunchScreen_Generation' => 'YES',
-        'INFOPLIST_KEY_UIApplicationSceneManifest_Generation' => 'YES',
+        'INFOPLIST_KEY_UIApplicationSceneManifest_Generation' => 'NO',
         'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone' => 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
         'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad' => 'UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
         'ENABLE_USER_SCRIPT_SANDBOXING' => 'YES'

@@ -1,0 +1,3 @@
+a66afa5b769e14ec301ab74cee9feeee8c12d0626f2f9b804390e4946a9fb5a0  ios-native/scripts/generate_project.rb
+395cec6b7f436c271a47f9e392f6b16d1053a9e76ccb3259462b458a27c633b0  ios-native/scripts/validate_external_txt.sh
+fb2f41564de485d7a3896644f6fc6fd859d2f9c444a99f37abe06b4fccfdb93d  ios-native/scripts/private_epub_ui/ExternalDocumentTests.swift

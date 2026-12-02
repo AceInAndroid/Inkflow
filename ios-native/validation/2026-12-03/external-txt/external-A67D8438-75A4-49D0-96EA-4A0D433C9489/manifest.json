@@ -1,0 +1,107 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "7EE25717-31AA-4BE6-8FD4-B259677CF9D6.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT process relaunch exact visible page_0_D16A51DE-ABAE-437C-91EA-6DDBCFE4BCDE.png",
+        "timestamp" : 1796246415.486
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "26B38E5F-55BC-45C2-959B-AA0DD895FCE3.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT reading restoration evidence_0_DA5C6B32-BDFC-4264-912D-9948842A7783.json",
+        "timestamp" : 1796246415.381
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "278DFAC7-84AC-4823-BA0D-77839F7E6E45.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalPages_0_9DB05C77-C0B5-485C-84C9-0579FCF808E9.png",
+        "timestamp" : 1796246396.51
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "8F79F302-6515-4289-B966-B926957D0250.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalPages_0_7A224BA7-58D5-4313-A40F-F51DAE98B6EF.png",
+        "timestamp" : 1796246392.017
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "60A8B16A-1840-43D9-B41D-F37FFBBC12F0.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Second external TXT preserves active reading_0_EDCD4289-C60F-46D3-A3F0-7C299570114F.png",
+        "timestamp" : 1796246374.162
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "D6EF3385-46E0-406B-9DD8-336F2B8068A8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalSecond_0_1FAEBECE-4CBC-43B0-A834-EE4CF76A2483.png",
+        "timestamp" : 1796246368.643
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "A26504A6-38D5-452D-8CCC-08E6C5ED9067.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalSecond_0_4B0395DF-629A-44E8-8549-79D94818FB2E.png",
+        "timestamp" : 1796246364.482
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "675131F0-ABD9-424C-AD10-BC575F28D47E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT real page three_0_72DA1923-45E6-4D0B-A666-5E5643A5B706.png",
+        "timestamp" : 1796246349.354
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "071E2BA6-BB82-48E0-B175-90C0FDD6241A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT cold handoff results_0_69648785-C436-4882-ADEB-17E942985EE5.png",
+        "timestamp" : 1796246341.348
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "515CD187-2650-4DA3-A99C-EC73EA164E64.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalPages_0_6EFB8742-F184-49F2-8156-68083AFE6A94.png",
+        "timestamp" : 1796246338.654
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "A67D8438-75A4-49D0-96EA-4A0D433C9489",
+        "deviceName" : "Inkflow M7 iPhone Picker Multipage 2026-12-03",
+        "exportedFileName" : "D91EB5DD-A327-43D8-AE06-ADB2D756311A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalPages_0_384406D8-36C1-4749-AB59-048F5FE6C188.png",
+        "timestamp" : 1796246334.323
+      }
+    ],
+    "testIdentifier" : "ExternalDocumentTests/testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch()",
+    "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests/ExternalDocumentTests/testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch"
+  }
+]

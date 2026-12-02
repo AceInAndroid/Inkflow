@@ -200,3 +200,264 @@ final class ReadingLocationTests: XCTestCase {
         XCTAssertNotEqual(failure.message(.en), failure.message(.ko))
     }
 }
+
+/// Exercises the same serial import queue used by the picker and onOpenURL.
+@MainActor
+final class ExternalTXTImportTests: XCTestCase {
+    private var directory: URL!
+    private var libraryURL: URL { directory.appendingPathComponent("library") }
+
+    override func setUp() {
+        super.setUp()
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        try! FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    }
+
+    override func tearDown() {
+        try? FileManager.default.removeItem(at: directory)
+        super.tearDown()
+    }
+
+    private func source(_ name: String, _ text: String) throws -> URL {
+        let url = directory.appendingPathComponent(name)
+        try text.write(to: url, atomically: true, encoding: .utf8)
+        return url
+    }
+
+    private func waitUntilIdle(_ queue: LibraryImportQueue) async {
+        guard queue.isBusy else { return }
+        let idle = expectation(description: "All received files consumed and scopes released")
+        let observation = queue.$isBusy.sink { if !$0 { idle.fulfill() } }
+        await fulfillment(of: [idle], timeout: 10)
+        withExtendedLifetime(observation) {}
+    }
+
+    func testBusyPickerThenExternalDeliveryRetainsScopesUntilFIFOConsumption() async throws {
+        let picker = try source("Picker.txt", "picker content")
+        let external = try source("External.TXT", "external content")
+        let later = try source("Later.txt", "later content")
+        let store = LibraryStore(directory: libraryURL)
+        var acquired: [URL] = [], released: [URL] = [], consumed: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { acquired.append($0); return true }, stopAccess: { released.append($0) })
+        let firstStarted = expectation(description: "Picker import suspended")
+        var resume: CheckedContinuation<Void, Never>?
+        let importer: LibraryImportQueue.Importer = { sources in
+            let url = sources[0]
+            consumed.append(url)
+            XCTAssertTrue(acquired.contains(url))
+            XCTAssertFalse(released.contains(url))
+            if url == picker {
+                await withCheckedContinuation { resume = $0; firstStarted.fulfill() }
+            }
+            return await store.importFilesAsync(sources)
+        }
+        queue.enqueue([picker], using: importer)
+        await fulfillment(of: [firstStarted], timeout: 5)
+        queue.enqueueExternalTXT(external, using: importer)
+        queue.enqueue([later], using: importer)
+        XCTAssertEqual(acquired, [picker, external, later])
+        XCTAssertTrue(released.isEmpty)
+        XCTAssertTrue(queue.isBusy)
+        XCTAssertTrue(queue.results.isEmpty)
+        resume?.resume()
+        await waitUntilIdle(queue)
+        XCTAssertEqual(consumed, [picker, external, later])
+        XCTAssertEqual(released, acquired)
+        XCTAssertEqual(queue.results.map(\.fileName), ["Picker.txt", "External.TXT", "Later.txt"])
+        XCTAssertEqual(queue.results.map(\.status), [.imported, .imported, .imported])
+        XCTAssertEqual(store.books.count, 3)
+        XCTAssertTrue(store.books.allSatisfy { $0.lastReadAt == nil && $0.progress == 0 })
+        // The managed copy remains usable after the source's access and lifetime end.
+        try FileManager.default.removeItem(at: external)
+        XCTAssertEqual(try store.loadText(for: XCTUnwrap(queue.results[1].book)), "external content")
+    }
+
+    func testCancellationSkipsSamePickerBatchButKeepsIndependentExternalDelivery() async throws {
+        let first = try source("Active.txt", "active")
+        let skipped = try source("Skipped.txt", "same picker batch")
+        let external = try source("Independent.txt", "separate external delivery")
+        let store = LibraryStore(directory: libraryURL)
+        var released: [URL] = [], consumed: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { _ in true }, stopAccess: { released.append($0) })
+        let started = expectation(description: "Active batch reached suspension")
+        var resume: CheckedContinuation<Void, Never>?
+        let importer: LibraryImportQueue.Importer = { sources in
+            consumed.append(contentsOf: sources)
+            if sources.first == first {
+                await withCheckedContinuation { resume = $0; started.fulfill() }
+            }
+            return await store.importFilesAsync(sources)
+        }
+        queue.enqueue([first, skipped], using: importer)
+        await fulfillment(of: [started], timeout: 5)
+        queue.enqueueExternalTXT(external, using: importer)
+        queue.cancelCurrent()
+        XCTAssertEqual(released, [skipped])
+        resume?.resume()
+        await waitUntilIdle(queue)
+        XCTAssertEqual(consumed, [first, external])
+        XCTAssertEqual(Set(released), Set([first, skipped, external]))
+        XCTAssertEqual(released.count, 3)
+        XCTAssertEqual(queue.results.map(\.fileName), ["Active.txt", "Independent.txt"])
+        XCTAssertEqual(queue.results.map(\.status), [.importFailed, .imported])
+        XCTAssertEqual(store.books.count, 1)
+        XCTAssertEqual(try store.loadText(for: XCTUnwrap(store.books.first)), "separate external delivery")
+    }
+
+    func testCancellationBeforeConsumptionReleasesEntireFirstBatch() async throws {
+        let first = try source("First.txt", "first")
+        let second = try source("Second.txt", "second")
+        let external = try source("External.txt", "external")
+        let store = LibraryStore(directory: libraryURL)
+        var released: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { _ in true }, stopAccess: { released.append($0) })
+        queue.enqueue([first, second], using: store.importFilesAsync)
+        queue.enqueueExternalTXT(external, using: store.importFilesAsync)
+        queue.cancelCurrent()
+        XCTAssertEqual(released, [first, second])
+        await waitUntilIdle(queue)
+        XCTAssertEqual(queue.results.map(\.fileName), ["External.txt"])
+        XCTAssertEqual(released, [first, second, external])
+        XCTAssertEqual(store.books.count, 1)
+    }
+
+    func testCancellationReleasesActiveScopeAndDoesNotDropPendingExternalFiles() async throws {
+        let first = try source("Cancelled.txt", "cancel before consumption")
+        let pending = try source("Received.txt", "must survive cancellation")
+        let store = LibraryStore(directory: libraryURL)
+        var released: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { _ in true }, stopAccess: { released.append($0) })
+        let started = expectation(description: "Active import reached suspension")
+        var resume: CheckedContinuation<Void, Never>?
+        queue.enqueue([first]) { sources in
+            await withCheckedContinuation { resume = $0; started.fulfill() }
+            XCTAssertTrue(Task.isCancelled)
+            return await store.importFilesAsync(sources)
+        }
+        await fulfillment(of: [started], timeout: 5)
+        queue.enqueueExternalTXT(pending, using: store.importFilesAsync)
+        queue.cancelCurrent()
+        XCTAssertTrue(released.isEmpty)
+        resume?.resume()
+        await waitUntilIdle(queue)
+        XCTAssertEqual(released, [first, pending])
+        XCTAssertEqual(queue.results.map(\.status), [.importFailed, .imported])
+        XCTAssertNil(queue.results[0].book)
+        XCTAssertEqual(store.books.map(\.title), ["Received"])
+        XCTAssertTrue(FileManager.default.fileExists(atPath: first.path))
+    }
+
+    func testExternalEntryRejectsNetworkActionAndOtherFormatsBeforeAccessOrImport() async throws {
+        var accessed: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { accessed.append($0); return true }, stopAccess: { _ in XCTFail("Unexpected release") })
+        let rejected = [
+            "https://example.com/book.txt", "http://example.com/book.txt", "inkflow://open/book.txt",
+            "file://remote.example/book.txt", "file:///tmp/book.txt?command=open",
+            "file:///tmp/book.txt#read", "file:///tmp/book.pdf", "file:///tmp/book.epub"
+        ]
+        for raw in rejected {
+            queue.enqueueExternalTXT(try XCTUnwrap(URL(string: raw))) { _ in
+                XCTFail("Rejected delivery reached the importer")
+                return []
+            }
+        }
+        XCTAssertTrue(accessed.isEmpty)
+        XCTAssertFalse(queue.isBusy)
+        XCTAssertEqual(queue.results.count, rejected.count)
+        XCTAssertTrue(queue.results.allSatisfy { $0.book == nil && $0.status == .importFailed })
+        for entry in queue.results {
+            for language in InterfaceLanguage.allCases {
+                XCTAssertEqual(entry.failure?.message(language), InterfaceText.unsupported.text(language))
+            }
+        }
+    }
+
+    func testDuplicateDeliveryPreservesLiveReadingIdentityProgressAndPreferences() async throws {
+        let original = try source("Reading.txt", "A saved reading position 日本語 한국어")
+        let store = LibraryStore(directory: libraryURL)
+        let book = try store.importFile(original)
+        store.updatePosition(id: book.id, progress: 0.6, textOffset: 12)
+        store.updateFontSize(id: book.id, value: 28)
+        let reading = try XCTUnwrap(store.books.first)
+        let originalData = try Data(contentsOf: store.fileURL(for: reading))
+        let duplicate = directory.appendingPathComponent("Renamed.txt")
+        try XCTUnwrap("A saved reading position 日本語 한국어".data(using: .utf16)).write(to: duplicate)
+        let different = try source("Different.txt", "a different book")
+        let queue = LibraryImportQueue()
+        queue.enqueueExternalTXT(duplicate, using: store.importFilesAsync)
+        queue.enqueueExternalTXT(different, using: store.importFilesAsync)
+        queue.enqueueExternalTXT(duplicate, using: store.importFilesAsync)
+        await waitUntilIdle(queue)
+        XCTAssertEqual(queue.results.map(\.status), [.alreadyImported, .imported, .alreadyImported])
+        XCTAssertEqual(queue.results[0].book, reading)
+        XCTAssertEqual(queue.results[2].book, reading)
+        XCTAssertEqual(store.books.first(where: { $0.id == reading.id }), reading)
+        XCTAssertNil(store.books.first(where: { $0.id != reading.id })?.lastReadAt)
+        XCTAssertEqual(try Data(contentsOf: store.fileURL(for: reading)), originalData)
+        XCTAssertEqual(LibraryStore(directory: libraryURL).books.first(where: { $0.id == reading.id }), reading)
+    }
+
+    func testMissingAndInvalidSourcesReleaseAccessAndContinueWithoutChangingExistingBook() async throws {
+        let original = try source("Keep.txt", "existing contents")
+        let store = LibraryStore(directory: libraryURL)
+        let book = try store.importFile(original)
+        store.updatePosition(id: book.id, progress: 0.4, textOffset: 3)
+        store.flush()
+        let existing = store.books
+        let missing = directory.appendingPathComponent("Missing.txt")
+        let invalid = try source("Empty.txt", "")
+        let good = try source("Valid.txt", "valid contents")
+        var acquired: [URL] = [], released: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { acquired.append($0); return $0 != good }, stopAccess: { released.append($0) })
+        for url in [missing, invalid, good] { queue.enqueueExternalTXT(url, using: store.importFilesAsync) }
+        await waitUntilIdle(queue)
+        XCTAssertEqual(acquired, [missing, invalid, good])
+        XCTAssertEqual(released, [missing, invalid]) // A false start must never be balanced with stop.
+        XCTAssertEqual(queue.results.map(\.status), [.importFailed, .importFailed, .imported])
+        XCTAssertEqual(store.books.filter { $0.id == book.id }, existing)
+        XCTAssertEqual(try store.loadText(for: book), "existing contents")
+    }
+
+    func testFailedIndexCommitRollsBackQueuedCopyAndLeavesLibraryAndSourceIntact() async throws {
+        let original = try source("Existing.txt", "preserved contents")
+        let store = LibraryStore(directory: libraryURL)
+        let book = try store.importFile(original)
+        let existing = store.books
+        let index = libraryURL.appendingPathComponent("library.json")
+        try FileManager.default.removeItem(at: index)
+        try FileManager.default.createDirectory(at: index, withIntermediateDirectories: true)
+        let before = try FileManager.default.contentsOfDirectory(atPath: libraryURL.path).sorted()
+        let incoming = try source("Incoming.txt", "cannot commit this copy")
+        var released: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { _ in true }, stopAccess: { released.append($0) })
+        queue.enqueueExternalTXT(incoming, using: store.importFilesAsync)
+        await waitUntilIdle(queue)
+        XCTAssertEqual(queue.results.map(\.status), [.importFailed])
+        XCTAssertEqual(released, [incoming])
+        XCTAssertEqual(store.books, existing)
+        XCTAssertEqual(try store.loadText(for: book), "preserved contents")
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: libraryURL.path).sorted(), before)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: incoming.path))
+    }
+
+    func testDamagedIndexIsUntouchedByExternalDeliveryAndQueueCanRestartAfterIdle() async throws {
+        try FileManager.default.createDirectory(at: libraryURL, withIntermediateDirectories: true)
+        let index = libraryURL.appendingPathComponent("library.json")
+        let damaged = Data("damaged index".utf8)
+        try damaged.write(to: index)
+        let store = LibraryStore(directory: libraryURL)
+        let first = try source("First.txt", "first content")
+        let second = try source("Second.txt", "second content")
+        var released: [URL] = []
+        let queue = LibraryImportQueue(startAccess: { _ in true }, stopAccess: { released.append($0) })
+        queue.enqueueExternalTXT(first, using: store.importFilesAsync)
+        await waitUntilIdle(queue)
+        queue.enqueueExternalTXT(second, using: store.importFilesAsync)
+        await waitUntilIdle(queue)
+        XCTAssertEqual(queue.results.map(\.status), [.importFailed, .importFailed])
+        XCTAssertEqual(released, [first, second])
+        XCTAssertTrue(store.books.isEmpty)
+        XCTAssertEqual(try Data(contentsOf: index), damaged)
+        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: libraryURL.path), ["library.json"])
+    }
+}

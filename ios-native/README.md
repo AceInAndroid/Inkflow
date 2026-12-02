@@ -41,6 +41,15 @@ Supported now:
 
 - Import UTF-8 or BOM-marked UTF-16 `.txt`, and unlocked `.pdf` files from Files
   (up to 64 MB each). Files are copied into the app sandbox before access ends.
+- The system Files share sheet can also deliver local `.txt` documents through
+  the registered TXT viewer. Picker and external deliveries share a serial import
+  queue and the existing validation/deduplication boundary. Security-scoped access
+  is held from receipt through consumption. Cancel stops the current picker batch
+  while retaining independently received later files. PDF/EPUB external delivery
+  is not registered; these formats use the existing app-internal picker.
+- This native foundation uses one application scene: an external delivery must
+  return to the active reader instead of opening a second iPad window. Import
+  results remain available in Library after explicitly closing that reader.
 - A persistent local bookshelf with deletion and reading-position restoration.
   Multi-file import reports success/failure per file and continues after failures.
   Results stay visibly accessible in Library; importing never forces a reader

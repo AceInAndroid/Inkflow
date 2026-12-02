@@ -1,0 +1,107 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "15354AA0-5A72-4329-96A2-9091A2264C7A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT process relaunch exact visible page_0_96F0AF0F-9A8D-4E00-B321-2B93C2B3DC2B.png",
+        "timestamp" : 1796246511.812
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "669CAABC-BAC7-4DB2-98E7-DD853F8AA87A.json",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT reading restoration evidence_0_47BE178F-8FF7-42BD-937F-C2D34D319E6E.json",
+        "timestamp" : 1796246511.685
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "F87E1D1D-B6E8-47D8-83CF-5439C8CF80FD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalPages_0_2713DACF-7E9A-4B38-9986-6DA120308473.png",
+        "timestamp" : 1796246492.283
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "D0AC869D-AF64-46DC-AE04-BAE43E30CBD2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalPages_0_C541F235-2FCD-43F0-A337-0B5EE9455C9F.png",
+        "timestamp" : 1796246491.726
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "CD6322C7-4241-43AA-B8C8-E117E2433D35.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Second external TXT preserves active reading_0_573AD986-B0D2-472F-BE58-6C95000EDF23.png",
+        "timestamp" : 1796246473.216
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "B9347155-82D2-494B-82F4-BB5E689D8988.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalSecond_0_4663DBC7-474D-4054-A0F6-E414277A9B5D.png",
+        "timestamp" : 1796246467.476
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "F33A61F1-DF14-4EDF-AC0F-8F70F9D1B895.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalSecond_0_F9D96B52-800B-4ED5-B667-29680EA7430D.png",
+        "timestamp" : 1796246467.033
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "FAEAA490-D5F1-4BDE-BCA2-7E77F4DD5EEB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT real page three_0_60068CE4-696A-42FE-AB1D-4F3E10861B75.png",
+        "timestamp" : 1796246451.325
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "E0258BEE-F4B6-4661-82B2-B3241FD37D63.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "External TXT cold handoff results_0_F9C81C00-481C-45C6-91E3-AA530A78104A.png",
+        "timestamp" : 1796246443.046
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "F115CE57-2239-4C87-89A5-DD9A382D0C5B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files registered TXT destination InkflowExternalPages_0_1471AA54-8D5C-4F85-9800-EA0AA44CB27E.png",
+        "timestamp" : 1796246440.218
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "37385ADC-DA89-4B00-9E67-50285CFAD465",
+        "deviceName" : "Inkflow M7 iPad Picker 2026-12-03",
+        "exportedFileName" : "CEEE1171-2EE1-4495-8FB3-B6FC3617334B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Files share sheet InkflowExternalPages_0_C74EEBA5-51E0-4568-B924-30EC30FE78E8.png",
+        "timestamp" : 1796246439.658
+      }
+    ],
+    "testIdentifier" : "ExternalDocumentTests/testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch()",
+    "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/PrivateEPUBUITests/ExternalDocumentTests/testFilesExternalTXTColdOpenReadingProtectionDuplicateAndRelaunch"
+  }
+]

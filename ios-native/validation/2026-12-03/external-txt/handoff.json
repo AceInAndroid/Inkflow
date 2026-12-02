@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-03",
+  "commands": [
+    {
+      "command": "bash ios-native/scripts/test_foundation.sh",
+      "exit_code": 0,
+      "log": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-12-03-external-txt-agent/foundation.log",
+      "result": "74 XCTest passed, 0 failures; ExternalTXTImportTests 7 passed"
+    },
+    {
+      "command": "INKFLOW_PACKAGES_DIR=/Users/bingzhang/Library/Caches/InkflowValidation/SourcePackages bash ios-native/scripts/check_swift.sh /Users/bingzhang/Library/Caches/InkflowValidation/2026-12-03-external-txt-agent/DerivedData source-only",
+      "exit_code": 0,
+      "log": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-12-03-external-txt-agent/source-only-build.log",
+      "result": "TEST BUILD SUCCEEDED; app and XCTest compiled/linked, no simulator runtime execution"
+    }
+  ],
+  "sha256": {
+    "ios-native/InkflowNative/Info.plist": "d0ad103a6969ba713b2fed321a0ee2acc841ef2a08a5838baecb807bd406f8af",
+    "ios-native/InkflowNative/LibraryStore.swift": "73ff128dea40976cfba6aa048e7c83c486a409caf6c525561e5e0416e2f4d14c",
+    "ios-native/InkflowNative/NativeRootView.swift": "e398f6b54300573caacc5b60856de5bff7412044063aebef46785fda677fafc7",
+    "ios-native/InkflowNativeTests/LibraryRecoveryTests.swift": "67510dfdb3c32ff27e0e236473687f4eb1aac6d7ec865690e6e345dbb5e1c799"
+  },
+  "built_plist": "/Users/bingzhang/Library/Caches/InkflowValidation/2026-12-03-external-txt-agent/DerivedData/Build/Products/Debug-iphonesimulator/InkflowNative.app/Info.plist",
+  "source_and_built_document_types": [
+    {
+      "CFBundleTypeName": "TXT",
+      "CFBundleTypeRole": "Viewer",
+      "LSHandlerRank": "Alternate",
+      "LSItemContentTypes": [
+        "public.plain-text"
+      ]
+    }
+  ],
+  "opening_documents_in_place": false,
+  "external_test_result": "Test Suite 'ExternalTXTImportTests' passed at 2026-12-03 04:36:40.043.\n\t Executed 7 tests, with 0 failures (0 unexpected) in 0.056 (0.058) seconds",
+  "not_exercised": [
+    "Files/LaunchServices registration and delivery",
+    "cold/hot app delivery",
+    "real provider security-scoped permissions",
+    "SwiftUI reader presentation on external delivery",
+    "physical device/cloud providers",
+    "SharedCore build/runtime"
+  ],
+  "device_actions": "None: no simulator boot, installation, removal, reset or UI test; 75AD left untouched",
+  "project_registration": "No new Swift files; existing registered LibraryStore.swift and LibraryRecoveryTests.swift contain additions"
+}

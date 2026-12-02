@@ -1431,3 +1431,25 @@ existing Ruby `xcodeproj` setup and locked ZIPFoundation checkout. Set
 This covers a successful single TXT selection from On My iPhone. iPad and
 physical devices, cloud and third-party providers, PDF/EPUB selection,
 multiple selection, cancellation and failure handling remain outside this run.
+
+
+# M7 external TXT import and reading protection — 2026-12-03
+
+Local TXT system delivery now shares the existing serial copy-import queue with
+the picker. Batch cancellation releases pending security scopes while preserving
+independent deliveries. Import results never automatically replace an active
+reader. The iPad multiple-scene regression found by real handoff was fixed with
+an intentional single-scene declaration in Info.plist, build settings and the
+project generator.
+
+Fresh final checks: Foundation **76/76** (external **9/9**), source-only app/XCTest
+compile and link, external Files Share handoff **1/1 on iPhone + 1/1 on iPad**,
+and existing picker regression **2/2 on each device**, all zero failures/skips.
+Both real UI flows advance to page3 and restore exact visible text after process
+termination/relaunch. External delivery additionally preserves the frontmost
+reader on a second file and verifies duplicate import.
+
+[Complete acceptance, retained failures, source hashes and synthetic UI evidence](validation/2026-12-03/external-txt/acceptance.md).
+These are local-provider TXT/source-only simulator checks. Physical devices,
+cloud providers, external EPUB/PDF, SharedCore runtime and full iPad AI/Skill/backup
+parity remain outside this increment; M7 is not complete.

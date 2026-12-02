@@ -7,10 +7,8 @@ struct NativeRootView: View {
     @Environment(\.horizontalSizeClass) private var sizeClass
     @EnvironmentObject private var preferences: AppPreferences
     @State private var importing = false
-    @State private var importTask: Task<Void, Never>?
-    @State private var importBusy = false
+    @StateObject private var imports = LibraryImportQueue()
     @State private var reader: NativeBook?
-    @State private var importResults: [LibraryImportEntry] = []
 
     var body: some View {
         Group {
@@ -32,27 +30,27 @@ struct NativeRootView: View {
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText, .pdf, UTType(filenameExtension: "epub") ?? .data], allowsMultipleSelection: true) { result in
             do {
-                let sources = try result.get()
-                guard !importBusy else { return }
-                importBusy = true
-                importTask = Task {
-                    importResults = await library.importFilesAsync(sources)
-                    preferences.librarySearch = ""
-                    preferences.libraryAnchor = importResults.last(where: { $0.book != nil })?.book?.id
-                    preferences.selectedTab = .library
-                    importBusy = false; importTask = nil
-                }
+                imports.enqueue(try result.get(), using: library.importFilesAsync)
             } catch {
                 if (error as NSError).code != NSUserCancelledError {
                     library.error = LibraryFailure(operation: .importFailed, cause: error)
                 }
             }
         }
+        .onOpenURL { source in
+            imports.enqueueExternalTXT(source, using: library.importFilesAsync)
+        }
+        .onChange(of: imports.results.map(\.id)) { _, _ in
+            guard !imports.results.isEmpty else { return }
+            preferences.librarySearch = ""
+            preferences.libraryAnchor = imports.results.last(where: { $0.book != nil })?.book?.id
+            preferences.selectedTab = .library
+        }
         .overlay {
-            if importBusy {
+            if imports.isBusy {
                 VStack(spacing: 12) {
                     ProgressView(InterfaceText.importBook.text(language))
-                    Button(InterfaceText.cancel.text(language)) { importTask?.cancel() }
+                    Button(InterfaceText.cancel.text(language)) { imports.cancelCurrent() }
                 }.padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
             }
         }
@@ -82,7 +80,7 @@ struct NativeRootView: View {
             }
         case .library:
             NavigationStack {
-                BookshelfView(importResults: $importResults, openBook: { reader = $0 }, importBooks: { importing = true })
+                BookshelfView(importResults: $imports.results, openBook: { reader = $0 }, importBooks: { importing = true })
             }
         case .me:
             NavigationStack(path: $preferences.mePath) {

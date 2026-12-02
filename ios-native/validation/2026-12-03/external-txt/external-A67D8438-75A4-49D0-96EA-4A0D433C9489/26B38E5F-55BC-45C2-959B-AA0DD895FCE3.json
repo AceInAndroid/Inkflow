@@ -1,0 +1,8 @@
+{
+  "advancedAndRestoredText" : "006. Marker 006 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.\n\nInkflow external synthetic paragraph 007. Marker 007 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.\n\nInkflow external synthetic paragraph 008. Marker 008 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. ",
+  "fixture" : "InkflowExternalPages.txt",
+  "initialText" : "Inkflow external synthetic paragraph 001. Marker 001 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.\n\nInkflow external synthetic paragraph 002. Marker 002 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers and silver hills while turning real pages. No private book, model output or network response is used.\n\nInkflow external synthetic paragraph 003. Marker 003 belongs only to this paragraph. The system Files document handoff copies this deterministic local text. Quiet readers follow amber rivers ",
+  "page" : 3,
+  "readerPreservedOnSecondHandoff" : true,
+  "realFilesHandoffs" : 3
+}

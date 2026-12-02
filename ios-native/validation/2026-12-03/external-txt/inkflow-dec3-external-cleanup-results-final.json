@@ -1,0 +1,54 @@
+{
+  "scope": "Command-stub script control flow only; not simulator or UI passes",
+  "source": "/Users/bingzhang/Documents/code/anx-reader/ios-native/scripts/validate_external_txt.sh",
+  "cases": [
+    {
+      "case": "success",
+      "passed": true,
+      "exitCode": 0,
+      "mockBuildCalls": 1,
+      "preexistingBytesPreserved": false,
+      "ownedProviderFilesRemaining": 0
+    },
+    {
+      "case": "build-failure",
+      "passed": true,
+      "exitCode": 7,
+      "mockBuildCalls": 1,
+      "preexistingBytesPreserved": false,
+      "ownedProviderFilesRemaining": 0
+    },
+    {
+      "case": "first-conflict",
+      "passed": true,
+      "exitCode": 1,
+      "mockBuildCalls": 0,
+      "preexistingBytesPreserved": true,
+      "ownedProviderFilesRemaining": 0
+    },
+    {
+      "case": "second-conflict",
+      "passed": true,
+      "exitCode": 1,
+      "mockBuildCalls": 0,
+      "preexistingBytesPreserved": true,
+      "ownedProviderFilesRemaining": 0
+    },
+    {
+      "case": "two-devices",
+      "passed": true,
+      "exitCode": 0,
+      "mockBuildCalls": 2,
+      "preexistingBytesPreserved": false,
+      "ownedProviderFilesRemaining": 0
+    },
+    {
+      "case": "missing-provider",
+      "passed": true,
+      "exitCode": 2,
+      "mockBuildCalls": 0,
+      "preexistingBytesPreserved": false,
+      "ownedProviderFilesRemaining": 0
+    }
+  ]
+}

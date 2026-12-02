@@ -314,6 +314,88 @@ final class LibraryStore: ObservableObject {
     private static func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
 }
 
+/// Shares the picker and system-open import boundary, without owning reader presentation.
+/// Pending URLs acquire access on receipt, before any asynchronous work can delay consumption.
+@MainActor
+final class LibraryImportQueue: ObservableObject {
+    typealias Importer = @MainActor ([URL]) async -> [LibraryImportEntry]
+
+    @Published var results: [LibraryImportEntry] = []
+    @Published private(set) var isBusy = false
+    private struct Request {
+        let batch: UUID
+        let source: URL
+        let release: () -> Void
+        let importer: Importer
+    }
+    private var pending: [Request] = []
+    private var drainTask: Task<Void, Never>?
+    private var currentTask: Task<[LibraryImportEntry], Never>?
+    private var currentBatch: UUID?
+    private let startAccess: (URL) -> Bool
+    private let stopAccess: (URL) -> Void
+
+    init(startAccess: @escaping (URL) -> Bool = { $0.startAccessingSecurityScopedResource() },
+         stopAccess: @escaping (URL) -> Void = { $0.stopAccessingSecurityScopedResource() }) {
+        self.startAccess = startAccess
+        self.stopAccess = stopAccess
+    }
+
+    /// System delivery is only a local TXT copy request, never a navigation/action URL.
+    func enqueueExternalTXT(_ source: URL, using importer: @escaping Importer) {
+        guard source.isFileURL, [nil, "", "localhost"].contains(source.host?.lowercased()),
+              source.query == nil, source.fragment == nil, source.pathExtension.lowercased() == "txt" else {
+            results.append(LibraryImportEntry(fileName: source.lastPathComponent, book: nil, status: .importFailed,
+                failure: LibraryFailure(operation: .importFailed, cause: LibraryError.unsupported)))
+            return
+        }
+        enqueue([source], using: importer)
+    }
+
+    func enqueue(_ sources: [URL], using importer: @escaping Importer) {
+        let batch = UUID()
+        for source in sources {
+            let scoped = startAccess(source)
+            pending.append(Request(batch: batch, source: source, release: { [stopAccess] in
+                if scoped { stopAccess(source) }
+            }, importer: importer))
+        }
+        guard drainTask == nil, !pending.isEmpty else { return }
+        isBusy = true
+        // Keep the queue alive until every received source has been consumed and released.
+        drainTask = Task {
+            while !pending.isEmpty {
+                let request = pending.removeFirst()
+                currentBatch = request.batch
+                let task = Task { await request.importer([request.source]) }
+                currentTask = task
+                let entries = await task.value
+                request.release()
+                if entries.isEmpty {
+                    // importFilesAsync can return no row if cancelled before it starts.
+                    results.append(LibraryImportEntry(fileName: request.source.lastPathComponent, book: nil,
+                        status: .importFailed, failure: LibraryFailure(operation: .importFailed, cause: CancellationError())))
+                } else {
+                    results.append(contentsOf: entries)
+                }
+                currentTask = nil
+                currentBatch = nil
+            }
+            isBusy = false
+            drainTask = nil
+        }
+    }
+
+    /// Preserve the picker's batch cancellation while retaining independent later deliveries.
+    func cancelCurrent() {
+        guard let batch = currentBatch ?? pending.first?.batch else { return }
+        currentTask?.cancel()
+        let discarded = pending.filter { $0.batch == batch }
+        pending.removeAll { $0.batch == batch }
+        discarded.forEach { $0.release() }
+    }
+}
+
 /// All Home styles consume this index-only projection; no document reads or invented durations.
 struct LibraryHomeSnapshot {
     let books: [NativeBook]
