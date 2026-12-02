@@ -370,18 +370,11 @@ class NativeReaderPreferenceSettingsUiTest {
                 f.waitGate(false)
                 f.toggle(true)
                 f.choose(R.string.reader_preferences_brief)
+                reach(f.label(R.string.reader_preferences_confirm_body, f.label(R.string.reader_preferences_brief)))
+                saveScreenshot("confirmation-$locale-large-font.png")
                 f.approve()
                 f.confirmed("brief", R.string.reader_preferences_brief)
-                instrumentation.waitForIdleSync()
-                val directory = File(instrumentation.targetContext.getExternalFilesDir(null),
-                    "reader-preference-ui-evidence").apply { check(isDirectory || mkdirs()) }
-                checkNotNull(instrumentation.uiAutomation.takeScreenshot()).let { bitmap ->
-                    try {
-                        File(directory, "confirmed-$locale-large-font.png").outputStream().use {
-                            check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
-                        }
-                    } finally { bitmap.recycle() }
-                }
+                saveScreenshot("confirmed-$locale-large-font.png")
                 reach(f.label(R.string.reader_preferences_reset))
                 click(f.label(R.string.reader_preferences_reset))
                 reach(f.label(R.string.reader_preferences_reset_confirm))
@@ -389,6 +382,19 @@ class NativeReaderPreferenceSettingsUiTest {
                 reach(f.label(R.string.reader_preferences_default), forward = false)
                 assertNull(f.current().choice)
             }
+        }
+    }
+
+    private fun saveScreenshot(name: String) {
+        instrumentation.waitForIdleSync()
+        val directory = File(instrumentation.targetContext.getExternalFilesDir(null),
+            "reader-preference-ui-evidence").apply { check(isDirectory || mkdirs()) }
+        checkNotNull(instrumentation.uiAutomation.takeScreenshot()).let { bitmap ->
+            try {
+                File(directory, name).outputStream().use {
+                    check(bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it))
+                }
+            } finally { bitmap.recycle() }
         }
     }
 

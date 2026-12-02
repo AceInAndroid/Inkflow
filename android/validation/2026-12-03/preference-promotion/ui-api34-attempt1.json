@@ -1,0 +1,27 @@
+{
+  "passed": 13,
+  "conditionalSkipped": 0,
+  "failed": 1,
+  "terminalCases": 14,
+  "completed": true,
+  "durationSeconds": 161.283,
+  "failures": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets": "java.lang.AssertionError: Timed out waiting for bounded_settings_scroll_to_control"
+  },
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.proseIsObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffProseWithoutCollecting": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.betaOffStillSendsOneOffBulletsWithoutCollecting": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets": -2,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityReplacement": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime": 0
+  }
+}

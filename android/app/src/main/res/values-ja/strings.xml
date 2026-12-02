@@ -556,7 +556,7 @@
     <string name="reader_preferences_balanced">標準</string>
     <string name="reader_preferences_detailed">詳しく</string>
     <string name="reader_preferences_confirm_title">説明の好みを確認</string>
-    <string name="reader_preferences_confirm_body">「%1$s」をすべての本で使う説明の好みとして保存しますか？ベータがオンの間に明示的に依頼した AI の説明にだけ適用します。今は読書行動の収集やモデルへの接続は行いません。</string>
+    <string name="reader_preferences_confirm_body">「%1$s」を本をまたいで使う AI 回答の好みとして保存しますか？ベータがオンの間に明示的に送信した本への質問や解説にだけ使います。この確認で形式の記録が増えたり、モデルが呼び出されたりすることはありません。</string>
     <string name="reader_preferences_confirm">確認</string>
     <string name="reader_preferences_reject">この好みを拒否</string>
     <string name="reader_preferences_reject_confirm">「%1$s」を拒否し、既定の説明に戻しますか？すべての本に適用し、設定の履歴から取り消せます。</string>

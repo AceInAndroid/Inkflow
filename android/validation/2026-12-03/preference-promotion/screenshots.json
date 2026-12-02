@@ -1,0 +1,70 @@
+{
+  "31": [
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmation-en-large-font.png",
+      "sha256": "f08f7a398d7ab4de71d0a0402ab01fa5525493658b76cc21b31f1dabe9a92783"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmation-zh-large-font.png",
+      "sha256": "2b673eb8cab462202f4be48da5d4ac463b5d946cabcb0150ee8d1f8a54d68a90"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmation-ja-large-font.png",
+      "sha256": "a3e0208a6dc607462fec0dc1e944da6d6a3f7ffbcf1b63861dc2eefefb5d448e"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmation-ko-large-font.png",
+      "sha256": "4f997e79e3d6baed3c2f0b974bd0c711e61752287eb2d4ef85acd0acce9b8641"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmed-en-large-font.png",
+      "sha256": "a27f858d9f6dbd64a2ff2106363b9b103c4c9c00115a6ef477ecdfe029a0d4fa"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmed-zh-large-font.png",
+      "sha256": "3af75050110636b87a13f281970ff990a98fc19079f8d9701e626a0b2cfb0cb5"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmed-ja-large-font.png",
+      "sha256": "e2ed62a6c95704667ee60856eee4a450ef5840e7be63ed8aae98787c199cd7cb"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api31/confirmed-ko-large-font.png",
+      "sha256": "fc0410e96485a4431574bd7493d9314f23ba3d1f1af787d173a792fb6e89f1bc"
+    }
+  ],
+  "34": [
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmation-en-large-font.png",
+      "sha256": "473ec3ab897431e232a48bbc5b624af421e90f407cfbf4111055881b801830fb"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmation-zh-large-font.png",
+      "sha256": "e11895aed5cfead40ebbfadcbf27edefb06adbdedb04e121425a4909c317ffa9"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmation-ja-large-font.png",
+      "sha256": "2210d2e9a57493765935397731082445e54b261c581895ff100e95aa19b7ec03"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmation-ko-large-font.png",
+      "sha256": "9edc1f8bdd0da5310d27f98cd5b715005e5d7cdb573b1407bfcaf69666dc4257"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmed-en-large-font.png",
+      "sha256": "8815a67fa0a01fc7ef0c5cb54b99416b38cdcb6e8645f43c07491429d28191a8"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmed-zh-large-font.png",
+      "sha256": "bb2e3b0ea71ea0e57db8e2f4eac4d0929eab38cb44568bb4c9d69462fc2fd6f0"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmed-ja-large-font.png",
+      "sha256": "a3d58eab709c34c4580234d21350594e43e92f70acd3d9a1a045538cd05ff5e8"
+    },
+    {
+      "path": "android/validation/2026-12-03/preference-promotion/screenshots-api34/confirmed-ko-large-font.png",
+      "sha256": "686706627f52e4b4b89ed62169a8deffbe8302ad6cb2003a65c327fab10c36b0"
+    }
+  ]
+}

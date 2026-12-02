@@ -358,7 +358,7 @@
     <string name="reader_preferences_balanced">适中</string>
     <string name="reader_preferences_detailed">详细</string>
     <string name="reader_preferences_confirm_title">确认讲解偏好</string>
-    <string name="reader_preferences_confirm_body">将“%1$s”保存为跨书籍的讲解偏好吗？仅用于 Beta 开启期间由你主动请求的 AI 讲解。现在不会采集阅读行为或调用模型。</string>
+    <string name="reader_preferences_confirm_body">将“%1$s”保存为跨书籍的 AI 回答偏好吗？仅在 Beta 开启、你主动发送问书或讲解请求时使用。本次确认不会新增格式观察，也不会调用模型。</string>
     <string name="reader_preferences_confirm">确认</string>
     <string name="reader_preferences_reject">拒绝此偏好</string>
     <string name="reader_preferences_reject_confirm">拒绝“%1$s”并恢复默认讲解方式吗？此决定适用于所有书籍，可在偏好历史中撤销。</string>

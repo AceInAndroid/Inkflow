@@ -1,0 +1,21 @@
+{
+  "baseCommit": "de68bcf1",
+  "productionKotlinChanged": false,
+  "unitTasks": "UP-TO-DATE; unchanged code/test class inputs, prior baseline 303 pass / 1 conditional skip per flavor",
+  "lint": {
+    "standard": {
+      "severity": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "MissingTranslation": 0
+    },
+    "fullOcr": {
+      "severity": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "MissingTranslation": 0
+    }
+  }
+}

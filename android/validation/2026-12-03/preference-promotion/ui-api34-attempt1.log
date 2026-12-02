@@ -1,0 +1,245 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest:
+INSTRUMENTATION_STATUS: test=quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=quickActionPrefillAndOrdinaryDismissNeverInvokeModelOrCollectAtComponentBoundary
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=proseIsObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=proseIsObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffProseWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffProseWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=bulletsAreObservedOnlyAfterExplicitSendFromTheRealReader
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=unconfiguredSendKeepsDraftAndChoiceWithoutTransportOrObservation
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffBulletsWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=betaOffStillSendsOneOffBulletsWithoutCollecting
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Timed out waiting for bounded_settings_scroll_to_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:787)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh(NativeReaderPreferenceObservationUiTest.kt:759)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh$default(NativeReaderPreferenceObservationUiTest.kt:757)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets$lambda$0(NativeReaderPreferenceObservationUiTest.kt:245)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$31fyBF0HVgnps20IpwWbqFITBUw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:595)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:550)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets(NativeReaderPreferenceObservationUiTest.kt:210)
+
+INSTRUMENTATION_STATUS: stream=
+Error in threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest):
+java.lang.AssertionError: Timed out waiting for bounded_settings_scroll_to_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:787)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh(NativeReaderPreferenceObservationUiTest.kt:759)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh$default(NativeReaderPreferenceObservationUiTest.kt:757)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets$lambda$0(NativeReaderPreferenceObservationUiTest.kt:245)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$31fyBF0HVgnps20IpwWbqFITBUw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:595)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:550)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets(NativeReaderPreferenceObservationUiTest.kt:210)
+
+INSTRUMENTATION_STATUS: test=threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest:
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityReplacement
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityReplacement
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=12
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=13
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=14
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=14
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 161.283
+There was 1 failure:
+1) threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets(com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest)
+java.lang.AssertionError: Timed out waiting for bounded_settings_scroll_to_control
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.await(NativeReaderPreferenceObservationUiTest.kt:787)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh(NativeReaderPreferenceObservationUiTest.kt:759)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.scrollToFresh$default(NativeReaderPreferenceObservationUiTest.kt:757)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets$lambda$0(NativeReaderPreferenceObservationUiTest.kt:245)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.$r8$lambda$31fyBF0HVgnps20IpwWbqFITBUw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest$$ExternalSyntheticLambda24.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture(NativeReaderPreferenceObservationUiTest.kt:595)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.fixture$default(NativeReaderPreferenceObservationUiTest.kt:550)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets(NativeReaderPreferenceObservationUiTest.kt:210)
+
+FAILURES!!!
+Tests run: 14,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

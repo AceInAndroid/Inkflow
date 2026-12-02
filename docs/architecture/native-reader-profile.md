@@ -8,7 +8,7 @@ each gateway attempt records only the exact adopted keys. Fresh device acceptanc
 is recorded in [the explicit-use report](../../android/validation/2026-12-03/preference-adoption/acceptance.md).
 Android now collects the bounded accepted-send behavioral slice described below:
 one-shot bullets/prose choices in authenticated active reading sessions, through the
-same action/undo boundary. [Accepted-send observation validation](../../android/validation/2026-12-03/preference-observation/acceptance.md) separates gateway/reader UI checks from three-session reducer tests and lifecycle gaps. This does not establish iOS observation collection or
+same action/undo boundary. [Accepted-send observation validation](../../android/validation/2026-12-03/preference-observation/acceptance.md) records the original layered coverage; the [three-session UI report](../../android/validation/2026-12-03/preference-promotion/acceptance.md) adds actual reader disposal/reentry, settings approval and subsequent transport adoption. Process death and real multi-device exchange remain open. This does not establish iOS observation collection or
 complete C5/M6.
 Earlier sections below describe their own historical slice, not the current caller graph.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
@@ -637,3 +637,33 @@ transport or local fixture data, without calling a model. They do not constitute
 end-to-end ReaderScreen UI, process-death, physical multi-device transport, final
 both-flavor release acceptance or M6 completion; the parent task owns final native
 integration acceptance. No iOS code or validation/roadmap report is changed here.
+
+
+## Three-reader-lifetime approval and transport adoption UI (December 3)
+
+The [promotion UI report](../../android/validation/2026-12-03/preference-promotion/acceptance.md)
+adds one explicit opt-in integration method. It mounts the actual ReaderScreen,
+uses production Back/disposal and a fixture-host reentry button to obtain four
+unique real reader UUIDs, and submits three typed one-off bullets requests through
+the actual composer, gateway and loopback SSE provider. Candidate witnesses and
+acceptance records must match those real UUIDs/request IDs. It opens the real AI
+settings dialog and response-structure tab, confirms through its approval dialog,
+then submits a fourth ordinary request with no one-off choice. The captured payload
+must contain the confirmed fixed instruction, and its actual attempt must audit
+only outputStructure; global profile/action snapshots remain unchanged by this send.
+Exactly three observe journals and one confirm journal are required.
+
+The method passes independently on both API31 FullOcr and API34 Standard after
+correcting its new scroll helper within the original15s budget. Initial failed
+attempts are retained. Full related-suite results and frozen APK/source provenance
+are recorded in the report. Confirmation wording in all four languages now explicitly
+separates confirming from observing a sent format; settings confirmation never
+creates an extra observation or model request. Large-font settings checks capture
+the actual localized approval paragraph before Confirm.
+
+This is fixture-host reader reentry, not a fresh full bookshelf-navigation test or
+process-death proof. The first three requests have an explicit one-off choice;
+their empty adopted-key audits alone cannot prove an unconfirmed no-override
+transport scenario. Candidate exclusion is separately asserted on the exact native
+projection and covered by layered core/native tests. Real model response-format
+quality, cross-book UI adoption and multi-device exchange remain open.

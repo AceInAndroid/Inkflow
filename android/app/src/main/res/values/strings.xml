@@ -358,7 +358,7 @@
     <string name="reader_preferences_balanced">Balanced</string>
     <string name="reader_preferences_detailed">Detailed</string>
     <string name="reader_preferences_confirm_title">Confirm explanation preference</string>
-    <string name="reader_preferences_confirm_body">Save “%1$s” as your explanation preference across books? This applies only to AI explanations you explicitly request while Beta is on. No reading behavior is collected and no model is called now.</string>
+    <string name="reader_preferences_confirm_body">Save “%1$s” as an AI response preference across books? It applies only to book questions and explanations you explicitly send while Beta is on. Confirming does not add a format observation or call a model.</string>
     <string name="reader_preferences_confirm">Confirm</string>
     <string name="reader_preferences_reject">Reject this preference</string>
     <string name="reader_preferences_reject_confirm">Reject “%1$s” and return to default explanations? This decision is saved across books and can be undone in preference history.</string>

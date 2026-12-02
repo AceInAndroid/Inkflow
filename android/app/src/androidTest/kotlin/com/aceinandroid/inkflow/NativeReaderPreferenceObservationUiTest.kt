@@ -11,8 +11,10 @@ import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Button
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,6 +68,8 @@ import kotlin.concurrent.thread
  * M6 UI regression with disposable books, isolated preferences and a successful loopback provider.
  * Send/config/Beta cases mount ReaderScreen and read its actual resumed UUID; no test-created
  * AcceptedAiRequest, observer invocation, profile insert or provider credential is involved.
+ * Promotion disposes/reenters the actual ReaderScreen through fixture-host navigation; it does
+ * not exercise the full bookshelf navigation path.
  * Only prefill is a component test: a real AiReadingSheet plus NativeReadingSessions.Session,
  * not an end-to-end selection/lookup -> ReaderScreen quick-action test.
  *
@@ -203,6 +207,100 @@ class NativeReaderPreferenceObservationUiTest {
             f.passive()
         }
 
+    @Test fun threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets() = fixture { f ->
+        val readerIds = linkedSetOf<String>()
+        val observedRequests = linkedMapOf<String, String>()
+        val instruction = requireNotNull(ReaderPreferenceVocabulary.instruction(KEY,
+            requireNotNull(ReaderPreferenceVocabulary.value(KEY, ReadingOutputStructure.BULLETS.choice))))
+        f.cumulativeCheckpoint(emptySet(), expectedActions = 0, expectedProfile = f.profileBefore)
+
+        repeat(3) { index ->
+            val readerId = f.readerId()
+            assertEquals("actual_reader_uuid", readerId, UUID.fromString(readerId).toString())
+            assertTrue("each_disposed_reader_opening_has_a_distinct_uuid", readerIds.add(readerId))
+            val beforeOpening = f.profileBytes()
+            f.openSheet()
+            f.cumulativeCheckpoint(observedRequests.keys, index, beforeOpening)
+            clickFresh(f.choiceLabel(ReadingOutputStructure.BULLETS))
+            await("explicit_bullets_selected_for_this_reader") {
+                selected(f.choiceLabel(ReadingOutputStructure.BULLETS))
+            }
+            setDraft(PROMPT)
+            val (requestId, body) = f.completedSend(index + 1, adoptedKeys = emptyList())
+            assertNull("send_has_a_new_request_id", observedRequests.put(requestId, readerId))
+            assertTrue("each_observation_was_an_explicit_one_off", body.getJSONArray("messages")
+                .getJSONObject(0).getString("content").contains("For this response only: $instruction"))
+            f.assertCandidateWitnesses(observedRequests)
+            f.cumulativeCheckpoint(observedRequests.keys, index + 1, f.profileBytes())
+            if (index < 2) f.closeReaderAndReopen()
+        }
+
+        val thirdReaderId = f.readerId()
+        val candidateSnapshot = f.profileBytes()
+        // Enter settings via the actual sheet Settings icon; dialog app preferences were seeded
+        // by the existing fixture, including its bootstrap application-context scope.
+        clickFresh(f.label(R.string.ai_settings))
+        scrollToFresh(f.label(R.string.reader_preferences_structure), actionable = true)
+        clickFresh(f.label(R.string.reader_preferences_structure))
+        scrollToFresh(f.label(R.string.reader_preferences_unconfirmed))
+        scrollToFresh(f.choiceLabel(ReadingOutputStructure.BULLETS), actionable = true)
+        f.cumulativeCheckpoint(observedRequests.keys, expectedActions = 3, expectedProfile = candidateSnapshot)
+        clickFresh(f.choiceLabel(ReadingOutputStructure.BULLETS))
+        await("real_preference_confirmation_dialog") {
+            findLabel(f.label(R.string.reader_preferences_confirm_title)) != null &&
+                findLabel(f.context.getString(R.string.reader_preferences_confirm_body,
+                    f.choiceLabel(ReadingOutputStructure.BULLETS))) != null &&
+                clickable(findLabel(f.label(R.string.reader_preferences_confirm))) != null
+        }
+        f.assertCandidateWitnesses(observedRequests)
+        f.cumulativeCheckpoint(observedRequests.keys, expectedActions = 3, expectedProfile = candidateSnapshot)
+        clickFresh(f.label(R.string.reader_preferences_confirm))
+        await("settings_confirmation_committed_without_a_request_or_observation") {
+            f.preferences.presentation(KEY).status == ReaderProfileStatus.CONFIRMED &&
+                f.preferences.contextProjection().adoptedKeys == listOf(KEY) &&
+                f.rows("tb_agent_actions").size == 4 &&
+                findLabel(f.label(R.string.reader_preferences_confirm_title)) == null
+        }
+        scrollToFresh(f.context.getString(R.string.reader_preferences_confirmed,
+            f.choiceLabel(ReadingOutputStructure.BULLETS)), forward = false)
+        f.assertConfirmedBullets(instruction)
+        f.assertObservationRequests(observedRequests)
+        assertEquals("exactly_three_observations_and_one_confirmation",
+            mapOf("profile.observe" to 3, "profile.confirm" to 1),
+            f.preferences.history().groupingBy { it.kind }.eachCount())
+        assertEquals("exact_four_action_rows", 4, f.rows("tb_agent_actions").size)
+        val confirmedSnapshot = f.profileBytes()
+        f.cumulativeCheckpoint(observedRequests.keys, expectedActions = 4, expectedProfile = confirmedSnapshot)
+
+        instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
+        await("settings_dismissed_to_same_reader_composer") {
+            findLabel(f.label(R.string.reader_output_once)) != null &&
+                findLabel(f.label(R.string.ai_send)) != null
+        }
+        assertEquals("settings_did_not_replace_the_third_reader", thirdReaderId, f.readerId())
+        f.closeReaderAndReopen()
+        val fourthReaderId = f.readerId()
+        assertEquals("fourth_actual_uuid", fourthReaderId, UUID.fromString(fourthReaderId).toString())
+        assertTrue("fourth_reader_is_a_new_real_lifetime", readerIds.add(fourthReaderId))
+        assertEquals(4, readerIds.size)
+        f.openSheet()
+        f.cumulativeCheckpoint(observedRequests.keys, expectedActions = 4, expectedProfile = confirmedSnapshot)
+        assertFalse("fourth_send_has_no_one_off_bullets", selected(f.choiceLabel(ReadingOutputStructure.BULLETS)))
+        assertFalse("fourth_send_has_no_one_off_prose", selected(f.choiceLabel(ReadingOutputStructure.PROSE)))
+        setDraft(PROMPT)
+        val (fourthRequestId, fourthBody) = f.completedSend(4, adoptedKeys = listOf(KEY))
+        assertFalse("fourth_request_id_is_new", fourthRequestId in observedRequests)
+        val systemPrompt = fourthBody.getJSONArray("messages").getJSONObject(0).getString("content")
+        assertTrue("confirmed_typed_bullets_instruction_reaches_loopback", systemPrompt.contains(instruction))
+        assertFalse("fourth_prompt_is_not_a_one_off_override", systemPrompt.contains("For this response only:"))
+        f.assertConfirmedBullets(instruction)
+        f.assertObservationRequests(observedRequests)
+        val allRequests = observedRequests.keys + fourthRequestId
+        f.cumulativeCheckpoint(allRequests, expectedActions = 4, expectedProfile = confirmedSnapshot)
+        f.closeReaderToHost()
+        f.cumulativeCheckpoint(allRequests, expectedActions = 4, expectedProfile = confirmedSnapshot)
+    }
+
     private inner class Fixture(val context: ReaderStabilityContext, val store: BookStore,
                                 val canary: Loopback, beta: Boolean, configured: Boolean) {
         // Dialog descendants may use the Activity's application context. Both scopes are owned by
@@ -218,6 +316,7 @@ class NativeReaderPreferenceObservationUiTest {
             precedingContext = "A reader pauses beside the quiet library window.",
             chapterIndex = 0, readOffset = 120, readingProgress = .1, progressPercent = 10)
         val componentVisible = mutableStateOf(true)
+        val readerVisible = mutableStateOf(true)
         val profileBefore: String
         init {
             assertTrue("owned_database", File(store.writableDatabase.path).canonicalPath
@@ -287,6 +386,157 @@ class NativeReaderPreferenceObservationUiTest {
                 SystemClock.sleep(50)
             } while (SystemClock.uptimeMillis() < until)
         }
+        /** Counts across both journals without assuming their flattened order is chronological. */
+        fun cumulativeCheckpoint(requestIds: Set<String>, expectedActions: Int, expectedProfile: String) {
+            quiet(expectedRequests = requestIds.size)
+            val actual = attempts()
+            assertEquals("cumulative_attempt_count", requestIds.size, actual.size)
+            assertEquals("cumulative_exact_request_ids", requestIds, actual.map { it.getString("requestId") }.toSet())
+            assertTrue("all_cumulative_attempts_succeeded_once", actual.all {
+                it.getString("status") == "SUCCEEDED" && it.getInt("ordinal") == 1
+            })
+            assertEquals("cumulative_loopback_body_count", requestIds.size, canary.bodies.size)
+            assertEquals("cumulative_persisted_answers", requestIds.size, persistedAnswerIds().size)
+            assertEquals("cumulative_action_count", expectedActions, rows("tb_agent_actions").size)
+            assertEquals("passive_navigation_preserves_profile_and_action_snapshots", expectedProfile, profileBytes())
+            assertTrue("explicit_chat_never_schedules_a_task", rows("tb_reading_tasks").isEmpty())
+        }
+
+        private fun persistedAnswerIds(): Set<String> = rows("tb_ai_sessions").flatMap { session ->
+            assertEquals("persisted_chat_belongs_to_fixture_book", book.id, session.getLong("bookId"))
+            val messages = org.json.JSONArray(session.getString("messages"))
+            (0 until messages.length()).map { messages.getJSONObject(it) }.filter {
+                it.getString("role") == "assistant" && it.getString("content") == ANSWER && !it.optBoolean("isError")
+            }.map { it.getString("id") }
+        }.toSet()
+
+        /** SUCCEEDED precedes the sheet finally block: also wait for its saved answer and idle composer. */
+        fun completedSend(expectedRequests: Int, adoptedKeys: List<String>): Pair<String, JSONObject> {
+            val beforeRequests = attempts().map { it.getString("requestId") }.toSet()
+            val beforeAnswers = persistedAnswerIds()
+            val beforeBodies = canary.bodies.size
+            assertEquals(expectedRequests - 1, beforeRequests.size)
+            assertEquals(expectedRequests - 1, beforeAnswers.size)
+            assertEquals(expectedRequests - 1, beforeBodies)
+            clickFresh(label(R.string.ai_send))
+            await("new_request_succeeded_answer_persisted_send_restored_and_stop_gone") {
+                val actual = attempts()
+                val added = actual.filter { it.getString("requestId") !in beforeRequests }
+                val answers = persistedAnswerIds()
+                actual.size == expectedRequests && added.size == 1 &&
+                    added.single().getString("status") == "SUCCEEDED" &&
+                    answers.containsAll(beforeAnswers) && answers.size == expectedRequests &&
+                    (answers - beforeAnswers).size == 1 && canary.bodies.size == expectedRequests &&
+                    canary.requests.get() - 1 == expectedRequests &&
+                    findLabel(ANSWER) != null && findLabel(label(R.string.ai_send)) != null &&
+                    findLabel(label(R.string.ai_stop)) == null && draft().isBlank()
+            }
+            val attempt = attempts().filter { it.getString("requestId") !in beforeRequests }.single()
+            assertEquals("registered_chat_workload", "reading.chat", attempt.getString("workload"))
+            assertEquals("registered_primary_provider", "primary", attempt.getString("providerId"))
+            assertEquals("registered_fixture_book", book.id, attempt.getLong("bookId"))
+            assertEquals("single_real_transport_attempt", 1, attempt.getInt("ordinal"))
+            val keys = attempt.getJSONArray("adoptedPreferenceKeys")
+            assertEquals("exact_adopted_preference_keys", adoptedKeys,
+                (0 until keys.length()).map { keys.getString(it) })
+            assertEquals("loopback_protocol_errors", 0, canary.errors.get())
+            assertFalse("completed_send_consumes_bullets", selected(choiceLabel(ReadingOutputStructure.BULLETS)))
+            assertFalse("completed_send_consumes_prose", selected(choiceLabel(ReadingOutputStructure.PROSE)))
+            val body = canary.bodies.drop(beforeBodies).single()
+            val messages = body.getJSONArray("messages")
+            assertEquals(PROMPT, messages.getJSONObject(messages.length() - 1).getString("content"))
+            return attempt.getString("requestId") to body
+        }
+
+        fun assertCandidateWitnesses(requestReaders: Map<String, String>) {
+            val row = rows("tb_reader_profile_items").single()
+            assertEquals(KEY, row.getString("profile_key"))
+            val state = requireNotNull(NativeReaderPreferenceState.parse(KEY, row.getString("value_json")))
+            val candidate = requireNotNull(state.candidate)
+            assertEquals(ReaderProfileStatus.CANDIDATE, candidate.status)
+            assertEquals("exact_real_reader_witnesses", requestReaders.values.sorted(), candidate.evidenceSessionIds)
+            assertEquals("exact_witness_count", requestReaders.size, row.getInt("evidence_count"))
+            assertEquals(ReaderPreferenceVocabulary.value(KEY, ReadingOutputStructure.BULLETS.choice),
+                ReaderProfileCodec.encode(candidate)["value"])
+            assertEquals("only_three_real_witnesses_can_surface", requestReaders.size == 3, candidate.canSuggest)
+            assertEquals("observation_never_creates_a_portable_revision", 0L, state.observedCounter)
+            assertNull("even_three_witnesses_cannot_confirm_a_register", state.register)
+            assertNull("candidate_is_not_portable", NativeReaderPreferenceState.portable(state))
+            assertTrue("candidate_never_enters_context", preferences.contextProjection().adoptedKeys.isEmpty())
+            if (requestReaders.size < 3) assertNull("early_candidate_hidden", preferences.presentation(KEY).choice)
+            else {
+                assertEquals(ReadingOutputStructure.BULLETS.choice, preferences.presentation(KEY).choice)
+                assertEquals(ReaderProfileStatus.CANDIDATE, preferences.presentation(KEY).status)
+            }
+            assertEquals(mapOf("profile.observe" to requestReaders.size),
+                preferences.history().groupingBy { it.kind }.eachCount())
+            assertObservationRequests(requestReaders)
+        }
+
+        /** The acceptance admission snapshot and transport audit must name the same actual request. */
+        fun assertObservationRequests(requestReaders: Map<String, String>) {
+            val observations = rows("tb_agent_actions").map { action ->
+                assertEquals("profile", action.getString("action_type"))
+                assertEquals(KEY, action.getString("target_id"))
+                assertTrue("profile_actions_are_global", action.isNull("book_id"))
+                JSONObject(action.getString("after_snapshot")).getJSONObject("profileAction")
+            }.filter { it.getString("kind") == "observe" }.map { it.getJSONObject("observation") }
+            assertEquals("exact_admission_observation_count", requestReaders.size, observations.size)
+            assertEquals("admission_request_ids_match_sends", requestReaders.keys,
+                observations.map { it.getString("requestId") }.toSet())
+            observations.forEach { observation ->
+                val requestId = observation.getString("requestId")
+                val attempt = attempts().single { it.getString("requestId") == requestId }
+                assertEquals("admission_matches_transport_book", attempt.getLong("bookId"), observation.getLong("bookId"))
+                assertEquals(book.id, observation.getLong("bookId"))
+                assertEquals("admission_witness_is_the_observed_real_reader", requestReaders.getValue(requestId),
+                    observation.getString("readingSessionId"))
+                assertEquals(ReadingOutputStructure.BULLETS.choice, observation.getString("outputStructure"))
+                assertEquals("observing_requests_cannot_adopt_unconfirmed_preferences", 0,
+                    attempt.getJSONArray("adoptedPreferenceKeys").length())
+            }
+        }
+
+        fun assertConfirmedBullets(instruction: String) {
+            val row = rows("tb_reader_profile_items").single()
+            assertEquals(KEY, row.getString("profile_key"))
+            val state = requireNotNull(NativeReaderPreferenceState.parse(KEY, row.getString("value_json")))
+            assertNull("confirmation_replaces_local_candidate", state.candidate)
+            val decision = requireNotNull(requireNotNull(state.register).effective)
+            assertEquals(ReaderProfileStatus.CONFIRMED, decision.status)
+            assertEquals(ReadingOutputStructure.BULLETS.choice, ReaderPreferenceVocabulary.choice(KEY, decision.value))
+            assertEquals(ReaderProfileStatus.CONFIRMED, preferences.presentation(KEY).status)
+            assertEquals(ReadingOutputStructure.BULLETS.choice, preferences.presentation(KEY).choice)
+            val projection = preferences.contextProjection()
+            assertEquals("confirmed_projection_has_only_structure", listOf(KEY), projection.adoptedKeys)
+            assertEquals("confirmed_projection_is_the_typed_instruction", listOf(instruction), projection.instructions)
+        }
+
+        fun closeReaderToHost() {
+            // Caller has waited for completedSend before any sheet/reader disposal.
+            clickFresh(label(R.string.close))
+            await("sheet_closed_before_reader_exit") { findLabel(label(R.string.inkflow_quick_ai)) != null }
+            clickFresh(label(R.string.back))
+            await("reader_disposed_before_host_reopen_is_available") {
+                !readerVisible.value && findLabel(REOPEN_READER) != null &&
+                    findLabel(label(R.string.inkflow_quick_ai)) == null && NativeReadingSessions.activeFor(book.id) == null
+            }
+            instrumentation.waitForIdleSync()
+        }
+
+        fun closeReaderAndReopen() {
+            val before = profileBytes()
+            val requestIds = attempts().map { it.getString("requestId") }.toSet()
+            val actionCount = rows("tb_agent_actions").size
+            closeReaderToHost()
+            clickFresh(REOPEN_READER)
+            await("same_book_reentered_in_fresh_reader_composition") {
+                readerVisible.value && findLabel(label(R.string.inkflow_quick_ai)) != null &&
+                    NativeReadingSessions.activeFor(book.id) != null
+            }
+            cumulativeCheckpoint(requestIds, actionCount, before)
+        }
+
         fun passive() {
             quiet(expectedRequests = 0)
             assertEquals("selection_draft_open_close_never_write_profile_or_actions", profileBefore, profileBytes())
@@ -328,7 +578,9 @@ class NativeReaderPreferenceObservationUiTest {
                                     onDismiss = { f.componentVisible.value = false }, book = f.book, store = store,
                                     docked = true, visible = f.componentVisible.value,
                                     readingSessionId = requireNotNull(componentSession).id)
-                                else ReaderScreen(f.book, store, remember { SnackbarHostState() }, 120, {})
+                                else if (f.readerVisible.value) ReaderScreen(f.book, store,
+                                    remember { SnackbarHostState() }, 120, { f.readerVisible.value = false })
+                                else Button(onClick = { f.readerVisible.value = true }) { Text(REOPEN_READER) }
                             }
                         }
                     }
@@ -494,6 +746,44 @@ class NativeReaderPreferenceObservationUiTest {
             Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text) }))
         await("updated_composer") { draft() == text }
     }
+    /** Reacquire the active-window node on every poll; never retain a node across a UI transition. */
+    private fun clickFresh(label: String) {
+        await("fresh_enabled_control_click") {
+            clickable(findLabel(label))?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true
+        }
+        instrumentation.waitForIdleSync()
+    }
+
+    private fun scrollToFresh(label: String, actionable: Boolean = false, forward: Boolean = true) {
+        var direction = forward
+        var previous: List<String>? = null
+        var stationary = 0
+        await("bounded_settings_scroll_to_control:$label") {
+            val current = nodes()
+            val matches = current.filter {
+                !it.isEditable && (it.text?.toString() == label || it.contentDescription?.toString() == label)
+            }
+            if (matches.any { !actionable || clickable(it) != null }) true
+            else {
+                // Tab loading can shrink the page and clamp its scroll offset. Search both ways
+                // inside the original deadline, as the existing settings UI suite does.
+                if (matches.isEmpty()) {
+                    val labels = current.map { "${it.text}|${android.graphics.Rect().also(it::getBoundsInScreen)}" }
+                    stationary = if (labels == previous) stationary + 1 else 0
+                    previous = labels
+                    current.firstOrNull { it.isScrollable && it.isEnabled && it.isVisibleToUser }?.let {
+                        if (stationary >= 3) { direction = !direction; stationary = 0 }
+                        val moved = it.performAction(if (direction) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+                            else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                        if (!moved) { direction = !direction; stationary = 0 }
+                        instrumentation.waitForIdleSync()
+                    }
+                }
+                false
+            }
+        }
+    }
+
     private fun await(description: String, condition: () -> Boolean) {
         val until = SystemClock.uptimeMillis() + 15_000
         do {
@@ -504,6 +794,7 @@ class NativeReaderPreferenceObservationUiTest {
         throw AssertionError("Timed out waiting for $description")
     }
     private companion object {
+        const val REOPEN_READER = "Reopen disposable reader"
         const val KEY = "outputStructure"
         const val PROMPT = "Explain the sentence about the quiet library window."
         const val ANSWER = "M6 local observation answer."

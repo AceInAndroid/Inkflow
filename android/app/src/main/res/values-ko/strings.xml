@@ -563,7 +563,7 @@
     <string name="reader_preferences_balanced">적당하게</string>
     <string name="reader_preferences_detailed">자세하게</string>
     <string name="reader_preferences_confirm_title">설명 선호 확인</string>
-    <string name="reader_preferences_confirm_body">“%1$s”을 모든 책에 적용할 설명 선호로 저장할까요? 베타가 켜진 동안 직접 요청한 AI 설명에만 적용됩니다. 지금은 독서 행동을 수집하거나 모델을 호출하지 않습니다.</string>
+    <string name="reader_preferences_confirm_body">“%1$s”을 여러 책에서 사용할 AI 답변 선호로 저장할까요? 베타가 켜진 동안 직접 전송한 책 질문과 설명 요청에만 적용됩니다. 확인만으로 형식 관찰을 추가하거나 모델을 호출하지 않습니다.</string>
     <string name="reader_preferences_confirm">확인</string>
     <string name="reader_preferences_reject">이 선호 거부</string>
     <string name="reader_preferences_reject_confirm">“%1$s”을 거부하고 기본 설명으로 돌아갈까요? 모든 책에 적용되며 선호 기록에서 실행 취소할 수 있습니다.</string>

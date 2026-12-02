@@ -1,0 +1,12 @@
+{
+  "passed": 1,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 1,
+  "completed": true,
+  "durationSeconds": 26.32,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceObservationUiTest.threeRealReaderSessionsRequireSettingsApprovalBeforeFourthChatAdoptsBullets": 0
+  }
+}
