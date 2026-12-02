@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "meetsTwoHourGate": true,
+  "activeReadingMs": 7200925,
+  "requestedSeconds": 7200,
+  "turnCount": 5353,
+  "requestCount": 0,
+  "backgroundRestores": 118,
+  "processRestores": 1,
+  "crashCount": 0,
+  "anrCount": 0,
+  "peakPssKiB": 344322,
+  "peakNativeHeapBytes": 40473696,
+  "pssBudgetMiB": 1024,
+  "stageMemory": [
+    {
+      "firstPssKiB": 320948,
+      "lastPssKiB": 284046,
+      "firstNativeHeapBytes": 28768320,
+      "lastNativeHeapBytes": 33865392
+    },
+    {
+      "firstPssKiB": 325926,
+      "lastPssKiB": 247898,
+      "firstNativeHeapBytes": 31563728,
+      "lastNativeHeapBytes": 27432288
+    }
+  ]
+}

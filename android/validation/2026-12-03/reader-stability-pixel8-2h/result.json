@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "meetsTwoHourGate": true,
+  "activeReadingMs": 7200925,
+  "requestedSeconds": 7200,
+  "turnCount": 5353,
+  "requestCount": 0,
+  "backgroundRestores": 118,
+  "processRestores": 1,
+  "crashCount": 0,
+  "anrCount": 0,
+  "peakPssKiB": 344322,
+  "peakNativeHeapBytes": 40473696,
+  "pssBudgetMiB": 1024,
+  "stageMemory": [
+    {
+      "firstPssKiB": 320948,
+      "lastPssKiB": 284046,
+      "firstNativeHeapBytes": 28768320,
+      "lastNativeHeapBytes": 33865392
+    },
+    {
+      "firstPssKiB": 325926,
+      "lastPssKiB": 247898,
+      "firstNativeHeapBytes": 31563728,
+      "lastNativeHeapBytes": 27432288
+    }
+  ],
+  "runId": "5fe05170-bb07-4762-9467-73e4bfb2c344",
+  "exitEvidenceAvailable": true,
+  "ownedFixtureCleaned": true,
+  "forceStopBoundaries": [
+    {
+      "forceStopSucceeded": true,
+      "pidAbsent": true
+    }
+  ],
+  "installedApkSha256": [
+    "a056f4072bc99affcb2f9d34bf057ed25b52d934fe716d1915676908bea0628b",
+    "acbface7dacc51cad615c9b8b1dfe22e4834f1bb5a12fa6d369b239613fd3868"
+  ]
+}

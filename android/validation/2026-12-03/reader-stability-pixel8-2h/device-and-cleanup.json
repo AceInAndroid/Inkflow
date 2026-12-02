@@ -1,0 +1,17 @@
+{
+  "serial": "192.168.31.202:40845",
+  "model": "Pixel 8",
+  "api": 37,
+  "release": "17",
+  "fingerprint": "google/shiba_beta/shiba:17/CP21.260306.017/15063635:user/release-keys",
+  "sourceEpubSha256": "db667ee3625a0a78667fefa0d5435d4bfec520b1182fae37ce166226166e7f76",
+  "testOwnedRootsVerifiedAbsent": [
+    "reader-stability-fixture-5fe05170-bb07-4762-9467-73e4bfb2c344",
+    "reader-stability-bootstrap-91ab72eb-af7e-45e5-80a1-0dc3b699db98",
+    "reader-stability-bootstrap-e0683808-47cd-432f-a75a-5d0b391658bf",
+    "reader-stability-bootstrap-ba60c109-c375-4548-a290-94e2fb1d1532"
+  ],
+  "ownedPrivateInputRemoved": true,
+  "sourceUserFilePreserved": true,
+  "note": "Metadata read after terminal success. Only specifically attested test roots and exact owned cache/validation-book.epub removed. Numeric reports remain; no user library/preferences deletion."
+}
