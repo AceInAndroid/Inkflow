@@ -1,11 +1,13 @@
 # Native ReaderProfile foundation (C5, preliminary)
 
-Status: shared-core rules plus native atomic state/whole-database transport binding.
-Authorized confirm/reject/reset/history/30-day undo now have an internal adapter
-through NativeReadingActions. Versioned global WebDAV delta now has a separate
-privacy-preserving native adapter. Native collection, production UI/authorization
-wiring and gateway adoption/audit remain disabled or pending. Historical foundation results and the
-December 3 increments are recorded below; they do not complete C5 or M6.
+Status: shared-core rules, atomic native state/actions and portable transport are implemented.
+The native settings surface now exposes a device-local default-off gate and explicit
+explanation-depth confirmation/rejection/reset/history/30-day undo through
+NativeReadingActions. Explicit chat/explain can adopt confirmed typed preferences;
+each gateway attempt records only the exact adopted keys. Fresh device acceptance
+is recorded in [the explicit-use report](../../android/validation/2026-12-03/preference-adoption/acceptance.md).
+Behavioral observation collection remains absent. These increments do not complete C5 or M6.
+Earlier sections below describe their own historical slice, not the current caller graph.
 Fresh transport evidence: [December 3 acceptance](../../android/validation/2026-12-03/preference-state/acceptance.md).
 Historical complete-suite failures remain recorded: API31 library navigation,
 API34 initial TXT page and API34 initial EPUB anchor. The latest chapter-load
@@ -505,3 +507,41 @@ The API31 hardware-key test fails before dispatching any key; cached/following
 snapshot reads disagree on spinner/body after the deadline. Cache staleness versus
 late content completion is not yet established. All626 frozen sources match.
 The complete Android release gate remains open; focused passes do not override it.
+
+
+## Explicit preference use and audited request adoption (December 3)
+
+`ReaderPreferenceSettings` is mounted in the existing AI settings entry from both
+Settings and the reading AI panel using their existing BookStore. The device-only
+`NativeAiStore.readingPreferencesEnabled` gate defaults off and is never portable.
+A disabled gate retains decisions. A malformed/opaque preference cannot prevent
+turning off this independent gate. The current UI offers explanationDepth only;
+other known confirmed keys may contribute only their existing fixed vocabulary.
+There is no observation writer, free-text prompt injection or implicit model send.
+
+`NativeReaderPreferenceActions.presentation` captures the displayed choice and its
+state/reset-fence expectation under the library mutation gate. A fresh local
+candidate takes presentation precedence over an expired rejected register; only a
+confirmed winning register is eligible for prompt projection. The action path uses
+abort-on-conflict writes so imported UNIQUE constraints cannot silently replace
+another preference. Confirmation, rejection, reset and undo retain the existing
+explicit authorization, transaction, monotonic revision and conflict checks.
+
+`NativeAiGateway` supplies this projection to the existing `AiContextAssembler` only
+when the local gate is enabled. Only explicitly authorized reading.chat/explain
+without generation authorization consult it. Each transport attempt reprojects
+the current state, including after a retry. `PreparedAiRequest` captures an immutable
+adopted-key list that all observations for that attempt share. The private attempt
+journal validates/sorts the prompt-capable key list, reads old missing fields as
+empty and stores no preference values, witnesses or prompts. Translation, generation,
+provider tests, ordinary reading, settings/navigation and gate changes stay outside
+this adoption path.
+
+Current verification and frozen artifacts are documented in the explicit-use
+report linked above. The isolated UI test runs the actual AI settings Dialog through
+NativeReaderStabilityRunner, with the Activity application's real locale/private
+preferences; it uses a calibrated loopback request canary. Activity close/relaunch
+proves persistence across Activity replacement. Its runner rejects Android's
+attached-window recreate path, so this suite does **not** establish configuration
+recreation or actual process-death persistence. Historical harness failures remain
+in the report rather than being recounted as passing product cases.

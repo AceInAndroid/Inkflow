@@ -1,0 +1,36 @@
+{
+  "passed": 10,
+  "conditionalSkipped": 1,
+  "failed": 0,
+  "terminalCases": 11,
+  "durationSeconds": 119.404,
+  "runner": "androidx.test.runner.AndroidJUnitRunner",
+  "command": [
+    "/Users/bingzhang/Library/Android/sdk/platform-tools/adb",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "-e",
+    "class",
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest,com.aceinandroid.inkflow.ReaderVolumeKeysTest,com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest",
+    "com.aceinandroid.inkflow.test/androidx.test.runner.AndroidJUnitRunner"
+  ],
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubSourceVisitAndReturnRoundTripExactOffsetsAndCfis": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubExplicitDestinationsTakePrecedenceOverSavedOpeningCfi": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.backgroundingTxtAtMiddlePreservesProgressAndOffset": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi": 0,
+    "com.aceinandroid.inkflow.NativeReaderLifecycleTest.explicitlySelectedInstalledEpubBuildsEveryChapterLayout": -4,
+    "com.aceinandroid.inkflow.ReaderVolumeKeysTest.volumeDownMovesFromChapterToVisibleText": 0,
+    "com.aceinandroid.inkflow.ReaderVolumeKeysTest.readerConsumesVolumeKeysOnlyWhenEnabled": 0,
+    "com.aceinandroid.inkflow.ReaderVolumeKeysTest.volumeUpOpensPreviousChapterAtItsEnd": 0,
+    "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest.phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel": 0,
+    "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest.phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel": 0,
+    "com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest.freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization": 0
+  }
+}

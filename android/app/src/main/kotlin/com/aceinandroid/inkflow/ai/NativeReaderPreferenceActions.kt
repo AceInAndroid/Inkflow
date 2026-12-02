@@ -2,9 +2,11 @@ package com.aceinandroid.inkflow.ai
 
 import android.content.ContentValues
 import android.database.MatrixCursor
+import android.database.sqlite.SQLiteDatabase
 import com.aceinandroid.inkflow.BookStore
 import com.aceinandroid.inkflow.NativeLibraryMutationGate
 import com.aceinandroid.inkflow.NativePortableProfileResets
+import com.aceinandroid.inkflow.core.ai.ReaderPreferenceContext
 import com.aceinandroid.inkflow.core.ai.ReaderPreferenceRegister
 import com.aceinandroid.inkflow.core.ai.ReaderPreferenceVocabulary
 import com.aceinandroid.inkflow.core.ai.ReaderProfileCodec
@@ -15,6 +17,13 @@ import org.json.JSONObject
 
 /** Captured under the restore gate; null rows and retained reset markers are part of the hash. */
 internal data class NativeReaderPreferenceExpectation(val key: String, val hash: String)
+
+/** A validated local display snapshot. Its expectation includes the retained reset fences. */
+internal data class NativeReaderPreferencePresentation(
+    val expectation: NativeReaderPreferenceExpectation,
+    val choice: String?,
+    val status: ReaderProfileStatus?,
+)
 
 /** Only constructed by NativeReadingActions: same SQLite transaction, snapshot and action journal. */
 internal class NativeReaderPreferenceActions(
@@ -33,6 +42,30 @@ internal class NativeReaderPreferenceActions(
     fun expectation(key: String): NativeReaderPreferenceExpectation = locked {
         NativeReaderPreferenceExpectation(key, current(key).hash)
     }
+
+    fun presentation(key: String): NativeReaderPreferencePresentation = locked {
+        val captured = current(key)
+        val effective = winner(captured)?.effective
+        val candidate = captured.state?.candidate
+        @Suppress("UNCHECKED_CAST")
+        val candidateValue = candidate?.let { ReaderProfileCodec.encode(it)["value"] as Map<String, Any?> }
+        NativeReaderPreferencePresentation(NativeReaderPreferenceExpectation(key, captured.hash),
+            candidateValue?.let { ReaderPreferenceVocabulary.choice(key, it) }
+                ?: effective?.let { ReaderPreferenceVocabulary.choice(key, it.value) },
+            candidate?.status ?: effective?.status)
+    }
+
+    /** No opaque/legacy/candidate data becomes prompt text. Read-only, under the restore gate. */
+    fun contextProjection(): ReaderPreferenceContext.Projection = locked {
+        ReaderPreferenceContext.project(ReaderPreferenceVocabulary.choices.keys.mapNotNull { key ->
+            // A corrupt/unknown preference remains inert; it must not disable ordinary explicit chat.
+            runCatching { winner(current(key)) }.getOrNull()
+        })
+    }
+
+    private fun winner(captured: Captured): ReaderPreferenceRegister.Record? =
+        (listOfNotNull(captured.state?.register) + captured.markers.map(NativePortableProfileResets::register))
+            .reduceOrNull(ReaderPreferenceRegister::merge)
 
     fun confirm(expected: NativeReaderPreferenceExpectation, choice: String, deviceId: String,
         userAuthorized: Boolean): String = decide(expected, choice, deviceId, userAuthorized, "confirm")
@@ -246,7 +279,8 @@ internal class NativeReaderPreferenceActions(
 
     private fun write(state: NativeReaderPreferenceState.State, exists: Boolean) {
         val values = NativeReaderPreferenceState.values(state)
-        if (exists) check(db.update(table, values, "profile_key COLLATE BINARY = ?", arrayOf(state.key)) == 1)
+        if (exists) check(db.updateWithOnConflict(table, values, "profile_key COLLATE BINARY = ?",
+            arrayOf(state.key), SQLiteDatabase.CONFLICT_ABORT) == 1)
         else check(db.insertOrThrow(table, null, values) != -1L)
     }
 

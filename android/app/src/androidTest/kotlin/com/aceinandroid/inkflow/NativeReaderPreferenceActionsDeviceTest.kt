@@ -361,6 +361,112 @@ class NativeReaderPreferenceActionsDeviceTest {
         assertArrayEquals(sourceBytes, path.readBytes())
     }
 
+    @Test fun presentationCapturesTheDisplayedChoiceStatusAndConflictExpectation() = fixture {
+        val empty = profile.presentation(key)
+        assertNull(empty.choice); assertNull(empty.status)
+        assertEquals(profile.expectation(key), empty.expectation)
+        val id = profile.confirm(empty.expectation, "detailed", "device", true)
+        val confirmed = profile.presentation(key)
+        assertEquals("detailed", confirmed.choice)
+        assertEquals(ReaderProfileStatus.CONFIRMED, confirmed.status)
+        assertNotEquals(empty.expectation, confirmed.expectation)
+        val before = databaseHash()
+        rejected { profile.reset(empty.expectation, "device", true) }
+        assertEquals(before, databaseHash())
+        assertEquals(NativeReadingUndoResult.UNDONE, profile.undo(id, confirmed.expectation, "device", true))
+        assertNull(profile.presentation(key).choice)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+    }
+
+    @Test fun projectionIncludesOnlyConfirmedFixedHintsAndReadDoesNotWrite() = fixture {
+        ReaderPreferenceVocabulary.choices.forEach { (preference, choices) ->
+            profile.confirm(profile.expectation(preference), choices.first(), "device", true)
+        }
+        val before = databaseHash()
+        val projection = profile.contextProjection()
+        assertEquals(listOf("explanationDepth", "explanationOrder", "outputStructure", "teachingStyle"), projection.adoptedKeys)
+        assertTrue(projection.instructions.contains("Keep explanations concise."))
+        assertEquals(before, databaseHash())
+    }
+
+    @Test fun candidateRejectedAndResetNeverProduceAdoptedHints() = fixture {
+        val candidate = ReaderProfileRules.recordEvidence(null, key, mapOf("depth" to "brief"),
+            "real-local-session", now, explicit = true)
+        put(NativeReaderPreferenceState.create(key, null, 0, candidate))
+        assertEquals(ReaderProfileStatus.CANDIDATE, profile.presentation(key).status)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+        profile.reject(profile.presentation(key).expectation, "brief", "device", true)
+        assertEquals(ReaderProfileStatus.REJECTED, profile.presentation(key).status)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+        profile.reset(profile.presentation(key).expectation, "device", true)
+        assertNull(profile.presentation(key).status)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+    }
+
+    @Test fun freshCandidateAfterExpiredRejectionIsDisplayedButNeverAdopted() = fixture {
+        profile.reject(profile.expectation(key), "detailed", "device", true)
+        val previous = state()
+        now += ReaderProfileRules.REJECTION_MILLIS
+        val candidate = ReaderProfileRules.recordEvidence(null, key, mapOf("depth" to "brief"),
+            "later-real-session", now, explicit = true)
+        put(NativeReaderPreferenceState.create(key, previous.register, previous.observedCounter!!, candidate))
+        val before = databaseHash()
+        assertEquals("brief", profile.presentation(key).choice)
+        assertEquals(ReaderProfileStatus.CANDIDATE, profile.presentation(key).status)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+        assertEquals(before, databaseHash())
+    }
+
+    @Test fun retainedResetFenceHidesAnUnacknowledgedConfirmedChoiceWithoutMutatingIt() = fixture {
+        profile.confirm(profile.expectation(key), "brief", "device", true)
+        marker(50)
+        val before = databaseHash()
+        assertNull(profile.presentation(key).choice)
+        assertNull(profile.presentation(key).status)
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+        assertEquals(before, databaseHash())
+        profile.confirm(profile.presentation(key).expectation, "balanced", "device", true)
+        assertEquals("balanced", profile.presentation(key).choice)
+        assertEquals(listOf(key), profile.contextProjection().adoptedKeys)
+    }
+
+    @Test fun legacyOpaqueAndMalformedProjectionStayInertAndPreserveBytes() = fixture {
+        profile.confirm(profile.expectation(key), "brief", "device", true)
+        val raw = db.rawQuery("SELECT value_json FROM tb_reader_profile_items WHERE profile_key = ?", arrayOf(key))
+            .use { check(it.moveToFirst()); it.getString(0) }
+        val unknown = JSONObject(raw).put("schemaVersion", 999).toString()
+        for (value in listOf("{\"depth\":\"brief\"}", unknown)) {
+            db.update("tb_reader_profile_items", ContentValues().apply { put("value_json", value) },
+                "profile_key = ?", arrayOf(key))
+            val before = databaseHash()
+            rejected { profile.presentation(key) }
+            assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+            assertEquals(before, databaseHash())
+        }
+        db.update("tb_reader_profile_items", ContentValues().apply { put("value_json", raw); put("status", "rejected") },
+            "profile_key = ?", arrayOf(key))
+        val before = databaseHash()
+        rejected { profile.presentation(key) }
+        assertTrue(profile.contextProjection().adoptedKeys.isEmpty())
+        assertEquals(before, databaseHash())
+    }
+
+    @Test fun importedReplaceConstraintCannotDeleteAnotherProfileDuringAuthorizedDecision() = fixture {
+        val sql = db.rawQuery("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = ?",
+            arrayOf("tb_reader_profile_items")).use { check(it.moveToFirst()); it.getString(0) }
+        db.execSQL("DROP TABLE tb_reader_profile_items")
+        db.execSQL(sql.substringBeforeLast(")") + ", UNIQUE(status) ON CONFLICT REPLACE)")
+        profile.confirm(profile.expectation(key), "brief", "device", true)
+        val other = "teachingStyle"
+        profile.reject(profile.expectation(other), "direct", "device", true)
+        val before = databaseHash()
+        rejected { profile.confirm(profile.expectation(other), "examples", "device", true) }
+        assertEquals(before, databaseHash())
+        assertEquals(2, count("tb_reader_profile_items"))
+        assertEquals("brief", profile.presentation(key).choice)
+        assertEquals(ReaderProfileStatus.REJECTED, profile.presentation(other).status)
+    }
+
     private class Worker(action: () -> Unit) {
         private val task = FutureTask<Unit> { action() }
         val thread = Thread(task, "preference-actions-gate-test").apply { isDaemon = true; start() }

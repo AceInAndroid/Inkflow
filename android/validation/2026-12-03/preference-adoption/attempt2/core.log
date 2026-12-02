@@ -1,0 +1,22 @@
+Reusing configuration cache.
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlinJvm
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses
+> Task :core:jvmJar
+
+> Task :core:compileTestKotlinJvm
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/AiRequestPreflightTest.kt:19:37 The corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses
+> Task :core:jvmTest
+
+BUILD SUCCESSFUL in 5s
+5 actionable tasks: 5 executed
+Configuration cache entry reused.

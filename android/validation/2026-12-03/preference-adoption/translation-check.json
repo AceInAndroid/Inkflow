@@ -1,0 +1,11 @@
+{
+  "prefix": "reader_preferences_",
+  "keysPerLanguage": 37,
+  "languages": [
+    "values",
+    "values-zh",
+    "values-ja",
+    "values-ko"
+  ],
+  "issues": []
+}

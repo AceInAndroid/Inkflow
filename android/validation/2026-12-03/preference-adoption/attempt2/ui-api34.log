@@ -1,0 +1,407 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest:
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:229)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$eoTg7ISHhyGLnOl_bACwnaXKEaw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem(NativeReaderPreferenceSettingsUiTest.kt:227)
+
+INSTRUMENTATION_STATUS: stream=
+Error in choicesRequireExplicitConfirmationAndDisablingPreservesThem(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:229)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$eoTg7ISHhyGLnOl_bACwnaXKEaw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem(NativeReaderPreferenceSettingsUiTest.kt:227)
+
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:320)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$XhfESz9n_Kbmu1fcLnkEfgiRY4Y(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced(NativeReaderPreferenceSettingsUiTest.kt:315)
+
+INSTRUMENTATION_STATUS: stream=
+Error in rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:320)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$XhfESz9n_Kbmu1fcLnkEfgiRY4Y(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced(NativeReaderPreferenceSettingsUiTest.kt:315)
+
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:295)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$OEsH9XNGsMhTnKdpo7g32MHUQQ0(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(NativeReaderPreferenceSettingsUiTest.kt:293)
+
+INSTRUMENTATION_STATUS: stream=
+Error in staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:295)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$OEsH9XNGsMhTnKdpo7g32MHUQQ0(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(NativeReaderPreferenceSettingsUiTest.kt:293)
+
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:217)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$bTWSw3gzVNo5SpMFA7-fsz30oJw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda11.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation(NativeReaderPreferenceSettingsUiTest.kt:212)
+
+INSTRUMENTATION_STATUS: stream=
+Error in betaDefaultsOffAndPersistsAcrossActivityRecreation(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:217)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$bTWSw3gzVNo5SpMFA7-fsz30oJw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda11.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation(NativeReaderPreferenceSettingsUiTest.kt:212)
+
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityRecreation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: gate state
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:386)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:380)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:144)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:339)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$7TJ6qUlTRoot7aGfOZEFcHdxUgk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda10.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes(NativeReaderPreferenceSettingsUiTest.kt:327)
+
+INSTRUMENTATION_STATUS: stream=
+Error in opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: gate state
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:386)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:380)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:144)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:339)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$7TJ6qUlTRoot7aGfOZEFcHdxUgk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda10.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes(NativeReaderPreferenceSettingsUiTest.kt:327)
+
+INSTRUMENTATION_STATUS: test=opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize$lambda$0$0(NativeReaderPreferenceSettingsUiTest.kt:356)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$DWjoKoDkv3ESXHHqGvqMtKy_alk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize(NativeReaderPreferenceSettingsUiTest.kt:354)
+
+INSTRUMENTATION_STATUS: stream=
+Error in allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize$lambda$0$0(NativeReaderPreferenceSettingsUiTest.kt:356)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$DWjoKoDkv3ESXHHqGvqMtKy_alk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize(NativeReaderPreferenceSettingsUiTest.kt:354)
+
+INSTRUMENTATION_STATUS: test=allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:256)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$p9_UhC45m8gAgbbs_bGgHJl9H9c(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda13.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime(NativeReaderPreferenceSettingsUiTest.kt:254)
+
+INSTRUMENTATION_STATUS: stream=
+Error in resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:256)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$p9_UhC45m8gAgbbs_bGgHJl9H9c(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda13.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime(NativeReaderPreferenceSettingsUiTest.kt:254)
+
+INSTRUMENTATION_STATUS: test=resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 25.231
+There were 7 failures:
+1) choicesRequireExplicitConfirmationAndDisablingPreservesThem(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:229)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$eoTg7ISHhyGLnOl_bACwnaXKEaw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem(NativeReaderPreferenceSettingsUiTest.kt:227)
+2) rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:320)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$XhfESz9n_Kbmu1fcLnkEfgiRY4Y(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda7.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced(NativeReaderPreferenceSettingsUiTest.kt:315)
+3) staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:295)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$OEsH9XNGsMhTnKdpo7g32MHUQQ0(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda3.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(NativeReaderPreferenceSettingsUiTest.kt:293)
+4) betaDefaultsOffAndPersistsAcrossActivityRecreation(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:217)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$bTWSw3gzVNo5SpMFA7-fsz30oJw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda11.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityRecreation(NativeReaderPreferenceSettingsUiTest.kt:212)
+5) opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: gate state
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:386)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:380)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:144)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes$lambda$1(NativeReaderPreferenceSettingsUiTest.kt:339)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$7TJ6qUlTRoot7aGfOZEFcHdxUgk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda10.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes(NativeReaderPreferenceSettingsUiTest.kt:327)
+6) allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize$lambda$0$0(NativeReaderPreferenceSettingsUiTest.kt:356)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$DWjoKoDkv3ESXHHqGvqMtKy_alk(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize(NativeReaderPreferenceSettingsUiTest.kt:354)
+7) resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest)
+java.lang.AssertionError: expected:<true> but was:<false>
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.failNotEquals(Assert.java:835)
+	at org.junit.Assert.assertEquals(Assert.java:120)
+	at org.junit.Assert.assertEquals(Assert.java:146)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.waitGate(NativeReaderPreferenceSettingsUiTest.kt:147)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.toggle(NativeReaderPreferenceSettingsUiTest.kt:152)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:256)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$p9_UhC45m8gAgbbs_bGgHJl9H9c(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda13.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:192)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:167)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime(NativeReaderPreferenceSettingsUiTest.kt:254)
+
+FAILURES!!!
+Tests run: 7,  Failures: 7
+
+
+INSTRUMENTATION_CODE: -1

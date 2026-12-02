@@ -547,4 +547,43 @@
     <string name="inkflow_outline_empty">이 범위에 개요가 없습니다. 범위를 선택하고 Wiki 생성을 확인하거나 기존 작업을 확인하세요.</string>
     <string name="inkflow_outline_generate">Wiki 개요 생성</string>
     <string name="inkflow_outline_loading">기기의 도서 자료를 불러오는 중…</string>
+
+    <!-- Explicit, device-gated reading preferences. -->
+    <string name="reader_preferences_beta">독서 선호 설정(베타)</string>
+    <string name="reader_preferences_scope">직접 확인한 설명 선호만 사용합니다. 독서 행동은 자동 수집하지 않습니다. 이 설정을 열거나 변경해도 모델을 호출하지 않습니다.</string>
+    <string name="reader_preferences_off">이 기기에서 꺼져 있습니다. 저장한 선택은 유지되며 다시 켜면 사용할 수 있습니다.</string>
+    <string name="reader_preferences_loading">저장한 선호 설정을 불러오는 중…</string>
+    <string name="reader_preferences_retry">선호 설정 다시 불러오기</string>
+    <string name="reader_preferences_depth">설명 상세 수준</string>
+    <string name="reader_preferences_default">기본값: 확인한 설명 선호가 없습니다.</string>
+    <string name="reader_preferences_confirmed">저장 및 직접 확인됨: %1$s. 베타가 켜져 있을 때만 사용합니다.</string>
+    <string name="reader_preferences_rejected">거부됨: %1$s. 이 선호를 사용하지 않고 기본 설명을 사용합니다.</string>
+    <string name="reader_preferences_unconfirmed">확인되지 않았습니다. 직접 선택할 때까지 기본 설명을 사용합니다.</string>
+    <string name="reader_preferences_brief">간결하게</string>
+    <string name="reader_preferences_balanced">적당하게</string>
+    <string name="reader_preferences_detailed">자세하게</string>
+    <string name="reader_preferences_confirm_title">설명 선호 확인</string>
+    <string name="reader_preferences_confirm_body">“%1$s”을 모든 책에 적용할 설명 선호로 저장할까요? 베타가 켜진 동안 직접 요청한 AI 설명에만 적용됩니다. 지금은 독서 행동을 수집하거나 모델을 호출하지 않습니다.</string>
+    <string name="reader_preferences_confirm">확인</string>
+    <string name="reader_preferences_reject">이 선호 거부</string>
+    <string name="reader_preferences_reject_confirm">“%1$s”을 거부하고 기본 설명으로 돌아갈까요? 모든 책에 적용되며 선호 기록에서 실행 취소할 수 있습니다.</string>
+    <string name="reader_preferences_reset">설명 선호 초기화</string>
+    <string name="reader_preferences_reset_confirm">저장한 설명 선택을 지우고 모든 책에서 기본값으로 돌아갈까요? 베타 스위치는 유지됩니다. 상태가 바뀌지 않고 유효 기간이 지나지 않았다면 기록에서 초기화를 실행 취소할 수 있습니다.</string>
+    <string name="reader_preferences_history">선호 작업 기록</string>
+    <string name="reader_preferences_hide_history">선호 기록 접기</string>
+    <string name="reader_preferences_history_scope">이 기기의 모든 책에 적용되는 설명 선호 작업입니다. 실행 취소는 30일 동안 가능하며 이후 변경 사항을 확인합니다.</string>
+    <string name="reader_preferences_history_empty">표시할 선호 작업이 없습니다.</string>
+    <string name="reader_preferences_action_confirm">설명 선호 확인됨</string>
+    <string name="reader_preferences_action_reject">설명 선호 거부됨</string>
+    <string name="reader_preferences_action_reset">설명 선호 초기화됨</string>
+    <string name="reader_preferences_undo_confirm">%2$s의 “%1$s” 작업을 실행 취소할까요? 이후 변경 사항이 있거나 유효 기간이 지나면 실행 취소할 수 없습니다.</string>
+    <string name="reader_preferences_saved">선호가 저장되었습니다.</string>
+    <string name="reader_preferences_undone">실행 취소됨</string>
+    <string name="reader_preferences_changed">확인하는 동안 선호가 바뀌었습니다. 새로 불러온 상태를 확인하고 다시 시도하세요.</string>
+    <string name="reader_preferences_undo_conflict">이후에 선호가 바뀌어 실행 취소할 수 없습니다. 현재 선택을 유지했습니다.</string>
+    <string name="reader_preferences_undo_expired">이 작업은 유효 기간이 지나 실행 취소할 수 없습니다.</string>
+    <string name="reader_preferences_undo_already">이미 실행 취소된 작업입니다.</string>
+    <string name="reader_preferences_undo_unavailable">이 작업은 더 이상 실행 취소할 수 없습니다. 현재 선택을 유지했습니다.</string>
+    <string name="reader_preferences_failed">선호를 불러오거나 저장하지 못했습니다. 다시 불러온 후 시도하세요.</string>
+    <string name="reader_preferences_timestamp">%1$s · %2$s</string>
 </resources>

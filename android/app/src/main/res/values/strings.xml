@@ -342,4 +342,43 @@
     <string name="inkflow_outline_empty">No outline results in this scope. Choose a scope and confirm generation to build the Wiki, or review your existing task.</string>
     <string name="inkflow_outline_generate">Generate Wiki outline</string>
     <string name="inkflow_outline_loading">Loading local book materials…</string>
+
+    <!-- Explicit, device-gated reading preferences. -->
+    <string name="reader_preferences_beta">Reading preferences (Beta)</string>
+    <string name="reader_preferences_scope">Uses only explanation preferences you explicitly confirm. Reading behavior is not collected automatically. Opening or changing these settings does not contact a model.</string>
+    <string name="reader_preferences_off">Off on this device. Saved choices are kept for when you enable this again.</string>
+    <string name="reader_preferences_loading">Loading saved preferences…</string>
+    <string name="reader_preferences_retry">Reload preferences</string>
+    <string name="reader_preferences_depth">Explanation depth</string>
+    <string name="reader_preferences_default">Default: no confirmed explanation preference.</string>
+    <string name="reader_preferences_confirmed">Saved and explicitly confirmed: %1$s. Used only while Beta is on.</string>
+    <string name="reader_preferences_rejected">Rejected: %1$s. This choice is not used; explanations use the default.</string>
+    <string name="reader_preferences_unconfirmed">Not confirmed. Explanations use the default until you explicitly choose.</string>
+    <string name="reader_preferences_brief">Brief</string>
+    <string name="reader_preferences_balanced">Balanced</string>
+    <string name="reader_preferences_detailed">Detailed</string>
+    <string name="reader_preferences_confirm_title">Confirm explanation preference</string>
+    <string name="reader_preferences_confirm_body">Save “%1$s” as your explanation preference across books? This applies only to AI explanations you explicitly request while Beta is on. No reading behavior is collected and no model is called now.</string>
+    <string name="reader_preferences_confirm">Confirm</string>
+    <string name="reader_preferences_reject">Reject this preference</string>
+    <string name="reader_preferences_reject_confirm">Reject “%1$s” and return to default explanations? This decision is saved across books and can be undone in preference history.</string>
+    <string name="reader_preferences_reset">Reset explanation preference</string>
+    <string name="reader_preferences_reset_confirm">Clear the saved explanation choice and return to the default across books? The Beta switch stays as it is. You can undo this reset from preference history if the state has not changed and the action has not expired.</string>
+    <string name="reader_preferences_history">Preference action history</string>
+    <string name="reader_preferences_hide_history">Hide preference history</string>
+    <string name="reader_preferences_history_scope">Explanation preference actions across all books on this device. Undo is available for 30 days and checks for later changes.</string>
+    <string name="reader_preferences_history_empty">No preference actions available.</string>
+    <string name="reader_preferences_action_confirm">Explanation preference confirmed</string>
+    <string name="reader_preferences_action_reject">Explanation preference rejected</string>
+    <string name="reader_preferences_action_reset">Explanation preference reset</string>
+    <string name="reader_preferences_undo_confirm">Undo “%1$s” from %2$s? Later changes or an expired action prevent undo.</string>
+    <string name="reader_preferences_saved">Preference saved.</string>
+    <string name="reader_preferences_undone">Undone</string>
+    <string name="reader_preferences_changed">The preference changed while you were reviewing it. Review the refreshed state and try again.</string>
+    <string name="reader_preferences_undo_conflict">Cannot undo because the preference changed later. The current choice has been kept.</string>
+    <string name="reader_preferences_undo_expired">This action has expired and can no longer be undone.</string>
+    <string name="reader_preferences_undo_already">This action was already undone.</string>
+    <string name="reader_preferences_undo_unavailable">This action is no longer available to undo. The current choice has been kept.</string>
+    <string name="reader_preferences_failed">Could not load or save the preference. Reload and try again.</string>
+    <string name="reader_preferences_timestamp">%1$s · %2$s</string>
 </resources>

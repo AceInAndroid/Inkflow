@@ -1,0 +1,348 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderLifecycleTest:
+INSTRUMENTATION_STATUS: test=epubSourceVisitAndReturnRoundTripExactOffsetsAndCfis
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=epubSourceVisitAndReturnRoundTripExactOffsetsAndCfis
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=epubExplicitDestinationsTakePrecedenceOverSavedOpeningCfi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=epubExplicitDestinationsTakePrecedenceOverSavedOpeningCfi
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=backgroundingTxtAtMiddlePreservesProgressAndOffset
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=backgroundingTxtAtMiddlePreservesProgressAndOffset
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=explicitlySelectedInstalledEpubBuildsEveryChapterLayout
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderLifecycleTest
+INSTRUMENTATION_STATUS: current=5
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stack=org.junit.AssumptionViolatedException: Installed EPUB layout requires an explicit opt-in
+	at org.junit.Assume.assumeTrue(Assume.java:68)
+	at com.aceinandroid.inkflow.NativeReaderLifecycleTest.explicitlySelectedInstalledEpubBuildsEveryChapterLayout(NativeReaderLifecycleTest.kt:171)
+
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=explicitlySelectedInstalledEpubBuildsEveryChapterLayout
+INSTRUMENTATION_STATUS_CODE: -4
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.ReaderVolumeKeysTest:
+INSTRUMENTATION_STATUS: test=volumeDownMovesFromChapterToVisibleText
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=6
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=volumeDownMovesFromChapterToVisibleText
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=readerConsumesVolumeKeysOnlyWhenEnabled
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=7
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=readerConsumesVolumeKeysOnlyWhenEnabled
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=volumeUpOpensPreviousChapterAtItsEnd
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ReaderVolumeKeysTest
+INSTRUMENTATION_STATUS: current=8
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=volumeUpOpensPreviousChapterAtItsEnd
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest:
+INSTRUMENTATION_STATUS: test=phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=QueryBack chapter 0 paragraph 0. The reader follows this exact sentence through the quiet library.
+
+QueryBack chapter 0  Rect(53, 316 - 1027, 1374)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: initial reader anchor: chapter=0 offset=2400 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh= Rect(42, 1605 - 912, 1752)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[0] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_01
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[1] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_02
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_02 Rect(74, 1091 - 345, 1144) fresh=QB_ANSWER_03 Rect(74, 1071 - 345, 1080)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[2] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_03
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_03 Rect(74, 1071 - 345, 1080) fresh=QB_ANSWER_05 Rect(74, 1412 - 345, 1465)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[3] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_05
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_05 Rect(74, 1412 - 345, 1465) fresh=QB_ANSWER_06 Rect(74, 1348 - 345, 1401)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[4] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_06
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[5] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1507 - 449, 1560) distance=-206
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Back to reading position Rect(41, 278 - 436, 331)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: first source exact anchor: chapter=0 offset=100 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Unsent QueryBack draft txt Rect(42, 1605 - 912, 1752)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[0] label=[2] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1464 - 449, 1517) distance=-163
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Back to reading position Rect(41, 278 - 436, 331)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: second source exact anchor: chapter=0 offset=1000 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: return must retain the original anchor across two sources: chapter=0 offset=2400 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: PASS txt: two verified sources, draft=Unsent QueryBack draft txt, citationBounds=Rect(106, 1322 - 449, 1375), original=0:2400 , modelRequests=0
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=9
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=phoneSameChapterSourceRestoresDraftScrollAndExactTextOffsetWithoutModel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: initial reader anchor: chapter=2 offset=2400 cfi=epubcfi(/6/6!/2/50/1:76)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh= Rect(42, 1605 - 912, 1752)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_00 Rect(74, 1303 - 345, 1356) fresh=QB_ANSWER_01 Rect(74, 1323 - 345, 1376)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[0] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_01
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_01 Rect(74, 1257 - 345, 1310) fresh=QB_ANSWER_02 Rect(74, 1343 - 345, 1396)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[1] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_02
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_02 Rect(74, 1343 - 345, 1396) fresh=QB_ANSWER_03 Rect(74, 1363 - 345, 1416)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[2] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_03
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_03 Rect(74, 1297 - 345, 1350) fresh=QB_ANSWER_04 Rect(74, 1383 - 345, 1436)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[3] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_04
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[4] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_05
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[5] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_06
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[6] label=[1] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1582 - 316, 1584) distance=-256
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: first source exact anchor: chapter=0 offset=100 cfi=epubcfi(/6/2!/2/4/1:89)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[0] label=[2] Chapter 0 viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1490 - 316, 1543) distance=-189
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Back to reading position Rect(41, 278 - 436, 331)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: second source exact anchor: chapter=0 offset=1000 cfi=epubcfi(/6/2!/2/22/1:89)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: return must retain the original anchor across two sources: chapter=2 offset=2400 cfi=epubcfi(/6/6!/2/50/1:76)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: PASS epub: two verified sources, draft=Unsent QueryBack draft epub, citationBounds=Rect(106, 1348 - 316, 1401), original=2:2400 epubcfi(/6/6!/2/50/1:76), modelRequests=0
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=10
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=phoneCrossChapterSourceRestoresDraftScrollAndExactEpubCfiWithoutModel
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: initial reader anchor: chapter=0 offset=2400 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh= Rect(42, 1605 - 912, 1752)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[0] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_01
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_02 Rect(74, 1094 - 345, 1147) fresh=QB_ANSWER_02 Rect(74, 1091 - 345, 1144)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[1] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_02
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_02 Rect(74, 1091 - 345, 1144) fresh=QB_ANSWER_03 Rect(74, 1071 - 345, 1080)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[2] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_03
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_04 Rect(74, 1289 - 345, 1342) fresh=QB_ANSWER_05 Rect(74, 1412 - 345, 1465)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[3] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_05
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=QB_ANSWER_05 Rect(74, 1225 - 345, 1278) fresh=QB_ANSWER_06 Rect(74, 1348 - 345, 1401)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: scroll[4] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) success=true firstAnswer=QB_ANSWER_06
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[5] label=[1] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1507 - 449, 1560) distance=-206
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Back to reading position Rect(41, 278 - 436, 331)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: first source exact anchor: chapter=0 offset=100 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Unsent QueryBack draft txt Rect(42, 1605 - 912, 1752)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: align[0] label=[2] QueryBack fixture viewport=Rect(42, 1071 - 1038, 1584) bounds=Rect(106, 1464 - 449, 1517) distance=-163
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: fresh tree: cached=null fresh=Back to reading position Rect(41, 278 - 436, 331)
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: second source exact anchor: chapter=0 offset=1000 cfi=
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: stream=QueryBackDeviceTest: PASS fresh send: current=0:1293 progress=0.12817208564631244; original=0:2400 progress=0.23790642347343377; navigationRequests=0
+
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.ui.reader.QueryBackDeviceTest
+INSTRUMENTATION_STATUS: current=11
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=11
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=freshSendAfterQueryBackUsesCurrentBoundaryWithoutNavigationAuthorization
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_RESULT: stream=
+
+Time: 119.404
+
+OK (11 tests)
+
+
+INSTRUMENTATION_CODE: -1

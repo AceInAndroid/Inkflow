@@ -310,6 +310,6 @@ fun SettingsScreen(
         }, onDismiss = { appearanceDialog = false })
     }
     if (aiConfigDialog) {
-        AiSettingsScreen(onDismiss = { aiConfig = aiStore.loadConfig(); aiConfigDialog = false })
+        AiSettingsScreen(onDismiss = { aiConfig = aiStore.loadConfig(); aiConfigDialog = false }, bookStore = store)
     }
 }

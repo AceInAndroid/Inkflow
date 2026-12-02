@@ -444,7 +444,7 @@ fun AiReadingSheet(
         }
     } else ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), content = { panel() })
 
-    if (settingsOpen) AiSettingsScreen(onDismiss = { config = aiStore.loadConfig(); settingsOpen = false })
+    if (settingsOpen) AiSettingsScreen(onDismiss = { config = aiStore.loadConfig(); settingsOpen = false }, bookStore = store)
     if (agentOpen) AlertDialog(onDismissRequest = { agentOpen = false }, title = { Text(stringResource(R.string.inkflow_agents_title)) }, text = {
         Column { ReadingAgentRegistry().available.forEach { agent -> TextButton(onClick = {
             aiStore.setAgentForBook(bookId, agent.id)

@@ -16,6 +16,7 @@ data class AiTransportAttempt(
     val taskId: String? = null,
     val httpStatus: Int? = null,
     val retryable: Boolean? = null,
+    val adoptedPreferenceKeys: List<String> = emptyList(),
 )
 
 /** Synchronous best-effort sink: it cannot authorize work or control retry policy. */

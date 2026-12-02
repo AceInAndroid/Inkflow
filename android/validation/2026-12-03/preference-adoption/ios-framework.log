@@ -1,0 +1,9 @@
+Reusing configuration cache.
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlinIosSimulatorArm64
+> Task :core:linkDebugFrameworkIosSimulatorArm64
+
+BUILD SUCCESSFUL in 17s
+3 actionable tasks: 3 executed
+Configuration cache entry reused.

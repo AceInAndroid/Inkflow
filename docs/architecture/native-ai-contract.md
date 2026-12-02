@@ -230,3 +230,33 @@ the retained viewport while a fresh safe projection loads; no permission or full
 `NativeReadingActions.setMysteryResolution` reuses the authorized mutation boundary, checks the displayed material against the actual saved cursor and exact Evidence, and writes the v22 Artifact payload plus journal atomically. Resolve/reopen require explicit confirmation. Undo keeps the existing conflict/hash/30-day checks and updates the restored Artifact timestamp monotonically so portable sync cannot resurrect the abandoned decision. It never restores other devices' action journals or moves reading progress. No database migration or parallel model pipeline is introduced.
 
 ATLAS optional response-local IDs and mystery references are validated both at parse and action boundaries. A reference must identify a mystery in that same response and story scope; persisted links use stable artifact IDs. Legacy output without these fields remains valid. This increment does not establish cross-response generation links.
+
+
+## Native explicit preference adoption — December3 extension
+
+Implemented and covered by [the frozen explicit-use acceptance](../../android/validation/2026-12-03/preference-adoption/acceptance.md): core401, each flavor JVM303 passed/1 skipped; API31 FullOcr and API34 Standard each98 focused,7 actual UI,10 reader passed/1 skipped, and the complete625-case default suite553 passed/72 conditional skips/zero failures. These are bounded results, not C5/M6 completion. This extension reuses
+ReaderPreferenceContext, NativeReadingActions and the sole AiRequestGateway.
+NativeAiStore holds a device-local, default-off reading-preference gate. Transport,
+backup or restoring a confirmed register cannot enable that gate. This is explicit
+preference use, not behavioral collection; there is no new observation writer.
+
+The native settings surface offers explanationDepth choices with a separate approval,
+reset, rejection and30-day conflict-safe undo through the existing global action
+boundary. The displayed expectation includes both state and retained reset fences;
+an intervening sync/reset makes a stale approval fail. Read projections are validated
+under the shared library gate and never interpret old plain/opaque values as prompts.
+
+AiContextAssembler accepts a typed ReaderPreferenceContext supplier independent of
+request/UI fields. Only explicitly authorized registered reading.chat/reading.explain
+without generation authorization consult it. The supplier is re-read for every
+transport attempt. Only confirmed supported winning registers contribute fixed
+presentation hints; candidates, rejected/reset records, unknown values and
+interruptionTolerance contribute none. Source/history filtering, roles, explicit
+send requirements, generation authorization and spoiler scopes are unchanged.
+
+PreparedAiRequest and AiTransportAttempt expose the exact sorted adoptedPreferenceKeys
+that contributed to that prepared prompt. The existing private attempt journal stores
+only those keys, not their values, source witnesses, user text or prompts. Old version1
+rows without the optional field remain readable as empty; invalid arrays and a changed
+key list within the same attempt are rejected. Diagnostic failures cannot authorize,
+reroute, retry or stop an otherwise valid request.

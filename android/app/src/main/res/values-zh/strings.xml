@@ -342,4 +342,43 @@
     <string name="inkflow_outline_empty">当前范围暂无大纲成果。请选择范围并确认生成 Wiki，或查看已有任务。</string>
     <string name="inkflow_outline_generate">生成 Wiki 大纲</string>
     <string name="inkflow_outline_loading">正在读取本地书籍资料…</string>
+
+    <!-- Explicit, device-gated reading preferences. -->
+    <string name="reader_preferences_beta">阅读偏好（Beta）</string>
+    <string name="reader_preferences_scope">仅使用你明确确认的讲解偏好，不自动采集阅读行为。打开或更改这些设置不会调用模型。</string>
+    <string name="reader_preferences_off">本设备已关闭。已保存的选择会保留，重新开启后可继续使用。</string>
+    <string name="reader_preferences_loading">正在读取已保存的偏好…</string>
+    <string name="reader_preferences_retry">重新读取偏好</string>
+    <string name="reader_preferences_depth">讲解详略</string>
+    <string name="reader_preferences_default">默认：尚未确认讲解偏好。</string>
+    <string name="reader_preferences_confirmed">已保存并明确确认：%1$s。仅在 Beta 开启时使用。</string>
+    <string name="reader_preferences_rejected">已拒绝：%1$s。不使用此偏好，讲解采用默认方式。</string>
+    <string name="reader_preferences_unconfirmed">尚未确认。在你明确选择之前，讲解采用默认方式。</string>
+    <string name="reader_preferences_brief">简洁</string>
+    <string name="reader_preferences_balanced">适中</string>
+    <string name="reader_preferences_detailed">详细</string>
+    <string name="reader_preferences_confirm_title">确认讲解偏好</string>
+    <string name="reader_preferences_confirm_body">将“%1$s”保存为跨书籍的讲解偏好吗？仅用于 Beta 开启期间由你主动请求的 AI 讲解。现在不会采集阅读行为或调用模型。</string>
+    <string name="reader_preferences_confirm">确认</string>
+    <string name="reader_preferences_reject">拒绝此偏好</string>
+    <string name="reader_preferences_reject_confirm">拒绝“%1$s”并恢复默认讲解方式吗？此决定适用于所有书籍，可在偏好历史中撤销。</string>
+    <string name="reader_preferences_reset">重置讲解偏好</string>
+    <string name="reader_preferences_reset_confirm">清除已保存的讲解选择，并为所有书籍恢复默认方式吗？Beta 开关保持不变。若偏好未再次改变且操作未过期，可从偏好历史撤销重置。</string>
+    <string name="reader_preferences_history">偏好操作历史</string>
+    <string name="reader_preferences_hide_history">收起偏好历史</string>
+    <string name="reader_preferences_history_scope">本设备所有书籍的讲解偏好操作。撤销有效期为 30 天，并会检查后续更改。</string>
+    <string name="reader_preferences_history_empty">暂无可显示的偏好操作。</string>
+    <string name="reader_preferences_action_confirm">已确认讲解偏好</string>
+    <string name="reader_preferences_action_reject">已拒绝讲解偏好</string>
+    <string name="reader_preferences_action_reset">已重置讲解偏好</string>
+    <string name="reader_preferences_undo_confirm">撤销 %2$s 的“%1$s”吗？若有后续更改或操作已过期，将无法撤销。</string>
+    <string name="reader_preferences_saved">偏好已保存。</string>
+    <string name="reader_preferences_undone">已撤销</string>
+    <string name="reader_preferences_changed">你查看期间偏好已改变。请查看刷新后的状态并重试。</string>
+    <string name="reader_preferences_undo_conflict">偏好后来已改变，无法撤销。当前选择已保留。</string>
+    <string name="reader_preferences_undo_expired">此操作已过期，无法再撤销。</string>
+    <string name="reader_preferences_undo_already">此操作已撤销。</string>
+    <string name="reader_preferences_undo_unavailable">此操作已无法撤销。当前选择已保留。</string>
+    <string name="reader_preferences_failed">无法读取或保存偏好。请重新读取后再试。</string>
+    <string name="reader_preferences_timestamp">%1$s · %2$s</string>
 </resources>

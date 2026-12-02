@@ -49,7 +49,11 @@ class NativeAiGateway(context: Context, private val bookStore: com.aceinandroid.
             // Keep the synchronous, ordered diagnostic writes off the caller's UI thread.
             // Cancellation records its terminal observation inline before leaving this IO context.
             val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                AiRequestGateway(store.loadRegistry(), NativeAiClient(), AiContextAssembler(store.skills()), preflight, attempts.observer())
+                AiRequestGateway(store.loadRegistry(), NativeAiClient(), AiContextAssembler(store.skills(), readerPreferences = {
+                    if (store.readingPreferencesEnabled() && localStore != null)
+                        NativeReadingActions(localStore).readerPreferences.contextProjection()
+                    else ReaderPreferenceContext.project(emptyList())
+                }), preflight, attempts.observer())
                     .execute(bounded) { delta ->
                         answer.append(delta)
                         onDelta(delta)

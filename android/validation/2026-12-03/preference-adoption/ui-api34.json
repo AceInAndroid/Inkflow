@@ -1,0 +1,32 @@
+{
+  "passed": 7,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 7,
+  "durationSeconds": 60.751,
+  "runner": "com.aceinandroid.inkflow.NativeReaderStabilityRunner",
+  "command": [
+    "/Users/bingzhang/Library/Android/sdk/platform-tools/adb",
+    "-s",
+    "emulator-5554",
+    "shell",
+    "am",
+    "instrument",
+    "-w",
+    "-r",
+    "-e",
+    "class",
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest",
+    "com.aceinandroid.inkflow.test/com.aceinandroid.inkflow.NativeReaderStabilityRunner"
+  ],
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.betaDefaultsOffAndPersistsAcrossActivityReplacement": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.opaquePreferenceStillAllowsDisablingBetaAndPreservesAllBytes": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.allFourLanguagesKeepConfirmationAndResetReachableAtLargeFontSize": 0,
+    "com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.resetNeedsConfirmationAndHistoryUndoRestoresTheConfirmedChoiceAndOriginalTime": 0
+  }
+}

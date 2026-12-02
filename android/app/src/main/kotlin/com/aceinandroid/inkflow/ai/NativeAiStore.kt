@@ -12,6 +12,12 @@ class NativeAiStore(context: Context) {
 
     private val portable = context.applicationContext.getSharedPreferences("native_reading_skills", Context.MODE_PRIVATE)
 
+    /** Device-local opt-in; restoring/syncing a preference never enables its prompt use. */
+    fun readingPreferencesEnabled(): Boolean = prefs.getBoolean("reading_preferences_enabled", false)
+    fun setReadingPreferencesEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("reading_preferences_enabled", enabled).apply()
+    }
+
     fun loadRegistry(): AiProviderRegistry {
         val providers = runCatching {
             val raw = prefs.getString("providers_encrypted", null)?.let(NativeAiSecrets::decrypt) ?: prefs.getString("providers_v1", "[]")

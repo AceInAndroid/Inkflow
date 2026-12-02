@@ -142,3 +142,16 @@ Pixel8真实系统TTS原始回调3/3通过。原媒体套件4通过/1条件跳�
 冻结组合包 API31 FullOcr 与 API34 Standard 的同步定向测试各 **43/43**，阅读定向各 **10通过/1条件跳过**。完整597项：API31 **531通过/65跳过/1失败（448.078s）**；API34 **532通过/65跳过/零失败（462.808s）**。API31首次正文等待失败发生在任何翻页键之前，截图有目标正文，缓存树仍是spinner而下一次读取出现正文；缓存与超时后完成尚不能确证区分，完整门禁保持开放。626项冻结源码复核一致，core393、每flavor JVM303通过/1跳过、四APK及严格lint成功；每flavor136条lint警告、零缺译，无新增豁免。
 
 保留中间不完整测试源码编译失败、原始整包失败和历史现场。当前未执行真机WebDAV、最新构建两小时阅读、锁屏/蓝牙/E-INK/iOS验收；偏好采集、UI授权和gateway采用仍待完成。详见[本批验收](validation/2026-12-03/preference-delta-reader-load/acceptance.md)。
+
+
+## M6：显式阅读偏好、私有开关与每次请求采用审计
+
+本机默认关闭的阅读偏好接入现有AI设置Dialog，提供解释详略明确确认、拒绝、恢复默认和带日期的全局历史/30天冲突安全撤销。设置和阅读面板转交已有BookStore，无额外数据库。四语新增各37键；纵向按钮与摘要随字号换行。
+
+唯一AiContextAssembler只为已授权reading.chat/explain读取已确认闭合词表投影。每次尝试重读本机开关及决定，PreparedAiRequest固定实际采用键；私有attempt journal仅存这些键，旧记录兼容为空。candidate/拒绝/reset/未知值不进入提示词；翻译、生成和普通阅读排除。没有行为观察采集器。
+
+最终attempt4：core401通过；两flavor JVM各303通过/1已有跳过；四APK构建成功；两flavor严格lint各零错误/零缺译/137警告，未新增豁免（新增1条UseKtx建议）。API31 FullOcr和API34 Standard偏好/真实网关/同步各98通过，专用runner的实际UI各7通过（含四语1.8倍字号），阅读定向各10通过/1条件跳过。完整625项分别553通过/72条件跳过/零失败，耗时460.217s和479.803s。630个冻结源码/资源哈希一致，安装后的APK哈希已核对。
+
+原始测试宿主失败完整保留：ActivityResultRegistryOwner、Dialog使用真实Context导致隔离存储不一致、单向滚动及附着窗口recreate。最终UI使用隔离Application的真实偏好/生产语言控制器、原预算内双向滚动，并把持久化用例明确改为关闭重开Activity；不将它冒称为configuration recreation/进程死亡测试。阅读音量键仅加强刷新和有界初始诊断，100次poll/100ms sleep及原断言不变，不证明历史超时仅由缓存导致。
+
+[验收与可安装APK定位](validation/2026-12-03/preference-adoption/acceptance.md)包含精确case、命令、全部尝试、源码/APK SHA、截图与未覆盖项。本批未访问局域网模型，未进行此构建真机长读/锁屏/Bluetooth/多设备实时同步；M6与M0–M7整体目标继续进行。

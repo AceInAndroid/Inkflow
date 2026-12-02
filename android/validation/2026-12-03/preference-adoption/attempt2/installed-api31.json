@@ -1,0 +1,15 @@
+{
+  "serial": "emulator-5556",
+  "api": "31",
+  "fingerprint": "Android/sdk_phone64_arm64/emulator64_arm64:12/SE1A.220621.001/8752307:userdebug/test-keys",
+  "packages": {
+    "com.aceinandroid.inkflow": {
+      "artifact": "app-fullOcr-debug.apk",
+      "sha256": "470b37c61d510d583ffcc05b78a60930665fdc2c64a821cc84ee3b2ad7a59577"
+    },
+    "com.aceinandroid.inkflow.test": {
+      "artifact": "app-fullOcr-debug-androidTest.apk",
+      "sha256": "22f6a3ce65a2016dd578a5074ef3487ad8ffb828fd4cb4553789fb00ac3f4bd0"
+    }
+  }
+}

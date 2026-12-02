@@ -25,6 +25,16 @@ import java.util.UUID
 @RunWith(AndroidJUnit4::class)
 class ReaderVolumeKeysTest {
     private var evidenceCase = "volume-keys"
+    private class InitialReadiness {
+        val startedAt = SystemClock.uptimeMillis()
+        var lookupCount = 0
+        var maxLookupMs = 0L
+        var lastPollElapsedMs = 0L
+        var spinner = 0
+        var body = 0
+        var counter = 0
+    }
+    private var initialReadiness: InitialReadiness? = null
     @Test fun volumeUpOpensPreviousChapterAtItsEnd() {
         evidenceCase = "volume-up"
         val instrumentation = InstrumentationRegistry.getInstrumentation()
@@ -105,7 +115,7 @@ class ReaderVolumeKeysTest {
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             })
             openLibraryBook(requireNotNull(activity), title)
-            waitUntil { findOnScreen("1 / 2") != null && findOnScreen("First.") != null }
+            waitUntil(initialBody = true) { findOnScreen("1 / 2") != null && findOnScreen("First.") != null }
             captureEvidence("initial-body")
             dispatchPageKey(activity as MainActivity, KeyEvent.KEYCODE_VOLUME_DOWN)
             waitUntil { findOnScreen("2 / 2") != null &&
@@ -292,18 +302,44 @@ class ReaderVolumeKeysTest {
         return match.groupValues[1].toInt() to match.groupValues[2].toInt()
     }
 
-    private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
-        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
-        // API 34 can retain the loading spinner subtree after Canvas pagination is delivered.
-        if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
-        val root = automation.rootInActiveWindow
-        fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
-            if (node == null) return null
-            if (predicate(node)) return node
-            for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
-            return null
+    private fun initialStateLabel(node: AccessibilityNodeInfo): String {
+        val text = node.text?.toString().orEmpty()
+        val description = node.contentDescription?.toString()
+        return when {
+            node.className?.toString() == "android.widget.ProgressBar" -> "spinner"
+            listOf("First.", "Line 1 has enough words to fill the reader page.").any {
+                text.contains(it) || description == it
+            } -> "body"
+            text.contains("1 / 2") || description == "1 / 2" -> "counter"
+            else -> "other"
         }
-        return find(root)
+    }
+
+    private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+        val diagnostic = initialReadiness
+        val startedAt = if (diagnostic != null) SystemClock.uptimeMillis() else 0L
+        try {
+            val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+            // API31 also needs each child refreshed before reading its fields or children.
+            if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+            fun find(node: AccessibilityNodeInfo?): AccessibilityNodeInfo? {
+                if (node == null || !node.refresh()) return null
+                if (diagnostic != null) when (initialStateLabel(node)) {
+                    "spinner" -> diagnostic.spinner = 1
+                    "body" -> diagnostic.body = 1
+                    "counter" -> diagnostic.counter = 1
+                }
+                if (predicate(node)) return node
+                for (index in 0 until node.childCount) find(node.getChild(index))?.let { return it }
+                return null
+            }
+            return find(automation.rootInActiveWindow)
+        } finally {
+            diagnostic?.let {
+                it.lookupCount++
+                it.maxLookupMs = maxOf(it.maxLookupMs, SystemClock.uptimeMillis() - startedAt)
+            }
+        }
     }
 
     private fun captureEvidence(stage: String) {
@@ -323,35 +359,68 @@ class ReaderVolumeKeysTest {
             }
             bitmap.recycle()
         }
-        fun tree(): String = buildString {
+        fun tree(refresh: Boolean): String = buildString {
+            val deadline = SystemClock.uptimeMillis() + 750
+            var visited = 0
+            var bounded = false
+            var refreshFailures = 0
             fun appendNode(node: AccessibilityNodeInfo?, depth: Int) {
                 if (node == null) return
-                append("  ".repeat(depth)).append(node.className).append(" text=").append(node.text)
-                    .append(" desc=").append(node.contentDescription)
+                if (visited >= 192 || depth > 16 || SystemClock.uptimeMillis() >= deadline) {
+                    bounded = true
+                    return
+                }
+                visited++
+                if (refresh && !node.refresh()) { refreshFailures++; return }
+                append("  ".repeat(depth)).append("label=").append(initialStateLabel(node))
                     .append(" bounds=").append(Rect().also(node::getBoundsInScreen))
                     .append(" visible=").append(node.isVisibleToUser).append(" editable=").append(node.isEditable).append('\n')
-                for (index in 0 until node.childCount) appendNode(node.getChild(index), depth + 1)
+                val childCount = node.childCount
+                if (childCount > 192) bounded = true
+                for (index in 0 until childCount.coerceAtMost(192)) {
+                    if (visited >= 192 || SystemClock.uptimeMillis() >= deadline) { bounded = true; break }
+                    appendNode(node.getChild(index), depth + 1)
+                }
             }
-            appendNode(automation.rootInActiveWindow, 0)
+            runCatching { appendNode(automation.rootInActiveWindow, 0) }
+                .onFailure { append("unavailable=1\n") }
+            append("visited=$visited bounded=$bounded refreshFailures=$refreshFailures\n")
         }
-        File(directory, "$name-cached.txt").writeText(tree())
+        File(directory, "$name-cached.txt").writeText(tree(refresh = false))
         if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
-        File(directory, "$name-fresh.txt").writeText(tree())
+        File(directory, "$name-fresh.txt").writeText(tree(refresh = true))
     }
 
-    private fun waitUntil(description: String = "reader state", condition: () -> Boolean) {
-        repeat(100) {
-            if (condition()) return
-            SystemClock.sleep(100)
+    private fun waitUntil(description: String = "reader state", initialBody: Boolean = false, condition: () -> Boolean) {
+        val diagnostic = if (initialBody) InitialReadiness() else null
+        initialReadiness = diagnostic
+        try {
+            repeat(100) {
+                // Flags describe only nodes visited by this poll, including short-circuited lookups.
+                diagnostic?.let { it.spinner = 0; it.body = 0; it.counter = 0 }
+                val ready = condition()
+                diagnostic?.let { it.lastPollElapsedMs = SystemClock.uptimeMillis() - it.startedAt }
+                if (ready) return
+                SystemClock.sleep(100)
+            }
+        } finally {
+            initialReadiness = null
         }
-        captureEvidence("timeout")
-        val labels = mutableListOf<String>()
-        fun collect(node: AccessibilityNodeInfo?) {
-            if (node == null) return
-            (node.text ?: node.contentDescription)?.toString()?.takeIf { it.isNotBlank() }?.let(labels::add)
-            for (i in 0 until node.childCount) collect(node.getChild(i))
+        val details = diagnostic?.let {
+            "initialReadiness elapsedMs=${SystemClock.uptimeMillis() - it.startedAt} " +
+                "lastPollElapsedMs=${it.lastPollElapsedMs} lookupCount=${it.lookupCount} maxLookupMs=${it.maxLookupMs} " +
+                "spinner=${it.spinner} body=${it.body} counter=${it.counter}"
         }
-        collect(InstrumentationRegistry.getInstrumentation().uiAutomation.rootInActiveWindow)
-        throw AssertionError("Timed out waiting for $description; visible=${labels.take(40)}")
+        val failure = AssertionError("Timed out waiting for $description" + (details?.let { "; $it" } ?: ""))
+        // Freeze/report poll observations before screenshot work; later readiness never rescues this timeout.
+        runCatching {
+            details?.let { text ->
+                InstrumentationRegistry.getInstrumentation().sendStatus(0, Bundle().apply {
+                    putString("stream", "ReaderVolumeKeysTest: $text\n")
+                })
+            }
+        }
+        runCatching { captureEvidence("timeout") }.exceptionOrNull()?.let(failure::addSuppressed)
+        throw failure
     }
 }

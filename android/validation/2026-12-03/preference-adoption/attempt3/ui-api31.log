@@ -1,0 +1,162 @@
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest:
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Reach localized text
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:394)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:388)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach$default(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.choose(NativeReaderPreferenceSettingsUiTest.kt:160)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:243)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$eoTg7ISHhyGLnOl_bACwnaXKEaw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda6.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:199)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:172)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem(NativeReaderPreferenceSettingsUiTest.kt:235)
+
+INSTRUMENTATION_STATUS: stream=
+Error in choicesRequireExplicitConfirmationAndDisablingPreservesThem(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: Reach localized text
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:394)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:388)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach$default(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$Fixture.choose(NativeReaderPreferenceSettingsUiTest.kt:160)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:243)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$eoTg7ISHhyGLnOl_bACwnaXKEaw(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda6.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:199)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:172)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.choicesRequireExplicitConfirmationAndDisablingPreservesThem(NativeReaderPreferenceSettingsUiTest.kt:235)
+
+INSTRUMENTATION_STATUS: test=choicesRequireExplicitConfirmationAndDisablingPreservesThem
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=2
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=.
+INSTRUMENTATION_STATUS: test=rejectedPreferenceShowsDefaultBehaviorAndCanBeExplicitlyReplaced
+INSTRUMENTATION_STATUS_CODE: 0
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=3
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Reach localized text
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:394)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:388)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach$default(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:318)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$OEsH9XNGsMhTnKdpo7g32MHUQQ0(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:199)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:172)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(NativeReaderPreferenceSettingsUiTest.kt:301)
+
+INSTRUMENTATION_STATUS: stream=
+Error in staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.AssertionError: Reach localized text
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await(NativeReaderPreferenceSettingsUiTest.kt:394)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.await$default(NativeReaderPreferenceSettingsUiTest.kt:388)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.reach$default(NativeReaderPreferenceSettingsUiTest.kt:432)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange$lambda$0(NativeReaderPreferenceSettingsUiTest.kt:318)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.$r8$lambda$OEsH9XNGsMhTnKdpo7g32MHUQQ0(Unknown Source:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest$$ExternalSyntheticLambda5.invoke(D8$$SyntheticClass:0)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture(NativeReaderPreferenceSettingsUiTest.kt:199)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.fixture$default(NativeReaderPreferenceSettingsUiTest.kt:172)
+	at com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest.staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange(NativeReaderPreferenceSettingsUiTest.kt:301)
+
+INSTRUMENTATION_STATUS: test=staleConfirmationAndUndoCannotOverwriteAConcurrentPreferenceChange
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stream=
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityRecreation
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest
+INSTRUMENTATION_STATUS: current=4
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=7
+INSTRUMENTATION_STATUS: stack=java.lang.IllegalStateException: Check failed.
+	at com.aceinandroid.inkflow.NativeReaderStabilityRunner.callActivityOnCreate(NativeReaderStabilityRunner.kt:51)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)
+	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5738)
+	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5630)
+	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:71)
+	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:61)
+	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:5697)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2220)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7839)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+
+INSTRUMENTATION_STATUS: stream=
+Process crashed while executing betaDefaultsOffAndPersistsAcrossActivityRecreation(com.aceinandroid.inkflow.NativeReaderPreferenceSettingsUiTest):
+java.lang.IllegalStateException: Check failed.
+	at com.aceinandroid.inkflow.NativeReaderStabilityRunner.callActivityOnCreate(NativeReaderStabilityRunner.kt:51)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3608)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:3792)
+	at android.app.ActivityThread.handleRelaunchActivityInner(ActivityThread.java:5738)
+	at android.app.ActivityThread.handleRelaunchActivity(ActivityThread.java:5630)
+	at android.app.servertransaction.ActivityRelaunchItem.execute(ActivityRelaunchItem.java:71)
+	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:45)
+	at android.app.servertransaction.TransactionExecutor.executeCallbacks(TransactionExecutor.java:135)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:95)
+	at android.app.ClientTransactionHandler.executeTransaction(ClientTransactionHandler.java:61)
+	at android.app.ActivityThread.handleRelaunchActivityLocally(ActivityThread.java:5697)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2220)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7839)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1003)
+
+INSTRUMENTATION_STATUS: test=betaDefaultsOffAndPersistsAcrossActivityRecreation
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: shortMsg=Process crashed.
+INSTRUMENTATION_CODE: 0

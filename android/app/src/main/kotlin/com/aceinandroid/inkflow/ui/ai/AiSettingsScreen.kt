@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.aceinandroid.inkflow.R
+import com.aceinandroid.inkflow.BookStore
 import com.aceinandroid.inkflow.NativeSyncIntegration
 import com.aceinandroid.inkflow.ui.localization.localizedProviderName
 import com.aceinandroid.inkflow.ui.localization.localizedSkillTitle
@@ -27,7 +28,7 @@ import kotlinx.coroutines.*
 import java.util.UUID
 
 @Composable
-fun AiSettingsScreen(onDismiss: () -> Unit) {
+fun AiSettingsScreen(onDismiss: () -> Unit, bookStore: BookStore? = null) {
     val context = LocalContext.current
     val store = remember(context) { NativeAiStore(context) }
     var registry by remember { mutableStateOf(store.loadRegistry()) }
@@ -92,6 +93,7 @@ fun AiSettingsScreen(onDismiss: () -> Unit) {
             Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.ai_settings), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.ai_roles_hint), style = MaterialTheme.typography.bodySmall)
+                bookStore?.let { ReaderPreferenceSettings(it) }
                 registry.providers.forEach { provider ->
                     Card(Modifier.fillMaxWidth()) {
                         Column(Modifier.padding(12.dp)) {

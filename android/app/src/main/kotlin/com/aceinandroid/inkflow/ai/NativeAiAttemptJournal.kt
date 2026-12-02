@@ -40,6 +40,8 @@ internal class NativeAiAttemptJournal(context: Context, private val clock: () ->
             event.taskId?.let { require(text(it)) }
             event.httpStatus?.let { require(it in 100..599) }
             require((event.httpStatus == null && event.retryable == null) || event.status == AiTransportAttemptStatus.TRANSPORT_FAILURE)
+            val adoptedPreferenceKeys = event.adoptedPreferenceKeys.toList()
+            validateAdoptedKeys(adoptedPreferenceKeys)
             val now = clock().also { require(it >= 0) }
             val root = prefs.getString(KEY, null)?.let(::parse) ?: empty()
             val rows = root.getJSONArray("attempts")
@@ -47,6 +49,7 @@ internal class NativeAiAttemptJournal(context: Context, private val clock: () ->
             val index = retained.indexOfFirst { it.getString("traceId") == traceId && it.getInt("ordinal") == event.ordinal }
             val old = retained.getOrNull(index)
             if (old != null) {
+                require(adoptedKeys(old) == adoptedPreferenceKeys)
                 require(listOf("requestId" to event.requestId, "workload" to event.workload,
                     "role" to event.role.name, "providerId" to event.providerId, "model" to event.model)
                     .all { (key, value) -> old.getString(key) == value })
@@ -65,6 +68,7 @@ internal class NativeAiAttemptJournal(context: Context, private val clock: () ->
                 .put("requestId", event.requestId).put("workload", event.workload).put("role", event.role.name)
                 .put("providerId", event.providerId).put("model", event.model)
                 .put("status", event.status.name).put("partialOutput", event.partialOutput)
+                .put("adoptedPreferenceKeys", JSONArray(adoptedPreferenceKeys))
                 .put("startedAt", started).put("updatedAt", maxOf(started, now))
             event.bookId?.let { row.put("bookId", it) }
             event.taskId?.let { row.put("taskId", it) }
@@ -98,6 +102,25 @@ internal class NativeAiAttemptJournal(context: Context, private val clock: () ->
         internal const val MAX_AGE_MS = 366L * 86400000
         private val fields = setOf("traceId", "ordinal", "requestId", "workload", "role", "providerId", "model",
             "status", "partialOutput", "startedAt", "updatedAt")
+        private val promptPreferenceKeys = ReaderPreferenceVocabulary.choices.filter { (key, choices) ->
+            choices.any { choice -> ReaderPreferenceVocabulary.value(key, choice)?.let { value ->
+                ReaderPreferenceVocabulary.instruction(key, value) != null
+            } == true }
+        }.keys
+        private fun validateAdoptedKeys(keys: List<String>) {
+            require(keys.size <= promptPreferenceKeys.size && keys.all { it in promptPreferenceKeys })
+            require(keys == keys.distinct().sorted())
+        }
+        private fun adoptedKeys(row: JSONObject): List<String> {
+            if (!row.has("adoptedPreferenceKeys")) return emptyList() // Version 1 before adoption audit.
+            val keys = row.getJSONArray("adoptedPreferenceKeys")
+            require(keys.length() <= promptPreferenceKeys.size)
+            return (0 until keys.length()).map { index ->
+                val key = keys.get(index)
+                require(key is String)
+                key
+            }.also(::validateAdoptedKeys)
+        }
         private fun text(value: String) = value.isNotBlank() && value.length <= 512 && value.none(Char::isISOControl)
         private fun empty() = JSONObject().put("version", 1).put("attempts", JSONArray()).put("truncated", false)
         private fun parse(raw: String): JSONObject {
@@ -110,7 +133,8 @@ internal class NativeAiAttemptJournal(context: Context, private val clock: () ->
             val ids = mutableSetOf<Pair<String, Int>>()
             repeat(rows.length()) { i ->
                 val row = rows.getJSONObject(i)
-                require(row.keys().asSequence().toSet() - setOf("bookId", "taskId", "httpStatus", "retryable") == fields)
+                require(row.keys().asSequence().toSet() - setOf("bookId", "taskId", "httpStatus", "retryable", "adoptedPreferenceKeys") == fields)
+                adoptedKeys(row)
                 require(!row.has("bookId") || NativeAiUsageJournal.count(row.opt("bookId"))?.let { it > 0 } == true)
                 require(!row.has("taskId") || (row.opt("taskId") is String && text(row.getString("taskId"))))
                 require(fields.filter { it !in setOf("ordinal", "partialOutput", "startedAt", "updatedAt") }

@@ -10,6 +10,7 @@ import com.aceinandroid.inkflow.core.AiProviderConfig
 import com.aceinandroid.inkflow.core.ReadingContextSnapshot
 import com.aceinandroid.inkflow.core.ai.*
 import kotlinx.coroutines.runBlocking
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.*
@@ -46,6 +47,13 @@ class NativeAiAttemptJournalTest {
                       partial: Boolean = false) = AiTransportAttempt("request", "reading.chat", AiProviderRole.CONVERSATION,
         "actual.provider", "model", ordinal, status, partial, 42, "task")
 
+    private fun preferenceProjection(key: String, choice: String) = ReaderPreferenceContext.project(listOf(
+        ReaderPreferenceRegister.decide(key, ReaderPreferenceRegister.Decision(ReaderProfileStatus.CONFIRMED,
+            ReaderPreferenceVocabulary.value(key, choice)!!, 10, 20), "device-a")))
+    private fun adoptedKeys(row: JSONObject): List<String> = row.getJSONArray("adoptedPreferenceKeys").let { keys ->
+        (0 until keys.length()).map { keys.getString(it) }
+    }
+
     @Test fun startTerminalAndReplaysAreIdempotentAndDoNotWriteTokenUsage() {
         val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
         val trace = UUID.randomUUID().toString()
@@ -73,12 +81,18 @@ class NativeAiAttemptJournalTest {
         val registry = AiProviderRegistry(listOf(RegisteredAiProvider("actual.provider", "Provider",
             AiProviderConfig(model = "model", apiKey = "PRIVATE-KEY-DO-NOT-RECORD"), listOf("PRIVATE-KEY-DO-NOT-RECORD", "second-key"))))
         var calls = 0
-        val gateway = AiRequestGateway(registry, AiStreamTransport { _, _, emit ->
+        val preparedRequests = mutableListOf<PreparedAiRequest>()
+        var preferenceReads = 0
+        val projections = listOf(preferenceProjection("explanationDepth", "brief"),
+            preferenceProjection("outputStructure", "outline"))
+        val gateway = AiRequestGateway(registry, AiStreamTransport { _, prepared, emit ->
+            preparedRequests += prepared
             calls++
             if (calls == 1) throw AiTransportFailure("private exception content", true, 503)
             emit("private generated answer")
             throw AiTransportFailure("partial failed", true)
-        }, attemptObserver = journal.observer())
+        }, assembler = AiContextAssembler(readerPreferences = { projections[preferenceReads++] }),
+            attemptObserver = journal.observer())
         try { gateway.execute(request) {}; fail("Expected transport failure") } catch (_: AiTransportFailure) { }
         val view = NativeAiCostRepository(context).read()
         assertEquals(2, calls); assertEquals(2, view.attemptHealth.failed)
@@ -86,7 +100,20 @@ class NativeAiAttemptJournalTest {
         assertEquals(0L, view.summarize().totals.tokens.total)
         assertTrue(NativeAiCostGap.FAILED_REQUEST_USAGE_UNAVAILABLE in view.gaps)
         val raw = prefs(context).getString(NativeAiAttemptJournal.KEY, null)!!
-        val failedRow = JSONObject(raw).getJSONArray("attempts").getJSONObject(0)
+        val rows = JSONObject(raw).getJSONArray("attempts")
+        assertEquals(2, preferenceReads)
+        repeat(2) { index ->
+            val row = rows.getJSONObject(index)
+            assertEquals(index + 1, row.getInt("ordinal"))
+            assertEquals(projections[index].adoptedKeys, preparedRequests[index].adoptedPreferenceKeys)
+            assertEquals(preparedRequests[index].adoptedPreferenceKeys, adoptedKeys(row))
+            projections[index].instructions.forEach { hint ->
+                assertTrue(preparedRequests[index].systemPrompt.contains(hint))
+                assertFalse(raw.contains(hint))
+            }
+        }
+        assertFalse(raw.contains("brief")); assertFalse(raw.contains("outline"))
+        val failedRow = rows.getJSONObject(0)
         assertEquals(503, failedRow.getInt("httpStatus"))
         assertTrue(failedRow.getBoolean("retryable"))
         listOf("private book", "private author", "private chapter", "private prompt", "private exception content",
@@ -177,6 +204,106 @@ class NativeAiAttemptJournalTest {
             assertEquals(invalid, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
         }
     }
+
+    @Test fun versionOneRowsWithoutAdoptionRemainReadableAndRetained() {
+        val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
+        val oldTrace = UUID.randomUUID().toString()
+        assertTrue(journal.record(oldTrace, event(AiTransportAttemptStatus.SUCCEEDED)))
+        val root = JSONObject(prefs(context).getString(NativeAiAttemptJournal.KEY, null)!!)
+        root.getJSONArray("attempts").getJSONObject(0).remove("adoptedPreferenceKeys")
+        val legacy = root.toString()
+        prefs(context).edit().putString(NativeAiAttemptJournal.KEY, legacy).commit()
+        assertEquals(1, health(context).succeeded); assertFalse(health(context).unreadable)
+        assertEquals(legacy, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        assertTrue(journal.record(oldTrace, event(AiTransportAttemptStatus.SUCCEEDED)))
+        assertEquals(legacy, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        assertFalse(journal.record(oldTrace, event().copy(adoptedPreferenceKeys = listOf("explanationDepth"))))
+        assertEquals(legacy, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        assertTrue(journal.record(UUID.randomUUID().toString(), event(AiTransportAttemptStatus.CANCELLED)))
+        val saved = JSONObject(prefs(context).getString(NativeAiAttemptJournal.KEY, null)!!)
+        assertEquals(1, saved.getInt("version"))
+        val rows = saved.getJSONArray("attempts")
+        val oldRow = (0 until rows.length()).map(rows::getJSONObject).single { it.getString("traceId") == oldTrace }
+        assertFalse(oldRow.has("adoptedPreferenceKeys"))
+        assertEquals(1, health(context).succeeded); assertEquals(1, health(context).cancelled)
+    }
+
+    @Test fun legacyUnfinishedAttemptCanFinishOnlyWithEmptyAdoption() {
+        val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
+        val trace = UUID.randomUUID().toString()
+        assertTrue(journal.record(trace, event()))
+        val root = JSONObject(prefs(context).getString(NativeAiAttemptJournal.KEY, null)!!)
+        root.getJSONArray("attempts").getJSONObject(0).remove("adoptedPreferenceKeys")
+        val legacy = root.toString()
+        prefs(context).edit().putString(NativeAiAttemptJournal.KEY, legacy).commit()
+        assertFalse(journal.record(trace, event(AiTransportAttemptStatus.SUCCEEDED)
+            .copy(adoptedPreferenceKeys = listOf("explanationDepth"))))
+        assertEquals(legacy, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        assertTrue(journal.record(trace, event(AiTransportAttemptStatus.SUCCEEDED)))
+        assertEquals(emptyList<String>(), adoptedKeys(JSONObject(prefs(context)
+            .getString(NativeAiAttemptJournal.KEY, null)!!).getJSONArray("attempts").getJSONObject(0)))
+    }
+
+    @Test fun adoptionKeysMustStayExactAcrossStartTerminalAndReplaysButCanRefreshPerAttempt() {
+        val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
+        val allKeys = listOf("explanationDepth", "explanationOrder", "outputStructure", "teachingStyle")
+        for (terminal in AiTransportAttemptStatus.entries.filter { it != AiTransportAttemptStatus.STARTED }) {
+            val trace = UUID.randomUUID().toString()
+            val started = event().copy(adoptedPreferenceKeys = allKeys)
+            val finished = started.copy(status = terminal)
+            assertTrue(journal.record(trace, started))
+            val before = prefs(context).getString(NativeAiAttemptJournal.KEY, null)
+            assertFalse(journal.record(trace, finished.copy(adoptedPreferenceKeys = listOf("explanationDepth"))))
+            assertEquals(before, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+            assertTrue(journal.record(trace, finished))
+            assertTrue(journal.record(trace, finished)); assertTrue(journal.record(trace, started))
+            val completed = prefs(context).getString(NativeAiAttemptJournal.KEY, null)
+            assertFalse(journal.record(trace, started.copy(adoptedPreferenceKeys = emptyList())))
+            assertFalse(journal.record(trace, finished.copy(adoptedPreferenceKeys = emptyList())))
+            assertEquals(completed, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+            assertTrue(journal.record(trace, event(ordinal = 2).copy(adoptedPreferenceKeys = listOf("teachingStyle"))))
+            assertTrue(journal.record(trace, event(AiTransportAttemptStatus.SUCCEEDED, ordinal = 2)
+                .copy(adoptedPreferenceKeys = listOf("teachingStyle"))))
+        }
+    }
+
+    @Test fun malformedAdoptionArraysAreUnreadableRetainedAndNeverRewritten() {
+        val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
+        assertTrue(journal.record(UUID.randomUUID().toString(), event()))
+        val valid = prefs(context).getString(NativeAiAttemptJournal.KEY, null)!!
+        val malformed = listOf<Any>(JSONObject.NULL, "[]", JSONObject(), 1, true,
+            JSONArray().put(JSONObject.NULL), JSONArray().put(1), JSONArray().put(true), JSONArray().put(JSONArray()),
+            JSONArray().put("futureKey"), JSONArray().put("interruptionTolerance"),
+            JSONArray().put("explanationDepth "), JSONArray().put("ExplanationDepth"),
+            JSONArray().put("explanationDepth").put("explanationDepth"),
+            JSONArray().put("teachingStyle").put("explanationDepth"),
+            JSONArray(List(5) { "explanationDepth" }))
+        for (value in malformed) {
+            val root = JSONObject(valid)
+            root.getJSONArray("attempts").getJSONObject(0).put("adoptedPreferenceKeys", value)
+            val raw = root.toString()
+            prefs(context).edit().putString(NativeAiAttemptJournal.KEY, raw).commit()
+            assertTrue("Malformed adoption: $value", health(context).unreadable)
+            assertEquals(0, health(context).observed)
+            assertFalse(journal.record(UUID.randomUUID().toString(), event()))
+            assertEquals(raw, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        }
+    }
+
+    @Test fun invalidObservedAdoptionCannotChangeStoredAttempts() {
+        val context = LocalContext(); val journal = NativeAiAttemptJournal(context)
+        assertTrue(journal.record(UUID.randomUUID().toString(), event()))
+        val before = prefs(context).getString(NativeAiAttemptJournal.KEY, null)
+        for (keys in listOf(listOf("interruptionTolerance"), listOf("unknown"), listOf("explanationDepth "),
+            listOf("explanationDepth", "explanationDepth"), listOf("teachingStyle", "explanationDepth"),
+            List(5) { "explanationDepth" })) {
+            assertFalse(journal.record(UUID.randomUUID().toString(), event().copy(adoptedPreferenceKeys = keys)))
+            assertEquals(before, prefs(context).getString(NativeAiAttemptJournal.KEY, null))
+        }
+        assertTrue(health(context).writeFailed)
+        assertEquals(1, health(context).unfinished)
+    }
+
     @Test fun ageAndCapacityRetentionAreExplicitAndNeverAffectTokenJournal() {
         val context = LocalContext(); var now = 1000L
         val journal = NativeAiAttemptJournal(context) { now }

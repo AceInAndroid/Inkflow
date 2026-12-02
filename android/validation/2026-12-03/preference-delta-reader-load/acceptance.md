@@ -78,7 +78,8 @@ and `full-api*.log`; all devices use explicit serials.
 API31 fails
 `ReaderVolumeKeysTest.volumeDownMovesFromChapterToVisibleText` at line108,
 waiting for the initial chapter/body, **before any page key is dispatched**.
-Its10s condition and original assertion remain unchanged. The failure snapshot
+Its original budget of100 polls with100ms sleeps, plus lookup execution time, and
+original assertion remain unchanged. This is not a measured10s wall-clock deadline. The failure snapshot
 shows the synthetic first chapter and `First.`. The cached tree read after the
 failure screenshot still contains a ProgressBar; the next tree read contains
 `First.` and `Chapter 1, 1/1`. On API31 this helper does not clear the accessibility

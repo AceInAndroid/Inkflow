@@ -540,4 +540,43 @@
     <string name="inkflow_outline_empty">この範囲にはまだアウトラインがありません。範囲を選んで Wiki の生成を確認するか、既存のタスクを確認してください。</string>
     <string name="inkflow_outline_generate">Wiki アウトラインを生成</string>
     <string name="inkflow_outline_loading">ローカルの書籍資料を読み込み中…</string>
+
+    <!-- Explicit, device-gated reading preferences. -->
+    <string name="reader_preferences_beta">読書の設定（ベータ）</string>
+    <string name="reader_preferences_scope">明示的に確認した説明の好みだけを使用します。読書行動は自動収集しません。この設定の表示や変更でモデルには接続しません。</string>
+    <string name="reader_preferences_off">この端末ではオフです。保存した選択は保持され、再びオンにすると使用できます。</string>
+    <string name="reader_preferences_loading">保存した設定を読み込み中…</string>
+    <string name="reader_preferences_retry">設定を再読み込み</string>
+    <string name="reader_preferences_depth">説明の詳しさ</string>
+    <string name="reader_preferences_default">既定：確認済みの説明の好みはありません。</string>
+    <string name="reader_preferences_confirmed">保存・確認済み：%1$s。ベータがオンの間だけ使用します。</string>
+    <string name="reader_preferences_rejected">拒否済み：%1$s。この好みは使わず、既定の説明を使用します。</string>
+    <string name="reader_preferences_unconfirmed">未確認です。明示的に選択するまで既定の説明を使用します。</string>
+    <string name="reader_preferences_brief">簡潔</string>
+    <string name="reader_preferences_balanced">標準</string>
+    <string name="reader_preferences_detailed">詳しく</string>
+    <string name="reader_preferences_confirm_title">説明の好みを確認</string>
+    <string name="reader_preferences_confirm_body">「%1$s」をすべての本で使う説明の好みとして保存しますか？ベータがオンの間に明示的に依頼した AI の説明にだけ適用します。今は読書行動の収集やモデルへの接続は行いません。</string>
+    <string name="reader_preferences_confirm">確認</string>
+    <string name="reader_preferences_reject">この好みを拒否</string>
+    <string name="reader_preferences_reject_confirm">「%1$s」を拒否し、既定の説明に戻しますか？すべての本に適用し、設定の履歴から取り消せます。</string>
+    <string name="reader_preferences_reset">説明の好みをリセット</string>
+    <string name="reader_preferences_reset_confirm">保存した説明の選択を消去し、すべての本で既定に戻しますか？ベータのオン・オフは変わりません。設定が変更されず操作の期限内であれば、履歴からリセットを取り消せます。</string>
+    <string name="reader_preferences_history">設定操作の履歴</string>
+    <string name="reader_preferences_hide_history">設定の履歴を閉じる</string>
+    <string name="reader_preferences_history_scope">この端末のすべての本に共通する説明設定の操作です。取り消しは30日間有効で、その後の変更を確認します。</string>
+    <string name="reader_preferences_history_empty">表示できる設定操作はありません。</string>
+    <string name="reader_preferences_action_confirm">説明の好みを確認しました</string>
+    <string name="reader_preferences_action_reject">説明の好みを拒否しました</string>
+    <string name="reader_preferences_action_reset">説明の好みをリセットしました</string>
+    <string name="reader_preferences_undo_confirm">%2$s の「%1$s」を取り消しますか？その後に変更がある場合や期限切れの場合は取り消せません。</string>
+    <string name="reader_preferences_saved">設定を保存しました。</string>
+    <string name="reader_preferences_undone">取り消し済み</string>
+    <string name="reader_preferences_changed">確認中に設定が変更されました。更新された状態を確認して、もう一度お試しください。</string>
+    <string name="reader_preferences_undo_conflict">その後に設定が変更されたため取り消せません。現在の選択を保持しました。</string>
+    <string name="reader_preferences_undo_expired">この操作は期限切れのため取り消せません。</string>
+    <string name="reader_preferences_undo_already">この操作はすでに取り消されています。</string>
+    <string name="reader_preferences_undo_unavailable">この操作は現在取り消せません。現在の選択を保持しました。</string>
+    <string name="reader_preferences_failed">設定の読み込みまたは保存ができませんでした。再読み込みしてお試しください。</string>
+    <string name="reader_preferences_timestamp">%1$s · %2$s</string>
 </resources>
