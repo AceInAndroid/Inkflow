@@ -1453,3 +1453,15 @@ reader on a second file and verifies duplicate import.
 These are local-provider TXT/source-only simulator checks. Physical devices,
 cloud providers, external EPUB/PDF, SharedCore runtime and full iPad AI/Skill/backup
 parity remain outside this increment; M7 is not complete.
+
+
+# M7 automatic language resolver parity — 2026-12-03
+
+Swift now matches the approved Android region/zone table, normalization and raw
+preferred-language ordering. Removed Singapore inference and filled explicit
+legacy aliases without guessing from UTC offsets. All manual choices persist
+across input changes/reloads. Foundation **78/78** and source-only app/XCTest
+compile/link passed. Independent table check matches12regions/138zones exactly.
+[Acceptance, commands, source hashes and logs](validation/2026-12-03/language-parity/acceptance.md).
+No new simulator UI or real system-region/time-zone event acceptance is claimed;
+M7 remains partial.

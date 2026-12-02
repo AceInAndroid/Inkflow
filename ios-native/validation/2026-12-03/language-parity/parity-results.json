@@ -1,0 +1,15 @@
+{
+  "regionMappings": 12,
+  "zoneMappings": 138,
+  "zoneCounts": {
+    "zhHans": 13,
+    "ja": 2,
+    "ko": 2,
+    "en": 121
+  },
+  "mappingDifference": 0,
+  "sourceSha256": {
+    "android/core/src/commonMain/kotlin/com/aceinandroid/inkflow/core/localization/AppLanguageResolver.kt": "2b79b81f53af076420c825ed3c1adc23bd44424fc3f3c02aeeb0fb5aa67d6adc",
+    "ios-native/InkflowNative/AppPreferences.swift": "c43ca37fb85011424b7e632b987f935f5e8344987c384e0f8e85ee420b8c8b34"
+  }
+}

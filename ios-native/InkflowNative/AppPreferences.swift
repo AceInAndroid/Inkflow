@@ -22,29 +22,65 @@ enum InterfaceLanguageResolver {
     static func resolve(choice: LanguageChoice, region: String?, timeZone: String,
                         preferredLanguages: [String]) -> InterfaceLanguage {
         if let explicit = choice.explicitLanguage { return explicit }
-        switch region?.uppercased() {
-        case "CN", "TW", "HK", "MO", "SG": return .zhHans
+        switch region?.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() {
+        case "CN", "TW", "HK", "MO": return .zhHans
         case "JP": return .ja
         case "KR": return .ko
-        case "US", "GB", "AU", "CA", "NZ", "IE": return .en
+        case "US", "GB", "IE", "AU", "NZ", "CA": return .en
         default: break
         }
-        // Deliberately enumerated IANA IDs; offsets and broad Asia/* guesses are unsafe.
-        switch timeZone {
-        case "Asia/Shanghai", "Asia/Chongqing", "Asia/Chungking", "Asia/Harbin",
-             "Asia/Urumqi", "Asia/Taipei", "Asia/Hong_Kong", "Asia/Macau", "Asia/Macao",
-             "Asia/Singapore", "Singapore", "PRC", "ROC", "Hongkong": return .zhHans
-        case "Asia/Tokyo", "Japan": return .ja
-        case "Asia/Seoul", "ROK": return .ko
-        case "America/New_York", "America/Detroit", "America/Chicago", "America/Denver",
-             "America/Phoenix", "America/Los_Angeles", "America/Anchorage", "Pacific/Honolulu",
-             "America/Toronto", "America/Vancouver", "Europe/London", "Europe/Dublin",
-             "Australia/Sydney", "Australia/Melbourne", "Australia/Brisbane", "Australia/Perth",
-             "Australia/Adelaide", "Australia/Darwin", "Australia/Hobart", "Pacific/Auckland": return .en
+        // Keep the explicit table in parity with Android's AppLanguageResolver.
+        // Offsets and broad zone prefixes carry no geographic evidence.
+        switch timeZone.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() {
+        case "asia/shanghai", "asia/urumqi", "asia/taipei", "asia/hong_kong", "asia/macau",
+             "asia/chongqing", "asia/chungking", "asia/harbin", "asia/kashgar", "asia/macao",
+             "prc", "roc", "hongkong": return .zhHans
+        case "asia/tokyo", "japan": return .ja
+        case "asia/seoul", "rok": return .ko
+        // United States, including historical identifiers.
+        case "america/new_york", "america/detroit", "america/kentucky/louisville",
+             "america/kentucky/monticello", "america/indiana/indianapolis",
+             "america/indiana/vincennes", "america/indiana/winamac", "america/indiana/marengo",
+             "america/indiana/petersburg", "america/indiana/vevay", "america/chicago",
+             "america/indiana/tell_city", "america/indiana/knox", "america/menominee",
+             "america/north_dakota/center", "america/north_dakota/new_salem",
+             "america/north_dakota/beulah", "america/denver", "america/boise", "america/phoenix",
+             "america/los_angeles", "america/anchorage", "america/juneau", "america/sitka",
+             "america/metlakatla", "america/yakutat", "america/nome", "america/adak",
+             "pacific/honolulu", "america/atka", "america/fort_wayne", "america/indianapolis",
+             "america/knox_in", "america/louisville", "america/shiprock", "navajo",
+             "us/alaska", "us/aleutian", "us/arizona", "us/central", "us/east-indiana",
+             "us/eastern", "us/hawaii", "us/indiana-starke", "us/michigan", "us/mountain",
+             "us/pacific", "us/pacific-new",
+             // United Kingdom and Ireland. GMT/UTC alone carry no geographic evidence.
+             "europe/london", "europe/belfast", "europe/dublin", "gb", "gb-eire", "eire",
+             // Australia.
+             "antarctica/macquarie", "australia/lord_howe", "australia/hobart",
+             "australia/melbourne", "australia/sydney", "australia/broken_hill",
+             "australia/brisbane", "australia/lindeman", "australia/adelaide", "australia/darwin",
+             "australia/perth", "australia/eucla", "australia/act", "australia/canberra",
+             "australia/lhi", "australia/nsw", "australia/north", "australia/queensland",
+             "australia/south", "australia/tasmania", "australia/victoria", "australia/west",
+             "australia/yancowinna", "australia/currie",
+             // New Zealand.
+             "pacific/auckland", "pacific/chatham", "nz", "nz-chat",
+             // Canada, including historical identifiers.
+             "america/st_johns", "america/halifax", "america/glace_bay", "america/moncton",
+             "america/goose_bay", "america/blanc-sablon", "america/toronto", "america/iqaluit",
+             "america/atikokan", "america/winnipeg", "america/resolute", "america/rankin_inlet",
+             "america/regina", "america/swift_current", "america/edmonton", "america/cambridge_bay",
+             "america/inuvik", "america/vancouver", "america/creston", "america/dawson_creek",
+             "america/fort_nelson", "america/whitehorse", "america/dawson", "america/montreal",
+             "america/nipigon", "america/thunder_bay", "america/pangnirtung", "america/rainy_river",
+             "america/yellowknife", "america/coral_harbour", "canada/atlantic", "canada/central",
+             "canada/eastern", "canada/mountain", "canada/newfoundland", "canada/pacific",
+             "canada/saskatchewan", "canada/east-saskatchewan", "canada/yukon": return .en
         default: break
         }
         for raw in preferredLanguages {
-            switch raw.replacingOccurrences(of: "_", with: "-").lowercased().split(separator: "-").first {
+            let base = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+                .replacingOccurrences(of: "_", with: "-").components(separatedBy: "-")[0].lowercased()
+            switch base {
             case "zh": return .zhHans
             case "ja": return .ja
             case "ko": return .ko
