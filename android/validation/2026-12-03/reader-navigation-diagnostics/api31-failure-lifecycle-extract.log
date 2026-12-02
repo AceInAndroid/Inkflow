@@ -1,0 +1,20 @@
+12-03 02:27:35.900  9394  9412 I TestRunner: started: epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi(com.aceinandroid.inkflow.NativeReaderLifecycleTest)
+12-03 02:27:35.965   544  9709 I ActivityTaskManager: START u0 {flg=0x10008000 cmp=com.aceinandroid.inkflow/.MainActivity} from uid 10105
+12-03 02:27:36.019  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: PRE_ON_CREATE
+12-03 02:27:36.020  9394  9394 V ActivityScenario: Activity lifecycle changed event received but ignored because the reported transition was not ON_CREATE while the last known transition was PRE_ON_CREATE
+12-03 02:27:36.031  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: CREATED
+12-03 02:27:36.031  9394  9394 V ActivityScenario: Update currentActivityStage to CREATED, currentActivity=com.aceinandroid.inkflow.MainActivity@84aff
+12-03 02:27:36.031  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: STARTED
+12-03 02:27:36.031  9394  9394 V ActivityScenario: Update currentActivityStage to STARTED, currentActivity=com.aceinandroid.inkflow.MainActivity@84aff
+12-03 02:27:36.039  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: RESUMED
+12-03 02:27:36.039  9394  9394 V ActivityScenario: Update currentActivityStage to RESUMED, currentActivity=com.aceinandroid.inkflow.MainActivity@84aff
+12-03 02:27:36.299   544   561 I ActivityTaskManager: Displayed com.aceinandroid.inkflow/.MainActivity: +322ms
+12-03 02:27:52.485   544   699 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.aceinandroid.inkflow.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity} from uid 10105
+12-03 02:27:52.505  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: PAUSED
+12-03 02:27:52.505  9394  9394 V ActivityScenario: Update currentActivityStage to PAUSED, currentActivity=com.aceinandroid.inkflow.MainActivity@84aff
+12-03 02:27:52.579   544   561 I ActivityTaskManager: Displayed com.aceinandroid.inkflow.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity: +93ms
+12-03 02:27:52.588  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: STOPPED
+12-03 02:27:52.589  9394  9394 V ActivityScenario: Update currentActivityStage to STOPPED, currentActivity=com.aceinandroid.inkflow.MainActivity@84aff
+12-03 02:27:52.597  9394  9394 D LifecycleMonitor: Lifecycle status change: com.aceinandroid.inkflow.MainActivity@84aff in: DESTROYED
+12-03 02:27:52.597  9394  9394 V ActivityScenario: Update currentActivityStage to DESTROYED, currentActivity=null
+12-03 02:27:52.667  9394  9412 E TestRunner: failed: epubBackwardBodyEdgeTapOpensPreviousChapterLastPageAndRestoresCfi(com.aceinandroid.inkflow.NativeReaderLifecycleTest)

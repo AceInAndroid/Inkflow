@@ -1,0 +1,9 @@
+{
+  "serial": "emulator-5556",
+  "api": 31,
+  "installedApkSha256": {
+    "app-fullOcr-debug.apk": "39ce53d87dbf7e08fc1074b19e5ebd774feff50e93dafa4493c688b1aa013df0",
+    "app-fullOcr-debug-androidTest.apk": "c066275f8876b3f0452af5fe291cac1ae21338e6bd3785bbdb1b61b3255d06d9"
+  },
+  "verification": "Read-only during diagnostic replay; no app install/config/input changed."
+}

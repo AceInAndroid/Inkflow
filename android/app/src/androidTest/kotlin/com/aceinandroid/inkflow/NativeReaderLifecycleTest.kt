@@ -430,18 +430,31 @@ class NativeReaderLifecycleTest {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.waitForIdleSync()
         val library = NativeLocaleContext(instrumentation.targetContext).getString(R.string.library)
-        if (navigateToLibrary) {
-            waitUntil("home navigation ready") {
-                findNode { it.isVisibleToUser && it.text?.toString() == library } != null &&
+        var navigationStage = "home navigation ready"
+        try {
+            if (navigateToLibrary) {
+                waitUntil("home navigation ready") {
+                    findNode { it.isVisibleToUser && it.text?.toString() == library } != null &&
+                        findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null
+                }
+                navigationStage = "library click"
+                var libraryNode = findNode { it.isVisibleToUser && it.text?.toString() == library }
+                while (libraryNode != null && !libraryNode.isClickable) libraryNode = libraryNode.parent
+                assertTrue("Cannot open library tab", libraryNode?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true)
+            }
+            navigationStage = "library search ready after splash"
+            waitUntil("library search ready after splash") {
+                findNode { it.isVisibleToUser && it.isEditable } != null &&
                     findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null
             }
-            var libraryNode = findNode { it.isVisibleToUser && it.text?.toString() == library }
-            while (libraryNode != null && !libraryNode.isClickable) libraryNode = libraryNode.parent
-            assertTrue("Cannot open library tab", libraryNode?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true)
-        }
-        waitUntil("library search ready after splash") {
-            findNode { it.isVisibleToUser && it.isEditable } != null &&
-                findNode { it.isVisibleToUser && it.text?.toString() == com.aceinandroid.inkflow.localization.NativeLocaleContext(InstrumentationRegistry.getInstrumentation().targetContext).getString(R.string.inkflow_launch_tagline) } == null
+        } catch (failure: AssertionError) {
+            // Diagnose before scenario.close() removes the failed UI. Never retry or turn
+            // a fresh-tree recovery into a pass: the original assertion remains a failure.
+            val ui = runCatching { syntheticLibraryNavigationUiState(title) }
+                .getOrElse { "unavailable=${it.javaClass.simpleName}" }
+            val lifecycle = runCatching { scenario.state.toString() }.getOrDefault("unavailable")
+            throw AssertionError("${failure.message}; stage=$navigationStage " +
+                "navigateToLibrary=$navigateToLibrary lifecycle=$lifecycle ui=[$ui]", failure)
         }
         dismissLibraryKeyboard(scenario)
         val search = requireNotNull(findNode { it.isVisibleToUser && it.isEditable })
@@ -527,6 +540,69 @@ class NativeReaderLifecycleTest {
                     (it.text?.toString() == settings || it.contentDescription?.toString() == settings) } != null
             }
         }
+    }
+
+    // Failure-only diagnostics for openLibraryBook's generated fixtures. Emit only
+    // known UI labels as tokens, numeric geometry, and flags; never arbitrary UI text.
+    private fun syntheticLibraryNavigationUiState(fixtureTitle: String): String {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val automation = instrumentation.uiAutomation
+        val context = NativeLocaleContext(instrumentation.targetContext)
+        val labels = listOf(
+            "home" to context.getString(R.string.home_tab),
+            "library" to context.getString(R.string.library),
+            "me" to context.getString(R.string.home_me),
+            "splash" to context.getString(R.string.inkflow_launch_tagline),
+            "homeGreeting" to context.getString(R.string.home_greeting),
+            "search" to context.getString(R.string.search_books),
+        )
+        fun snapshot(refresh: Boolean): String {
+            val root = automation.rootInActiveWindow
+            val deadline = SystemClock.uptimeMillis() + 750
+            var visited = 0
+            var refreshFailures = 0
+            var bounded = false
+            var editableVisible = 0
+            var fixtureVisible = false
+            val matches = mutableListOf<String>()
+            fun visit(node: AccessibilityNodeInfo?, depth: Int, selectedAncestor: Boolean) {
+                if (node == null) return
+                if (visited >= 192 || depth > 16 || SystemClock.uptimeMillis() >= deadline) {
+                    bounded = true
+                    return
+                }
+                visited++
+                if (refresh && !node.refresh()) { refreshFailures++; return }
+                val visible = node.isVisibleToUser
+                if (visible && node.isEditable) editableVisible++
+                val text = node.text?.toString()
+                val description = node.contentDescription?.toString()
+                if (visible && (text == fixtureTitle || description == fixtureTitle)) fixtureVisible = true
+                val label = labels.firstOrNull { text == it.second || description == it.second }?.first
+                val selected = selectedAncestor || node.isSelected
+                if (label != null && matches.size < 24) {
+                    val bounds = Rect().also(node::getBoundsInScreen)
+                    matches += "$label(v=$visible,selected=$selected,clickable=${node.isClickable},bounds=$bounds)"
+                }
+                val childCount = node.childCount
+                if (childCount > 192) bounded = true
+                for (index in 0 until childCount.coerceAtMost(192)) {
+                    if (visited >= 192 || SystemClock.uptimeMillis() >= deadline) { bounded = true; break }
+                    visit(node.getChild(index), depth + 1, selected)
+                }
+            }
+            visit(root, 0, false)
+            return "root=${root != null} appRoot=${root?.packageName?.toString() == instrumentation.targetContext.packageName} " +
+                "windowId=${root?.windowId} visited=$visited bounded=$bounded refreshFailures=$refreshFailures " +
+                "editableVisible=$editableVisible fixtureVisible=$fixtureVisible labels=$matches"
+        }
+        val cached = runCatching { snapshot(refresh = false) }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+        // API31 has no clearCache(); refresh every visited node, including children.
+        val fresh = runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= 34) automation.clearCache()
+            snapshot(refresh = true)
+        }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+        return "cached=[$cached] fresh=[$fresh]"
     }
 
     // Only used for this class's generated fixture. Never emit arbitrary UI text, book titles,

@@ -1,0 +1,11 @@
+{
+  "baseCommit": "47bc1c7e58c85c8094dcd32ec9ff7a00888a715f",
+  "note": "Same frozen production FullOcr app, test-only failure diagnostics. Navigation behavior and timeouts unchanged. Original full-suite failure remains open.",
+  "apks": {
+    "app-fullOcr-debug.apk": "39ce53d87dbf7e08fc1074b19e5ebd774feff50e93dafa4493c688b1aa013df0",
+    "app-fullOcr-debug-androidTest.apk": "c066275f8876b3f0452af5fe291cac1ae21338e6bd3785bbdb1b61b3255d06d9"
+  },
+  "changedSource": {
+    "android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderLifecycleTest.kt": "bf51754912fb06531c4aead58b22128a906e2b4b7835445a8f0a8dea6e5c1f5c"
+  }
+}

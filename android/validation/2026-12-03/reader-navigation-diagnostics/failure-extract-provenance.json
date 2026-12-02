@@ -1,0 +1,7 @@
+{
+  "sourcePrivateLocalLog": "/tmp/inkflow-dec3-preference-state-api31-full-logcat.log",
+  "sourceSha256": "07545be63e7b829ee93c023826e6ed40916af97053e6ff76285a562071b14447",
+  "selection": "12-03 02:27:35.900 through 02:27:52.667 inclusive; PID9394 lifecycle/test start/fail and ActivityTaskManager launch/display only. No arbitrary UI or book text.",
+  "lineCount": 20,
+  "causality": "Shows resumed Activity and cleanup departure, not selected tab/search rendering or root cause."
+}

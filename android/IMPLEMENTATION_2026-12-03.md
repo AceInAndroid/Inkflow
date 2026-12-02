@@ -100,3 +100,10 @@ The complete default suite is **not fully green**: API 31 has **477 passed/64 co
 [Complete acceptance, limitations and reproduction](validation/2026-12-03/preference-state/acceptance.md), [scalar results and exact skipped tests](validation/2026-12-03/preference-state/results.json) and [post-build source/APK inventory](validation/2026-12-03/preference-state/provenance.json). Frozen APKs: `/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/preference-state/`. Standard hash `abc1acbd7318de3945c1affb4b88014419d216dfec6e5bb7cdf615dde2259104`; FullOcr hash `39ce53d87dbf7e08fc1074b19e5ebd774feff50e93dafa4493c688b1aa013df0`.
 
 Native collection, authorized profile writers/global history/30-day undo, incremental global delta, gateway adoption/audit and UI remain pending. The independent Pixel8 long-read run remains on the earlier c5743a49 pair and has not been interrupted or counted as this build's evidence. M0–M7 overall release gates remain open.
+
+
+## API31 阅读入口超时诊断跟进（2026-12-03）
+
+在同一生产 FullOcr APK 上，只给阅读生命周期测试增加失败时的有界、白名单可访问性与 Activity 状态快照；导航、断言、超时和正常路径保持不变。TXT 后台恢复→EPUB 反向跨章顺序复现 **2/2 通过（56.362s）**，完整默认重跑 **478 通过/64 条件跳过/零失败（447.196s，共542项）**。两个 flavor 测试 APK 与严格 lint 通过，API31 实装哈希与冻结包一致。API34 本轮只编译/lint，未重跑诊断包。
+
+原失败没有复现，**根因仍未查明，不能称为修复，也不关闭原回归放行门禁**。初始失败日志保留；缓存节点假说仍待新现场证据。详见 [诊断验收](validation/2026-12-03/reader-navigation-diagnostics/acceptance.md)。
