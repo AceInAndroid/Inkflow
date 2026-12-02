@@ -222,3 +222,11 @@ source visits. The consumed entry request is saveable so Activity recreation
 does not replay an earlier outline command over a later material-mode choice.
 The list is not composed against an empty loading projection, which preserves
 the retained viewport while a fresh safe projection loads; no permission or full-book view grant is persisted by outline navigation.
+
+## Native mystery decision extension (December 3, 2026)
+
+`MysteryReaderDecision` is a reader judgment, not an Artifact status or a model inference. It carries a versioned portable payload with a known resolution ID and exact progress/cursor boundary; the read-only `MysteryThreadProjector` must gate this state independently from the earlier mystery source. Revealing an event never implicitly resolves a mystery. Unknown metadata stays opaque.
+
+`NativeReadingActions.setMysteryResolution` reuses the authorized mutation boundary, checks the displayed material against the actual saved cursor and exact Evidence, and writes the v22 Artifact payload plus journal atomically. Resolve/reopen require explicit confirmation. Undo keeps the existing conflict/hash/30-day checks and updates the restored Artifact timestamp monotonically so portable sync cannot resurrect the abandoned decision. It never restores other devices' action journals or moves reading progress. No database migration or parallel model pipeline is introduced.
+
+ATLAS optional response-local IDs and mystery references are validated both at parse and action boundaries. A reference must identify a mystery in that same response and story scope; persisted links use stable artifact IDs. Legacy output without these fields remains valid. This increment does not establish cross-response generation links.

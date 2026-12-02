@@ -2,4 +2,9 @@
     <string name="mystery_link_clue">단서 · %1$s</string>
     <string name="mystery_link_event">관련 사건 · %1$s</string>
     <string name="mystery_link_revelation">밝혀진 사실 · %1$s</string>
+    <string name="mystery_reader_open">내 판단 · 미해결</string>
+    <string name="mystery_reader_resolved">내 판단 · 해결됨</string>
+    <string name="mystery_resolve">해결됨으로 표시</string>
+    <string name="mystery_reopen">다시 미해결로 표시</string>
+    <string name="mystery_decision_confirm">“%1$s”에 대한 독서 판단을 바꿀까요? 이 수수께끼에만 적용되고 30일 동안 실행 취소할 수 있으며 독서 위치는 바뀌지 않습니다. 이야기에서 사실이 밝혀져도 자동으로 해결됨으로 표시하지 않습니다.</string>
 </resources>

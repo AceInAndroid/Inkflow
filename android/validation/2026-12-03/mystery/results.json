@@ -1,0 +1,48 @@
+{
+  "api31-integration": {
+    "passed": 57,
+    "conditionalSkipped": 0,
+    "failed": 0
+  },
+  "api31-ui": {
+    "passed": 4,
+    "conditionalSkipped": 0,
+    "failed": 0
+  },
+  "api34-integration": {
+    "passed": 57,
+    "conditionalSkipped": 0,
+    "failed": 0
+  },
+  "api34-ui": {
+    "passed": 4,
+    "conditionalSkipped": 0,
+    "failed": 0
+  },
+  "core": {
+    "tests": 352,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standardUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcrUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "standardLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  }
+}

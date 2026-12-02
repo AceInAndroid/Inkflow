@@ -12,7 +12,8 @@ import java.util.UUID
 
 enum class NativeReadingUndoResult { UNDONE, ALREADY_UNDONE, CONFLICT, EXPIRED, MISSING, UNSUPPORTED }
 data class GeneratedBookMaterial(val kind: String, val title: String, val summary: String,
-                                 val body: String, val evidence: ReadingEvidence, val relationship: BookRelationship? = null, val structure: ReadingStructureUnit? = null)
+                                 val body: String, val evidence: ReadingEvidence, val relationship: BookRelationship? = null, val structure: ReadingStructureUnit? = null,
+                                 val localId: String? = null, val mysteryRefs: List<String> = emptyList())
 data class ReadingActionRecord(val id: String, val targetId: String, val status: String, val createdAt: Long, val title: String = "", val kind: String = "")
 
 /** The native P1 validated mutation boundary. Every write and its undo journal share a transaction. */
@@ -76,6 +77,7 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                        sessionId: String, boundary: Double): List<String> {
         require(userAuthorized && sessionId.isNotBlank() && boundary.isFinite() && boundary in 0.0..1.0)
         require(materials.size <= 12 && chunk.endOffset <= chapterText.length)
+        GeneratedMysteryReferences.validate(materials)
         materials.forEach { material ->
             require(material.kind in BookWikiProjector.categories && material.title.isNotBlank() && material.title.length <= 300)
             require(material.kind != "wiki.memory" && material.summary.length <= 3000 && material.body.length <= 12000)
@@ -92,8 +94,31 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         }
         return ReadingSql.transaction(db) {
             activeBook(bookId)
+            fun stableId(material: GeneratedBookMaterial): String {
+                val legacyIdentity = "$bookId:${chunk.id}:${material.kind}:${material.title}:${material.evidence.startOffset}"
+                // Explicit distinct IDs may represent different mysteries with identical titles and quotations.
+                val identity = material.localId?.let { "$legacyIdentity:atlas-ref:$it" } ?: legacyIdentity
+                return "native:${readingContentHash(identity)}"
+            }
+            val references = materials.filter { it.localId != null }.associate { it.localId!! to stableId(it) }
+            val linkedRoots = materials.flatMap { it.mysteryRefs }.toSet()
+            materials.filter { it.localId in linkedRoots }.forEach { root ->
+                val rootId = stableId(root)
+                require(ReadingSql.rows(db, "tb_reading_sync_tombstones", "entity_id = ?", arrayOf(rootId)).isEmpty())
+                ReadingSql.rows(db, "tb_reading_artifacts", "id = ?", arrayOf(rootId)).singleOrNull()?.let { raw ->
+                    val payload = JSONObject(raw.getString("payload_json"))
+                    require(raw.getLong("book_id") == bookId && raw.getString("artifact_kind") == "fiction.mystery" &&
+                        raw.getString("module_id") == "fiction" && raw.getInt("schema_version") == 1 && raw.getString("status") == "active")
+                    require(raw.getString("source_text_snapshot") == root.evidence.exactText && raw.getString("chapter_href") == root.evidence.chapterHref &&
+                        payload.optJSONObject("nativeSource")?.optInt("chapterIndex", -1) == root.evidence.chapterIndex &&
+                        payload.optJSONObject("nativeSource")?.optInt("endOffset", -1) == root.evidence.endOffset &&
+                        payload.safeString("workId") == root.structure?.workId.orEmpty() && payload.safeString("arcId") == root.structure?.arcId.orEmpty()) {
+                        "Referenced mystery changed source or scope"
+                    }
+                }
+            }
             materials.mapNotNull { material ->
-                val id = "native:${readingContentHash("$bookId:${chunk.id}:${material.kind}:${material.title}:${material.evidence.startOffset}") }"
+                val id = stableId(material)
                 val scopes = when {
                     material.kind == "note.suggestion" -> listOf(Scope("tb_reading_note_ai_batches", "id", id), Scope("tb_reading_note_ai_suggestions", "id", id))
                     material.kind.startsWith("fiction.") -> listOf(Scope("tb_reading_artifacts", "id", id))
@@ -129,6 +154,8 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                                 put("from", relation.from); put("to", relation.to); put("relation", relation.relation)
                             } }.apply { material.structure?.let { scope ->
                                 put("workId", scope.workId); put("arcId", scope.arcId); put("volumeId", scope.volumeId); put("sceneId", scope.sceneId)
+                            } }.apply { if (material.mysteryRefs.isNotEmpty()) {
+                                put("mysteryIds", JSONArray(material.mysteryRefs.map { references.getValue(it) }))
                             } }.put("nativeSource", JSONObject()
                                 .put("chapterIndex", e.chapterIndex).put("endOffset", e.endOffset)).toString())
                         put("epistemic_status", "agentInference"); put("source_text_snapshot", e.exactText)
@@ -155,6 +182,48 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                 journal(if (material.kind.startsWith("fiction.")) "artifact" else if (material.kind == "note.suggestion") "note" else "wiki",
                     id, bookId, before, snapshot(scopes), sessionId, now)
             }
+        }
+    }
+
+    private fun mysteryScopes(id: String) = listOf(Scope("tb_reading_artifacts", "id", id),
+        Scope("tb_reading_sync_tombstones", "entity_id", id, restore = false))
+
+    /** Explicit local reader judgment; uses the persisted cursor and exact Evidence, never a model request. */
+    fun setMysteryResolution(bookId: Long, expected: BookMaterial, context: ReadingContextSnapshot,
+        resolution: MysteryResolution, userAuthorized: Boolean): String {
+        require(userAuthorized && expected.bookId == bookId && expected.kind == "fiction.mystery")
+        return ReadingSql.transaction(db) {
+            require(activeBook(bookId).getString("title") == context.bookTitle)
+            val resolver = NativeBookSourceResolver(store)
+            val grant = requireNotNull(resolver.captureNavigationAuthorization(bookId, context))
+            val bounded = context.copy(readingProgress = grant.progress, chapterIndex = grant.chapterIndex, readOffset = grant.readOffset)
+            val current = BookWikiRepository(store).materials(bookId, bounded.readingProgress, bounded).singleOrNull { it.id == expected.id }
+            require(current == expected) { "Mystery changed, disappeared or is unread" }
+            require(expected.sources.all { resolver.resolve(bookId, it, context, navigationAuthorization = grant) != null }) {
+                "Mystery source changed or is unread"
+            }
+            val scopes = mysteryScopes(expected.id)
+            val raw = ReadingSql.rows(db, "tb_reading_artifacts", "id = ? AND book_id = ?",
+                arrayOf(expected.id, bookId.toString())).single()
+            require(raw.getInt("schema_version") == 1 && raw.getString("module_id") == "fiction") { "Unsupported mystery schema" }
+            require(ReadingSql.rows(db, "tb_reading_sync_tombstones", "entity_id = ?", arrayOf(expected.id)).isEmpty()) { "Mystery has been deleted" }
+            val payload = JSONObject(raw.getString("payload_json"))
+            // Future or malformed decisions remain intact and cannot be overwritten by this version.
+            require(!payload.has("readerDecision") || NativeMysteryDecisionCodec.decode(payload.get("readerDecision")) != null)
+            val visible = MysteryDecisionPolicy.visible(expected.story?.readerDecision, bounded.readingProgress,
+                bounded.chapterIndex, bounded.readOffset)?.resolution ?: MysteryResolution.OPEN
+            require(visible != resolution) { "Mystery already has this reader state" }
+            val before = snapshot(scopes)
+            val now = coachTimestamp(scopes)
+            payload.put("readerDecision", NativeMysteryDecisionCodec.encode(MysteryReaderDecision(resolution,
+                bounded.readingProgress, bounded.chapterIndex, bounded.readOffset, now)))
+            check(db.update("tb_reading_artifacts", ContentValues().apply {
+                put("payload_json", payload.toString()); put("updated_at", now)
+            }, "id = ? AND book_id = ?", arrayOf(expected.id, bookId.toString())) == 1)
+            val kind = if (resolution == MysteryResolution.RESOLVED) "resolve" else "reopen"
+            val metadata = JSONObject().put("version", 1).put("kind", kind)
+            before.put("mysteryAction", metadata)
+            journal("artifact", expected.id, bookId, before, snapshot(scopes).put("mysteryAction", metadata), "mystery.$kind", now)
         }
     }
 
@@ -648,6 +717,13 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         val after = JSONObject(action.getString("after_snapshot"))
         if (action.getString("session_id").startsWith("native.reading:completion."))
             return@transaction undoBookCompletion(action, before, after)
+        val mystery = after.optJSONObject("mysteryAction")
+        if (action.getString("session_id").startsWith("native.reading:mystery.") && mystery == null)
+            return@transaction NativeReadingUndoResult.UNSUPPORTED
+        if (mystery != null && (mystery.optInt("version") != 1 || mystery.optString("kind") !in setOf("resolve", "reopen") ||
+                action.getString("session_id") != "native.reading:mystery.${mystery.optString("kind")}" ||
+                decodeScopes(after) != mysteryScopes(action.getString("target_id"))))
+            return@transaction NativeReadingUndoResult.UNSUPPORTED
         val coach = after.optJSONObject("coachAction")
         if (action.getString("session_id").startsWith("native.reading:coach.") && coach == null)
             return@transaction NativeReadingUndoResult.UNSUPPORTED
@@ -656,13 +732,16 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                 runCatching { CoachActionTypes.requireKnown(coach.getString("kind")) }.isFailure))
             return@transaction NativeReadingUndoResult.UNSUPPORTED
         val scopes = decodeScopes(after)
-        val current = snapshot(scopes).apply { if (coach != null) put("coachAction", coach) }
+        val current = snapshot(scopes).apply {
+            if (coach != null) put("coachAction", coach)
+            if (mystery != null) put("mysteryAction", mystery)
+        }
         if (action.getString("status") != "applied" || ReadingSql.hash(current) != action.getString("after_hash")) {
             db.update("tb_agent_actions", ContentValues().apply { put("status", "conflict") }, "id = ?", arrayOf(actionId))
             return@transaction NativeReadingUndoResult.CONFLICT
         }
         require(decodeScopes(before) == scopes)
-        val undoTime = if (coach != null) coachTimestamp(scopes) else clock()
+        val undoTime = if (coach != null || mystery != null) coachTimestamp(scopes) else clock()
         // A coach creation must leave an ordinary sync tombstone, otherwise an old remote row can resurrect it.
         if (coach != null) {
             val records = before.getJSONArray("scopes")
@@ -687,7 +766,8 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
             for (j in 0 until records.length()) {
                 val row = records.getJSONObject(j)
                 // Restored portable rows must win over the abandoned/edited state already sent to sync.
-                if (coach != null && scope.table in setOf("tb_reading_goals", "tb_reading_difficulties")) row.put("updated_at", undoTime)
+                if (coach != null && scope.table in setOf("tb_reading_goals", "tb_reading_difficulties") ||
+                    mystery != null && scope.table == "tb_reading_artifacts") row.put("updated_at", undoTime)
                 db.insertOrThrow(scope.table, null, ReadingSql.values(row))
             }
         }
@@ -738,7 +818,7 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         })
         db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ?", arrayOf(now.toString()))
         db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
-            WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%'
+            WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%'
             ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
         return id
     }

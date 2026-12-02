@@ -49,7 +49,8 @@ class BookWikiRepository(private val store: BookStore) {
                     workId = payload.safeString("workId").ifBlank { null }, arcId = payload.safeString("arcId").ifBlank { null },
                     mysteryIds = payload.optJSONArray("mysteryIds")?.let { array ->
                         (0 until array.length()).mapNotNull { array.opt(it) as? String } }.orEmpty() +
-                        listOf(payload.safeString("mysteryId"), payload.safeString("relatedMysteryId")).filter(String::isNotBlank)))
+                        listOf(payload.safeString("mysteryId"), payload.safeString("relatedMysteryId")).filter(String::isNotBlank),
+                    readerDecision = NativeMysteryDecisionCodec.decode(payload.opt("readerDecision"))))
         }
         val nativeSuggestions = ReadingSql.rows(db, "tb_reading_note_ai_suggestions",
             "book_id = ? AND source_type = ? AND status = 'pending'", arrayOf(bookId.toString(), "native.reading.evidence"))

@@ -2,4 +2,9 @@
     <string name="mystery_link_clue">线索 · %1$s</string>
     <string name="mystery_link_event">相关事件 · %1$s</string>
     <string name="mystery_link_revelation">揭示 · %1$s</string>
+    <string name="mystery_reader_open">我的判断 · 待解决</string>
+    <string name="mystery_reader_resolved">我的判断 · 已解决</string>
+    <string name="mystery_resolve">标为已解决</string>
+    <string name="mystery_reopen">重新打开悬念</string>
+    <string name="mystery_decision_confirm">更新你对“%1$s”的阅读判断？此操作仅影响这个悬念，30 天内可撤销，不改变阅读进度。故事中的揭示不会自动将悬念标为已解决。</string>
 </resources>

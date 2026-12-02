@@ -4,7 +4,7 @@ enum class StoryTimelineView { STORY, MYSTERY, CHARACTER, RELATIONSHIP }
 enum class StoryTimelineDensity { COMPACT, STANDARD, COMPLETE }
 data class StoryAtlasMetadata(val participants: List<String> = emptyList(), val importance: String = "",
     val stage: String = "", val track: String = "", val workId: String? = null, val arcId: String? = null,
-    val mysteryIds: List<String> = emptyList())
+    val mysteryIds: List<String> = emptyList(), val readerDecision: MysteryReaderDecision? = null)
 data class StoryTimelineChapter(val id: String, val title: String, val events: List<BookMaterial>, val collapsed: Boolean)
 
 /** Filters exact source boundaries before scope, view, density or chapter grouping. No invented story time. */

@@ -2,4 +2,9 @@
     <string name="mystery_link_clue">Clue · %1$s</string>
     <string name="mystery_link_event">Related event · %1$s</string>
     <string name="mystery_link_revelation">Revelation · %1$s</string>
+    <string name="mystery_reader_open">My judgment · Open</string>
+    <string name="mystery_reader_resolved">My judgment · Resolved</string>
+    <string name="mystery_resolve">Mark as resolved</string>
+    <string name="mystery_reopen">Reopen mystery</string>
+    <string name="mystery_decision_confirm">Update your reading judgment for “%1$s”? This affects this mystery only, can be undone for 30 days, and does not change reading progress. Story revelations never mark a mystery resolved automatically.</string>
 </resources>

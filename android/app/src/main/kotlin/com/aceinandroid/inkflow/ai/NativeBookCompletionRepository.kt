@@ -204,9 +204,11 @@ internal object BookCompletionCodec {
             row.exactKeys("id", "kind", "title", "summary", "body", "visibleFromProgress", "epistemicStatus", "sources", "version", "status", "userCorrected", "relationship", "story")
             val relation = row.optJSONObject("relationship")?.let { it.exactKeys("from", "to", "relation"); BookRelationship(it.getString("from"), it.getString("to"), it.getString("relation")) }
             val story = row.optJSONObject("story")?.let {
-                it.exactKeys("participants", "importance", "stage", "track", "workId", "arcId", "mysteryIds")
+                val keys = arrayOf("participants", "importance", "stage", "track", "workId", "arcId", "mysteryIds")
+                it.exactKeys(*if (it.has("readerDecision")) keys + "readerDecision" else keys)
+                val decision = if (it.isNull("readerDecision")) null else requireNotNull(NativeMysteryDecisionCodec.decode(it.get("readerDecision")))
                 StoryAtlasMetadata(strings(it.getJSONArray("participants")),
-                it.getString("importance"), it.getString("stage"), it.getString("track"), it.nullString("workId"), it.nullString("arcId"), strings(it.getJSONArray("mysteryIds"))) }
+                it.getString("importance"), it.getString("stage"), it.getString("track"), it.nullString("workId"), it.nullString("arcId"), strings(it.getJSONArray("mysteryIds")), decision) }
             BookMaterial(row.getString("id"), bookId, row.getString("kind"), row.getString("title"), row.getString("summary"),
                 row.getString("body"), row.getDouble("visibleFromProgress"), row.getString("epistemicStatus"),
                 objects(row.getJSONArray("sources")).map(::source), row.getInt("version"), row.getString("status"), row.getBoolean("userCorrected"), relation, story)
@@ -235,7 +237,8 @@ internal object BookCompletionCodec {
             put("relationship", m.relationship?.let { JSONObject().put("from", it.from).put("to", it.to).put("relation", it.relation) } ?: JSONObject.NULL)
             put("story", m.story?.let { JSONObject().put("participants", JSONArray(it.participants)).put("importance", it.importance)
                 .put("stage", it.stage).put("track", it.track).put("workId", it.workId ?: JSONObject.NULL)
-                .put("arcId", it.arcId ?: JSONObject.NULL).put("mysteryIds", JSONArray(it.mysteryIds)) } ?: JSONObject.NULL)
+                .put("arcId", it.arcId ?: JSONObject.NULL).put("mysteryIds", JSONArray(it.mysteryIds))
+                .put("readerDecision", it.readerDecision?.let(NativeMysteryDecisionCodec::encode) ?: JSONObject.NULL) } ?: JSONObject.NULL)
         }) } })
     }
     private fun source(s: BookMaterialSource) = JSONObject().put("chapterHref", s.chapterHref).put("chapterTitle", s.chapterTitle)

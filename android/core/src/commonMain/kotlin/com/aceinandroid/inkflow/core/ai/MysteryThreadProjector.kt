@@ -2,7 +2,8 @@ package com.aceinandroid.inkflow.core.ai
 
 enum class MysteryLinkKind { CLUE, EVENT, REVELATION }
 data class MysteryLink(val kind: MysteryLinkKind, val material: BookMaterial)
-data class MysteryThread(val mystery: BookMaterial, val links: List<MysteryLink>)
+data class MysteryThread(val mystery: BookMaterial, val links: List<MysteryLink>,
+    val readerResolution: MysteryResolution = MysteryResolution.OPEN)
 
 /** Read-only Atlas view. A narrative revelation is evidence, never a reader's resolution decision. */
 class MysteryThreadProjector {
@@ -29,6 +30,7 @@ class MysteryThreadProjector {
         val sourceOrder = compareBy<MysteryLink> { it.material.sources.first().progress }
             .thenBy { it.material.sources.first().chapterIndex }.thenBy { it.material.sources.first().endOffset }
             .thenBy { it.material.id }
-        return mysteries.mapValues { (id, mystery) -> MysteryThread(mystery, links[id].orEmpty().sortedWith(sourceOrder)) }
+        return mysteries.mapValues { (id, mystery) -> MysteryThread(mystery, links[id].orEmpty().sortedWith(sourceOrder),
+            MysteryDecisionPolicy.visible(mystery.story?.readerDecision, boundary, chapterIndex, readOffset)?.resolution ?: MysteryResolution.OPEN) }
     }
 }

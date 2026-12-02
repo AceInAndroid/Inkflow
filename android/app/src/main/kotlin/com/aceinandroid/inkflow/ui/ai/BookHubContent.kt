@@ -151,6 +151,8 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
     val boundary = materialProjection.data?.boundary ?: 0.0
     var sourceMaterialId by remember(materialProjection) { mutableStateOf<String?>(null) }
     var correction by remember(materialProjection) { mutableStateOf<BookMaterial?>(null) }
+    var mysteryConfirmation by remember(materialProjection) { mutableStateOf<Pair<BookMaterial, MysteryResolution>?>(null) }
+    var mysteryBusy by remember(materialProjection) { mutableStateOf(false) }
     var correctionText by remember(materialProjection) { mutableStateOf("") }
     var message by remember(book.id) { mutableStateOf<String?>(null) }
     var activeJob by (taskJobState ?: remember(book.id) { mutableStateOf<Job?>(null) })
@@ -666,7 +668,22 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                             }
                         }
                     }
-                    material.story?.stage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
+                    if (material.kind == "fiction.mystery") {
+                        val resolution = MysteryDecisionPolicy.visible(material.story?.readerDecision, boundary,
+                            viewSnapshot.chapterIndex, viewSnapshot.readOffset)?.resolution ?: MysteryResolution.OPEN
+                        Text(stringResource(if (resolution == MysteryResolution.RESOLVED) R.string.mystery_reader_resolved
+                            else R.string.mystery_reader_open), Modifier.testTag("mystery_state:${material.id}"),
+                            style = MaterialTheme.typography.labelSmall)
+                        val readable = BookWikiProjector().visible(book.id, snapshot.readingProgress, listOf(material),
+                            snapshot.chapterIndex, snapshot.readOffset).isNotEmpty()
+                        if (readable) TextButton(enabled = !mysteryBusy, onClick = {
+                            mysteryConfirmation = material to if (resolution == MysteryResolution.RESOLVED)
+                                MysteryResolution.OPEN else MysteryResolution.RESOLVED
+                        }, modifier = Modifier.heightIn(min = outlineTouchHeight).testTag("mystery_change:${material.id}")) {
+                            Text(stringResource(if (resolution == MysteryResolution.RESOLVED) R.string.mystery_reopen
+                                else R.string.mystery_resolve))
+                        }
+                    } else material.story?.stage?.takeIf(String::isNotBlank)?.let { Text(it, style = MaterialTheme.typography.labelSmall) }
                     Row(Modifier.horizontalScroll(rememberScrollState())) {
                         TextButton(onClick = { sourceMaterialId = material.id }) { Text(stringResource(R.string.p1_sources)) }
                         if (material.kind.startsWith("wiki.")) {
@@ -687,6 +704,8 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 val actionLabel = when (action.kind) {
                     "completion.complete" -> stringResource(R.string.inkflow_book_completion_completed)
                     "completion.reopen" -> stringResource(R.string.inkflow_book_completion_reopened)
+                    "mystery.resolve" -> stringResource(R.string.mystery_reader_resolved)
+                    "mystery.reopen" -> stringResource(R.string.mystery_reader_open)
                     else -> action.title.ifBlank { stringResource(R.string.p1_saved_material) }
                 }
                 Text(actionLabel, Modifier.weight(1f))
@@ -769,6 +788,20 @@ private fun BookHubBody(book: StoredBook, store: BookStore, snapshot: ReadingCon
                 }
             }) { Text(stringResource(R.string.p1_generate_start)) } },
             dismissButton = { TextButton(onClick = { plan = null }) { Text(stringResource(R.string.p1_cancel)) } })
+    }
+    mysteryConfirmation?.takeIf { materialProjection.material(it.first.id) == it.first }?.let { (material, resolution) ->
+        AlertDialog(onDismissRequest = { if (!mysteryBusy) mysteryConfirmation = null },
+            modifier = Modifier.testTag("mystery_confirmation"),
+            title = { Text(stringResource(if (resolution == MysteryResolution.RESOLVED) R.string.mystery_resolve else R.string.mystery_reopen)) },
+            text = { Text(stringResource(R.string.mystery_decision_confirm, material.title)) },
+            confirmButton = { TextButton(enabled = !mysteryBusy, onClick = {
+                mysteryBusy = true
+                localAction(onFinished = { succeeded -> mysteryBusy = false; if (succeeded) mysteryConfirmation = null }) {
+                    actions.setMysteryResolution(book.id, material, snapshot, resolution, true)
+                }
+            }, modifier = Modifier.testTag("mystery_confirm")) { Text(stringResource(R.string.p1_save)) } },
+            dismissButton = { TextButton(enabled = !mysteryBusy, onClick = { mysteryConfirmation = null },
+                modifier = Modifier.testTag("mystery_cancel")) { Text(stringResource(R.string.p1_cancel)) } })
     }
     materialProjection.material(sourceMaterialId)?.let { material ->
         AlertDialog(onDismissRequest = { sourceMaterialId = null }, title = { Text(stringResource(R.string.p1_source_title)) },
