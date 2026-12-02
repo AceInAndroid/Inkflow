@@ -102,6 +102,7 @@ internal object NativePortableDatabaseSnapshot {
             }
             val profile = validateProfileTable(db)
             val actions = validatePrivacyTable(db, "tb_agent_actions", actionColumns)
+            val profileResets = NativePortableProfileResets.read(db)
             db.rawQuery("PRAGMA journal_mode=DELETE", null).use {
                 if (!it.moveToFirst() || !it.getString(0).equals("delete", true))
                     throw IOException("Cannot close snapshot journal")
@@ -121,6 +122,7 @@ internal object NativePortableDatabaseSnapshot {
                         evidence_sessions_json = '[]',
                         confidence = CASE status WHEN 'confirmed' THEN 1 ELSE 0 END""")
                 }
+                NativePortableProfileResets.apply(db, profileResets)
                 if (actions) removeProfileActions(db)
             }
             // DELETE removes temporary journals; VACUUM removes deleted payloads and free pages.
@@ -134,6 +136,13 @@ internal object NativePortableDatabaseSnapshot {
 
     internal fun validateProfileTable(db: SQLiteDatabase): Boolean =
         validatePrivacyTable(db, "tb_reader_profile_items", profileColumns)
+
+    internal fun validateProfileResetTable(db: SQLiteDatabase): Boolean =
+        validatePrivacyTable(db, "tb_reading_sync_tombstones", mapOf(
+            "entity_type" to Column("TEXT", true, 1), "entity_id" to Column("TEXT", true, 2),
+            "book_id" to Column("INTEGER"), "device_id" to Column("TEXT", true, 3),
+            "deleted_at" to Column("INTEGER"),
+        ))
 
     private fun hasTable(db: SQLiteDatabase, name: String): Boolean =
         db.rawQuery("SELECT type FROM sqlite_master WHERE name = ? COLLATE NOCASE", arrayOf(name)).use {

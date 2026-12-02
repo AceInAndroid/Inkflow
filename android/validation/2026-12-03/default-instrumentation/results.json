@@ -1,0 +1,39 @@
+{
+  "api31-fullOcr": {
+    "passed": 390,
+    "conditionalSkipped": 64,
+    "failed": 0,
+    "runnerTotal": 454,
+    "apkSourceCommit": "c5743a49",
+    "complete": true
+  },
+  "api34-standard": {
+    "passed": 389,
+    "conditionalSkipped": 64,
+    "failed": 1,
+    "runnerTotal": 454,
+    "apkSourceCommit": "c5743a49",
+    "complete": true
+  },
+  "api34-lifecycle-rerun": {
+    "passed": 4,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "runnerTotal": 5,
+    "note": "Rerun alone passed; full-suite initial restoration timeout remains under investigation."
+  },
+  "api31-diagnostic-full-rerun": {
+    "passed": 400,
+    "conditionalSkipped": 64,
+    "failed": 0,
+    "runnerTotal": 464,
+    "note": "Pre-review reset foundation build:10 reset tests + vocabulary + unchanged restore predicate with failure diagnostics. Later source refinements validated separately; no original APK hash captured for this intermediate run."
+  },
+  "api34-diagnostic-full-rerun": {
+    "passed": 400,
+    "conditionalSkipped": 64,
+    "failed": 0,
+    "runnerTotal": 464,
+    "note": "Pre-review reset foundation build:10 reset tests + vocabulary + unchanged restore predicate with failure diagnostics. Later source refinements validated separately; no original APK hash captured for this intermediate run."
+  }
+}

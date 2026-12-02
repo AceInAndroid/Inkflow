@@ -1,0 +1,66 @@
+{
+  "api31": {
+    "passed": 88,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "runnerTotal": 89,
+    "log": "profile-final-api31.log"
+  },
+  "api34": {
+    "passed": 88,
+    "conditionalSkipped": 1,
+    "failed": 0,
+    "runnerTotal": 89,
+    "log": "profile-final-api34.log"
+  },
+  "core": {
+    "tests": 379,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "standardUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "fullOcrUnit": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "standardLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  },
+  "fullOcrLint": {
+    "errors": 0,
+    "missingTranslations": 0
+  },
+  "limitations": [
+    "Foundation only: no native profile observation, reset/decision writers, undo UI, global delta or prompt adoption enabled.",
+    "Versioned reset marker fences every legacy row, including unknown keys and future clocks. A future decision must explicitly acknowledge reset via a versioned register.",
+    "Original API34 full-suite initial TXT page timeout is retained separately; this targeted rerun passed without loosening timeouts.",
+    "Final APK hashes and post-build source inventory are recorded in provenance.json; not an independently signed Gradle input manifest. Full default diagnostic rerun used an intermediate build, separately reported."
+  ],
+  "priorReviewedTargetedRun": {
+    "perApi": {
+      "passed": 73,
+      "conditionalSkipped": 1,
+      "failed": 0,
+      "runnerTotal": 74
+    },
+    "note": "Before raw JSON bridge; final targetset above includes bridge."
+  },
+  "buildGate": {
+    "success": true,
+    "log": "profile-codec-final-gate.log",
+    "apps": [
+      "standardDebug",
+      "fullOcrDebug"
+    ],
+    "testApks": true
+  }
+}

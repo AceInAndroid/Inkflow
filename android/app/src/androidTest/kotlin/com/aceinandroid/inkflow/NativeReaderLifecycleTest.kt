@@ -69,11 +69,25 @@ class NativeReaderLifecycleTest {
             })
             scenario = launched
             openLibraryBook(launched, title)
-            waitUntil("restored middle page") {
-                val description = findNode { it.contentDescription?.toString()?.startsWith("${chapter.title}, ") == true }
-                    ?.contentDescription?.toString()
-                val page = description?.substringAfter(", ")?.substringBefore("/")?.toIntOrNull()
-                page != null && page > 1 && NativeSyncIntegration.gate.state().activity == SyncGate.Activity.ACTIVE_READING
+            try {
+                waitUntil("restored middle page") {
+                    val description = findNode { it.contentDescription?.toString()?.startsWith("${chapter.title}, ") == true }
+                        ?.contentDescription?.toString()
+                    val page = description?.substringAfter(", ")?.substringBefore("/")?.toIntOrNull()
+                    page != null && page > 1 && NativeSyncIntegration.gate.state().activity == SyncGate.Activity.ACTIVE_READING
+                }
+            } catch (failure: AssertionError) {
+                val gate = NativeSyncIntegration.gate.state()
+                val persisted = runCatching {
+                    val saved = store.all().singleOrNull { it.id == book.id }
+                    "chapter=${saved?.position} offsetAtSavedChapter=${saved?.let { store.textOffset(book.id, it.position) }} " +
+                        "offsetAtExpectedChapter=${store.textOffset(book.id, chapterIndex)} progress=${saved?.progress}"
+                }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+                val ui = runCatching {
+                    syntheticReaderUiState(title, document.chapters.map { it.title })
+                }.getOrElse { "unavailable=${it.javaClass.simpleName}" }
+                throw AssertionError("${failure.message}; expectedChapter=$chapterIndex initialOffset=$initialOffset " +
+                    "chapterLength=$chapterLength lifecycle=${launched.state} gate=$gate persisted=[$persisted] ui=[$ui]", failure)
             }
 
             repeat(2) { cycle ->
@@ -489,6 +503,41 @@ class NativeReaderLifecycleTest {
                     (it.text?.toString() == settings || it.contentDescription?.toString() == settings) } != null
             }
         }
+    }
+
+    // Only used for this class's generated fixture. Never emit arbitrary UI text, book titles,
+    // file paths, or error messages: whitelist numeric page descriptions and report UI flags.
+    private fun syntheticReaderUiState(fixtureTitle: String, chapterTitles: List<String>): String {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        val root = instrumentation.uiAutomation.rootInActiveWindow
+        val library = NativeLocaleContext(instrumentation.targetContext).getString(R.string.library)
+        val pages = mutableListOf<String>()
+        val pagePattern = Regex("[0-9]+/[0-9]+")
+        var fixtureVisible = false
+        var libraryVisible = false
+        var progressIndicatorVisible = false
+        fun visit(node: AccessibilityNodeInfo?) {
+            if (node == null) return
+            val visible = node.isVisibleToUser
+            val description = node.contentDescription?.toString()
+            val chapterIndex = chapterTitles.indexOfFirst { description?.startsWith("$it, ") == true }
+            if (chapterIndex >= 0 && pages.size < 6) {
+                val suffix = description!!.removePrefix("${chapterTitles[chapterIndex]}, ")
+                val page = suffix.takeIf(pagePattern::matches) ?: "<unparsed>"
+                val bounds = Rect().also(node::getBoundsInScreen)
+                pages += "chapter=$chapterIndex page=$page visible=$visible bounds=$bounds"
+            }
+            if (visible) {
+                val text = node.text?.toString()
+                fixtureVisible = fixtureVisible || text == fixtureTitle || description == fixtureTitle
+                libraryVisible = libraryVisible || text == library || description == library
+                progressIndicatorVisible = progressIndicatorVisible || node.className?.toString() == "android.widget.ProgressBar"
+            }
+            for (index in 0 until node.childCount) visit(node.getChild(index))
+        }
+        visit(root)
+        return "root=${root != null} fixtureVisible=$fixtureVisible libraryVisible=$libraryVisible " +
+            "progressIndicatorVisible=$progressIndicatorVisible pages=$pages"
     }
 
     private fun findNode(predicate: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {

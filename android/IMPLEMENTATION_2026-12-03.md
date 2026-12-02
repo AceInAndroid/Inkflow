@@ -32,3 +32,31 @@ APKs are installed on the test devices and copied outside Git to `/Users/bingzha
 - FullOcr app: `bffa3b702700fcce51981ffce73d5357bf8eee014a92dcbb551321d576630072`.
 
 The full default instrumentation suites are running separately; no result is claimed yet. A real Pixel 8 (API 37) two-hour reading run has started with this fixed Standard app/test pair and the specified private EPUB, using isolated storage, hardware page turns, exact source/anchor verification, background restores, a planned process boundary and model-call monitoring. Its run ID is `5fe05170-bb07-4762-9467-73e4bfb2c344`; completion has not yet been verified. The [post-build source/hash inventory](validation/2026-12-03/reader-stability-pixel8-2h/provenance.json) is retained; it is not an independently signed Gradle input manifest. Do not update this physical device's APK during the run.
+
+
+## M6 preference foundations and reading regression follow-up
+
+The native preference feature remains disabled for observation, candidate prompts, decision/reset writers, UI and prompt adoption. This batch establishes closed vocabulary, portable reset fences and a versioned operation register before those integration points can be enabled.
+
+The shared vocabulary contains five keys and fourteen finite choices; arbitrary/instruction-bearing maps cannot become prompt hints. Four keys have fixed rendering hints; interruption tolerance grants no request or interruption authority. The pure versioned register separates operation revision from the decision's original timestamps and rejection expiry. Reset acknowledgement travels with a winning decision, preventing an old unacknowledged operation from resurrecting preferences. Undo proposals retain exact effective timestamps, including an already expired rejection. Unknown records remain opaque. The strict Android raw JSON bridge rejects duplicate keys, permissive literals/escapes, invalid Unicode, int64 overflow, excessive input and trailing tokens; it has no persistence or gateway caller.
+
+Portable full snapshots now preserve exact versioned reset fences using the existing v22 tombstone table. They block all legacy rows for the same key, including future clocks, retain unknown entities, and fail transactionally when imported constraints/collation cannot represent the union safely. Explicit binary identity comparison and conflict-abort insertion prevent imported REPLACE/IGNORE rules from discarding barriers or future opaque records. Real SQLite tests cover bounds, rollback, source immutability and case-distinct retained decisions. Native atomic register/projection binding, durable observed revision ceilings, authenticated three-session collection, shared restore/writer serialization, global authorized actions/hash-safe undo, global delta sync and UI remain pending.
+
+Fresh final verification:
+
+- Shared core JVM: **379 passed**, zero failures/skips.
+- Standard and FullOcr JVM suites: **303 passed, 1 opt-in skipped each**, zero failures.
+- Both app/test APK pairs built; both strict lint reports contain **zero errors and zero MissingTranslation issues**.
+- API 31 FullOcr and API 34 Standard: **88 passed, 1 opt-in skipped each** in the final 89-test SQLite/backup/register/lifecycle targetset. The skipped case requires explicitly supplied private EPUB input.
+- Independent static review found no remaining actionable defect in the pure register and strict JSON bridge; it did not rerun device tests.
+
+[Final counts and limitations](validation/2026-12-03/profile-reset/results.json), exact device logs, the build gate and [post-build source/APK hash inventory](validation/2026-12-03/profile-reset/provenance.json) are retained. The inventory is not an independently signed Gradle input manifest. Installable final APKs and SHA256SUMS are outside Git at `/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/reader-preference-foundation/`:
+
+- Standard: `ffded48d965254f172dc4e80ed1bb54474f3edfadd23f2fc49d4280408f9441e`.
+- FullOcr: `c8921326226bbd44e44d9d4d03a9ad474a736cbf36443f91d5a3269b41339f4b`.
+
+The initial full default suite on c5743a49 reported API 31 **390 passed/64 skipped/0 failed**, API 34 **389 passed/64 skipped/1 failed** (454 runner cases each). The API 34 failure timed out waiting for initial TXT middle-page restoration, before background transitions. Its isolated lifecycle rerun passed 4/1 skipped. Privacy-safe synthetic-fixture diagnostics were added while preserving the original predicate and timeout; a full intermediate diagnostic build rerun passed **400/64 skipped/0 failed per API** (464 cases). That intermediate APK was not hash-inventoried; later refinements are covered by the separate final 89-case set. The original failure is retained and **not claimed fixed**: see [full-suite evidence](validation/2026-12-03/default-instrumentation/results.json).
+
+A preexisting four-second megabyte CSS identifier test also failed once during a gate. The preview policy now rejects impossible overlong function identifiers before allocating/lowercasing/hashing them; supported CSS functions and time limits are unchanged. Both 29-case preview policy suites and subsequent complete JVM gates passed; original failure XML/log are retained with the profile evidence.
+
+The physical Pixel 8 two-hour run continues on the earlier frozen mystery-reader APK pair; this new APK was not installed on that device. Its completion remains pending, separate from the emulator and targeted results above.

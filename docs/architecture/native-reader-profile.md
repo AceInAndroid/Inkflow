@@ -248,3 +248,86 @@ migration plus16 retained-sync/preference tests; incoming Flutter remains pendin
 See the [November29 report](../../android/IMPLEMENTATION_2026-11-29.md) for exact
 hashes, commands, results and limitations. These passes do not enable collection
 or validate physical WebDAV, concurrent profile writers or default tombstones.
+
+## December 3: closed vocabulary and portable reset fences
+
+`ReaderPreferenceVocabulary` recognizes five stable preference keys and fourteen
+closed choices. Only the first four keys can produce fixed presentation hints;
+interruption tolerance never produces an instruction or authorizes an interruption,
+tool, write or request. Unknown values, extra fields, nested objects and instruction
+text have no projection. Recognition alone does not establish confirmation.
+Native collection, preference decisions, context adoption and settings UI remain
+**disabled**; these helpers do not bypass the five integration gates above.
+
+`NativePortableProfileResets` extends the existing staged ZIP/full-WebDAV database
+projection, using the existing v22 `tb_reading_sync_tombstones` layout. The exact
+case-sensitive entity `readerProfileReset.v1` represents a durable reset fence:
+`book_id = 0`, `entity_id = profile_key`, stable device identity and a positive
+integer `deleted_at`. It contains no value, candidate, witness or action snapshot.
+Unknown entity/version spellings are retained opaquely and never executed.
+
+Fences merge by `(key, device)` with the greatest observed reset clock; the union
+is bounded to 10,000 recognized markers. All device fences remain available and
+are not expired or pruned. A fence removes **every legacy/unversioned row** for
+its exact key during staged import/export, even if a backup supplies a later or
+far-future `updated_at`. Missing rows alone never imply reset. A later explicit
+decision will need a versioned operation register acknowledging the reset; a
+legacy timestamp cannot clear the fence. No production reset writer is enabled
+by this transport foundation.
+
+The staged import validates both inputs before writing, preserves local fences,
+and fails if the incoming database cannot represent them; it never invents a
+missing table. It does not touch local/source bytes. The existing portable
+sanitizer removes candidates, witnesses and whole profile journal records and
+securely vacuums discarded bytes. Rejected decisions retain their original expiry;
+a reset does not fabricate or renew a rejection period.
+
+Every recognized identity comparison explicitly uses SQLite `COLLATE BINARY`.
+Writes explicitly select `CONFLICT_ABORT`, so imported REPLACE/IGNORE constraints
+or nonbinary uniqueness cannot silently collapse two barriers or delete an opaque
+future entity. Such collisions abort the staged transaction. Marker reading,
+merged-union bounds, duplicate device fences, unknown versions, expired rejection,
+source immutability and staged rollback require real SQLite fixture coverage.
+
+This is the full-snapshot boundary only. Global incremental delta integration,
+atomic versioned register/projection binding, authenticated sessions, shared
+capture-to-live-replacement serialization, authorized decisions and 30-day undo
+are still required before native writers are enabled. In particular, undo needs
+an operation revision independent of the effective decision's original time;
+restoring an expired rejection must not renew `rejected_until` or loosen legacy
+validation for unversioned rows.
+
+### Versioned operation register and raw JSON bridge (foundation only)
+
+`ReaderPreferenceRegister` keeps the operation revision `(counter, deviceId)`
+separate from the effective confirmed/rejected decision's original creation,
+decision and expiry times. Explicit reset is a complete versioned operation,
+not absence or a fabricated rejection. Undo proposes a new revision carrying the
+original effective value/timestamps verbatim, or a new reset when the before-image
+was absent. It never synthesizes a reading-session witness.
+
+A decision must acknowledge the greatest observed reset revision before it can
+supersede it. That acknowledged fence travels with the winning decision, preventing
+later merges of old unacknowledged decisions from resurrecting a preference.
+Equal-counter resets win before the device tie-break; identical revisions with
+different effective content fail closed. Callers must durably retain observed
+revision ceilings and reset fences, including losing observations; the winning
+record alone is not a complete ingestion journal. Unknown kind/version/key/operation
+records round-trip opaquely and cannot participate in operations. Recognition and
+pure proposals grant no authorization, database access, prompt adoption or undo TTL.
+
+`NativeReaderPreferenceRegisterCodec` owns the bounded raw JSON boundary using
+Android JsonReader plus explicit lexical checks. It rejects duplicate keys at every
+level, Android's permissive literals/escapes, trailing input, invalid Unicode,
+nonfinite numbers and int64 overflow. Core retains parsed-map envelope validation.
+Encoding sorts object keys recursively and preserves exact integer values. The
+16 KiB, depth, node, collection and string limits match the core codec. The bridge
+has no production persistence or gateway caller yet.
+
+Native integration must bind each complete register atomically to its v22 profile
+projection and reset acknowledgement, then extend staged import and the global delta
+branch together. The current sticky legacy fence must not remove a valid future
+acknowledged projection, nor may a missing/mismatched register be interpreted as
+reset. Existing legacy expiry validation remains strict until that binding is
+validated. Shared restore serialization, authentic reading sessions, global action
+history/hash-safe undo, adopted-key audit and explicit UI remain pending.

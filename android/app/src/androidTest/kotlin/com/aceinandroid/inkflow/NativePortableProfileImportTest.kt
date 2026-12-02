@@ -255,6 +255,23 @@ class NativePortableProfileImportTest {
         }
     }
 
+    @Test fun caseInsensitiveImportedUniquenessCannotEraseDistinctRetainedLocalDecisions() = withSandbox { root ->
+        val local = fixture(root, "local")
+        val incoming = fixture(root, "incoming")
+        edit(local) {
+            profile(it, "Key", "confirmed", "first local", 1, 10)
+            profile(it, "key", "confirmed", "second local", 1, 20)
+        }
+        edit(incoming) {
+            it.execSQL("DROP TABLE tb_reader_profile_items")
+            it.execSQL("CREATE TABLE tb_reader_profile_items (profile_key TEXT COLLATE NOCASE PRIMARY KEY, value_json TEXT NOT NULL DEFAULT '{}', status TEXT NOT NULL DEFAULT 'candidate', confidence REAL NOT NULL DEFAULT 0, evidence_count INTEGER NOT NULL DEFAULT 0, evidence_sessions_json TEXT NOT NULL DEFAULT '[]', rejected_until INTEGER, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)")
+        }
+        val original = sourceFiles(local)
+        assertThrows(IOException::class.java) { NativePortableProfileImport.prepare(incoming, local) }
+        assertSourceUnchanged(local, original)
+        assertTrue(decisions(incoming).isEmpty())
+    }
+
     @Test fun refusesToSanitizeTheLocalDatabaseInPlace() = withSandbox { root ->
         val local = fixture(root, "local")
         val original = sourceFiles(local)

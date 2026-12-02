@@ -17,9 +17,12 @@ internal object NativePortableProfileImport {
             // PRECONDITION: there are currently no native profile writers. Before enabling any,
             // capture through live replacement must share their mutation gate. The backup mutex
             // alone does not protect against arbitrary concurrent profile/database writes.
-            val localDecisions = if (local.exists()) read(local, decisionsOnly = true) else emptyMap()
+            val localState = if (local.exists()) read(local, decisionsOnly = true) else State(emptyMap(), emptyList())
+            val localDecisions = localState.decisions
             // Validate even candidates and losing rows before sanitation can discard them.
-            val incoming = read(staged, decisionsOnly = false)
+            val incomingState = read(staged, decisionsOnly = false)
+            val incoming = incomingState.decisions
+            val resets = NativePortableProfileResets.merge(localState.resets, incomingState.resets)
             if (incoming == null && !localDecisions.isNullOrEmpty())
                 throw IOException("Backup lacks the profile table needed to preserve local decisions")
             // Rejection wins an equal-time conflict. Equal-time/status keeps local; this
@@ -30,18 +33,19 @@ internal object NativePortableProfileImport {
                     (decision.updated == remote.updated &&
                         (decision.status == remote.status || decision.status == "rejected"))
             }
-            if (retained.isNotEmpty()) {
+            if (retained.isNotEmpty() || resets.isNotEmpty()) {
                 SQLiteDatabase.openDatabase(staged.path, null, SQLiteDatabase.OPEN_READWRITE).use { db ->
                     db.transaction {
                         retained.forEach { decision ->
                             // Replace only a matching key; absence and incoming candidates cannot erase decisions.
-                            db.delete("tb_reader_profile_items", "profile_key = ?", arrayOf(decision.key))
+                            db.delete("tb_reader_profile_items", "profile_key COLLATE BINARY = ?", arrayOf(decision.key))
                             // Override schema-level REPLACE/IGNORE policies in an imported table.
                             // A conflicting extra constraint must fail before any live replacement.
                             if (db.insertWithOnConflict("tb_reader_profile_items", null, decision.values(),
                                     SQLiteDatabase.CONFLICT_ABORT) == -1L)
                                 throw IOException("Cannot preserve local profile decision")
                         }
+                        NativePortableProfileResets.install(db, resets)
                     }
                 }
             }
@@ -65,15 +69,18 @@ internal object NativePortableProfileImport {
         }
     }
 
-    /** Null means no table; an empty map means a present table without decisions. No source writes. */
-    private fun read(file: File, decisionsOnly: Boolean): Map<String, Decision>? {
+    private data class State(val decisions: Map<String, Decision>?, val resets: List<NativePortableProfileResets.Marker>)
+
+    /** Null decisions mean no table. Reset barriers are independent; source databases are never written. */
+    private fun read(file: File, decisionsOnly: Boolean): State {
         val handler = DatabaseErrorHandler {
             throw SQLiteDatabaseCorruptException("Cannot read corrupt profile source")
         }
         return SQLiteDatabase.openDatabase(file.path, null,
             SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS, handler).use { db ->
             if (db.version != 22) throw IOException("Unsupported profile database version: ${db.version}")
-            if (!NativePortableDatabaseSnapshot.validateProfileTable(db)) return@use null
+            val resets = NativePortableProfileResets.read(db)
+            if (!NativePortableDatabaseSnapshot.validateProfileTable(db)) return@use State(null, resets)
             val decisions = mutableMapOf<String, Decision>()
             val where = if (decisionsOnly) " WHERE status IN ('confirmed', 'rejected')" else ""
             db.rawQuery("""SELECT profile_key, value_json, status, created_at, updated_at, rejected_until
@@ -99,7 +106,7 @@ internal object NativePortableProfileImport {
                     }
                 }
             }
-            decisions
+            State(decisions, resets)
         }
     }
 

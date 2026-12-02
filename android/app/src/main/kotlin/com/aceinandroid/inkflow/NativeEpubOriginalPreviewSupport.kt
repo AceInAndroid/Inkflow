@@ -301,6 +301,9 @@ internal class OriginalPreviewSession private constructor(
                 next++
             }
             if (next < text.length && text[next] == '(') {
+                // No supported function has an unbounded name. Reject before allocating,
+                // lowercasing and hashing a potentially megabyte-long identifier.
+                if (cursor - start > MAX_CSS_FUNCTION_NAME_LENGTH) return rejected()
                 val name = text.substring(start, cursor).lowercase(Locale.ROOT)
                 if (name !in CSS_FUNCTIONS) return rejected()
                 if (name == "url") {
@@ -487,6 +490,7 @@ internal class OriginalPreviewSession private constructor(
         private val NAMESPACES = setOf("http://www.w3.org/1999/xhtml", "http://www.w3.org/2000/svg", "http://www.w3.org/1998/Math/MathML", "http://www.w3.org/1999/xlink")
         private val CSS_RULES = setOf("charset", "import", "media", "supports", "font-face", "page", "keyframes", "-webkit-keyframes", "layer", "container")
         private val CSS_FUNCTIONS = setOf("url", "rgb", "rgba", "hsl", "hsla", "calc", "var", "min", "max", "clamp", "repeat", "minmax", "fit-content", "local", "format", "linear-gradient", "radial-gradient", "repeating-linear-gradient", "repeating-radial-gradient", "cubic-bezier", "steps", "not", "is", "where", "nth-child", "nth-of-type")
+        private val MAX_CSS_FUNCTION_NAME_LENGTH = CSS_FUNCTIONS.maxOf { it.length }
         private val ACTIVE_TAGS = setOf("script", "iframe", "frame", "frameset", "object", "embed", "applet", "portal", "form", "input", "button", "textarea", "select", "option", "video", "audio", "source", "track", "base", "meta", "foreignobject", "annotation-xml", "animate", "animatetransform", "animatemotion", "set")
         private val SAFE_TAGS = ("html head body title style link div span p br hr a section article aside header footer main nav h1 h2 h3 h4 h5 h6 " +
             "blockquote pre code kbd samp var em strong b i u s del ins small sub sup ruby rt rp ol ul li dl dt dd figure figcaption img " +
