@@ -35,6 +35,8 @@
 		A5225B7C7B226409DA9EB072 /* AppPreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A20EB1D1477BDF77E431CF /* AppPreferencesTests.swift */; };
 		A7B3DA0C35A542042A7E95A2 /* InterfaceStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9882D31917F79FF4A52FC03 /* InterfaceStrings.swift */; };
 		B38D95A43A7F297E1E0401A5 /* ReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 072E8A6E344CA523FF6CF515 /* ReaderView.swift */; };
+		C317FA4653CC2C02E15569E2 /* NativeSkillFileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E127B6486AD24243D2829AD2 /* NativeSkillFileTests.swift */; };
+		CE243C31B2CBB49EA40E5D50 /* NativeSkillFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAFAD38144D59EDB708890BF /* NativeSkillFile.swift */; };
 		D1F71D80C33C5C3D0FE86CC5 /* EpubSearchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E08A8B348352F9B50DD746B /* EpubSearchTests.swift */; };
 		D5B9F8BF20D68864F0B63E6C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1822B58FD8EB438308CD44D0 /* Foundation.framework */; };
 		E7D75F8E34AFBA43B58740A7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1822B58FD8EB438308CD44D0 /* Foundation.framework */; };
@@ -83,6 +85,8 @@
 		C09AB1AA63B36196DE2CE7EE /* HomeLibraryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeLibraryTests.swift; sourceTree = "<group>"; };
 		C1DD4D78E89EBC2E93B3D4C3 /* NativeSkillStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeSkillStore.swift; sourceTree = "<group>"; };
 		D9882D31917F79FF4A52FC03 /* InterfaceStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = InterfaceStrings.swift; sourceTree = "<group>"; };
+		DAFAD38144D59EDB708890BF /* NativeSkillFile.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeSkillFile.swift; sourceTree = "<group>"; };
+		E127B6486AD24243D2829AD2 /* NativeSkillFileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeSkillFileTests.swift; sourceTree = "<group>"; };
 		E5DD117D1A890BACBB0FA5F2 /* InkflowNativeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = InkflowNativeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED07711EBCE06213BC4906B6 /* EpubXML.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EpubXML.swift; sourceTree = "<group>"; };
 		F7A73564ACEBF526EA3F375F /* NativeSkillStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NativeSkillStoreTests.swift; sourceTree = "<group>"; };
@@ -145,6 +149,7 @@
 				BC336A96BB892AB3FE34380B /* EpubSearch.swift */,
 				4CF728ED8B3A695643678EBF /* NativeSkillLibraryView.swift */,
 				C1DD4D78E89EBC2E93B3D4C3 /* NativeSkillStore.swift */,
+				DAFAD38144D59EDB708890BF /* NativeSkillFile.swift */,
 			);
 			name = InkflowNative;
 			path = InkflowNative;
@@ -188,6 +193,7 @@
 				51941E2F096CD5E496FAD5C7 /* EpubTests.swift */,
 				8E08A8B348352F9B50DD746B /* EpubSearchTests.swift */,
 				F7A73564ACEBF526EA3F375F /* NativeSkillStoreTests.swift */,
+				E127B6486AD24243D2829AD2 /* NativeSkillFileTests.swift */,
 			);
 			name = InkflowNativeTests;
 			path = InkflowNativeTests;
@@ -323,6 +329,7 @@
 				4276DBEE99768C8C58501EDA /* EpubSearch.swift in Sources */,
 				9E0D6D631764A61B9763602F /* NativeSkillLibraryView.swift in Sources */,
 				99838217FED6EFECC456394F /* NativeSkillStore.swift in Sources */,
+				CE243C31B2CBB49EA40E5D50 /* NativeSkillFile.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -339,6 +346,7 @@
 				62B8576E652335558C120DD4 /* EpubTests.swift in Sources */,
 				D1F71D80C33C5C3D0FE86CC5 /* EpubSearchTests.swift in Sources */,
 				1FCEEE9FA9BB6C9AA17DE66B /* NativeSkillStoreTests.swift in Sources */,
+				C317FA4653CC2C02E15569E2 /* NativeSkillFileTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

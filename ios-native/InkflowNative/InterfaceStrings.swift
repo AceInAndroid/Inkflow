@@ -16,11 +16,15 @@ enum InterfaceText: CaseIterable {
     case invalidBookQuery, bookSearchResults, stopSearch, bookSearchFailed
     case jumpToPage, pageNumber, page, retry, defaultQuestion
 
+    case skillChooseFile, skillReadingFile, skillFileError
     case customSkills, importSkill, skillPasteHelp, skillPreview, skillConfirmImport, skillPreviewNotice, skillConflictCopy, skillInstructions, skillSaved, skillStorageError, skillImportError, skillExportJson, skillExportMarkdown, skillExported, skillUnavailable, skillGeneral, skillSocratic, skillArgument, skillCharacters, skillHistory, skillLanguage, skillRecap, skillConcepts, skillCritical, skillReflect
 
     func text(_ language: InterfaceLanguage) -> String {
         let values: (String, String, String, String)
         switch self {
+        case .skillChooseFile: values = ("Choose a Skill file", "选择 Skill 文件", "Skill ファイルを選ぶ", "Skill 파일 선택")
+        case .skillReadingFile: values = ("Reading file…", "正在读取文件…", "ファイルを読み込み中…", "파일 읽는 중…")
+        case .skillFileError: values = ("This file could not be read. Choose a UTF-8 JSON, Markdown or text file up to 64 KiB and check access.", "无法读取此文件。请选择不超过 64 KiB 的 UTF-8 JSON、Markdown 或文本文件，并检查访问权限。", "ファイルを読み込めません。64 KiB 以下の UTF-8 の JSON・Markdown・テキストを選び、アクセス権を確認してください。", "파일을 읽을 수 없습니다. 64 KiB 이하의 UTF-8 JSON, Markdown 또는 텍스트 파일을 선택하고 접근 권한을 확인하세요.")
         case .customSkills: values = ("Custom reading methods", "自定义阅读方法", "カスタム読書メソッド", "사용자 독서 방법")
         case .importSkill: values = ("Import a reading method", "导入阅读方法", "読書メソッドを読み込む", "독서 방법 가져오기")
         case .skillPasteHelp: values = ("Paste Skill JSON or Markdown, up to 64 KiB.", "粘贴 Skill JSON 或 Markdown，上限 64 KiB。", "Skill の JSON または Markdown を貼り付けてください（最大64 KiB）。", "Skill JSON 또는 Markdown을 붙여 넣으세요. 최대 64 KiB입니다.")

@@ -1,0 +1,30 @@
+{
+  "work": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.Kc4Ktn",
+  "fixtures": [
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillJSON.json",
+      "exists_after_exit": false
+    },
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillMarkdown.md",
+      "exists_after_exit": false
+    },
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillInvalid.json",
+      "exists_after_exit": false
+    },
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillJSON.json",
+      "exists_after_exit": false
+    },
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillMarkdown.md",
+      "exists_after_exit": false
+    },
+    {
+      "path": "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillInvalid.json",
+      "exists_after_exit": false
+    }
+  ],
+  "status": "interrupted after both FileImport cases passed; language cases failed in menu driver; incomplete matrix"
+}

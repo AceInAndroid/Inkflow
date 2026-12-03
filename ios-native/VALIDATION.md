@@ -1,3 +1,7 @@
+# Current M7 Skill Files increment — 2026-12-03
+
+System Files input now feeds the existing editor → shared-codec preview → explicit confirmation flow. The [scoped acceptance](validation/2026-12-03/skill-files/acceptance.md) records Foundation91/91, actual production SharedCore iPhone/iPad31/31 each, and a single frozen full UI matrix5/5 each (four languages plus real Files). Sheet text height is measured with actual system accessibility size; previous failed attempts and the earlier root-only font gap remain recorded. A screenshot found the small-phone English system large title truncates; operation passes do not establish zero layout defects. WiFi Skill import, defaults/bindings, backup/sync, provider sends/tasks and full M7 parity remain open.
+
 # Current M7 custom Skill increment — 2026-12-03
 
 See [the scoped acceptance record](validation/2026-12-03/custom-skills/acceptance.md) for the configured shared registry, Swift store/import-preview/export UI and fresh results: core417, Foundation78, iPhone/iPad targeted SharedCore18 each, source-only1, and four-language UI workflows4 each. The UI screenshot audit found that requesting accessibility3 on the temporary root does not establish actual sheet font scaling; real system large text remains unverified. Provider sending, tasks, Files/WiFi, bindings and backup/sync remain separate M7 gaps. Earlier records below retain their original scope and dates.

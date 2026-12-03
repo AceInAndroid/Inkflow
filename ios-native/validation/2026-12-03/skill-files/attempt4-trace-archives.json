@@ -1,0 +1,30 @@
+[
+  {
+    "original": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/skill-ui-ipad-22439CA5-0334-4DA2-962E-EB544555CA17.xcresult/Staging/1_Test/Diagnostics/SkillUIUITests-E92836DA-E79B-4BAD-B660-46703ABDBD9B-Configuration-Test Scheme Action-Iteration-1/SkillUIUITests-AB67FE3A-C50E-4520-BFA3-0B330A7314E2/Session-SkillUIUITests-2026-12-03_085103-JO5Emw.log",
+    "gzip": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/ipad-Session-SkillUIUITests-2026-12-03_085103-JO5Emw.log.gz",
+    "original_sha256": "9dffce9395444538409500e32af5b197b1434e207f365be7682b5373d8705d33",
+    "original_bytes": 55512113,
+    "gzip_bytes": 3963980
+  },
+  {
+    "original": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/skill-ui-ipad-22439CA5-0334-4DA2-962E-EB544555CA17.xcresult/Staging/1_Test/Diagnostics/SkillUIUITests-E92836DA-E79B-4BAD-B660-46703ABDBD9B-Configuration-Test Scheme Action-Iteration-1/SkillUIUITests-AB67FE3A-C50E-4520-BFA3-0B330A7314E2/StandardOutputAndStandardError-com.inkflow.native.validation.skilluif5bbb53acdfe4fb3acd344c020bb4660.txt",
+    "gzip": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/ipad-StandardOutputAndStandardError-com.inkflow.native.validation.skilluif5bbb53acdfe4fb3acd344c020bb4660.txt.gz",
+    "original_sha256": "44514efe888ec80eb9565aade1fbffe3bd7a9edf499f94f221de933624d358c4",
+    "original_bytes": 478878818,
+    "gzip_bytes": 38699149
+  },
+  {
+    "original": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult/Staging/1_Test/Diagnostics/SkillUIUITests-AF0CB356-A276-4BFF-B220-F857FC1F9E62-Configuration-Test Scheme Action-Iteration-1/SkillUIUITests-90056509-BFBA-4A0F-836A-384D22DF8A55/Session-SkillUIUITests-2026-12-03_085103-GbOkkq.log",
+    "gzip": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/phone-Session-SkillUIUITests-2026-12-03_085103-GbOkkq.log.gz",
+    "original_sha256": "bab0eaddb4fd8be6e86ea6c9551aa527dadb1249614ac005f1d2c3645ff968cd",
+    "original_bytes": 53829033,
+    "gzip_bytes": 3888791
+  },
+  {
+    "original": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult/Staging/1_Test/Diagnostics/SkillUIUITests-AF0CB356-A276-4BFF-B220-F857FC1F9E62-Configuration-Test Scheme Action-Iteration-1/SkillUIUITests-90056509-BFBA-4A0F-836A-384D22DF8A55/StandardOutputAndStandardError-com.inkflow.native.validation.skilluif5bbb53acdfe4fb3acd344c020bb4660.txt",
+    "gzip": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.lXxaad/phone-StandardOutputAndStandardError-com.inkflow.native.validation.skilluif5bbb53acdfe4fb3acd344c020bb4660.txt.gz",
+    "original_sha256": "ac764ac4e864e6e6c27168fa5d000b2b83a89d7bcaf5cf9e50c9be5e2dedbdc1",
+    "original_bytes": 464144742,
+    "gzip_bytes": 37739355
+  }
+]

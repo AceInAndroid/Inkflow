@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Import, preview and selection are local. Only the parent's explicit Prepare captures a request.
 struct NativeSkillLibraryView: View {
@@ -10,6 +11,11 @@ struct NativeSkillLibraryView: View {
     @State private var importError = false
     @State private var saved = false
     @State private var exported = ""
+    @State private var importingFile = false
+    @State private var readingFile = false
+    @State private var fileReadFailed = false
+    @State private var fileTask: Task<Void, Never>?
+
 
     var body: some View {
         NavigationStack {
@@ -17,8 +23,22 @@ struct NativeSkillLibraryView: View {
                 if store.isAvailable {
                     Section(InterfaceText.importSkill.text(language)) {
                         Text(InterfaceText.skillPasteHelp.text(language)).font(.callout)
+                        Button(InterfaceText.skillChooseFile.text(language)) {
+                            editing = false
+                            importingFile = true
+                        }.disabled(readingFile)
+                            .accessibilityIdentifier("skill.chooseFile")
+                        if readingFile {
+                            ProgressView(InterfaceText.skillReadingFile.text(language))
+                            Button(InterfaceText.cancel.text(language)) { cancelFileRead() }
+                        }
+                        if fileReadFailed {
+                            Text(InterfaceText.skillFileError.text(language)).foregroundStyle(.red)
+                                .accessibilityIdentifier("skill.fileError")
+                        }
                         TextEditor(text: $text)
                             .focused($editing)
+                            .disabled(readingFile)
                             .frame(minHeight: 150)
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
@@ -28,6 +48,7 @@ struct NativeSkillLibraryView: View {
                                 store.cancelPreview()
                                 importError = false
                                 saved = false
+                                fileReadFailed = false
                             }
                         Button(InterfaceText.skillPreview.text(language)) {
                             editing = false
@@ -37,7 +58,7 @@ struct NativeSkillLibraryView: View {
                                 saved = false
                             } catch { importError = true }
                         }
-                        .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .disabled(readingFile || text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("skill.preview")
                         if importError {
                             Text(InterfaceText.skillImportError.text(language)).foregroundStyle(.red)
@@ -108,7 +129,47 @@ struct NativeSkillLibraryView: View {
                 }
             }
         }
-        .onDisappear { store.cancelPreview() }
+        .fileImporter(isPresented: $importingFile,
+                      allowedContentTypes: [.json, .plainText, UTType(filenameExtension: "md") ?? .plainText,
+                                            UTType(filenameExtension: "markdown") ?? .plainText]) { result in
+            switch result {
+            case .success(let source): readFile(source)
+            case .failure(let error):
+                if (error as NSError).code != NSUserCancelledError { fileReadFailed = true }
+            }
+        }
+        .onDisappear { cancelFileRead(); store.cancelPreview() }
+    }
+
+    private func cancelFileRead() {
+        fileTask?.cancel()
+        fileTask = nil
+        readingFile = false
+    }
+
+    private func readFile(_ source: URL) {
+        cancelFileRead()
+        editing = false
+        store.cancelPreview()
+        fileReadFailed = false
+        saved = false
+        readingFile = true
+        // File-provider coordination can block. Only publish the small validated input
+        // back on the main actor; a cancelled/dismissed read cannot replace the draft.
+        fileTask = Task { @MainActor in
+            let worker = Task.detached(priority: .userInitiated) { try NativeSkillFile.read(source) }
+            do {
+                let input = try await worker.value
+                try Task.checkCancellation()
+                text = input
+            } catch {
+                if !Task.isCancelled { fileReadFailed = true }
+            }
+            if !Task.isCancelled {
+                readingFile = false
+                fileTask = nil
+            }
+        }
     }
 
     private func exportButton(_ skill: NativeSkill, markdown: Bool) -> some View {

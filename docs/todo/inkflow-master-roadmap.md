@@ -252,3 +252,10 @@ iOS 本机 Skill 界面正在独立验收；此核心增量不代表 M7 或 M0�
 共享层增加只读版本化输出校验：三题各覆盖回忆/结构/反思、每题3–5答案加不确定，限制JSON/文本预算并复用既有Evidence解析和冻结已读边界。专项20/20、完整core437/437通过，零跳过；独立静态复查未发现具体缺陷。见[契约](../architecture/chapter-self-test-contract.md)及[分项验收](../../android/validation/2026-12-03/chapter-self-test/acceptance.md)。
 
 教练仍禁用；注册请求、调度、授权写入、v22适配、作答反馈和平台UI尚未接入。本批不是可安装教练功能，也不放行M5/M7或M0–M7整体。
+
+
+## M7 iOS Skill Files 与系统大字号增量（2026-12-03）
+
+显式系统Files输入经安全作用域/文件协调与64KiB UTF-8边界，只填编辑区；后续继续共享codec预览和用户确认。Foundation91、实际@main SharedCore两设备各31项通过；同一冻结矩阵SE3/iPad各5/5（四语全流程和真实Files），零失败/跳过，实际大字号高度增长断言通过。此前错误驱动、BOM修正与磁盘事件保留。截图仍发现SE英文系统大标题省略，未宣称全UI零截断。详见[本批验收](../../ios-native/validation/2026-12-03/skill-files/acceptance.md)。
+
+WiFi Skill、绑定、备份同步、Provider发送/任务和完整iOS功能对齐继续未完成；M7与M0–M7整体保持进行。

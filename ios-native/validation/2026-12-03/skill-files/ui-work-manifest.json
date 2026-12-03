@@ -1,0 +1,46 @@
+[
+  {
+    "attempt": 5,
+    "work": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.NywCJP",
+    "bundle": "com.inkflow.native.validation.skillui20bc9071f6fb405d93c3df4e3f9ce2bf",
+    "owned_provider_fixture_paths": [
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillJSON.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillMarkdown.md",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillInvalid.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillJSON.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillMarkdown.md",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillInvalid.json"
+    ],
+    "note": "Owning script exited; all claimed Files inputs are absent. No other paths were cleaned.",
+    "owned_provider_fixture_states_after_exit": {
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillJSON.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillMarkdown.md": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillInvalid.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillJSON.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillMarkdown.md": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillInvalid.json": false
+    }
+  },
+  {
+    "attempt": 6,
+    "work": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.zITN77",
+    "bundle": "com.inkflow.native.validation.skillui07e4cdd4c76f4ec49c32b4baffddb059",
+    "owned_provider_fixture_paths": [
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillJSON.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillMarkdown.md",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillInvalid.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillJSON.json",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillMarkdown.md",
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillInvalid.json"
+    ],
+    "note": "Owning script exited; all claimed Files inputs are absent. No other paths were cleaned.",
+    "owned_provider_fixture_states_after_exit": {
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillJSON.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillMarkdown.md": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4/data/Containers/Shared/AppGroup/D455402A-3946-4EA5-9B80-43E667529F8D/File Provider Storage/InkflowSkillInvalid.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillJSON.json": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillMarkdown.md": false,
+      "/Users/bingzhang/Library/Developer/CoreSimulator/Devices/22439CA5-0334-4DA2-962E-EB544555CA17/data/Containers/Shared/AppGroup/9A31DC49-E72B-4AC3-9AFA-1B6B5D4B322C/File Provider Storage/InkflowSkillInvalid.json": false
+    }
+  }
+]

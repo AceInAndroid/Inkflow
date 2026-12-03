@@ -4,7 +4,7 @@
 set -euo pipefail
 usage() {
   cat <<'USAGE'
-Usage: validate_skill_ui.sh --synthetic-only --phone <booted-small-phone-UDID> --ipad <booted-regular-iPad-UDID>
+Usage: validate_skill_ui.sh --synthetic-only --phone <booted-small-phone-UDID> --ipad <booted-regular-iPad-UDID> [--case <English|Chinese|Japanese|Korean|FileImport>]
 
 Use disposable synthetic-only simulators, a phone <= 400pt wide and an iPad >= 744pt
 wide in portrait. Both UDIDs must be explicit and distinct. No devices are discovered,
@@ -17,9 +17,14 @@ This command builds/tests; coordinate with the main worker before running it.
 USAGE
 }
 phone= ipad= synthetic=no
+cases=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --synthetic-only) synthetic=yes; shift ;;
+    --case)
+      [[ $# -ge 2 ]] || { usage >&2; exit 2; }
+      case "$2" in English|Chinese|Japanese|Korean|FileImport) cases+=("$2");; *) usage >&2; exit 2;; esac
+      shift 2 ;;
     --phone|--ipad)
       [[ $# -ge 2 ]] || { usage >&2; exit 2; }
       if [[ "$1" == --phone ]]; then phone=$2; else ipad=$2; fi
@@ -34,6 +39,7 @@ for device in "$phone" "$ipad"; do
     echo "Expected an explicit simulator UUID: $device" >&2; exit 2;
   }
 done
+if [[ ${#cases[@]} -eq 0 ]]; then cases=(English Chinese Japanese Korean FileImport); fi
 scripts=$(cd "$(dirname "$0")" && pwd)
 ios=$(cd "$scripts/.." && pwd)
 repo=$(cd "$ios/.." && pwd)
@@ -53,9 +59,16 @@ SPACE
 check_space
 work=$(mktemp -d "${TMPDIR:-/tmp}/inkflow-skill-ui.XXXXXX")
 result=
+fixtures=()
 finish() {
   status=$?
   trap - EXIT
+  trap '' INT TERM
+  # Finish only this script's still-running background children before removing
+  # the Files inputs they may be selecting. jobs avoids signaling reused PIDs.
+  for child in $(jobs -pr); do kill -INT "$child" 2>/dev/null || true; done
+  wait || true
+  if [[ ${#fixtures[@]} -gt 0 ]]; then rm -f -- "${fixtures[@]}"; fi
   echo "Skill UI exit status: $status"
   echo "Skill UI evidence (preserved): $work"
   echo "Requested result bundle: ${result:-not started; see planned-results.txt}"
@@ -84,6 +97,31 @@ for device in "$phone" "$ipad"; do
     echo "Simulator $device must already be booted; see $work/simulator-$device.txt" >&2; exit 2;
   }
 done
+if [[ " ${cases[*]} " == *" FileImport "* ]]; then
+# Only original synthetic files in the explicitly named simulators' local Files
+# providers. Claim without overwrite and remove only these owned paths on exit.
+python3 - "$work" <<'FIXTURES'
+import pathlib, json, sys
+root = pathlib.Path(sys.argv[1])
+method = {"id":"custom.file.fixture", "title":"File reading method", "summary":"Local only", "instructions":"FILE_METHOD_BOUNDARY"}
+(root / "InkflowSkillJSON.json").write_text(json.dumps(method))
+(root / "InkflowSkillMarkdown.md").write_bytes(b"\xef\xbb\xbf" + b'---\nid: custom.file.fixture\ntitle: File reading method\nsummary: Local only\n---\nFILE_METHOD_BOUNDARY')
+(root / "InkflowSkillInvalid.json").write_bytes(b"\xff\xfe")
+FIXTURES
+for device in "$phone" "$ipad"; do
+  provider=$(xcrun simctl get_app_container "$device" com.apple.DocumentsApp groups | awk -F '\t' '$1 == "group.com.apple.FileProvider.LocalStorage" { print $2 }')
+  [[ -n "$provider" && -d "$provider/File Provider Storage" ]] || {
+    echo "Local Files provider missing on explicitly selected simulator $device" >&2; exit 2;
+  }
+  for name in InkflowSkillJSON.json InkflowSkillMarkdown.md InkflowSkillInvalid.json; do
+    target="$provider/File Provider Storage/$name"
+    (set -C; : > "$target")
+    fixtures+=("$target")
+    cat "$work/$name" > "$target"
+    printf '%s\n' "$target" >> "$work/owned-provider-fixtures.txt"
+  done
+done
+fi
 cp -R "$ios/InkflowNative" "$ios/InkflowNative.xcodeproj" "$ios/ThirdParty" "$work/"
 cp "$scripts/private_epub_ui/SkillImportTests.swift" "$work/SkillImportTests.swift"
 # The sole replaced production source is inside the TEMPORARY copy. No fake store,
@@ -200,7 +238,7 @@ for role in "${roles[@]}"; do
   if [[ "$role" == phone ]]; then device=$phone; prefix=testSmallPhone; else device=$ipad; prefix=testRegularIPad; fi
   result="$work/skill-ui-$role-$device.xcresult"
   filters=()
-  for language in English Chinese Japanese Korean; do
+  for language in "${cases[@]}"; do
     filters+=("-only-testing:SkillUIUITests/SkillImportTests/${prefix}${language}")
   done
   echo "Skill UI $role: $device (test-without-building; $result)"

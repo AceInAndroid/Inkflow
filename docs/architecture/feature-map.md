@@ -40,6 +40,12 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 
 ATLAS 的 `existingMysteryRefs` 显式引用原始悬念ID，复用已注册网关/上下文、任务、Evidence、动作事务及既有投影。目录限制任务授权章节、当前真实已读范围和相同work/arc，写入前重校验；本次不关联未读悬念，也不按标题或语义自动归并。旧输出、旧任务和未知数据处理规则保留。代码入口与真实覆盖限度见[原生契约](native-ai-contract.md#explicit-stable-mystery-references--december-3-extension)及[本批验收](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md)。
 
+## 原生章节自测前置契约（2026-12-03）
+
+共享 `ChapterSelfTestContract` / `ChapterSelfTestJson` 已实现有界、只读的模型输出解析，复用既有 chunk/hash/Evidence，三题各覆盖 recall/structure/reflection，每题3–5答案加不确定。代码、v22适配边界及后续生产接入要求见[契约](chapter-self-test-contract.md)。专项20、完整core437均通过；两个Android flavor JVM各303通过/1既有跳过，iOS arm64/simulator Kotlin编译通过。
+
+教练仍禁用。请求注册、调度、授权存储事务、作答评分与平台UI尚未接入；不能用Flutter已有教练、此解析器或旧框架测试代替原生功能验收。本分项不新增provider、表、同步服务或普通阅读模型调用。
+
 ## 阅读选区交互更新（2026-11）
 
 - `Prefs.swipeToTurnPage` 默认 false，与翻页动画分离；配置经 `configureSelection`

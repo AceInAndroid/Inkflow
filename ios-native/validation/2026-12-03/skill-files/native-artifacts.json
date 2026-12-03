@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-files-native-3nwvire2/derived/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib",
+    "bytes": 10598824,
+    "sha256": "a29eb73113a3f01b41e05105834a46892e4e2437d69899c27d25a7f48ae2158c"
+  },
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-files-native-3nwvire2/derived/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative",
+    "bytes": 40352,
+    "sha256": "62b65ed90f64cd99bb8c65dd9dfe0add76ce45c9996b07368c76307cfa347747"
+  },
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-files-native-3nwvire2/derived/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests",
+    "bytes": 2189712,
+    "sha256": "0199b063adc81cf1ba8301c18d715049917545a75b4359b37e88984a08d9563b"
+  }
+]

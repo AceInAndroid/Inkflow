@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib",
+    "bytes": 11002568,
+    "sha256": "6a055de417b4fcd50210922949cbb6e6d4d930972dc5af7c1194309b6afc9f8b"
+  },
+  {
+    "path": "/Users/bingzhang/Documents/code/anx-reader/android/core/build/XCFrameworks/debug/InkflowCore.xcframework/ios-arm64-simulator/InkflowCore.framework/InkflowCore",
+    "bytes": 26772528,
+    "sha256": "1d50c8759c7698f51b7eab08d178e18b4e30c5e15c12ea026ab6fba0d3ce1b82"
+  },
+  {
+    "path": "/Users/bingzhang/Documents/code/anx-reader/android/core/build/XCFrameworks/debug/InkflowCore.xcframework/ios-arm64/InkflowCore.framework/InkflowCore",
+    "bytes": 26816240,
+    "sha256": "85c042d03dac25e96065686d25b6b59532bb7ad112eb859a3ad0730f1e633425"
+  },
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived/Build/Products/SharedCore-iphonesimulator/SkillUIUITests-Runner.app/PlugIns/SkillUIUITests.xctest/SkillUIUITests",
+    "bytes": 290864,
+    "sha256": "cfa48f6b3af5cbe272ace8d161ab70b248dd486de2a3f01ae8805e59629ca29d"
+  }
+]

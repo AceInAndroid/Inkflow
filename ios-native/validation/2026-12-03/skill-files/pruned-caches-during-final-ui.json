@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived/ModuleCache.noindex",
+    "logical_bytes": 110535908,
+    "reason": "builds complete; UI only test-without-building; native tests already finalized31/31 each"
+  },
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived/Index.noindex",
+    "logical_bytes": 19416616,
+    "reason": "builds complete; UI only test-without-building; native tests already finalized31/31 each"
+  },
+  {
+    "path": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-files-native-3nwvire2/derived/Build/Intermediates.noindex",
+    "logical_bytes": 54214836,
+    "reason": "builds complete; UI only test-without-building; native tests already finalized31/31 each"
+  }
+]

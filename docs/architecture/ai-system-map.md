@@ -23,6 +23,12 @@ build46 全书显式恢复的分项证据见[实施记录](../../android/IMPLEME
 > 适用范围：AI 对话、Reading Agent、Reading Skill、阅读闭环、小说 Story Atlas、书籍 Wiki、阅读记忆、笔记整理、翻译、搜索、模型供应商、Token、任务、证据、同步与撤销。
 > 当前 SQLite 版本：22，以 `lib/dao/database.dart` 的 `currentDbVersion` 为准。
 
+## 原生章节自测前置契约（2026-12-03）
+
+共享 `ChapterSelfTestContract` / `ChapterSelfTestJson` 已实现有界、只读的模型输出解析，复用既有 chunk/hash/Evidence，三题各覆盖 recall/structure/reflection，每题3–5答案加不确定。代码、v22适配边界及后续生产接入要求见[契约](chapter-self-test-contract.md)。专项20、完整core437均通过；两个Android flavor JVM各303通过/1既有跳过，iOS arm64/simulator Kotlin编译通过。
+
+教练仍禁用。请求注册、调度、授权存储事务、作答评分与平台UI尚未接入；不能用Flutter已有教练、此解析器或旧框架测试代替原生功能验收。本分项不新增provider、表、同步服务或普通阅读模型调用。
+
 ## 阅读选区交互更新（2026-11）
 
 - 默认点击/音量键翻页、滑动文字选句；滑动翻页需在设置中明确开启。滑动选句与

@@ -1,0 +1,57 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4",
+        "deviceName" : "Inkflow M7 Skill Small",
+        "modelName" : "iPhone SE (3rd generation)",
+        "osBuildNumber" : "23E244",
+        "osVersion" : "26.4",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 2,
+      "passedTests" : 0,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "SkillUISharedCore · Built with macOS 26.7",
+  "expectedFailures" : 0,
+  "failedTests" : 2,
+  "finishTime" : 1796258511.794,
+  "passedTests" : 0,
+  "result" : "Failed",
+  "skippedTests" : 0,
+  "startTime" : 1796258303.769,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "XCTAssertTrue failed - Picker must visibly select the custom method; Optional(Attributes: Application, 0x115071b80, pid: 72109, label: 'Skill UI e5eb3820'\nElement subtree:\n →Application, 0x115071b80, pid: 72109, label: 'Skill UI e5eb3820'\n    Window (Main), 0x115073200, {{0.0, 0.0}, {375.0, 667.0}}\n      Other, 0x1150708c0, {{0.0, 0.0}, {375.0, 667.0}}\n        Other, 0x115070a00, {{0.0, 0.0}, {375.0, 667.0}}\n          Other, 0x115070b40, {{0.0, 0.0}, {375.0, 667.0}}\n            Other, 0x115070c80, {{0.0, 0.0}, {375.0, 667.0}}\n              Other, 0x115070dc0, {{0.0, 0.0}, {375.0, 667.0}}\n                NavigationBar, 0x115070f00, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '阅读上下文'\n                  StaticText, 0x115070000, {{137.0, 29.0}, {100.5, 26.0}}, label: '阅读上下文'\n                  Other, 0x115070140, {{290.5, 24.0}, {64.5, 36.0}}, label: '完成'\n                    Other, 0x115070280, {{290.5, 24.0}, {64.5, 36.0}}\n                      Button, 0x115070500, {{290.5, 24.0}, {64.5, 36.0}}, label: '完成'\n                Other, 0x115072f80, {{0.0, 0.0}, {375.0, 667.0}}\n                  Other, 0x115071680, {{0.0, 0.0}, {375.0, 667.0}}\n                    Other, 0x1150717c0, {{0.0, 0.0}, {375.0, 667.0}}\n                      Other, 0x115071900, {{0.0, 0.0}, {375.0, 667.0}}\n                        CollectionView, 0x115071a40, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'reading.context.form'\n                          Other, 0x115071f40, {{-16.0, -1560.5}, {407.0, 1760.5}}\n                          Cell, 0x115072080, {{16.0, -32.5}, {343.0, 68.5}}\n                            Other, 0x1150721c0, {{16.0, -32.5}, {343.0, 68.5}}\n                              Other, 0x115072300, {{16.0, -32.5}, {343.0, 68.5}}\n                            Other, 0x115072440, {{16.0, -32.5}, {343.0, 68.5}}\n                              Other, 0x115072580, {{16.0, -32.5}, {343.0, 68.5}}\n                                Other, 0x115071540, {{16.0, -32.5}, {343.0, 68.5}}\n                                  StaticText, 0x115073340, {{16.0, -32.5}, {343.0, 68.5}}, label: '可见 UTF-16 偏移: 6'\n                          Other, 0x115073480, {{0.0, 0.0}, {375.0, 667.0}}\n                          Other, 0x1150735c0, {{0.0, 0.0}, {375.0, 667.0}}\n                            Other, 0x115073700, {{0.0, 0.0}, {375.0, 128.8}}\n                              Image, 0x115073840, {{-120.0, -124.0}, {615.0, 248.0}}, identifier: 'AdditionalDimmingOverlay'\n                              Other, 0x115073d40, {{0.0, 0.0}, {375.0, 64.0}}\n                              Other, 0x115073e80, {{0.0, 0.0}, {375.0, 128.8}}\n                                Other, 0x115073ac0, {{0.0, 0.0}, {375.0, 128.8}}\n                              Other, 0x115073c00, {{0.0, 0.0}, {375.0, 128.8}}\n                                Other, 0x1154cd680, {{0.0, 0.0}, {375.0, 128.8}}\n                              Other, 0x1154cd540, {{0.0, 0.0}, {375.0, 128.8}}\n                                Other, 0x1154cdb80, {{0.0, 0.0}, {375.0, 128.8}}\n                                Other, 0x1154cfc00, {{0.0, 0.0}, {375.0, 128.8}}\n                          Cell, 0x1154cf5c0, {{16.0, 36.0}, {343.0, 146.5}}\n                            Other, 0x1154cd7c0, {{16.0, 36.0}, {343.0, 146.5}}\n                              Other, 0x1154ce6c0, {{16.0, 36.0}, {343.0, 146.5}}\n                            Other, 0x1154ce580, {{16.0, 36.0}, {343.0, 146.5}}\n                              Other, 0x1154cd900, {{16.0, 36.0}, {343.0, 146.5}}\n                                Other, 0x1154cdcc0, {{16.0, 36.0}, {343.0, 146.5}}\n                                  StaticText, 0x1154cfd40, {{16.0, 36.0}, {343.0, 146.5}}, label: '打开此面板不会调用模型。请求仅在本机准备。'\n                          Other, 0x1154cf340, {{32.0, 35.0}, {311.0, 1.0}}\n                          Other, 0x1154cfac0, {{-16.0, 200.0}, {407.0, 1801.0}}\n                          Cell, 0x1154cd400, {{16.0, 200.0}, {343.0, 68.0}}\n                            Other, 0x1154cf0c0, {{16.0, 200.0}, {343.0, 68.0}}\n                            Other, 0x1154ce800, {{16.0, 200.0}, {343.0, 68.0}}\n                              Other, 0x1154cde00, {{16.0, 200.0}, {343.0, 68.0}}\n                                Other, 0x1154cdf40, {{16.0, 200.0}, {343.0, 68.0}}\n                                  StaticText, 0x1154ce080, {{16.0, 200.0}, {343.0, 68.0}}, label: '共享阅读方法'\n                          Cell, 0x1154cf840, {{16.0, 268.0}, {343.0, 144.0}}\n                            Other, 0x1154cda40, {{16.0, 268.0}, {343.0, 144.0}}\n                              Other, 0x1154ce300, {{16.0, 268.0}, {343.0, 144.0}}\n                            Other, 0x1154cf700, {{16.0, 268.0}, {343.0, 144.0}}\n                              Other, 0x1154cfe80, {{16.0, 268.0}, {343.0, 144.0}}\n                                Other, 0x1154cea80, {{16.0, 268.0}, {343.0, 144.0}}\n                                  StaticText, 0x1154ce440, {{32.0, 283.0}, {76.0, 48.0}}, label: '技能'\n                                  Button, 0x1154cf980, {{32.0, 283.0}, {196.0, 114.0}}, identifier: 'reading.skill', label: '技能、通用阅读'\n                                    StaticText, 0x1154cf480, {{44.0, 342.0}, {151.5, 48.0}}, label: '通用阅读'\n                          Cell, 0x1154cf200, {{16.0, 412.0}, {343.0, 79.0}}\n                            Other, 0x1154cebc0, {{16.0, 412.0}, {343.0, 79.0}}\n                              Other, 0x1154ce1c0, {{16.0, 412.0}, {343.0, 79.0}}\n                            Other, 0x1154ce940, {{16.0, 412.0}, {343.0, 79.0}}\n                              Other, 0x105223e80, {{16.0, 412.0}, {343.0, 79.0}}\n                                Other, 0x105223840, {{16.0, 412.0}, {343.0, 79.0}}\n                                  TextField, 0x105223980, {{32.0, 427.0}, {311.0, 49.0}}, value: Explain\n                                    Other, 0x105223480, {{32.0, 448.5}, {311.0, 24.5}}, label: '水平滚动条, 1页', value: 0%\n                                      Other, 0x1052235c0, {{35.0, 470.0}, {305.0, 3.0}}\n                          Other, 0x105223ac0, {{32.0, 411.0}, {311.0, 1.0}}\n                          Cell, 0x105223d40, {{16.0, 491.0}, {343.0, 78.0}}\n                            Other, 0x105223c00, {{16.0, 491.0}, {343.0, 78.0}}\n                              Other, 0x105223700, {{16.0, 491.0}, {343.0, 78.0}}\n                            Other, 0x1154d1cc0, {{16.0, 491.0}, {343.0, 78.0}}\n                              Other, 0x1154d0780, {{16.0, 491.0}, {343.0, 78.0}}\n                                Other, 0x1154d2d00, {{16.0, 491.0}, {343.0, 78.0}}\n                                  Button, 0x1154d0a00, {{16.0, 491.0}, {343.0, 78.0}}, label: '在本机准备请求'\n                          Other, 0x1154d1b80, {{32.0, 490.0}, {311.0, 1.0}}\n                          Cell, 0x1154d2300, {{16.0, 569.0}, {343.0, 78.0}}\n                            Other, 0x1154d08c0, {{16.0, 569.0}, {343.0, 78.0}}\n                              Other, 0x1154d35c0, {{16.0, 569.0}, {343.0, 78.0}}\n                            Other, 0x1154d30c0, {{16.0, 569.0}, {343.0, 78.0}}\n                              Other, 0x1154d0b40, {{16.0, 569.0}, {343.0, 78.0}}\n                                Other, 0x1154d03c0, {{16.0, 569.0}, {343.0, 78.0}}\n                                  Button, 0x1154d2800, {{16.0, 569.0}, {343.0, 78.0}}, identifier: 'reading.customSkills', label: '自定义阅读方法'\n                          Other, 0x1154d3340, {{32.0, 568.0}, {311.0, 1.0}}\n                          Other, 0x1154d1f40, {{342.0, 74.0}, {30.0, 593.0}}, label: '垂直滚动条, 2页', value: 100%\n                            Other, 0x1154d3e80, {{369.0, 259.5}, {3.0, 404.5}}\n                          Other, 0x1154d2a80, {{342.0, 74.0}, {30.0, 593.0}}, label: '垂直滚动条, 2页', value: 100%\n                            Other, 0x1154d0000, {{369.0, 259.5}, {3.0, 404.5}}\n                Other, 0x1154d2080, {{0.0, 0.0}, {375.0, 667.0}}\n                  Other, 0x1154d21c0, {{0.0, 0.0}, {375.0, 667.0}}\n    Window, 0x1154d2bc0, {{0.0, 0.0}, {375.0, 667.0}}\n      Other, 0x1154d2f80, {{0.0, 0.0}, {375.0, 667.0}}\n        Other, 0x1154d0280, {{0.0, 0.0}, {375.0, 667.0}}\nPath to element:\n →Application, 0x115071b80, pid: 72109, label: 'Skill UI e5eb3820'\nQuery chain:\n →Find: Target Application 'com.inkflow.native.validation.skillui1d93da783fb64264b7ef7878e5eb3820'\n  Output: {\n    Application, 0x1154d1e00, pid: 72109, label: 'Skill UI e5eb3820'\n  }\n)",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "SkillImportTests/testSmallPhoneChinese()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testSmallPhoneChinese",
+      "testName" : "testSmallPhoneChinese()"
+    },
+    {
+      "failureText" : "Testing was canceled",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "SkillImportTests/testSmallPhoneEnglish()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testSmallPhoneEnglish",
+      "testName" : "testSmallPhoneEnglish()"
+    }
+  ],
+  "title" : "Test - SkillUISharedCore",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 2
+}

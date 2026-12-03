@@ -1,0 +1,65 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "22439CA5-0334-4DA2-962E-EB544555CA17",
+        "deviceName" : "Inkflow M7 iPad",
+        "modelName" : "iPad (A16)",
+        "osBuildNumber" : "23E244",
+        "osVersion" : "26.4",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 3,
+      "passedTests" : 1,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "SkillUISharedCore · Built with macOS 26.7",
+  "expectedFailures" : 0,
+  "failedTests" : 3,
+  "finishTime" : 1796258245.648,
+  "passedTests" : 1,
+  "result" : "Failed",
+  "skippedTests" : 0,
+  "startTime" : 1796257795.3,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Failed to get matching snapshot: No matches found for first query match sequence: `Descendants matching type CollectionView` -> `Elements containing elements matching type Button with identifier 'UI Method zhHans'`, given input App element pid: 67284",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 1,
+      "testIdentifierString" : "SkillImportTests/testRegularIPadChinese()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testRegularIPadChinese",
+      "testName" : "testRegularIPadChinese()"
+    },
+    {
+      "failureText" : "XCTAssertTrue failed - Control is unreachable in en accessibility; Optional(Attributes: Application, 0x1191c0280, pid: 67851, label: 'Skill UI ce680ebe'\nElement subtree:\n →Application, 0x1191c0280, pid: 67851, label: 'Skill UI ce680ebe'\n    Window (Main), 0x1191c0dc0, {{0.0, 0.0}, {820.0, 1180.0}}\n      Other, 0x1191c0f00, {{0.0, 0.0}, {820.0, 1180.0}}\n        Other, 0x1191c1040, {{0.0, 0.0}, {820.0, 1180.0}}\n          Other, 0x1191c1180, {{0.0, 0.0}, {820.0, 1180.0}}\n            Other, 0x1191c12c0, {{0.0, 0.0}, {820.0, 1180.0}}\n              Other, 0x1191c1400, {{0.0, 0.0}, {820.0, 1180.0}}\n                Other, 0x1191c1540, {{0.0, 0.0}, {820.0, 1180.0}}\n                  NavigationBar, 0x1191c1680, {{0.0, 32.0}, {820.0, 119.5}}, identifier: 'Reading context'\n                    Other, 0x1191c21c0, {{731.5, 36.0}, {74.5, 36.0}}, label: 'Done'\n                      Other, 0x1191c0780, {{731.5, 36.0}, {74.5, 36.0}}\n                        Button, 0x1191c0000, {{731.5, 36.0}, {74.5, 36.0}}, label: 'Done'\n                    StaticText, 0x1191c0a00, {{20.0, 86.0}, {390.5, 62.5}}, label: 'Reading context'\n                  Other, 0x1191c0b40, {{0.0, 0.0}, {820.0, 1180.0}}\n                    Other, 0x1191c03c0, {{0.0, 0.0}, {820.0, 1180.0}}\n                      Other, 0x1191c0500, {{0.0, 0.0}, {820.0, 1180.0}}\n                        Other, 0x1191c17c0, {{0.0, 0.0}, {820.0, 1180.0}}\n                          CollectionView, 0x1191c1900, {{0.0, 0.0}, {820.0, 1180.0}}, identifier: 'reading.context.form'\n                            Other, 0x1191c1a40, {{-20.0, -2208.5}, {860.0, 2699.5}}\n                            Other, 0x1191c1b80, {{0.0, 0.0}, {820.0, 1180.0}}\n                            Other, 0x1191c1cc0, {{0.0, 0.0}, {820.0, 1180.0}}\n                            Cell, 0x1191c1e00, {{20.0, 151.5}, {780.0, 68.0}}\n                              Other, 0x1191c1f40, {{20.0, 151.5}, {780.0, 68.0}}\n                              Other, 0x1191c2080, {{20.0, 151.5}, {780.0, 68.0}}\n                                Other, 0x1191c08c0, {{20.0, 151.5}, {780.0, 68.0}}\n                                  Other, 0x1191c0640, {{20.0, 151.5}, {780.0, 68.0}}\n                                    StaticText, 0x1191c2300, {{20.0, 151.5}, {780.0, 68.0}}, label: 'Captured reading position'\n                            Cell, 0x1191c2440, {{20.0, 219.5}, {780.0, 78.0}}\n                              Other, 0x1191c2580, {{20.0, 219.5}, {780.0, 78.0}}\n                                Other, 0x1191c26c0, {{20.0, 219.5}, {780.0, 78.0}}\n                              Other, 0x1191c2800, {{20.0, 219.5}, {780.0, 78.0}}\n                                Other, 0x1191c2940, {{20.0, 219.5}, {780.0, 78.0}}\n                                  Other, 0x1191c2a80, {{20.0, 219.5}, {780.0, 78.0}}\n                                    StaticText, 0x1191c2bc0, {{20.0, 219.5}, {780.0, 78.0}}, label: 'Synthetic captured chapter'\n                            Cell, 0x1191c2d00, {{20.0, 297.5}, {780.0, 68.5}}\n                              Other, 0x1191c2e40, {{20.0, 297.5}, {780.0, 68.5}}\n                                Other, 0x1191c2f80, {{20.0, 297.5}, {780.0, 68.5}}\n                              Other, 0x1191c30c0, {{20.0, 297.5}, {780.0, 68.5}}\n                                Other, 0x1191c3200, {{20.0, 297.5}, {780.0, 68.5}}\n                                  Other, 0x1191c3340, {{20.0, 297.5}, {780.0, 68.5}}\n                                    StaticText, 0x1191c3480, {{20.0, 297.5}, {780.0, 68.5}}, label: 'Visible UTF-16 offset: 6'\n                            Other, 0x1191c35c0, {{40.0, 296.5}, {740.0, 1.0}}\n                            Cell, 0x1191c3700, {{20.0, 366.0}, {780.0, 107.5}}\n                              Other, 0x1191c3840, {{20.0, 366.0}, {780.0, 107.5}}\n                                Other, 0x1191c3980, {{20.0, 366.0}, {780.0, 107.5}}\n                              Other, 0x1191c3ac0, {{20.0, 366.0}, {780.0, 107.5}}\n                                Other, 0x1191c3c00, {{20.0, 366.0}, {780.0, 107.5}}\n                                  Other, 0x1191c3d40, {{20.0, 366.0}, {780.0, 107.5}}\n                                    StaticText, 0x1191c3e80, {{20.0, 366.0}, {780.0, 107.5}}, label: 'Opening this panel does not contact a model. Preparation stays on this device.'\n                            Other, 0x1191ac640, {{40.0, 365.0}, {740.0, 1.0}}\n                            Other, 0x1191aca00, {{-20.0, 491.0}, {860.0, 2826.0}}\n                            Cell, 0x1191ac8c0, {{20.0, 491.0}, {780.0, 68.0}}\n                              Other, 0x1191af980, {{20.0, 491.0}, {780.0, 68.0}}\n                              Other, 0x1191ada40, {{20.0, 491.0}, {780.0, 68.0}}\n                                Other, 0x1191adcc0, {{20.0, 491.0}, {780.0, 68.0}}\n                                  Other, 0x1191ae940, {{20.0, 491.0}, {780.0, 68.0}}\n                                    StaticText, 0x1191ac780, {{20.0, 491.0}, {780.0, 68.0}}, label: 'Shared reading method'\n                            Cell, 0x1191ae580, {{20.0, 559.0}, {780.0, 144.0}}\n                              Other, 0x1191afc00, {{20.0, 559.0}, {780.0, 144.0}}\n                                Other, 0x1191acb40, {{20.0, 559.0}, {780.0, 144.0}}\n                              Other, 0x1191af5c0, {{20.0, 559.0}, {780.0, 144.0}}\n                                Other, 0x1191acdc0, {{20.0, 559.0}, {780.0, 144.0}}\n                                  Other, 0x1191afe80, {{20.0, 559.0}, {780.0, 144.0}}\n                                    StaticText, 0x1191afd40, {{40.0, 574.0}, {70.0, 48.0}}, label: 'Skill'\n                                    Button, 0x1191af480, {{40.0, 574.0}, {314.5, 114.0}}, identifier: 'reading.skill', label: 'Skill, General reading'\n                                      StaticText, 0x1191adf40, {{52.0, 633.0}, {270.0, 48.0}}, label: 'General reading'\n                            Cell, 0x1191ae300, {{20.0, 703.0}, {780.0, 78.0}}\n                              Other, 0x1191ae6c0, {{20.0, 703.0}, {780.0, 78.0}}\n                                Other, 0x1191af340, {{20.0, 703.0}, {780.0, 78.0}}\n                              Other, 0x1191afac0, {{20.0, 703.0}, {780.0, 78.0}}\n                                Other, 0x1191ae440, {{20.0, 703.0}, {780.0, 78.0}}\n                                  Other, 0x1191aed00, {{20.0, 703.0}, {780.0, 78.0}}\n                                    TextField, 0x1191adb80, {{40.0, 718.0}, {740.0, 48.0}}, value: Explain\n                                      Other, 0x1191ad400, {{40.0, 739.0}, {740.0, 24.0}}, label: 'Horizontal scroll bar, 1 page', value: 0%\n                                        Other, 0x1191af700, {{43.0, 760.0}, {734.0, 3.0}}\n                            Other, 0x1191ae1c0, {{40.0, 702.0}, {740.0, 1.0}}\n                            Cell, 0x1191ac140, {{20.0, 781.0}, {780.0, 78.0}}\n                              Other, 0x1191ade00, {{20.0, 781.0}, {780.0, 78.0}}\n                                Other, 0x1191ae800, {{20.0, 781.0}, {780.0, 78.0}}\n                              Other, 0x1187b5180, {{20.0, 781.0}, {780.0, 78.0}}\n                                Other, 0x11879bd40, {{20.0, 781.0}, {780.0, 78.0}}\n                                  Other, 0x11879ae40, {{20.0, 781.0}, {780.0, 78.0}}\n                                    Button, 0x11879b840, {{20.0, 781.0}, {780.0, 78.0}}, label: 'Prepare request locally'\n                            Other, 0x11879b980, {{40.0, 780.0}, {740.0, 1.0}}\n                            Cell, 0x11879b480, {{20.0, 859.0}, {780.0, 78.0}}\n                              Other, 0x11879bac0, {{20.0, 859.0}, {780.0, 78.0}}\n                                Other, 0x11879be80, {{20.0, 859.0}, {780.0, 78.0}}\n                              Other, 0x11879ad00, {{20.0, 859.0}, {780.0, 78.0}}\n                                Other, 0x11879b200, {{20.0, 859.0}, {780.0, 78.0}}\n                                  Other, 0x11879bc00, {{20.0, 859.0}, {780.0, 78.0}}\n                                    Button, 0x11879af80, {{20.0, 859.0}, {780.0, 78.0}}, identifier: 'reading.customSkills', label: 'Custom reading methods'\n                            Other, 0x11879b700, {{40.0, 858.0}, {740.0, 1.0}}\n                            Other, 0x11879b0c0, {{787.0, 86.0}, {30.0, 1069.0}}, label: 'Vertical scroll bar, 1 page', value: 0%\n                              Other, 0x11879b5c0, {{814.0, 292.0}, {3.0, 860.0}}\n                            Other, 0x11879b340, {{787.0, 86.0}, {30.0, 1069.0}}, label: 'Vertical scroll bar, 1 page', value: 0%\n                              Other, 0x1170dfd40, {{814.0, 292.0}, {3.0, 860.0}}\n                  Other, 0x1170df200, {{0.0, 0.0}, {820.0, 1180.0}}\n                    Other, 0x1170ddf40, {{0.0, 0.0}, {820.0, 1180.0}}\n    Window, 0x116c312c0, {{0.0, 0.0}, {820.0, 1180.0}}\n      Other, 0x116c31180, {{0.0, 0.0}, {820.0, 1180.0}}\n        Other, 0x1191c5680, {{0.0, 0.0}, {820.0, 1180.0}}\nPath to element:\n →Application, 0x1191c0280, pid: 67851, label: 'Skill UI ce680ebe'\nQuery chain:\n →Find: Target Application 'com.inkflow.native.validation.skillui14d4a9df560a4ee48acabe1dce680ebe'\n  Output: {\n    Application, 0x1191c4dc0, pid: 67851, label: 'Skill UI ce680ebe'\n  }\n)",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "SkillImportTests/testRegularIPadEnglish()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testRegularIPadEnglish",
+      "testName" : "testRegularIPadEnglish()"
+    },
+    {
+      "failureText" : "Testing was canceled",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 4,
+      "testIdentifierString" : "SkillImportTests/testRegularIPadJapanese()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testRegularIPadJapanese",
+      "testName" : "testRegularIPadJapanese()"
+    }
+  ],
+  "title" : "Test - SkillUISharedCore",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 4
+}

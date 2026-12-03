@@ -334,7 +334,14 @@ Skill implementation and cannot import or prepare requests.
 
 ### Limits of this increment
 
-The iOS increment has no Skill file/Files or WiFi import, existing-method editing
+The subsequent December 3 file-input increment adds explicit system Files selection
+of UTF-8 JSON/Markdown/text up to 64 KiB, including BOM bytes. Coordinated reads
+run off the main actor, preserve the source and only fill the editor; existing
+shared-codec preview and explicit confirmation remain separate. Cancellation or
+dismissal suppresses stale results. See the [scoped file-input validation](../../ios-native/validation/2026-12-03/skill-files/acceptance.md)
+for source/binary provenance, retained failures, actual system font checks and limits.
+
+The iOS increment has no WiFi Skill import, existing-method editing
 or overwrite UI, persisted global defaults or per-book bindings, Skill ZIP backup
 or WebDAV synchronization, or provider configuration/sending. The picker is
 transient and starts at `reading.general`; persisting definitions does not
@@ -343,3 +350,22 @@ do not establish those iOS capabilities. Skill metadata grants no tools,
 provider choice, mutation authority, generation scope or unread access. Explicit
 Prepare remains local and uses the existing captured reading/UTF-16/spoiler
 checks; ordinary reading, preview, confirmation and export never send a request.
+
+
+## Chapter self-test output gate — December 3 prerequisite
+
+`ChapterSelfTestContract.parse` is a pure, bounded model-output gate over a trusted
+frozen `ChapterSelfTestSource`. It reuses `ReadingEvidenceResolver`; validates
+three choice questions, purpose coverage, 3–5 answers plus one unsure exit,
+source identity and exact read-safe chunk boundaries; and rejects the entire
+output on malformed, future or unverifiable data. The [contract](chapter-self-test-contract.md)
+defines v1 and the explicitly missing v22 adapter.
+
+This does not register a native coach request or enable the coach Agent. No
+transport, automatic reading trigger, task executor, mutation writer or grading
+UI is added. Future integration must extend the existing workload/context,
+single scheduler, per-attempt source preflight, authorized transaction/undo and
+spoiler-safe projection. A parser result conveys no write or unread authority.
+The [validation record](../../android/validation/2026-12-03/chapter-self-test/acceptance.md)
+separates 20 targeted / 437 complete JVM tests, both Android JVM suites and native
+Kotlin compilation from still-unverified platform integration/model quality.

@@ -405,7 +405,14 @@ authorization. Built-in display titles follow the four interface languages;
 custom titles/instructions and stable IDs remain verbatim. Source-only builds
 have no replacement registry/codec and cannot import or prepare Skills.
 
-Absent from this iOS increment: Skill file/Files or WiFi import, existing-method
+The manager also accepts an explicitly chosen JSON, Markdown or UTF-8 text file
+through the system Files picker. Reading runs off the main actor, checks the
+original 64 KiB byte bound (including BOM), preserves the source, and only fills
+the editor. Preview and confirmation remain separate actions; cancellation or
+dismissal suppresses a late read result. Errors and reading state have all four
+interface languages.
+
+Absent from this iOS increment: WiFi Skill import, existing-method
 editing or overwrite UI, persistence of global defaults or per-book bindings,
 Skill ZIP backup/WebDAV synchronization, and provider configuration/sending.
 The context picker starts at `reading.general` and is transient; saved method
@@ -414,7 +421,11 @@ features do not imply iOS parity. Skill metadata cannot grant tools, mutation
 rights, generation scope or unread access; local Prepare keeps the existing
 captured reading/UTF-16/spoiler limits. The app has no provider transport.
 
-The [2026-12-03 Skill acceptance](validation/2026-12-03/custom-skills/acceptance.md) records the fresh bounded results, screenshots, retained failed attempts and explicit gaps. Four-language workflows passed on small iPhone and iPad; true system large-text behavior remains unverified despite the temporary root font request.
+The [initial Skill acceptance](validation/2026-12-03/custom-skills/acceptance.md)
+retains its original four-language results and the root-only font audit gap.
+The [file input and actual large-text acceptance](validation/2026-12-03/skill-files/acceptance.md)
+records this increment's real Files flows, measured sheet font growth, retained
+failed attempts, source provenance and explicit limits.
 
 ## Tests and reproducibility
 
@@ -467,8 +478,10 @@ test. They execute the actual Kotlin registry, configured Skill persistence and
 export, precise reading/spoiler boundary, authorization/unknown-identifier
 rejection and UTF-16 validation, plus the Swift bridge's local-preparation display. They neither
 configure a provider nor call the gateway's execution method. The earlier 41-test
-foundation record and 77-test EPUB record are historical snapshots; see
-`VALIDATION.md` for the fresh search-slice evidence.
+foundation record and 77-test EPUB record are historical snapshots. The file-input
+increment passes 91 Foundation tests and 31 targeted SharedCore XCTest methods
+on each of the explicit iPhone/iPad simulators (13 file + 11 store + seven bridge/display).
+See `VALIDATION.md` for the scoped evidence and remaining UI/platform gaps.
 
 The checked-in Xcode project and shared schemes are maintained with xcodeproj 1.27:
 

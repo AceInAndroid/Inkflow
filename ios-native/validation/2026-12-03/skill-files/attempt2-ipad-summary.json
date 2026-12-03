@@ -1,0 +1,49 @@
+{
+  "devicesAndConfigurations" : [
+    {
+      "device" : {
+        "architecture" : "arm64",
+        "deviceId" : "22439CA5-0334-4DA2-962E-EB544555CA17",
+        "deviceName" : "Inkflow M7 iPad",
+        "modelName" : "iPad (A16)",
+        "osBuildNumber" : "23E244",
+        "osVersion" : "26.4",
+        "platform" : "iOS Simulator"
+      },
+      "expectedFailures" : 0,
+      "failedTests" : 1,
+      "passedTests" : 1,
+      "skippedTests" : 0,
+      "testPlanConfiguration" : {
+        "configurationId" : "1",
+        "configurationName" : "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription" : "SkillUISharedCore · Built with macOS 26.7",
+  "expectedFailures" : 0,
+  "failedTests" : 1,
+  "finishTime" : 1796258511.792,
+  "passedTests" : 1,
+  "result" : "Failed",
+  "skippedTests" : 0,
+  "startTime" : 1796258303.769,
+  "statistics" : [
+
+  ],
+  "testFailures" : [
+    {
+      "failureText" : "Testing was canceled",
+      "targetName" : "SkillUIUITests",
+      "testIdentifier" : 2,
+      "testIdentifierString" : "SkillImportTests/testRegularIPadEnglish()",
+      "testIdentifierURL" : "test://com.apple.xcode/InkflowNative/SkillUIUITests/SkillImportTests/testRegularIPadEnglish",
+      "testName" : "testRegularIPadEnglish()"
+    }
+  ],
+  "title" : "Test - SkillUISharedCore",
+  "topInsights" : [
+
+  ],
+  "totalTestCount" : 2
+}
