@@ -231,3 +231,12 @@ API31 FullOcr / API34 Standard 各43/43项定向测试通过。旧 plain legacy 
 M5已读范围内跨响应稳定悬念引用双API专项各35/35通过；M6前台进程终止后冷开精确锚点、新UUID与Beta被动零采集/零请求双API通过。core411通过、每flavor JVM303通过/1既有跳过，四APK/严格lint成功，四语各961键一致，638项冻结源码复核一致。证据见[悬念引用](../../android/validation/2026-12-03/mystery-stable-reference/acceptance.md)与[冷开恢复](../../android/validation/2026-12-03/reader-process-recovery/acceptance.md)。
 
 完整默认657项API34为578通过/79条件跳过/零失败；API31为577通过/79条件跳过/1失败（首次切书架未找到Search books）。同包单项重放1/1通过，不足以确证首次失败根因，也不代替完整门禁。未读悬念目标、真实小说生成质量、任务SavedState自动恢复、当前构建两小时/真机生态、跨书偏好及多设备交换仍缺，M5/M6/M7及M0–M7整体继续进行。
+
+
+## M7 共享 Skill 平台边界与当前 Android 完整回归（2026-12-03）
+
+共享 `InkflowCoreApi` 新增不可变配置、复用 codec 的预览/合并/导出与 Swift 抛错边界；准备请求绑定完整 Skill 定义，执行前拒绝缺失或变化的 gateway 定义。唯一 gateway、授权和普通阅读零调用边界保留，未增加 Android 生产请求路径。core417/417、device/simulator XCFramework 构建成功；每 flavor JVM303通过/1既有跳过，两个生产 APK/测试 APK及严格 lint 成功，均零缺译（每 flavor137 warning/5 hint）。
+
+为此前首次切书架未找到搜索框的间歇失败，仅增加失败前的有界控件/动作诊断，未改查询、超时、点击、缓存、断言或数据库行为。当前冻结构建的默认657项，API31 FullOcr与API34 Standard均 **578通过/79条件跳过/零失败**（668.717s/714.4s）；单项各1/1通过。四个安装包 SHA 与构建一致。原失败根因仍未知，不能称为已修复。证据见[当前回归验收](../../android/validation/2026-12-03/progress-offer-diagnostics/acceptance.md)。
+
+iOS 本机 Skill 界面正在独立验收；此核心增量不代表 M7 或 M0—M7 整体完成。当前构建长读、真机生态、多设备及 iOS 功能对齐的未覆盖项继续保留。

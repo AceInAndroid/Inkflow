@@ -1,0 +1,22 @@
+[
+  {
+    "path": "android/app/build/outputs/apk/standard/debug/app-standard-debug.apk",
+    "sha256": "26aa58f2f425772284ba5a15803b08a0934516f646f47bab702b12e4928c6722",
+    "bytes": 34904289
+  },
+  {
+    "path": "android/app/build/outputs/apk/fullOcr/debug/app-fullOcr-debug.apk",
+    "sha256": "ea5dc0380854bdc9810e779705ec8e832707a8cbb699107648140b2a48079460",
+    "bytes": 95928113
+  },
+  {
+    "path": "android/app/build/outputs/apk/androidTest/standard/debug/app-standard-debug-androidTest.apk",
+    "sha256": "48f0470ee8ef0035eb9e83650d9ee47281d0bc0555bf4fe9acc815cf0a5a3988",
+    "bytes": 3713546
+  },
+  {
+    "path": "android/app/build/outputs/apk/androidTest/fullOcr/debug/app-fullOcr-debug-androidTest.apk",
+    "sha256": "dfa032616d50b82d2a6cfb469166b586cb3a04c81a5de2768761aa392da7c431",
+    "bytes": 3713355
+  }
+]

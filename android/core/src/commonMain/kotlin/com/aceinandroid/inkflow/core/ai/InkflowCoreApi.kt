@@ -3,11 +3,35 @@ package com.aceinandroid.inkflow.core.ai
 import com.aceinandroid.inkflow.core.ReadingContextSnapshot
 
 /** Small Objective-C/Swift surface; platform code supplies transport, never another prompt pipeline. */
-class InkflowCoreApi {
-    private val registry = ReadingSkillRegistry()
+class InkflowCoreApi private constructor(private val registry: ReadingSkillRegistry) {
+    constructor() : this(ReadingSkillRegistry())
     private val assembler = AiContextAssembler(registry)
 
     fun readingSkills(): List<InkflowSkill> = registry.skills.map { InkflowSkill(it.id, it.title, it.summary) }
+
+    /** Immutable configured facade. Malformed/future storage never replaces a working registry. */
+    @Throws(Exception::class)
+    fun withStoredReadingSkills(storedDefinitions: String): InkflowCoreApi =
+        InkflowCoreApi(ReadingSkillRegistry(SkillCodec.decodeStored(storedDefinitions)))
+
+    /** These local operations reuse the same bounded codec and conflict policy as Android. */
+    @Throws(Exception::class)
+    fun previewReadingSkills(text: String): SkillImportPreview =
+        SkillImportPreview.create(SkillCodec.decode(text), registry)
+
+    /** Returns portable definitions only. The platform confirms and atomically persists them. */
+    @Throws(Exception::class)
+    fun mergeReadingSkills(preview: SkillImportPreview, overwrite: Boolean): String =
+        SkillCodec.encodeStored(preview.merge(registry, overwrite))
+
+    @Throws(Exception::class)
+    fun exportReadingSkill(skillId: String, markdown: Boolean): String {
+        val skill = requireNotNull(registry.find(skillId)) { "Unknown reading skill" }
+        return if (markdown) SkillCodec.encodeMarkdown(skill) else SkillCodec.encodeJson(skill)
+    }
+
+    /** Platform gateways must use this registry too; provider, preflight and observers stay explicit. */
+    fun requestAssembler(): AiContextAssembler = assembler
 
     /** Local preparation only. sourceText is the current chapter/page, in UTF-16 coordinates. */
     fun prepareReadingRequest(
@@ -53,14 +77,18 @@ class InkflowCoreApi {
         )
         val request = AiRequest(requestId, workload, snapshot, prompt, skillId = skillId,
             preferChinese = preferChinese, userAuthorized = true)
-        return InkflowPreparedRequest(request, assembler.assemble(request).systemPrompt, "")
+        return InkflowPreparedRequest(request, assembler.assemble(request).systemPrompt, "", registry.find(skillId))
     }
 
     /** Any future platform send still traverses the existing authorization/routing/fallback gateway. */
     @Throws(Exception::class)
     suspend fun execute(request: InkflowPreparedRequest, gateway: AiRequestGateway,
-                        onDelta: (String) -> Unit): AiRequestResult =
-        gateway.execute(requireNotNull(request.request) { request.error }, onDelta = { onDelta(it) })
+                        onDelta: (String) -> Unit): AiRequestResult {
+        val captured = requireNotNull(request.request) { request.error }
+        val skill = requireNotNull(request.skillDefinition) { "Missing prepared reading method" }
+        require(gateway.matchesReadingSkill(skill)) { "Gateway reading method does not match the prepared definition" }
+        return gateway.execute(captured, onDelta = { onDelta(it) })
+    }
 }
 
 class InkflowSkill(val id: String, val title: String, val summary: String)
@@ -68,6 +96,7 @@ class InkflowPreparedRequest internal constructor(
     internal val request: AiRequest?,
     val systemPrompt: String,
     val error: String,
+    internal val skillDefinition: ReadingSkill? = null,
 ) {
     val isValid: Boolean get() = request != null
     val workload: String get() = request?.workload.orEmpty()

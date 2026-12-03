@@ -50,6 +50,8 @@ class AiContextAssembler(
     private val skills: ReadingSkillRegistry = ReadingSkillRegistry(),
     private val readerPreferences: () -> ReaderPreferenceContext.Projection = { ReaderPreferenceContext.project(emptyList()) },
 ) {
+    internal fun matchesReadingSkill(skill: ReadingSkill): Boolean = skills.find(skill.id) == skill
+
     fun assemble(request: AiRequest): PreparedAiRequest {
         val snapshot = request.snapshot
         require(request.generationAuthorization == null || request.bookViewAuthorization == null)
@@ -135,6 +137,9 @@ class AiRequestGateway(
     private val attemptObserver: AiTransportAttemptObserver? = null,
     private val acceptanceObserver: AiRequestAcceptanceObserver? = null,
 ) {
+    /** Facade-prepared requests may not silently substitute a missing or changed method. */
+    internal fun matchesReadingSkill(skill: ReadingSkill): Boolean = assembler.matchesReadingSkill(skill)
+
     suspend fun execute(request: AiRequest, onDelta: suspend (String) -> Unit): AiRequestResult {
         require(request.userAuthorized) { "Explicit user action required" }
         require(request.id.isNotBlank() && request.prompt.isNotBlank())

@@ -1,0 +1,40 @@
+[
+  {
+    "serial": "emulator-5556",
+    "flavor": "fullOcr",
+    "api": "31",
+    "packages": [
+      {
+        "package": "com.aceinandroid.inkflow",
+        "installedPath": "/data/app/~~r7VXzrcczAS9DGfyzaCZww==/com.aceinandroid.inkflow-NprlAJ_Ppsfg1ty3-ijZ8w==/base.apk",
+        "sha256": "ea5dc0380854bdc9810e779705ec8e832707a8cbb699107648140b2a48079460",
+        "local": "android/app/build/outputs/apk/fullOcr/debug/app-fullOcr-debug.apk"
+      },
+      {
+        "package": "com.aceinandroid.inkflow.test",
+        "installedPath": "/data/app/~~wL-x5bagUEH--L7KAVH3lQ==/com.aceinandroid.inkflow.test-4M_hxMORi6RvMiBRGtYyqQ==/base.apk",
+        "sha256": "dfa032616d50b82d2a6cfb469166b586cb3a04c81a5de2768761aa392da7c431",
+        "local": "android/app/build/outputs/apk/androidTest/fullOcr/debug/app-fullOcr-debug-androidTest.apk"
+      }
+    ]
+  },
+  {
+    "serial": "emulator-5554",
+    "flavor": "standard",
+    "api": "34",
+    "packages": [
+      {
+        "package": "com.aceinandroid.inkflow",
+        "installedPath": "/data/app/~~zD9uOkTdntcTtv4iGJlWPQ==/com.aceinandroid.inkflow-EODmvQeHD0IdFNfJRgZIFA==/base.apk",
+        "sha256": "26aa58f2f425772284ba5a15803b08a0934516f646f47bab702b12e4928c6722",
+        "local": "android/app/build/outputs/apk/standard/debug/app-standard-debug.apk"
+      },
+      {
+        "package": "com.aceinandroid.inkflow.test",
+        "installedPath": "/data/app/~~FDrU0OzKEyRTKkR68zxjlA==/com.aceinandroid.inkflow.test-TVJ82OGQVyQj31LcFh6hXQ==/base.apk",
+        "sha256": "48f0470ee8ef0035eb9e83650d9ee47281d0bc0555bf4fe9acc815cf0a5a3988",
+        "local": "android/app/build/outputs/apk/androidTest/standard/debug/app-standard-debug-androidTest.apk"
+      }
+    ]
+  }
+]

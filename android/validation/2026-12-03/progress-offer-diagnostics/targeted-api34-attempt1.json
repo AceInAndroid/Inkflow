@@ -1,0 +1,13 @@
+{
+  "passed": 1,
+  "conditionalSkipped": 0,
+  "failed": 0,
+  "terminalCases": 1,
+  "expectedCases": 1,
+  "completed": true,
+  "durationSeconds": 8.467,
+  "failures": {},
+  "cases": {
+    "com.aceinandroid.inkflow.NativeProgressOfferUiTest.readerOffersRemotePositionWithoutMovingUntilConfirmed": 0
+  }
+}
