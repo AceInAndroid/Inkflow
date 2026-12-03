@@ -117,6 +117,7 @@ struct NativeSkillLibraryView: View {
             .accessibilityIdentifier("skill.form")
             .scrollDismissesKeyboard(.interactively)
             .navigationTitle(InterfaceText.customSkills.text(language))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()

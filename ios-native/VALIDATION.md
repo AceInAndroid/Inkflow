@@ -1473,3 +1473,8 @@ compile/link passed. Independent table check matches12regions/138zones exactly.
 [Acceptance, commands, source hashes and logs](validation/2026-12-03/language-parity/acceptance.md).
 No new simulator UI or real system-region/time-zone event acceptance is claimed;
 M7 remains partial.
+
+
+# M7 Skill Files and title followup — 2026-12-03
+
+Explicit Files import populates the editor, then requires shared preview and user confirmation. Foundation91/91, production @main SharedCore iPhone/iPad31/31 each; frozen four-language plus Files matrix5/5 each. [Files acceptance](validation/2026-12-03/skill-files/acceptance.md). Subsequent inline-title fix has a separate English/Korean matrix2/2 each on SE3/iPad with actual accessibility text size; reviewed English screenshots show the complete title. [Title acceptance](validation/2026-12-03/skill-files/title-layout-acceptance.md). No new live provider, task, backup/sync, real-device or complete M7 acceptance is claimed.

@@ -1,0 +1,23 @@
+{
+  "work": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.08wLag",
+  "cases": [
+    "English",
+    "Korean"
+  ],
+  "bundle": "com.inkflow.native.validation.skillui0c11745caed2475695ae436152d3332e",
+  "sources": [
+    {
+      "source": "/Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeSkillLibraryView.swift",
+      "staged": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.08wLag/InkflowNative/NativeSkillLibraryView.swift",
+      "sha256": "2f0a82846b4787b304fbd531f5cb9c55e2b1d67dac6ad29edbefbd60cd7d8287",
+      "identical": true
+    },
+    {
+      "source": "/Users/bingzhang/Documents/code/anx-reader/ios-native/scripts/private_epub_ui/SkillImportTests.swift",
+      "staged": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.08wLag/SkillImportTests.swift",
+      "sha256": "46a1b821391fe00ef080ebbbe48359136f98d25160177225e7b26721067c997a",
+      "identical": true
+    }
+  ],
+  "no_files_fixtures_staged": true
+}

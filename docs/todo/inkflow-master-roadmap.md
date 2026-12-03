@@ -259,3 +259,8 @@ iOS 本机 Skill 界面正在独立验收；此核心增量不代表 M7 或 M0�
 显式系统Files输入经安全作用域/文件协调与64KiB UTF-8边界，只填编辑区；后续继续共享codec预览和用户确认。Foundation91、实际@main SharedCore两设备各31项通过；同一冻结矩阵SE3/iPad各5/5（四语全流程和真实Files），零失败/跳过，实际大字号高度增长断言通过。此前错误驱动、BOM修正与磁盘事件保留。截图仍发现SE英文系统大标题省略，未宣称全UI零截断。详见[本批验收](../../ios-native/validation/2026-12-03/skill-files/acceptance.md)。
 
 WiFi Skill、绑定、备份同步、Provider发送/任务和完整iOS功能对齐继续未完成；M7与M0–M7整体保持进行。
+
+
+### M7 Skill 标题补充验收（2026-12-03）
+
+SE英文系统大标题省略已改inline标题；新冻结构建英文/韩文标准与真实大字号完整流程在SE3/iPad各2/2通过，零失败/跳过，人工截图确认英文完整。此定向回归不冒充新四语或Files矩阵；详见[补充验收](../../ios-native/validation/2026-12-03/skill-files/title-layout-acceptance.md)。M7及总体交付缺口继续保留。
