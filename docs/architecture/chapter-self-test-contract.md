@@ -199,6 +199,8 @@ current full-backup coverage does not establish a new incremental sync format.
    uniqueness, unknown schemas/kinds/purposes, malformed/oversized JSON,
    answer references, exact/normalized Evidence, cross-chunk/unread sources,
    changed chapter fingerprints, corrupt chunks and UTF-16 boundaries. The leader ran the 20 targeted JVM contracts and all 437 shared-core JVM tests;
-   all passed without skips. Platform integration, real model quality, authorized
+   all passed without skips. Both Android flavors report 303 passing JVM tests and
+   one existing skip each; iOS arm64 device/simulator Kotlin compilation also passed.
+   APK/device and Swift integration, real model quality, authorized
    writes and coach UI remain unimplemented and unverified. See the
    [scoped validation record](../../android/validation/2026-12-03/chapter-self-test/acceptance.md).

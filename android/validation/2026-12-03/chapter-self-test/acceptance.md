@@ -8,8 +8,10 @@
 
 - `:core:jvmTest --tests '*ChapterSelfTestContractTest'`：20通过，零失败、错误或跳过，见 targeted.log / targeted-results.xml。
 - `:core:jvmTest`：437通过，零失败、错误或跳过，见 core-all.log / core-summary.json。
+- `:app:testStandardDebugUnitTest :app:testFullOcrDebugUnitTest`：每flavor303通过、1项既有跳过，零失败或错误，见 android-unit-summary.json。
+- `-PenableIos=true :core:compileKotlinIosArm64 :core:compileKotlinIosSimulatorArm64`：两个Kotlin/Native目标编译成功；未重新链接XCFramework。首次漏掉enableIos开关导致task不可用，修正后成功，两个日志保留。
 - 独立只读复查未发现具体问题，见 review.md；源码指纹见 source-hashes.json。
 
 没有新增依赖、数据库表、provider、prompt、AI workload、自动触发或直接存储写入。教练仍禁用。解析成功仅表示结构与来源可验证，不证明问题教学质量或答案正确。生产接入必须重新捕获来源，在已有授权事务内复核，并提供v22存储适配、撤销、范围安全投影及UI。
 
-Android与Apple平台构建、设备/真实模型、实际作答评分、备份同步及教练交互不在本批验收范围；此前APK和iOS冻结framework均不包含此新契约，不沿用旧结果宣称新平台集成通过。
+Android APK/仪器测试、Apple框架重新链接与Swift集成、设备/真实模型、实际作答评分、备份同步及教练交互不在本批验收范围；此前APK和iOS冻结framework均不包含此新契约，不沿用旧结果宣称新平台集成通过。

@@ -1,0 +1,14 @@
+{
+  "testStandardDebugUnitTest": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "testFullOcrDebugUnitTest": {
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  }
+}
