@@ -1,0 +1,67 @@
+Skill UI evidence: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.M7FNCk
+Skill UI phone: D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4 (test; /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.M7FNCk/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult)
+Terminated: 15
+Skill UI phone failed (143): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.M7FNCk/test-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.log
+    t =     6.27s Checking existence of `"skill.importText" TextView`
+    t =     6.33s Find the "skill.importText" TextView
+    t =     6.39s Tap "skill.importText" TextView
+    t =     6.39s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =     6.39s     Find the "skill.importText" TextView
+    t =     6.45s     Check for interrupting elements affecting "skill.importText" TextView
+    t =     6.48s     Synthesize event
+    t =     6.76s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =     7.11s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =     7.11s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =     7.51s     Find the "skill.importText" TextView
+    t =     7.61s     Check for interrupting elements affecting "skill.importText" TextView
+    t =     7.65s     Synthesize event
+    t =     9.55s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =     9.55s Checking existence of `"skill.dismissKeyboard" Button`
+    t =     9.66s Find the "skill.dismissKeyboard" Button
+    t =     9.74s Checking existence of `Keyboard (First Match)`
+    t =     9.75s Find the "skill.dismissKeyboard" Button
+    t =     9.83s Find the Keyboard (First Match)
+    t =     9.84s Checking existence of `"skill.dismissKeyboard" Button`
+    t =     9.92s Find the "skill.dismissKeyboard" Button
+    t =    10.01s Tap "skill.dismissKeyboard" Button
+    t =    10.01s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =    10.01s     Find the "skill.dismissKeyboard" Button
+    t =    10.09s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    10.13s     Synthesize event
+    t =    10.42s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =    11.21s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    12.23s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    12.24s         Checking existence of `Keyboard (First Match)`
+    t =    12.33s Checking existence of `"skill.preview" Button`
+    t =    12.39s Find the "skill.preview" Button
+    t =    12.45s Checking existence of `Keyboard (First Match)`
+    t =    12.51s Checking existence of `"skill.preview" Button`
+    t =    12.57s Find the "skill.preview" Button
+    t =    12.64s Tap "skill.preview" Button
+    t =    12.64s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =    12.64s     Find the "skill.preview" Button
+    t =    12.70s     Check for interrupting elements affecting "skill.preview" Button
+    t =    12.73s     Synthesize event
+    t =    13.02s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =    13.36s Checking existence of `"skill.confirm" Button`
+    t =    13.46s Find the "skill.done" Button
+    t =    13.49s Checking existence of `"skill.form" CollectionView`
+    t =    13.52s Checking existence of `"skill.confirm" Button`
+    t =    13.59s Checking existence of `"skill.form" CollectionView`
+    t =    13.62s Checking existence of `"skill.confirm" Button`
+    t =    13.68s Find the "skill.form" CollectionView
+    t =    13.71s Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+    t =    13.74s Checking existence of `Keyboard (First Match)`
+    t =    13.80s Press Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    13.80s     Wait for com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39 to idle
+    t =    13.80s     Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+    t =    13.83s     Check for interrupting elements affecting "Skill UI dab33b39" Application
+    t =    13.86s     Synthesize event
+    t =    13.86s         Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+    t =    13.89s         Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+    t =    13.92s         Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+    t =    13.95s         Find the Target Application 'com.inkflow.native.validation.skillui759adb7129e04660aa29651bdab33b39'
+** BUILD INTERRUPTED **
+Skill UI exit status: 143
+Skill UI evidence (preserved): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.M7FNCk
+Requested result bundle: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.M7FNCk/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult

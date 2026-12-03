@@ -1,0 +1,67 @@
+Skill UI evidence: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.QpDQU7
+Skill UI phone: D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4 (test; /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.QpDQU7/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult)
+Terminated: 15
+Skill UI phone failed (143): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.QpDQU7/test-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.log
+    t =   119.36s Checking existence of `Button (First Match)`
+    t =   119.44s Find the CollectionView at {{0.0, 0.0}, {375.0, 667.0}}
+    t =   119.47s Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.51s Checking existence of `Keyboard (First Match)`
+    t =   119.59s Press Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   119.59s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   119.60s     Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.67s     Check for interrupting elements affecting "Skill UI 288e7966" Application
+    t =   119.73s     Synthesize event
+    t =   119.74s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.79s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.85s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.90s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   119.96s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   120.98s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   122.16s Checking existence of `Button (First Match)`
+    t =   122.25s Find the CollectionView at {{0.0, 0.0}, {375.0, 667.0}}
+    t =   122.27s Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.31s Checking existence of `Keyboard (First Match)`
+    t =   122.55s Press Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   122.55s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   122.56s     Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.60s     Check for interrupting elements affecting "Skill UI 288e7966" Application
+    t =   122.65s     Synthesize event
+    t =   122.65s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.69s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.73s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.76s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   122.80s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   123.80s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   124.98s Checking existence of `Button (First Match)`
+    t =   125.06s Find the CollectionView at {{0.0, 0.0}, {375.0, 667.0}}
+    t =   125.10s Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   125.24s Checking existence of `Keyboard (First Match)`
+    t =   125.72s Press Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   125.72s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   125.72s     Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   125.77s     Check for interrupting elements affecting "Skill UI 288e7966" Application
+    t =   125.83s     Synthesize event
+    t =   125.84s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   125.88s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   125.95s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   126.00s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   126.06s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   127.09s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   128.28s Checking existence of `Button (First Match)`
+    t =   128.39s Find the CollectionView at {{0.0, 0.0}, {375.0, 667.0}}
+    t =   128.42s Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.46s Checking existence of `Keyboard (First Match)`
+    t =   128.55s Press Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 166.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'[0.00, 0.00] -> (363.0, 500.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   128.55s     Wait for com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966 to idle
+    t =   128.56s     Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.60s     Check for interrupting elements affecting "Skill UI 288e7966" Application
+    t =   128.67s     Synthesize event
+    t =   128.67s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.73s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.79s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.84s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+    t =   128.91s         Find the Target Application 'com.inkflow.native.validation.skilluia9dc1c8eed7d44f7a0bd0c88288e7966'
+** BUILD INTERRUPTED **
+Skill UI exit status: 143
+Skill UI evidence (preserved): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.QpDQU7
+Requested result bundle: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.QpDQU7/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult

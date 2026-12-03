@@ -240,3 +240,8 @@ M5已读范围内跨响应稳定悬念引用双API专项各35/35通过；M6前�
 为此前首次切书架未找到搜索框的间歇失败，仅增加失败前的有界控件/动作诊断，未改查询、超时、点击、缓存、断言或数据库行为。当前冻结构建的默认657项，API31 FullOcr与API34 Standard均 **578通过/79条件跳过/零失败**（668.717s/714.4s）；单项各1/1通过。四个安装包 SHA 与构建一致。原失败根因仍未知，不能称为已修复。证据见[当前回归验收](../../android/validation/2026-12-03/progress-offer-diagnostics/acceptance.md)。
 
 iOS 本机 Skill 界面正在独立验收；此核心增量不代表 M7 或 M0—M7 整体完成。当前构建长读、真机生态、多设备及 iOS 功能对齐的未覆盖项继续保留。
+
+
+## M7 iOS 本机 Skill 管理增量（2026-12-03）
+
+本机粘贴 JSON/Markdown、完整预览/确认、同 ID 副本、原子保存、JSON/Markdown 导出及配置后的本地请求准备已接入；损坏/未来/超限存储保留。四语内置展示名使用稳定 ID，自定义内容不翻译；不发模型请求。真实 SharedCore 的 iPhone/iPad 定向 XCTest 各18/18，source-only拒绝边界1/1；UI最终四语操作链路两设备各4/4，零失败。截图核对发现根视图请求的 accessibility3 未确证传入弹窗，因此真实系统大字号不计通过。保存失败的磁盘事件及此前 UI 驱动失败全部保留。Files/WiFi、持久绑定、备份同步、provider发送/任务及完整平台对齐继续待实现。详见[本批验收](../../ios-native/validation/2026-12-03/custom-skills/acceptance.md)。不放行 M7 或 M0—M7 整体。

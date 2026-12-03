@@ -1,0 +1,73 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project ios-native/InkflowNative.xcodeproj -scheme InkflowNativeSharedCore -configuration SharedCore -destination "platform=iOS Simulator,id=22439CA5-0334-4DA2-962E-EB544555CA17" -parallel-testing-enabled NO -derivedDataPath /tmp/inkflow-m7-custom-skills-check -resultBundlePath /tmp/inkflow-m7-custom-skills-pad-attempt3.xcresult "-only-testing:InkflowNativeTests/SharedCoreBridgeTests" "-only-testing:InkflowNativeTests/NativeSkillStoreTests" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+Writing result bundle at path:
+	/tmp/inkflow-m7-custom-skills-pad-attempt3.xcresult
+
+Test Suite 'Selected tests' started at 2026-12-03 07:29:26.522.
+Test Suite 'InkflowNativeTests.xctest' started at 2026-12-03 07:29:26.523.
+Test Suite 'NativeSkillStoreTests' started at 2026-12-03 07:29:26.523.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testConfirmPersistsOnlyPortableCustomDefinitionsThenReloadsExportsAndPrepares]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testConfirmPersistsOnlyPortableCustomDefinitionsThenReloadsExportsAndPrepares]' passed (0.140 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testConflictsCopyCustomAndBuiltInIDsWithoutOverwrite]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testConflictsCopyCustomAndBuiltInIDsWithoutOverwrite]' passed (0.014 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testDamageAfterPreviewPreventsConfirmationAndKeepsWorkingRegistry]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testDamageAfterPreviewPreventsConfirmationAndKeepsWorkingRegistry]' passed (0.012 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testExportValidationAndStaleConfirmationDoNotChangeStorageHealth]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testExportValidationAndStaleConfirmationDoNotChangeStorageHealth]' passed (0.006 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testInvalidAndUTF8OversizedImportsNeverWriteOrReplaceTheRegistry]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testInvalidAndUTF8OversizedImportsNeverWriteOrReplaceTheRegistry]' passed (0.008 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testMalformedFutureBlankAndInvalidUTF8FilesArePreserved]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testMalformedFutureBlankAndInvalidUTF8FilesArePreserved]' passed (0.024 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testOversizedStorageIsPreservedBeforeStringDecoding]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testOversizedStorageIsPreservedBeforeStringDecoding]' passed (0.010 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testPreviewShowsFullDefinitionAndCancelDoesNotCreateStorage]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testPreviewShowsFullDefinitionAndCancelDoesNotCreateStorage]' passed (0.004 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testReplacedFailedForeignAndCommittedPreviewsCannotConfirm]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testReplacedFailedForeignAndCommittedPreviewsCannotConfirm]' passed (0.026 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testSecondStoreConfirmationMergesFreshDiskRatherThanOverwritingIt]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testSecondStoreConfirmationMergesFreshDiskRatherThanOverwritingIt]' passed (0.011 seconds).
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testWriteFailureKeepsRegistryAndPendingPreview]' started.
+Test Case '-[InkflowNativeTests.NativeSkillStoreTests testWriteFailureKeepsRegistryAndPendingPreview]' passed (0.004 seconds).
+Test Suite 'NativeSkillStoreTests' passed at 2026-12-03 07:29:26.816.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.258 (0.293) seconds
+Test Suite 'SharedCoreBridgeTests' started at 2026-12-03 07:29:26.816.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testBuiltInDisplayNamesLocalizeWithoutChangingIdsOrCustomNames]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testBuiltInDisplayNamesLocalizeWithoutChangingIdsOrCustomNames]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testCustomSkillPreviewIsLocalAndConfiguredFacadeUsesItsRegistry]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testCustomSkillPreviewIsLocalAndConfiguredFacadeUsesItsRegistry]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testFacadeRejectsImplicitRequestsAndUnknownIdentifiers]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testFacadeRejectsImplicitRequestsAndUnknownIdentifiers]' passed (0.002 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testFacadeRejectsUnseenAndSplitUTF16Selections]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testFacadeRejectsUnseenAndSplitUTF16Selections]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testKotlinValidationFailuresCrossTheSwiftErrorBoundary]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testKotlinValidationFailuresCrossTheSwiftErrorBoundary]' passed (0.003 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testLinkedBridgeProjectsTheActualRegistry]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testLinkedBridgeProjectsTheActualRegistry]' passed (0.001 seconds).
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testLocalPreparationUsesCapturedReadingBoundary]' started.
+Test Case '-[InkflowNativeTests.SharedCoreBridgeTests testLocalPreparationUsesCapturedReadingBoundary]' passed (0.001 seconds).
+Test Suite 'SharedCoreBridgeTests' passed at 2026-12-03 07:29:27.014.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.013 (0.197) seconds
+Test Suite 'InkflowNativeTests.xctest' passed at 2026-12-03 07:29:27.014.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.272 (0.491) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 07:29:27.051.
+	 Executed 18 tests, with 0 failures (0 unexpected) in 0.272 (0.529) seconds
+2026-12-03 07:29:27.588 xcodebuild[38898:8637081] [MT] IDETestOperationsObserverDebug: 16.173 elapsed -- Testing started completed.
+2026-12-03 07:29:27.588 xcodebuild[38898:8637081] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 07:29:27.588 xcodebuild[38898:8637081] [MT] IDETestOperationsObserverDebug: 16.173 sec, +16.173 sec -- end
+
+Test session results, code coverage, and logs:
+	/tmp/inkflow-m7-custom-skills-pad-attempt3.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

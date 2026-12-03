@@ -62,5 +62,50 @@ final class SharedCoreBridgeTests: XCTestCase {
         XCTAssertFalse(prepare(source: "A😀B", offset: 4, selectedEnd: 2).isValid)
         XCTAssertTrue(prepare(source: "A😀B", offset: 4, selectedEnd: 3).isValid)
     }
+    private let customJSON = #"{"id":"custom.swift","title":"My method","summary":"Local only","instructions":"SWIFT_CUSTOM_METHOD"}"#
+
+    func testCustomSkillPreviewIsLocalAndConfiguredFacadeUsesItsRegistry() throws {
+        let api = InkflowCoreApi()
+        let preview = try api.previewReadingSkills(text: customJSON)
+        XCTAssertEqual(preview.skills.map(\.id), ["custom.swift"])
+        XCTAssertFalse(api.readingSkills().contains { $0.id == "custom.swift" })
+        let stored = try api.mergeReadingSkills(preview: preview, overwrite: false)
+        let configured = try api.withStoredReadingSkills(storedDefinitions: stored)
+        XCTAssertTrue(configured.readingSkills().contains { $0.id == "custom.swift" })
+        let request = configured.prepareReadingRequest(requestId: UUID().uuidString,
+            bookTitle: "Book", bookAuthor: "Author", chapterTitle: "Chapter",
+            sourceText: "Read. SECRET", chapterIndex: 1, chapterCount: 3, readOffset: 6,
+            selectedStart: 0, selectedEnd: 5, prompt: "Explain", skillId: "custom.swift",
+            workload: "reading.chat", preferChinese: false, userAuthorized: true)
+        XCTAssertTrue(request.isValid, request.error)
+        XCTAssertTrue(request.systemPrompt.contains("SWIFT_CUSTOM_METHOD"))
+        XCTAssertFalse(request.systemPrompt.contains("SECRET"))
+        for markdown in [false, true] {
+            let exported = try configured.exportReadingSkill(skillId: "custom.swift", markdown: markdown)
+            XCTAssertEqual(try api.previewReadingSkills(text: exported).skills.map(\.id), ["custom.swift"])
+        }
+    }
+
+    func testKotlinValidationFailuresCrossTheSwiftErrorBoundary() throws {
+        let api = InkflowCoreApi()
+        XCTAssertThrowsError(try api.withStoredReadingSkills(storedDefinitions: #"{"schemaVersion":99,"skills":[]}"#))
+        XCTAssertThrowsError(try api.previewReadingSkills(text: String(repeating: "x", count: 65_537)))
+        XCTAssertThrowsError(try api.previewReadingSkills(text: "---\nid: custom.bad\ntitle: !execute bad\n---\nText"))
+        XCTAssertThrowsError(try api.exportReadingSkill(skillId: "future.skill", markdown: false))
+        XCTAssertTrue(api.readingSkills().contains { $0.id == "reading.general" })
+    }
+
+    func testBuiltInDisplayNamesLocalizeWithoutChangingIdsOrCustomNames() {
+        let bridge = SharedCoreBridge()
+        let general = bridge.skills().first { $0.id == "reading.general" }!
+        XCTAssertEqual(general.displayTitle(.en), "General reading")
+        XCTAssertEqual(general.displayTitle(.zhHans), "通用阅读")
+        XCTAssertEqual(general.displayTitle(.ja), "一般読書")
+        XCTAssertEqual(general.displayTitle(.ko), "일반 읽기")
+        let custom = NativeSkill(id: "custom.reading.general", title: "My 原名", summary: "User text")
+        for language in InterfaceLanguage.allCases { XCTAssertEqual(custom.displayTitle(language), "My 原名") }
+        XCTAssertEqual(general.id, "reading.general")
+    }
+
 }
 #endif

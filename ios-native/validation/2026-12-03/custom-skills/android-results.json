@@ -1,0 +1,30 @@
+{
+  "Standard": {
+    "files": 42,
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "lint": {
+      "issues": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "missingTranslation": 0
+    }
+  },
+  "FullOcr": {
+    "files": 42,
+    "tests": 304,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "lint": {
+      "issues": {
+        "Warning": 137,
+        "Hint": 5
+      },
+      "missingTranslation": 0
+    }
+  }
+}

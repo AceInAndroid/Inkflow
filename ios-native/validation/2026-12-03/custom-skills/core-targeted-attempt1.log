@@ -1,0 +1,30 @@
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest --tests com.aceinandroid.inkflow.core.ai.InkflowCoreApiTest --tests com.aceinandroid.inkflow.core.ai.SkillCodecTest --tests com.aceinandroid.inkflow.core.ai.ReadingAgentSkillTest
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:compileKotlinJvm
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses
+> Task :core:jvmJar
+
+> Task :core:compileTestKotlinJvm
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/AiRequestPreflightTest.kt:19:37 The corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses
+> Task :core:jvmTest
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7s
+5 actionable tasks: 5 executed
+Configuration cache entry stored.

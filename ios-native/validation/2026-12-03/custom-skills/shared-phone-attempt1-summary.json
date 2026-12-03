@@ -1,0 +1,117 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "75AD4C60-8B3A-466B-8F5E-6C6DA798E70E",
+        "deviceName": "Inkflow M7 iPhone",
+        "modelName": "iPhone 17",
+        "osBuildNumber": "23E244",
+        "osVersion": "26.4",
+        "platform": "iOS Simulator"
+      },
+      "expectedFailures": 0,
+      "failedTests": 8,
+      "passedTests": 10,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "InkflowNativeSharedCore \u00b7 Built with macOS 26.7",
+  "expectedFailures": 0,
+  "failedTests": 8,
+  "finishTime": 1796253535.921,
+  "passedTests": 10,
+  "result": "Failed",
+  "skippedTests": 0,
+  "startTime": 1796253502.688,
+  "statistics": [],
+  "testFailures": [
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/A9048EE2-A114-4441-9CAE-A018538B1579/NativeReadingSkills/skills.json, NSUnderlyingError=0x10bb06250 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 1,
+      "testIdentifierString": "NativeSkillStoreTests/testConfirmPersistsOnlyPortableCustomDefinitionsThenReloadsExportsAndPrepares()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testConfirmPersistsOnlyPortableCustomDefinitionsThenReloadsExportsAndPrepares",
+      "testName": "testConfirmPersistsOnlyPortableCustomDefinitionsThenReloadsExportsAndPrepares()"
+    },
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/996689A5-013A-44F7-A920-2DFEDAEFC837/NativeReadingSkills/skills.json, NSUnderlyingError=0x1240302d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 2,
+      "testIdentifierString": "NativeSkillStoreTests/testConflictsCopyCustomAndBuiltInIDsWithoutOverwrite()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testConflictsCopyCustomAndBuiltInIDsWithoutOverwrite",
+      "testName": "testConflictsCopyCustomAndBuiltInIDsWithoutOverwrite()"
+    },
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/E0611855-B3F8-4091-BAF5-FD39E9E51201/NativeReadingSkills/skills.json, NSUnderlyingError=0x124032f10 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 3,
+      "testIdentifierString": "NativeSkillStoreTests/testDamageAfterPreviewPreventsConfirmationAndKeepsWorkingRegistry()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testDamageAfterPreviewPreventsConfirmationAndKeepsWorkingRegistry",
+      "testName": "testDamageAfterPreviewPreventsConfirmationAndKeepsWorkingRegistry()"
+    },
+    {
+      "failureText": "XCTAssertNil failed: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/A4E3CD14-A752-4449-A98D-8B51BA24E724/NativeReadingSkills/skills.json, NSUnderlyingError=0x10b5972d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 4,
+      "testIdentifierString": "NativeSkillStoreTests/testExportValidationAndStaleConfirmationDoNotChangeStorageHealth()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testExportValidationAndStaleConfirmationDoNotChangeStorageHealth",
+      "testName": "testExportValidationAndStaleConfirmationDoNotChangeStorageHealth()"
+    },
+    {
+      "failureText": "XCTAssertNil failed: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/253F275E-6C5F-45D7-B54B-1208E8ED10AD/NativeReadingSkills/skills.json, NSUnderlyingError=0x124032ca0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\" - Import validation is not a storage failure",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 5,
+      "testIdentifierString": "NativeSkillStoreTests/testInvalidAndUTF8OversizedImportsNeverWriteOrReplaceTheRegistry()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testInvalidAndUTF8OversizedImportsNeverWriteOrReplaceTheRegistry",
+      "testName": "testInvalidAndUTF8OversizedImportsNeverWriteOrReplaceTheRegistry()"
+    },
+    {
+      "failureText": "XCTAssertNil failed: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/9628191A-08AB-451C-B5B3-201FE6861542/NativeReadingSkills/skills.json, NSUnderlyingError=0x124030450 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 8,
+      "testIdentifierString": "NativeSkillStoreTests/testPreviewShowsFullDefinitionAndCancelDoesNotCreateStorage()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testPreviewShowsFullDefinitionAndCancelDoesNotCreateStorage",
+      "testName": "testPreviewShowsFullDefinitionAndCancelDoesNotCreateStorage()"
+    },
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/0B7CC05F-DD9B-49C9-BC57-0A7CB4FAA514/NativeReadingSkills/skills.json, NSUnderlyingError=0x124032100 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 9,
+      "testIdentifierString": "NativeSkillStoreTests/testReplacedFailedForeignAndCommittedPreviewsCannotConfirm()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testReplacedFailedForeignAndCommittedPreviewsCannotConfirm",
+      "testName": "testReplacedFailedForeignAndCommittedPreviewsCannotConfirm()"
+    },
+    {
+      "failureText": "failed: caught error: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/A19E9BE9-5ADE-4F51-8578-D4D7A91CFFEE/NativeReadingSkills/skills.json, NSUnderlyingError=0x10b596730 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\"",
+      "targetName": "InkflowNativeTests",
+      "testIdentifier": 10,
+      "testIdentifierString": "NativeSkillStoreTests/testSecondStoreConfirmationMergesFreshDiskRatherThanOverwritingIt()",
+      "testIdentifierURL": "test://com.apple.xcode/InkflowNative/InkflowNativeTests/NativeSkillStoreTests/testSecondStoreConfirmationMergesFreshDiskRatherThanOverwritingIt",
+      "testName": "testSecondStoreConfirmationMergesFreshDiskRatherThanOverwritingIt()"
+    }
+  ],
+  "title": "Test - InkflowNativeSharedCore",
+  "topInsights": [
+    {
+      "category": "Common Failures",
+      "impact": "12% of failures",
+      "text": "4 runs of 1 test failed with XCTAssertNil failed: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/253F275E-6C5F-45D7-B54B-1208E8ED10AD/NativeReadingSkills/skills.json, NSUnderlyingError=0x124032ca0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\" - Import validation is not a storage failure"
+    },
+    {
+      "category": "Common Failures",
+      "impact": "12% of failures",
+      "text": "2 runs of 1 test failed with XCTAssertNil failed: \"Error Domain=NSCocoaErrorDomain Code=4 \"\u6587\u4ef6\u201cskills.json\u201d\u4e0d\u5b58\u5728\u3002\" UserInfo={NSFilePath=/Users/bingzhang/Library/Developer/CoreSimulator/Devices/75AD4C60-8B3A-466B-8F5E-6C6DA798E70E/data/Containers/Data/Application/F29C7AC2-506B-4CC4-B64C-746186E2E422/tmp/A4E3CD14-A752-4449-A98D-8B51BA24E724/NativeReadingSkills/skills.json, NSUnderlyingError=0x10b5972d0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}\""
+    },
+    {
+      "category": "Longest Test Runs",
+      "impact": "73% of duration",
+      "text": "1 longest test run with outlier durations exceeding 0.25s (three standard deviations)"
+    }
+  ],
+  "totalTestCount": 18
+}

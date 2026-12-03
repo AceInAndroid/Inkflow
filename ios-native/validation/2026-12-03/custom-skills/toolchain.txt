@@ -1,0 +1,4 @@
+Xcode 26.4
+Build version 17E192
+Apple Swift version 6.3 (swiftlang-6.3.0.123.5 clang-2100.0.123.102)
+Target: arm64-apple-macosx26.0

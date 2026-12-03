@@ -1,0 +1,2442 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5/InkflowNative.xcodeproj -scheme SkillUISharedCore -configuration SharedCore -destination "platform=iOS Simulator,id=D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4" -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 -derivedDataPath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived -resultBundlePath /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult -clonedSourcePackagesDirPath /Users/bingzhang/Library/Caches/InkflowValidation/SourcePackages -onlyUsePackageVersionsFromResolvedFile -disableAutomaticPackageResolution -skipPackageUpdates "-only-testing:SkillUIUITests/SkillImportTests/testSmallPhoneEnglish" "-only-testing:SkillUIUITests/SkillImportTests/testSmallPhoneChinese" "-only-testing:SkillUIUITests/SkillImportTests/testSmallPhoneJapanese" "-only-testing:SkillUIUITests/SkillImportTests/testSmallPhoneKorean" CODE_SIGNING_ALLOWED=NO
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+Writing result bundle at path:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.Pw4DX5/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult
+
+2026-12-03 07:59:26.053535+0800 SkillUIUITests-Runner[53899:8770898] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-03 07:59:28.051.
+Test Suite 'SkillUIUITests.xctest' started at 2026-12-03 07:59:28.052.
+Test Suite 'SkillImportTests' started at 2026-12-03 07:59:28.052.
+Test Case '-[SkillUIUITests.SkillImportTests testSmallPhoneChinese]' started.
+    t =     0.00s Start Test at 2026-12-03 07:59:28.053
+    t =     0.06s Set Up
+    t =     0.06s     Setting device orientation to Portrait
+    t =     0.10s         Wait for com.apple.springboard to idle
+    t =     0.12s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:0
+    t =     0.12s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =     0.12s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+2026-12-03 07:59:28.484 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 07:59:28.484 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: no debugger version
+objc[53899]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x1081c0310) and /Library/Developer/CoreSimulator/Volumes/iOS_23E244/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.4.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108310398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =     1.52s         Setting up automation session
+    t =     3.67s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =     6.11s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =     7.15s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =     7.15s         Checking existence of `"reading.context.form" CollectionView`
+    t =     7.29s Checking existence of `"reading.customSkills" Button`
+    t =     7.35s Find the "reading.customSkills" Button
+    t =     7.42s Checking existence of `Keyboard (First Match)`
+    t =     7.48s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =     8.52s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =     8.52s         Checking existence of `"reading.customSkills" Button`
+    t =     8.60s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =     8.63s Added attachment named 'Launch boundary and layout'
+    t =     8.63s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =     8.73s Added attachment named 'zhHans standard production preparation panel'
+    t =     8.73s Requesting snapshot of accessibility hierarchy for app with pid 53910
+    t =     9.06s Requesting snapshot of accessibility hierarchy for app with pid 53910
+    t =     9.13s Added attachment named 'zhHans standard production preparation panel accessibility tree'
+    t =     9.14s Checking existence of `"reading.customSkills" Button`
+    t =     9.23s Find the "reading.customSkills" Button
+    t =     9.35s Checking existence of `Keyboard (First Match)`
+    t =     9.45s Checking existence of `"reading.customSkills" Button`
+    t =     9.56s Find the "reading.customSkills" Button
+    t =     9.74s Tap "reading.customSkills" Button
+    t =     9.74s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =     9.76s     Find the "reading.customSkills" Button
+    t =     9.89s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =     9.98s     Synthesize event
+    t =    10.34s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    10.75s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    11.79s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    11.79s         Checking existence of `"skill.importText" TextView`
+    t =    11.98s Checking existence of `"UI Method zhHans" StaticText`
+    t =    12.11s Checking existence of `"skill.importText" TextView`
+    t =    12.31s Find the "skill.importText" TextView
+    t =    12.57s Checking existence of `Keyboard (First Match)`
+    t =    12.76s Checking existence of `"skill.importText" TextView`
+    t =    12.94s Find the "skill.importText" TextView
+    t =    13.15s Tap "skill.importText" TextView
+    t =    13.15s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    13.15s     Find the "skill.importText" TextView
+    t =    13.35s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    13.47s     Synthesize event
+    t =    13.82s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    14.44s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    14.44s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    14.83s     Find the "skill.importText" TextView
+    t =    15.33s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    15.49s     Synthesize event
+    t =    17.60s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    17.60s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    17.88s Find the "skill.dismissKeyboard" Button
+    t =    18.16s Checking existence of `Keyboard (First Match)`
+    t =    18.19s Find the "skill.dismissKeyboard" Button
+    t =    18.52s Find the Keyboard (First Match)
+    t =    18.55s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    18.86s Find the "skill.dismissKeyboard" Button
+    t =    19.25s Tap "skill.dismissKeyboard" Button
+    t =    19.25s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    19.26s     Find the "skill.dismissKeyboard" Button
+    t =    19.71s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    19.82s     Synthesize event
+    t =    20.14s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    20.95s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    22.02s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    22.02s         Checking existence of `Keyboard (First Match)`
+    t =    22.13s Checking existence of `"skill.preview" Button`
+    t =    22.24s Find the "skill.preview" Button
+    t =    22.39s Checking existence of `Keyboard (First Match)`
+    t =    22.54s Checking existence of `"skill.preview" Button`
+    t =    22.72s Find the "skill.preview" Button
+    t =    23.09s Tap "skill.preview" Button
+    t =    23.09s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    23.10s     Find the "skill.preview" Button
+    t =    23.24s     Check for interrupting elements affecting "skill.preview" Button
+    t =    23.32s     Synthesize event
+    t =    23.63s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    23.65s Checking existence of `"skill.confirm" Button`
+    t =    23.92s Find the "skill.done" Button
+    t =    24.00s Checking existence of `"skill.form" CollectionView`
+    t =    24.07s Checking existence of `"skill.confirm" Button`
+    t =    24.22s Checking existence of `"skill.form" CollectionView`
+    t =    24.29s Checking existence of `"skill.confirm" Button`
+    t =    24.45s Find the "skill.form" CollectionView
+    t =    24.52s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    24.59s Checking existence of `Keyboard (First Match)`
+    t =    24.75s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    24.75s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    24.75s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    24.83s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    24.95s     Synthesize event
+    t =    24.95s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.03s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.11s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.19s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.35s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    26.49s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    27.46s Checking existence of `"skill.confirm" Button`
+    t =    27.70s Find the "skill.confirm" Button
+    t =    28.07s Checking existence of `Keyboard (First Match)`
+    t =    28.49s Waiting 5.0s for "skill.confirm" Button to exist
+    t =    29.55s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.confirm" Button`
+    t =    29.55s         Checking existence of `"skill.confirm" Button`
+    t =    29.72s Checking existence of `"UI_CUSTOM_zhHans" StaticText`
+    t =    29.91s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    30.12s Checking existence of `Keyboard (First Match)`
+    t =    30.28s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    30.46s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    30.67s Checking existence of `"UI Method zhHans" StaticText`
+    t =    30.76s Checking existence of `"skill.saved" StaticText`
+    t =    30.85s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    31.00s Added attachment named 'zhHans standard full instructions before cancellation'
+    t =    31.00s Requesting snapshot of accessibility hierarchy for app with pid 53910
+    t =    31.56s Requesting snapshot of accessibility hierarchy for app with pid 53910
+    t =    31.68s Added attachment named 'zhHans standard full instructions before cancellation accessibility tree'
+    t =    31.68s Checking existence of `"取消" Button`
+    t =    31.82s Find the "取消" Button
+    t =    32.13s Checking existence of `Keyboard (First Match)`
+    t =    32.40s Checking existence of `"取消" Button`
+    t =    32.66s Find the "取消" Button
+    t =    32.90s Tap "取消" Button
+    t =    32.90s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    32.90s     Find the "取消" Button
+    t =    33.15s     Check for interrupting elements affecting "取消" Button
+    t =    33.26s     Synthesize event
+    t =    33.60s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    33.87s Waiting 5.0s for "skill.confirm" Button to not exist
+    t =    34.94s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.confirm" Button`
+    t =    34.94s         Checking existence of `"skill.confirm" Button`
+    t =    35.01s Checking existence of `"skill.saved" StaticText`
+    t =    35.06s Checking existence of `"UI Method zhHans" StaticText`
+    t =    35.10s Checking existence of `"skill.done" Button`
+    t =    35.14s Find the "skill.done" Button
+    t =    35.19s Checking existence of `Keyboard (First Match)`
+    t =    35.31s Checking existence of `"skill.done" Button`
+    t =    35.36s Find the "skill.done" Button
+    t =    35.42s Tap "skill.done" Button
+    t =    35.42s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    35.42s     Find the "skill.done" Button
+    t =    35.47s     Check for interrupting elements affecting "skill.done" Button
+    t =    35.53s     Synthesize event
+    t =    35.86s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    36.64s Waiting 5.0s for "skill.importText" TextView to not exist
+    t =    37.68s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.importText" TextView`
+    t =    37.69s         Checking existence of `"skill.importText" TextView`
+    t =    37.75s Checking existence of `"reading.skill" Button`
+    t =    37.83s Find the "reading.skill" Button
+    t =    37.96s Checking existence of `Keyboard (First Match)`
+    t =    38.07s Checking existence of `"reading.skill" Button`
+    t =    38.16s Find the "reading.skill" Button
+    t =    38.27s Tap "reading.skill" Button
+    t =    38.27s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    38.28s     Find the "reading.skill" Button
+    t =    38.40s     Check for interrupting elements affecting "reading.skill" Button
+    t =    38.47s     Synthesize event
+    t =    38.80s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    40.21s Checking existence of `"UI Method zhHans" Button`
+    t =    40.30s Checking existence of `"UI Method zhHans" StaticText`
+    t =    40.37s Checking existence of `"通用阅读" Button`
+    t =    40.42s Checking existence of `"通用阅读" Button`
+    t =    40.47s Find the "通用阅读" Button
+    t =    40.54s Checking existence of `Keyboard (First Match)`
+    t =    40.68s Checking existence of `"通用阅读" Button`
+    t =    40.73s Find the "通用阅读" Button
+    t =    40.81s Tap "通用阅读" Button
+    t =    40.81s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    40.81s     Find the "通用阅读" Button
+    t =    40.86s     Check for interrupting elements affecting "通用阅读" Button
+    t =    40.93s     Synthesize event
+    t =    41.28s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    42.71s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:53910
+    t =    43.81s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =    43.81s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+2026-12-03 08:00:11.873 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 08:00:11.873 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    44.25s         Setting up automation session
+    t =    46.05s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    48.28s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =    49.30s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =    49.30s         Checking existence of `"reading.context.form" CollectionView`
+    t =    49.46s Checking existence of `"reading.customSkills" Button`
+    t =    49.57s Find the "skill.done" Button
+    t =    50.66s     Find the "skill.done" Button (retry 1)
+    t =    51.74s     Find the "skill.done" Button (retry 2)
+    t =    51.80s Checking existence of `"reading.context.form" CollectionView`
+    t =    51.82s Checking existence of `"reading.customSkills" Button`
+    t =    51.87s Checking existence of `"reading.context.form" CollectionView`
+    t =    51.89s Checking existence of `"reading.customSkills" Button`
+    t =    51.95s Find the "reading.context.form" CollectionView
+    t =    51.97s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.00s Checking existence of `Keyboard (First Match)`
+    t =    52.06s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    52.06s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    52.06s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.09s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    52.12s     Synthesize event
+    t =    52.12s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.14s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.17s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.19s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.22s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    53.22s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    53.81s Checking existence of `"reading.customSkills" Button`
+    t =    53.90s Find the "reading.customSkills" Button
+    t =    54.01s Checking existence of `Keyboard (First Match)`
+    t =    54.10s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =    55.11s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =    55.11s         Checking existence of `"reading.customSkills" Button`
+    t =    55.19s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    55.23s Added attachment named 'Launch boundary and layout'
+    t =    55.23s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    55.33s Added attachment named 'zhHans accessibility production preparation panel'
+    t =    55.33s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    55.56s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    55.63s Added attachment named 'zhHans accessibility production preparation panel accessibility tree'
+    t =    55.63s Checking existence of `"reading.customSkills" Button`
+    t =    55.72s Find the "reading.customSkills" Button
+    t =    55.83s Checking existence of `Keyboard (First Match)`
+    t =    55.93s Checking existence of `"reading.customSkills" Button`
+    t =    56.08s Find the "reading.customSkills" Button
+    t =    56.21s Tap "reading.customSkills" Button
+    t =    56.21s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    56.21s     Find the "reading.customSkills" Button
+    t =    56.33s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =    56.39s     Synthesize event
+    t =    56.71s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    56.83s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    57.88s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    57.88s         Checking existence of `"skill.importText" TextView`
+    t =    58.00s Checking existence of `"UI Method zhHans" StaticText`
+    t =    58.05s Checking existence of `"skill.importText" TextView`
+    t =    58.18s Find the "skill.importText" TextView
+    t =    58.38s Checking existence of `Keyboard (First Match)`
+    t =    58.61s Checking existence of `"skill.importText" TextView`
+    t =    58.71s Find the "skill.importText" TextView
+    t =    58.82s Tap "skill.importText" TextView
+    t =    58.82s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    58.83s     Find the "skill.importText" TextView
+    t =    58.93s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    58.98s     Synthesize event
+    t =    59.28s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    59.46s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    59.46s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    59.84s     Find the "skill.importText" TextView
+    t =    60.05s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    60.14s     Synthesize event
+    t =    62.23s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    62.23s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    62.39s Find the "skill.dismissKeyboard" Button
+    t =    62.61s Checking existence of `Keyboard (First Match)`
+    t =    62.63s Find the "skill.dismissKeyboard" Button
+    t =    62.85s Find the Keyboard (First Match)
+    t =    62.88s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    63.12s Find the "skill.dismissKeyboard" Button
+    t =    63.34s Tap "skill.dismissKeyboard" Button
+    t =    63.34s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    63.34s     Find the "skill.dismissKeyboard" Button
+    t =    63.63s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    63.73s     Synthesize event
+    t =    64.04s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    64.84s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    65.86s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    65.87s         Checking existence of `Keyboard (First Match)`
+    t =    65.98s Checking existence of `"skill.preview" Button`
+    t =    66.09s Find the "skill.preview" Button
+    t =    66.21s Checking existence of `Keyboard (First Match)`
+    t =    66.33s Checking existence of `"skill.preview" Button`
+    t =    66.45s Find the "skill.preview" Button
+    t =    66.61s Tap "skill.preview" Button
+    t =    66.61s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    66.62s     Find the "skill.preview" Button
+    t =    66.75s     Check for interrupting elements affecting "skill.preview" Button
+    t =    66.82s     Synthesize event
+    t =    67.13s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    67.50s Checking existence of `"skill.confirm" Button`
+    t =    67.77s Find the "skill.done" Button
+    t =    67.86s Checking existence of `"skill.form" CollectionView`
+    t =    67.99s Checking existence of `"skill.confirm" Button`
+    t =    68.29s Checking existence of `"skill.form" CollectionView`
+    t =    68.39s Checking existence of `"skill.confirm" Button`
+    t =    68.64s Find the "skill.form" CollectionView
+    t =    68.73s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    68.80s Checking existence of `Keyboard (First Match)`
+    t =    69.01s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    69.01s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    69.02s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.11s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    69.22s     Synthesize event
+    t =    69.23s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.30s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.51s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.58s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.66s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    70.67s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    71.23s Checking existence of `"skill.confirm" Button`
+    t =    71.53s Find the "skill.confirm" Button
+    t =    71.79s Checking existence of `Keyboard (First Match)`
+    t =    71.98s Waiting 5.0s for "skill.confirm" Button to exist
+    t =    73.01s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.confirm" Button`
+    t =    73.01s         Checking existence of `"skill.confirm" Button`
+    t =    73.12s Checking existence of `"UI_CUSTOM_zhHans" StaticText`
+    t =    73.25s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    73.55s Checking existence of `Keyboard (First Match)`
+    t =    73.66s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    73.80s Find the "UI_CUSTOM_zhHans" StaticText
+    t =    74.01s Checking existence of `"UI Method zhHans" StaticText`
+    t =    74.07s Checking existence of `"skill.saved" StaticText`
+    t =    74.13s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    74.24s Added attachment named 'zhHans accessibility full instructions before confirmation'
+    t =    74.24s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    74.60s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    74.71s Added attachment named 'zhHans accessibility full instructions before confirmation accessibility tree'
+    t =    74.71s Checking existence of `"skill.confirm" Button`
+    t =    74.84s Find the "skill.confirm" Button
+    t =    74.99s Checking existence of `Keyboard (First Match)`
+    t =    75.17s Checking existence of `"skill.confirm" Button`
+    t =    75.37s Find the "skill.confirm" Button
+    t =    75.56s Tap "skill.confirm" Button
+    t =    75.56s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    75.57s     Find the "skill.confirm" Button
+    t =    75.76s     Check for interrupting elements affecting "skill.confirm" Button
+    t =    75.84s     Synthesize event
+    t =    76.16s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    76.49s Checking existence of `"skill.saved" StaticText`
+    t =    76.63s Find the "skill.saved" StaticText
+    t =    76.77s Checking existence of `Keyboard (First Match)`
+    t =    76.89s Waiting 5.0s for "skill.saved" StaticText to exist
+    t =    77.95s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =    77.95s         Checking existence of `"skill.saved" StaticText`
+    t =    78.07s Find the "skill.saved" StaticText
+    t =    78.20s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.32s Added attachment named 'zhHans confirmed saved status'
+    t =    78.32s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    78.80s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    78.94s Added attachment named 'zhHans confirmed saved status accessibility tree'
+    t =    78.94s Checking existence of `Cell (First Match)`
+    t =    79.13s Find the Cell (First Match)
+    t =    79.31s Checking existence of `Keyboard (First Match)`
+    t =    79.49s Checking existence of `Cell at {{16.0, 483.0}, {343.0, 164.0}}`
+    t =    79.67s Checking existence of `"导出 JSON" Button`
+    t =    79.85s Find the "导出 JSON" Button
+    t =    80.10s Checking existence of `Keyboard (First Match)`
+    t =    80.32s Checking existence of `"导出 JSON" Button`
+    t =    80.60s Find the "导出 JSON" Button
+    t =    80.86s Tap "导出 JSON" Button
+    t =    80.86s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    80.87s     Find the "导出 JSON" Button
+    t =    81.08s     Check for interrupting elements affecting "导出 JSON" Button
+    t =    81.18s     Synthesize event
+    t =    81.52s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    81.53s Checking existence of `StaticText (First Match)`
+    t =    81.76s Find the "skill.done" Button
+    t =    81.84s Checking existence of `"skill.form" CollectionView`
+    t =    81.94s Checking existence of `StaticText (First Match)`
+    t =    82.15s Checking existence of `"skill.form" CollectionView`
+    t =    82.23s Checking existence of `StaticText (First Match)`
+    t =    82.43s Find the "skill.form" CollectionView
+    t =    82.52s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    82.60s Checking existence of `Keyboard (First Match)`
+    t =    82.80s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    82.80s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    82.80s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    82.87s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    82.95s     Synthesize event
+    t =    82.95s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.01s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.08s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.14s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.20s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    84.19s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    84.54s Checking existence of `StaticText (First Match)`
+    t =    84.66s Find the StaticText (First Match)
+    t =    84.76s Checking existence of `Keyboard (First Match)`
+    t =    84.88s Waiting 5.0s for "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText to exist
+    t =    85.90s     Checking `Expect predicate `existsNoRetry == 1` for object "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =    85.90s         Checking existence of `"{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =    86.04s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    86.18s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    86.33s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    86.48s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    86.62s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    86.75s Added attachment named 'zhHans accessibility 导出 JSON user-visible text'
+    t =    86.75s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    86.88s Added attachment named 'zhHans accessibility 导出 JSON'
+    t =    86.88s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    87.44s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    87.56s Added attachment named 'zhHans accessibility 导出 JSON accessibility tree'
+    t =    87.56s Checking existence of `"导出 Markdown" Button`
+    t =    87.72s Find the "导出 Markdown" Button
+    t =    87.91s Checking existence of `Keyboard (First Match)`
+    t =    88.08s Checking existence of `"导出 Markdown" Button`
+    t =    88.24s Find the "导出 Markdown" Button
+    t =    88.42s Tap "导出 Markdown" Button
+    t =    88.42s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    88.43s     Find the "导出 Markdown" Button
+    t =    88.58s     Check for interrupting elements affecting "导出 Markdown" Button
+    t =    88.66s     Synthesize event
+    t =    88.99s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    88.99s Checking existence of `StaticText (First Match)`
+    t =    89.12s Find the StaticText (First Match)
+    t =    89.24s Checking existence of `Keyboard (First Match)`
+    t =    89.39s Waiting 5.0s for "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText to exist
+    t =    90.42s     Checking `Expect predicate `existsNoRetry == 1` for object "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText`
+    t =    90.42s         Checking existence of `"---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText`
+    t =    90.52s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =    90.60s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =    90.68s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =    90.75s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =    90.83s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =    90.91s Added attachment named 'zhHans accessibility 导出 Markdown user-visible text'
+    t =    90.91s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    91.00s Added attachment named 'zhHans accessibility 导出 Markdown'
+    t =    91.00s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    91.37s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    91.46s Added attachment named 'zhHans accessibility 导出 Markdown accessibility tree'
+    t =    91.46s Checking existence of `"skill.done" Button`
+    t =    91.50s Find the "skill.done" Button
+    t =    91.56s Checking existence of `Keyboard (First Match)`
+    t =    91.68s Checking existence of `"skill.done" Button`
+    t =    91.72s Find the "skill.done" Button
+    t =    91.78s Tap "skill.done" Button
+    t =    91.78s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    91.78s     Find the "skill.done" Button
+    t =    91.83s     Check for interrupting elements affecting "skill.done" Button
+    t =    91.89s     Synthesize event
+    t =    92.22s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    93.01s Waiting 5.0s for "skill.importText" TextView to not exist
+    t =    94.02s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.importText" TextView`
+    t =    94.02s         Checking existence of `"skill.importText" TextView`
+    t =    94.06s Checking existence of `"reading.skill" Button`
+    t =    94.12s Find the "reading.skill" Button
+    t =    94.22s Checking existence of `Keyboard (First Match)`
+    t =    94.31s Checking existence of `"reading.skill" Button`
+    t =    94.38s Find the "reading.skill" Button
+    t =    94.47s Tap "reading.skill" Button
+    t =    94.47s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    94.48s     Find the "reading.skill" Button
+    t =    94.56s     Check for interrupting elements affecting "reading.skill" Button
+    t =    94.61s     Synthesize event
+    t =    94.93s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    96.21s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    96.29s Added attachment named 'zhHans accessibility method picker before selection'
+    t =    96.29s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    96.52s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =    96.58s Added attachment named 'zhHans accessibility method picker before selection accessibility tree'
+    t =    96.58s Checking existence of `"UI Method zhHans" Button`
+    t =    96.62s Checking existence of `"UI Method zhHans" Button`
+    t =    96.66s Find the "UI Method zhHans" Button
+    t =    96.71s Checking existence of `Keyboard (First Match)`
+    t =    96.78s Checking existence of `"UI Method zhHans" Button`
+    t =    96.83s Find the "UI Method zhHans" Button
+    t =    96.88s Tap "UI Method zhHans" Button
+    t =    96.88s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    96.88s     Find the "UI Method zhHans" Button
+    t =    96.92s     Check for interrupting elements affecting "UI Method zhHans" Button
+    t =    96.97s     Synthesize event
+    t =    97.27s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    98.69s Find the "reading.skill" Button
+    t =    98.76s Checking existence of `"在本机准备请求" Button`
+    t =    98.82s Find the "在本机准备请求" Button
+    t =    98.89s Checking existence of `Keyboard (First Match)`
+    t =    98.96s Checking existence of `"在本机准备请求" Button`
+    t =    99.03s Find the "在本机准备请求" Button
+    t =    99.11s Tap "在本机准备请求" Button
+    t =    99.11s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    99.12s     Find the "在本机准备请求" Button
+    t =    99.21s     Check for interrupting elements affecting "在本机准备请求" Button
+    t =    99.26s     Synthesize event
+    t =    99.57s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    99.88s Checking existence of `StaticText (First Match)`
+    t =    99.98s Find the "skill.done" Button
+    t =   101.06s     Find the "skill.done" Button (retry 1)
+    t =   102.15s     Find the "skill.done" Button (retry 2)
+    t =   102.25s Checking existence of `"reading.context.form" CollectionView`
+    t =   102.26s Checking existence of `StaticText (First Match)`
+    t =   102.31s Checking existence of `"reading.context.form" CollectionView`
+    t =   102.33s Checking existence of `StaticText (First Match)`
+    t =   102.38s Find the "reading.context.form" CollectionView
+    t =   102.39s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.42s Checking existence of `Keyboard (First Match)`
+    t =   102.46s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   102.46s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   102.46s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.49s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   102.52s     Synthesize event
+    t =   102.52s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.54s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.56s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.58s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.61s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   103.60s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   105.43s Checking existence of `StaticText (First Match)`
+    t =   105.48s Find the StaticText (First Match)
+    t =   105.54s Checking existence of `Keyboard (First Match)`
+    t =   105.59s Waiting 5.0s for "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText to exist
+    t =   106.60s     Checking `Expect predicate `existsNoRetry == 1` for object "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   106.60s         Checking existence of `"Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   106.66s Find the "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText
+    t =   106.71s Added attachment named 'zhHans accessibility prepared request with spoiler boundary'
+    t =   106.71s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.78s Added attachment named 'zhHans accessibility prepared request before relaunch'
+    t =   106.78s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =   106.90s Requesting snapshot of accessibility hierarchy for app with pid 54267
+    t =   106.94s Added attachment named 'zhHans accessibility prepared request before relaunch accessibility tree'
+    t =   106.94s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:54267
+    t =   107.97s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =   107.97s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+2026-12-03 08:01:16.027 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 08:01:16.027 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   108.19s         Setting up automation session
+    t =   109.19s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   110.74s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =   111.77s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =   111.77s         Checking existence of `"reading.context.form" CollectionView`
+    t =   111.86s Checking existence of `"reading.customSkills" Button`
+    t =   111.90s Find the "skill.done" Button
+    t =   112.93s     Find the "skill.done" Button (retry 1)
+    t =   113.97s     Find the "skill.done" Button (retry 2)
+    t =   114.03s Checking existence of `"reading.context.form" CollectionView`
+    t =   114.05s Checking existence of `"reading.customSkills" Button`
+    t =   114.07s Checking existence of `"reading.context.form" CollectionView`
+    t =   114.08s Checking existence of `"reading.customSkills" Button`
+    t =   114.11s Find the "reading.context.form" CollectionView
+    t =   114.13s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.14s Checking existence of `Keyboard (First Match)`
+    t =   114.17s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   114.17s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   114.17s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.18s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   114.20s     Synthesize event
+    t =   114.20s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.21s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.23s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.24s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   114.25s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   115.22s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   115.88s Checking existence of `"reading.customSkills" Button`
+    t =   115.97s Find the "reading.customSkills" Button
+    t =   116.01s Checking existence of `Keyboard (First Match)`
+    t =   116.06s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =   117.08s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =   117.08s         Checking existence of `"reading.customSkills" Button`
+    t =   117.14s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   117.16s Added attachment named 'Launch boundary and layout'
+    t =   117.16s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   117.20s Added attachment named 'zhHans accessibility production preparation panel'
+    t =   117.21s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   117.30s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   117.33s Added attachment named 'zhHans accessibility production preparation panel accessibility tree'
+    t =   117.33s Checking existence of `"reading.skill" Button`
+    t =   117.36s Find the "reading.skill" Button
+    t =   117.40s Checking existence of `Keyboard (First Match)`
+    t =   117.44s Checking existence of `"reading.skill" Button`
+    t =   117.48s Find the "reading.skill" Button
+    t =   117.53s Tap "reading.skill" Button
+    t =   117.54s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   117.54s     Find the "reading.skill" Button
+    t =   117.59s     Check for interrupting elements affecting "reading.skill" Button
+    t =   117.73s     Synthesize event
+    t =   118.02s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   119.24s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   119.33s Added attachment named 'zhHans accessibility method picker before selection'
+    t =   119.33s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   119.53s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   119.58s Added attachment named 'zhHans accessibility method picker before selection accessibility tree'
+    t =   119.58s Checking existence of `"UI Method zhHans" Button`
+    t =   119.61s Checking existence of `"UI Method zhHans" Button`
+    t =   119.65s Find the "UI Method zhHans" Button
+    t =   119.69s Checking existence of `Keyboard (First Match)`
+    t =   119.76s Checking existence of `"UI Method zhHans" Button`
+    t =   119.80s Find the "UI Method zhHans" Button
+    t =   119.84s Tap "UI Method zhHans" Button
+    t =   119.84s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   119.85s     Find the "UI Method zhHans" Button
+    t =   119.88s     Check for interrupting elements affecting "UI Method zhHans" Button
+    t =   119.92s     Synthesize event
+    t =   120.22s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   121.64s Find the "reading.skill" Button
+    t =   121.70s Checking existence of `"在本机准备请求" Button`
+    t =   121.75s Find the "在本机准备请求" Button
+    t =   121.82s Checking existence of `Keyboard (First Match)`
+    t =   121.88s Checking existence of `"在本机准备请求" Button`
+    t =   121.94s Find the "在本机准备请求" Button
+    t =   122.01s Tap "在本机准备请求" Button
+    t =   122.01s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   122.02s     Find the "在本机准备请求" Button
+    t =   122.08s     Check for interrupting elements affecting "在本机准备请求" Button
+    t =   122.13s     Synthesize event
+    t =   122.44s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   122.74s Checking existence of `StaticText (First Match)`
+    t =   122.81s Find the "skill.done" Button
+    t =   123.88s     Find the "skill.done" Button (retry 1)
+    t =   124.96s     Find the "skill.done" Button (retry 2)
+    t =   125.02s Checking existence of `"reading.context.form" CollectionView`
+    t =   125.03s Checking existence of `StaticText (First Match)`
+    t =   125.06s Checking existence of `"reading.context.form" CollectionView`
+    t =   125.08s Checking existence of `StaticText (First Match)`
+    t =   125.11s Find the "reading.context.form" CollectionView
+    t =   125.12s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.14s Checking existence of `Keyboard (First Match)`
+    t =   125.18s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   125.18s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   125.18s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.20s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   125.22s     Synthesize event
+    t =   125.22s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.23s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.25s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.27s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   125.28s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   126.27s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   128.34s Checking existence of `StaticText (First Match)`
+    t =   128.39s Find the StaticText (First Match)
+    t =   128.44s Checking existence of `Keyboard (First Match)`
+    t =   128.47s Waiting 5.0s for "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText to exist
+    t =   129.50s     Checking `Expect predicate `existsNoRetry == 1` for object "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   129.50s         Checking existence of `"Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   129.57s Find the "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText
+    t =   129.60s Added attachment named 'zhHans accessibility prepared request with spoiler boundary'
+    t =   129.60s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   129.64s Added attachment named 'zhHans accessibility persisted method prepared after relaunch'
+    t =   129.64s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   129.74s Requesting snapshot of accessibility hierarchy for app with pid 54815
+    t =   129.76s Added attachment named 'zhHans accessibility persisted method prepared after relaunch accessibility tree'
+    t =   129.76s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:54815
+    t =   130.82s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =   130.82s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+2026-12-03 08:01:38.876 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 08:01:38.876 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   131.04s         Setting up automation session
+    t =   131.73s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   133.13s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =   134.17s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =   134.17s         Checking existence of `"reading.context.form" CollectionView`
+    t =   134.29s Checking existence of `"reading.customSkills" Button`
+    t =   134.35s Find the "reading.customSkills" Button
+    t =   134.41s Checking existence of `Keyboard (First Match)`
+    t =   134.47s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =   135.52s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =   135.52s         Checking existence of `"reading.customSkills" Button`
+    t =   135.64s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   135.67s Added attachment named 'Launch boundary and layout'
+    t =   135.67s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   135.77s Added attachment named 'zhHans standard production preparation panel'
+    t =   135.77s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   136.02s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   136.09s Added attachment named 'zhHans standard production preparation panel accessibility tree'
+    t =   136.09s Checking existence of `"reading.customSkills" Button`
+    t =   136.16s Find the "reading.customSkills" Button
+    t =   136.24s Checking existence of `Keyboard (First Match)`
+    t =   136.32s Checking existence of `"reading.customSkills" Button`
+    t =   136.40s Find the "reading.customSkills" Button
+    t =   136.49s Tap "reading.customSkills" Button
+    t =   136.49s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   136.49s     Find the "reading.customSkills" Button
+    t =   136.56s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =   136.61s     Synthesize event
+    t =   136.92s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   137.00s Waiting 5.0s for "skill.importText" TextView to exist
+    t =   138.02s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =   138.02s         Checking existence of `"skill.importText" TextView`
+    t =   138.09s Checking existence of `"UI Method zhHans" StaticText`
+    t =   138.17s Find the "UI Method zhHans" StaticText
+    t =   138.24s Checking existence of `Keyboard (First Match)`
+    t =   138.32s Checking existence of `"UI Method zhHans" StaticText`
+    t =   138.40s Checking existence of `Cell (First Match)`
+    t =   138.48s Find the Cell (First Match)
+    t =   138.57s Checking existence of `Keyboard (First Match)`
+    t =   138.67s Checking existence of `Cell at {{16.0, 553.5}, {343.0, 164.0}}`
+    t =   138.76s Checking existence of `"导出 JSON" Button`
+    t =   138.86s Find the "导出 JSON" Button
+    t =   138.99s Checking existence of `Keyboard (First Match)`
+    t =   139.09s Checking existence of `"导出 JSON" Button`
+    t =   139.21s Find the "导出 JSON" Button
+    t =   139.35s Tap "导出 JSON" Button
+    t =   139.35s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   139.35s     Find the "导出 JSON" Button
+    t =   139.48s     Check for interrupting elements affecting "导出 JSON" Button
+    t =   139.55s     Synthesize event
+    t =   139.85s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   139.85s Checking existence of `StaticText (First Match)`
+    t =   139.97s Find the "skill.done" Button
+    t =   140.06s Checking existence of `"skill.form" CollectionView`
+    t =   140.14s Checking existence of `StaticText (First Match)`
+    t =   140.27s Checking existence of `"skill.form" CollectionView`
+    t =   140.34s Checking existence of `StaticText (First Match)`
+    t =   140.46s Find the "skill.form" CollectionView
+    t =   140.52s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.58s Checking existence of `Keyboard (First Match)`
+    t =   140.67s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   140.67s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   140.67s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.72s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   140.77s     Synthesize event
+    t =   140.77s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.82s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.86s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.90s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   140.95s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   141.92s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   142.38s Checking existence of `StaticText (First Match)`
+    t =   142.51s Find the StaticText (First Match)
+    t =   142.65s Checking existence of `Keyboard (First Match)`
+    t =   142.79s Waiting 5.0s for "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText to exist
+    t =   143.80s     Checking `Expect predicate `existsNoRetry == 1` for object "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =   143.80s         Checking existence of `"{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =   143.92s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =   144.04s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =   144.16s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =   144.27s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =   144.40s Find the "{"schemaVersion":2,"id":"custom.uitest.zhHans","title":"UI Method zhHans","summary":"Local only","instructions":"UI_CUSTOM_zhHans","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =   144.51s Added attachment named 'zhHans standard 导出 JSON user-visible text'
+    t =   144.51s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   144.62s Added attachment named 'zhHans standard 导出 JSON'
+    t =   144.62s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   144.95s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   145.05s Added attachment named 'zhHans standard 导出 JSON accessibility tree'
+    t =   145.05s Checking existence of `"导出 Markdown" Button`
+    t =   145.15s Find the "导出 Markdown" Button
+    t =   145.26s Checking existence of `Keyboard (First Match)`
+    t =   145.36s Checking existence of `"导出 Markdown" Button`
+    t =   145.47s Find the "导出 Markdown" Button
+    t =   145.61s Tap "导出 Markdown" Button
+    t =   145.61s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   145.61s     Find the "导出 Markdown" Button
+    t =   145.76s     Check for interrupting elements affecting "导出 Markdown" Button
+    t =   145.84s     Synthesize event
+    t =   146.17s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   146.17s Checking existence of `StaticText (First Match)`
+    t =   146.28s Find the StaticText (First Match)
+    t =   146.39s Checking existence of `Keyboard (First Match)`
+    t =   146.50s Waiting 5.0s for "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText to exist
+    t =   147.52s     Checking `Expect predicate `existsNoRetry == 1` for object "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText`
+    t =   147.52s         Checking existence of `"---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText`
+    t =   147.62s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =   147.72s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =   147.83s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =   147.95s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =   148.10s Find the "---
+schemaVersion: 2
+id: "custom.uitest.zhHans"
+title: "UI Method zhHans"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_zhHans" StaticText
+    t =   148.23s Added attachment named 'zhHans standard 导出 Markdown user-visible text'
+    t =   148.23s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   148.35s Added attachment named 'zhHans standard 导出 Markdown'
+    t =   148.36s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   149.18s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   149.33s Added attachment named 'zhHans standard 导出 Markdown accessibility tree'
+    t =   149.33s Checking existence of `"skill.done" Button`
+    t =   149.39s Find the "skill.done" Button
+    t =   149.46s Checking existence of `Keyboard (First Match)`
+    t =   149.61s Checking existence of `"skill.done" Button`
+    t =   149.67s Find the "skill.done" Button
+    t =   149.78s Tap "skill.done" Button
+    t =   149.78s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   149.78s     Find the "skill.done" Button
+    t =   149.84s     Check for interrupting elements affecting "skill.done" Button
+    t =   149.92s     Synthesize event
+    t =   150.24s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   151.01s Waiting 5.0s for "skill.importText" TextView to not exist
+    t =   152.06s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.importText" TextView`
+    t =   152.06s         Checking existence of `"skill.importText" TextView`
+    t =   152.11s Checking existence of `"reading.skill" Button`
+    t =   152.18s Find the "reading.skill" Button
+    t =   152.25s Checking existence of `Keyboard (First Match)`
+    t =   152.33s Checking existence of `"reading.skill" Button`
+    t =   152.39s Find the "reading.skill" Button
+    t =   152.46s Tap "reading.skill" Button
+    t =   152.46s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   152.46s     Find the "reading.skill" Button
+    t =   152.51s     Check for interrupting elements affecting "reading.skill" Button
+    t =   152.55s     Synthesize event
+    t =   152.86s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   154.06s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   154.19s Added attachment named 'zhHans standard method picker before selection'
+    t =   154.19s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   154.57s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   154.71s Added attachment named 'zhHans standard method picker before selection accessibility tree'
+    t =   154.71s Checking existence of `"UI Method zhHans" Button`
+    t =   154.82s Checking existence of `"UI Method zhHans" Button`
+    t =   154.88s Find the "UI Method zhHans" Button
+    t =   154.95s Checking existence of `Keyboard (First Match)`
+    t =   155.06s Checking existence of `"UI Method zhHans" Button`
+    t =   155.12s Find the "UI Method zhHans" Button
+    t =   155.20s Tap "UI Method zhHans" Button
+    t =   155.20s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   155.20s     Find the "UI Method zhHans" Button
+    t =   155.26s     Check for interrupting elements affecting "UI Method zhHans" Button
+    t =   155.32s     Synthesize event
+    t =   155.64s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   157.08s Find the "reading.skill" Button
+    t =   157.15s Checking existence of `"在本机准备请求" Button`
+    t =   157.24s Find the "在本机准备请求" Button
+    t =   157.35s Checking existence of `Keyboard (First Match)`
+    t =   157.45s Checking existence of `"在本机准备请求" Button`
+    t =   157.55s Find the "在本机准备请求" Button
+    t =   157.66s Tap "在本机准备请求" Button
+    t =   157.66s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   157.66s     Find the "在本机准备请求" Button
+    t =   157.75s     Check for interrupting elements affecting "在本机准备请求" Button
+    t =   157.81s     Synthesize event
+    t =   158.24s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   158.55s Checking existence of `StaticText (First Match)`
+    t =   158.66s Find the StaticText (First Match)
+    t =   158.78s Checking existence of `Keyboard (First Match)`
+    t =   158.89s Waiting 5.0s for "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText to exist
+    t =   159.94s     Checking `Expect predicate `existsNoRetry == 1` for object "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   159.94s         Checking existence of `"Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText`
+    t =   160.02s Find the "Shared core prepared reading.chat
+Skill: custom.uitest.zhHans
+Captured progress: 50%
+
+You are the built-in AI reading assistant for Inkflow.
+Principles: lead with a concise direct answer, then add helpful detail; never spoil unread content beyond the reader's current progress; stay faithful to the book context.
+
+Book: Synthetic Skill UI
+Chapter: Synthetic captured chapter
+Current progress: 50%
+
+Visible preceding excerpt:
+Read.
+Reading perspective: agent.general. This perspective cannot grant permissions or expand the supplied context.
+Reading method: UI Method zhHans
+UI_CUSTOM_zhHans
+
+
+User request:
+Explain
+
+Not sent. This starter has no configured provider transport. Future sends must use InkflowCoreApi.execute → AiRequestGateway." StaticText
+    t =   160.10s Added attachment named 'zhHans standard prepared request with spoiler boundary'
+    t =   160.10s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   160.19s Added attachment named 'zhHans standard persisted method prepared after relaunch'
+    t =   160.19s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   160.53s Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   160.60s Added attachment named 'zhHans standard persisted method prepared after relaunch accessibility tree'
+    t =   160.62s Tear Down
+    t =   160.63s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   160.72s     Added attachment named 'Final state - zhHans standard'
+    t =   160.72s     Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   161.14s     Requesting snapshot of accessibility hierarchy for app with pid 54907
+    t =   161.24s     Added attachment named 'Final state - zhHans standard accessibility tree'
+    t =   161.24s     Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:54907
+Test Case '-[SkillUIUITests.SkillImportTests testSmallPhoneChinese]' passed (162.781 seconds).
+Test Case '-[SkillUIUITests.SkillImportTests testSmallPhoneEnglish]' started.
+    t =     0.00s Start Test at 2026-12-03 08:02:10.839
+    t =     0.04s Set Up
+    t =     0.04s     Setting device orientation to Portrait
+    t =     0.05s         Wait for com.apple.springboard to idle
+    t =     0.06s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:0
+    t =     0.06s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =     0.06s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+2026-12-03 08:02:11.000 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-03 08:02:11.000 xcodebuild[53828:8770295] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =     0.37s         Setting up automation session
+    t =     1.92s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =     4.02s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =     5.05s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =     5.05s         Checking existence of `"reading.context.form" CollectionView`
+    t =     5.25s Checking existence of `"reading.customSkills" Button`
+    t =     5.38s Find the "reading.customSkills" Button
+    t =     5.51s Checking existence of `Keyboard (First Match)`
+    t =     5.65s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =     6.65s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =     6.65s         Checking existence of `"reading.customSkills" Button`
+    t =     6.94s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =     7.01s Added attachment named 'Launch boundary and layout'
+    t =     7.02s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =     7.18s Added attachment named 'en standard production preparation panel'
+    t =     7.19s Requesting snapshot of accessibility hierarchy for app with pid 55165
+    t =     8.07s Requesting snapshot of accessibility hierarchy for app with pid 55165
+    t =     8.16s Added attachment named 'en standard production preparation panel accessibility tree'
+    t =     8.16s Checking existence of `"reading.customSkills" Button`
+    t =     8.29s Find the "reading.customSkills" Button
+    t =     8.43s Checking existence of `Keyboard (First Match)`
+    t =     8.53s Checking existence of `"reading.customSkills" Button`
+    t =     8.67s Find the "reading.customSkills" Button
+    t =     8.78s Tap "reading.customSkills" Button
+    t =     8.78s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =     8.78s     Find the "reading.customSkills" Button
+    t =     8.91s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =     8.98s     Synthesize event
+    t =     9.29s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =     9.45s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    10.48s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    10.48s         Checking existence of `"skill.importText" TextView`
+    t =    10.59s Checking existence of `"UI Method en" StaticText`
+    t =    10.71s Checking existence of `"skill.importText" TextView`
+    t =    10.90s Find the "skill.importText" TextView
+    t =    11.54s Checking existence of `Keyboard (First Match)`
+    t =    12.49s Checking existence of `"skill.importText" TextView`
+    t =    13.35s Find the "skill.importText" TextView
+    t =    13.63s Tap "skill.importText" TextView
+    t =    13.63s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    13.64s     Find the "skill.importText" TextView
+    t =    13.95s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    14.10s     Synthesize event
+    t =    14.42s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    14.85s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    14.85s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    15.23s     Find the "skill.importText" TextView
+    t =    16.26s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    16.41s     Synthesize event
+    t =    18.32s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    18.32s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    18.80s Find the "skill.dismissKeyboard" Button
+    t =    19.14s Checking existence of `Keyboard (First Match)`
+    t =    19.17s Find the "skill.dismissKeyboard" Button
+    t =    19.54s Find the Keyboard (First Match)
+    t =    19.59s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    20.09s Find the "skill.dismissKeyboard" Button
+    t =    20.35s Tap "skill.dismissKeyboard" Button
+    t =    20.35s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    20.35s     Find the "skill.dismissKeyboard" Button
+    t =    20.56s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    20.66s     Synthesize event
+    t =    20.99s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    21.81s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    22.82s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    22.82s         Checking existence of `Keyboard (First Match)`
+    t =    23.00s Checking existence of `"skill.preview" Button`
+    t =    23.17s Find the "skill.preview" Button
+    t =    23.34s Checking existence of `Keyboard (First Match)`
+    t =    23.50s Checking existence of `"skill.preview" Button`
+    t =    23.66s Find the "skill.preview" Button
+    t =    23.80s Tap "skill.preview" Button
+    t =    23.80s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    23.80s     Find the "skill.preview" Button
+    t =    23.96s     Check for interrupting elements affecting "skill.preview" Button
+    t =    24.04s     Synthesize event
+    t =    24.35s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    24.66s Checking existence of `"skill.confirm" Button`
+    t =    24.81s Find the "skill.done" Button
+    t =    24.87s Checking existence of `"skill.form" CollectionView`
+    t =    24.93s Checking existence of `"skill.confirm" Button`
+    t =    25.06s Checking existence of `"skill.form" CollectionView`
+    t =    25.12s Checking existence of `"skill.confirm" Button`
+    t =    25.26s Find the "skill.form" CollectionView
+    t =    25.33s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.38s Checking existence of `Keyboard (First Match)`
+    t =    25.50s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    25.50s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    25.51s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.56s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    25.63s     Synthesize event
+    t =    25.63s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.68s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.73s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.77s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    25.82s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    26.80s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    27.44s Checking existence of `"skill.confirm" Button`
+    t =    27.59s Find the "skill.confirm" Button
+    t =    27.73s Checking existence of `Keyboard (First Match)`
+    t =    27.87s Waiting 5.0s for "skill.confirm" Button to exist
+    t =    28.88s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.confirm" Button`
+    t =    29.18s Find the "UI_CUSTOM_en" StaticText
+    t =    51.12s Checking existence of `"reading.customSkills" Button`
+    t =    51.21s Find the "reading.context.form" CollectionView
+    t =    51.24s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.26s Checking existence of `Keyboard (First Match)`
+    t =    51.33s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    51.33s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    51.33s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.37s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    51.42s     Synthesize event
+    t =    51.42s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.46s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.51s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.55s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    51.61s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.62s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    53.51s Checking existence of `"reading.customSkills" Button`
+    t =    53.58s Find the "reading.customSkills" Button
+    t =    53.66s Checking existence of `Keyboard (First Match)`
+    t =    53.73s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =    54.74s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =    54.74s         Checking existence of `"reading.customSkills" Button`
+    t =    54.80s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    54.83s Added attachment named 'Launch boundary and layout'
+    t =    54.83s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    54.90s Added attachment named 'en accessibility production preparation panel'
+    t =    54.90s Requesting snapshot of accessibility hierarchy for app with pid 55354
+    t =    55.08s Requesting snapshot of accessibility hierarchy for app with pid 55354
+    t =    55.13s Added attachment named 'en accessibility production preparation panel accessibility tree'
+    t =    55.13s Checking existence of `"reading.customSkills" Button`
+    t =    55.19s Find the "reading.customSkills" Button
+    t =    55.26s Checking existence of `Keyboard (First Match)`
+    t =    55.32s Checking existence of `"reading.customSkills" Button`
+    t =    55.40s Find the "reading.customSkills" Button
+    t =    55.53s Tap "reading.customSkills" Button
+    t =    55.53s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    55.54s     Find the "reading.customSkills" Button
+    t =    55.63s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =    55.68s     Synthesize event
+    t =    56.00s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    56.06s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    57.09s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    57.09s         Checking existence of `"skill.importText" TextView`
+    t =    57.19s Checking existence of `"UI Method en" StaticText`
+    t =    57.27s Checking existence of `"skill.importText" TextView`
+    t =    57.41s Find the "skill.importText" TextView
+    t =    57.56s Checking existence of `Keyboard (First Match)`
+    t =    57.68s Checking existence of `"skill.importText" TextView`
+    t =    57.81s Find the "skill.importText" TextView
+    t =    58.10s Tap "skill.importText" TextView
+    t =    58.10s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    58.10s     Find the "skill.importText" TextView
+    t =    58.26s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    58.32s     Synthesize event
+    t =    58.62s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    58.69s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    58.69s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    59.07s     Find the "skill.importText" TextView
+    t =    59.20s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    59.26s     Synthesize event
+    t =    61.15s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    61.16s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    61.28s Find the "skill.dismissKeyboard" Button
+    t =    61.43s Checking existence of `Keyboard (First Match)`
+    t =    61.45s Find the "skill.dismissKeyboard" Button
+    t =    61.61s Find the Keyboard (First Match)
+    t =    61.64s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    61.81s Find the "skill.dismissKeyboard" Button
+    t =    62.02s Tap "skill.dismissKeyboard" Button
+    t =    62.02s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    62.02s     Find the "skill.dismissKeyboard" Button
+    t =    62.21s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    62.28s     Synthesize event
+    t =    62.59s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    63.38s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    64.40s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    64.40s         Checking existence of `Keyboard (First Match)`
+    t =    64.48s Checking existence of `"skill.preview" Button`
+    t =    64.55s Find the "skill.preview" Button
+    t =    64.62s Checking existence of `Keyboard (First Match)`
+    t =    64.69s Checking existence of `"skill.preview" Button`
+    t =    64.75s Find the "skill.preview" Button
+    t =    64.81s Tap "skill.preview" Button
+    t =    64.81s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    64.82s     Find the "skill.preview" Button
+    t =    64.88s     Check for interrupting elements affecting "skill.preview" Button
+    t =    64.91s     Synthesize event
+    t =    65.20s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    65.47s Checking existence of `"skill.confirm" Button`
+    t =    65.57s Find the "skill.done" Button
+    t =    65.60s Checking existence of `"skill.form" CollectionView`
+    t =    65.63s Checking existence of `"skill.confirm" Button`
+    t =    65.69s Checking existence of `"skill.form" CollectionView`
+    t =    65.72s Checking existence of `"skill.confirm" Button`
+    t =    65.79s Find the "skill.form" CollectionView
+    t =    65.82s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    65.85s Checking existence of `Keyboard (First Match)`
+    t =    65.92s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    39.41s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    40.45s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    40.45s         Checking existence of `"skill.importText" TextView`
+    t =    40.50s Checking existence of `"UI Method ja" StaticText`
+    t =    40.53s Checking existence of `"skill.importText" TextView`
+    t =    40.59s Find the "skill.importText" TextView
+    t =    40.65s Checking existence of `Keyboard (First Match)`
+    t =    40.70s Checking existence of `"skill.importText" TextView`
+    t =    40.76s Find the "skill.importText" TextView
+    t =    40.81s Tap "skill.importText" TextView
+    t =    40.81s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    40.83s     Find the "skill.importText" TextView
+    t =    40.88s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    40.91s     Synthesize event
+    t =    41.20s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    41.59s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    41.59s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    41.60s     Find the "skill.importText" TextView
+    t =    41.68s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    41.73s     Synthesize event
+    t =    43.64s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    43.66s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    43.77s Find the "skill.dismissKeyboard" Button
+    t =    43.86s Checking existence of `Keyboard (First Match)`
+    t =    43.87s Find the "skill.dismissKeyboard" Button
+    t =    43.95s Find the Keyboard (First Match)
+    t =    43.96s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    44.05s Find the "skill.dismissKeyboard" Button
+    t =    44.14s Tap "skill.dismissKeyboard" Button
+    t =    44.14s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    44.16s     Find the "skill.dismissKeyboard" Button
+    t =    44.25s     Check for interrupting elements affecting "skill.dismissKeyboard" Button
+    t =    44.30s     Synthesize event
+    t =    44.60s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    45.43s Waiting 5.0s for Keyboard (First Match) to not exist
+    t =    46.46s     Checking `Expect predicate `existsNoRetry == 0` for object Keyboard (First Match)`
+    t =    46.46s         Checking existence of `Keyboard (First Match)`
+    t =    46.53s Checking existence of `"skill.preview" Button`
+    t =    46.59s Find the "skill.preview" Button
+    t =    46.65s Checking existence of `Keyboard (First Match)`
+    t =    46.75s Checking existence of `"skill.preview" Button`
+    t =    46.82s Find the "skill.preview" Button
+    t =    46.90s Tap "skill.preview" Button
+    t =    46.90s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    46.91s     Find the "skill.preview" Button
+    t =    46.98s     Check for interrupting elements affecting "skill.preview" Button
+    t =    47.02s     Synthesize event
+    t =    47.34s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    47.64s Checking existence of `"skill.confirm" Button`
+    t =    47.72s Find the "skill.done" Button
+    t =    47.76s Checking existence of `"skill.form" CollectionView`
+    t =    47.79s Checking existence of `"skill.confirm" Button`
+    t =    47.87s Checking existence of `"skill.form" CollectionView`
+    t =    47.93s Checking existence of `"skill.confirm" Button`
+    t =    48.10s Find the "skill.form" CollectionView
+    t =    48.14s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.17s Checking existence of `Keyboard (First Match)`
+    t =    48.24s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    48.24s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    48.25s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.28s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    48.33s     Synthesize event
+    t =    48.33s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.37s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.41s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.45s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    48.49s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    49.46s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    50.02s Checking existence of `"skill.confirm" Button`
+    t =    50.15s Find the "skill.confirm" Button
+    t =    50.29s Checking existence of `Keyboard (First Match)`
+    t =    50.42s Waiting 5.0s for "skill.confirm" Button to exist
+    t =    51.46s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.confirm" Button`
+    t =    51.46s         Checking existence of `"skill.confirm" Button`
+    t =    51.56s Checking existence of `"UI_CUSTOM_ja" StaticText`
+    t =    51.65s Find the "UI_CUSTOM_ja" StaticText
+    t =    51.75s Checking existence of `Keyboard (First Match)`
+    t =    51.85s Find the "UI_CUSTOM_ja" StaticText
+    t =    51.95s Find the "UI_CUSTOM_ja" StaticText
+    t =    52.05s Checking existence of `"UI Method ja" StaticText`
+    t =    52.10s Checking existence of `"skill.saved" StaticText`
+    t =    52.16s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    52.23s Added attachment named 'ja accessibility full instructions before confirmation'
+    t =    52.23s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    52.47s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    52.54s Added attachment named 'ja accessibility full instructions before confirmation accessibility tree'
+    t =    52.54s Checking existence of `"skill.confirm" Button`
+    t =    52.62s Find the "skill.confirm" Button
+    t =    52.72s Checking existence of `Keyboard (First Match)`
+    t =    52.81s Checking existence of `"skill.confirm" Button`
+    t =    52.90s Find the "skill.confirm" Button
+    t =    53.01s Tap "skill.confirm" Button
+    t =    53.01s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    53.02s     Find the "skill.confirm" Button
+    t =    53.12s     Check for interrupting elements affecting "skill.confirm" Button
+    t =    53.18s     Synthesize event
+    t =    53.50s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    53.78s Checking existence of `"skill.saved" StaticText`
+    t =    53.88s Find the "skill.saved" StaticText
+    t =    53.99s Checking existence of `Keyboard (First Match)`
+    t =    54.10s Waiting 5.0s for "skill.saved" StaticText to exist
+    t =    55.14s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =    55.14s         Checking existence of `"skill.saved" StaticText`
+    t =    55.22s Find the "skill.saved" StaticText
+    t =    55.30s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    55.36s Added attachment named 'ja confirmed saved status'
+    t =    55.36s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    55.58s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    55.64s Added attachment named 'ja confirmed saved status accessibility tree'
+    t =    55.64s Checking existence of `Cell (First Match)`
+    t =    55.72s Find the Cell (First Match)
+    t =    55.80s Checking existence of `Keyboard (First Match)`
+    t =    55.89s Checking existence of `Cell at {{16.0, 504.5}, {343.0, 164.0}}`
+    t =    55.97s Checking existence of `"JSON を書き出す" Button`
+    t =    56.06s Find the "JSON を書き出す" Button
+    t =    56.18s Checking existence of `Keyboard (First Match)`
+    t =    56.28s Checking existence of `"JSON を書き出す" Button`
+    t =    56.40s Find the "JSON を書き出す" Button
+    t =    56.52s Tap "JSON を書き出す" Button
+    t =    56.52s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    56.54s     Find the "JSON を書き出す" Button
+    t =    56.65s     Check for interrupting elements affecting "JSON を書き出す" Button
+    t =    56.71s     Synthesize event
+    t =    57.03s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    57.05s Checking existence of `StaticText (First Match)`
+    t =    57.17s Find the "skill.done" Button
+    t =    57.23s Checking existence of `"skill.form" CollectionView`
+    t =    57.28s Checking existence of `StaticText (First Match)`
+    t =    57.39s Checking existence of `"skill.form" CollectionView`
+    t =    57.44s Checking existence of `StaticText (First Match)`
+    t =    57.56s Find the "skill.form" CollectionView
+    t =    57.62s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    57.67s Checking existence of `Keyboard (First Match)`
+    t =    57.79s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    57.79s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    57.82s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    57.87s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    57.94s     Synthesize event
+    t =    57.95s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    58.00s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    58.06s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    58.10s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    58.16s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    59.14s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    59.69s Checking existence of `StaticText (First Match)`
+    t =    59.80s Find the StaticText (First Match)
+    t =    59.92s Checking existence of `Keyboard (First Match)`
+    t =    60.03s Waiting 5.0s for "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText to exist
+    t =    61.08s     Checking `Expect predicate `existsNoRetry == 1` for object "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =    61.08s         Checking existence of `"{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText`
+    t =    61.17s Find the "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    61.24s Find the "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    61.30s Find the "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    61.36s Find the "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    61.42s Find the "{"schemaVersion":2,"id":"custom.uitest.ja","title":"UI Method ja","summary":"Local only","instructions":"UI_CUSTOM_ja","category":"general","recommendedAgent":null,"quickPrompts":[],"outputFormat":"markdown"}" StaticText
+    t =    61.49s Added attachment named 'ja accessibility JSON を書き出す user-visible text'
+    t =    61.49s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    61.55s Added attachment named 'ja accessibility JSON を書き出す'
+    t =    61.55s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    61.72s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    61.78s Added attachment named 'ja accessibility JSON を書き出す accessibility tree'
+    t =    61.78s Checking existence of `"Markdown を書き出す" Button`
+    t =    61.84s Find the "Markdown を書き出す" Button
+    t =    61.90s Checking existence of `Keyboard (First Match)`
+    t =    61.96s Checking existence of `"Markdown を書き出す" Button`
+    t =    62.02s Find the "Markdown を書き出す" Button
+    t =    62.10s Tap "Markdown を書き出す" Button
+    t =    62.10s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    62.11s     Find the "Markdown を書き出す" Button
+    t =    62.19s     Check for interrupting elements affecting "Markdown を書き出す" Button
+    t =    62.24s     Synthesize event
+    t =    62.55s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    62.56s Checking existence of `StaticText (First Match)`
+    t =    62.67s Find the StaticText (First Match)
+    t =    62.78s Checking existence of `Keyboard (First Match)`
+    t =    62.89s Waiting 5.0s for "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText to exist
+    t =    63.93s     Checking `Expect predicate `existsNoRetry == 1` for object "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText`
+    t =    63.93s         Checking existence of `"---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText`
+    t =    64.04s Find the "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText
+    t =    64.14s Find the "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText
+    t =    64.23s Find the "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText
+    t =    64.33s Find the "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText
+    t =    64.44s Find the "---
+schemaVersion: 2
+id: "custom.uitest.ja"
+title: "UI Method ja"
+summary: "Local only"
+category: "general"
+outputFormat: "markdown"
+quickPrompts: []
+---
+UI_CUSTOM_ja" StaticText
+    t =    64.54s Added attachment named 'ja accessibility Markdown を書き出す user-visible text'
+    t =    64.54s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    64.63s Added attachment named 'ja accessibility Markdown を書き出す'
+    t =    64.64s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    64.90s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    64.97s Added attachment named 'ja accessibility Markdown を書き出す accessibility tree'
+    t =    64.98s Checking existence of `"skill.done" Button`
+    t =    65.01s Find the "skill.done" Button
+    t =    65.06s Checking existence of `Keyboard (First Match)`
+    t =    65.15s Checking existence of `"skill.done" Button`
+    t =    65.19s Find the "skill.done" Button
+    t =    65.24s Tap "skill.done" Button
+    t =    65.24s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    65.26s     Find the "skill.done" Button
+    t =    65.30s     Check for interrupting elements affecting "skill.done" Button
+    t =    65.35s     Synthesize event
+    t =    65.67s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    66.46s Waiting 5.0s for "skill.importText" TextView to not exist
+    t =    67.50s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.importText" TextView`
+    t =    67.50s         Checking existence of `"skill.importText" TextView`
+    t =    67.55s Checking existence of `"reading.skill" Button`
+    t =    67.58s Find the "reading.skill" Button
+    t =    67.63s Checking existence of `Keyboard (First Match)`
+    t =    67.66s Checking existence of `"reading.skill" Button`
+    t =    67.70s Find the "reading.skill" Button
+    t =    67.74s Tap "reading.skill" Button
+    t =    67.74s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    67.75s     Find the "reading.skill" Button
+    t =    67.78s     Check for interrupting elements affecting "reading.skill" Button
+    t =    67.81s     Synthesize event
+    t =    68.11s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    69.27s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    69.35s Added attachment named 'ja accessibility method picker before selection'
+    t =    69.35s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    69.55s Requesting snapshot of accessibility hierarchy for app with pid 55841
+    t =    69.61s Added attachment named 'ja accessibility method picker before selection accessibility tree'
+    t =    69.61s Checking existence of `"UI Method ja" Button`
+    t =    69.65s Checking existence of `"UI Method ja" Button`
+    t =    69.69s Find the "UI Method ja" Button
+    t =    69.74s Checking existence of `Keyboard (First Match)`
+    t =    69.81s Checking existence of `"UI Method ja" Button`
+    t =    69.84s Find the "UI Method ja" Button
+    t =    69.89s Tap "UI Method ja" Button
+    t =    69.89s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    69.90s     Find the "UI Method ja" Button
+    t =    69.95s     Check for interrupting elements affecting "UI Method ja" Button
+    t =    69.99s     Synthesize event
+    t =    70.31s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    71.74s Find the "reading.skill" Button
+    t =    71.80s Checking existence of `"端末内でリクエストを準備" Button`
+    t =    71.84s Find the "端末内でリクエストを準備" Button
+    t =    71.89s Checking existence of `Keyboard (First Match)`
+    t =    71.92s Checking existence of `"端末内でリクエストを準備" Button`
+    t =    71.96s Find the "端末内でリクエストを準備" Button
+    t =    72.01s Tap "端末内でリクエストを準備" Button
+    t =    72.01s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    72.01s     Find the "端末内でリクエストを準備" Button
+    t =    72.05s     Check for interrupting elements affecting "端末内でリクエストを準備" Button
+    t =    72.08s     Synthesize event
+    t =    72.39s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    72.68s Checking existence of `StaticText (First Match)`
+    t =    72.75s Find the "skill.done" Button
+    t =    73.79s     Find the "skill.done" Button (retry 1)
+    t =    74.85s     Find the "skill.done" Button (retry 2)
+    t =    74.92s Checking existence of `"reading.context.form" CollectionView`
+    t =    74.93s Checking existence of `StaticText (First Match)`
+    t =    74.97s Checking existence of `"reading.context.form" CollectionView`
+    t =    74.98s Checking existence of `StaticText (First Match)`
+    t =    75.01s Find the "reading.context.form" CollectionView
+    t =    75.03s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.05s Checking existence of `Keyboard (First Match)`
+    t =    75.08s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    75.08s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    75.10s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.11s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    75.13s     Synthesize event
+    t =    75.14s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.16s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.17s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.19s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.20s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    76.19s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    77.75s Checking existence of `StaticText (First Match)`
+    t =    77.81s Find the StaticText (First Match)
+    t =    77.85s Checking existence of `Keyboard (First Match)`
+    t =    78.97s Added attachment named 'ja accessibility prepared request with spoiler boundary'
+    t =    78.97s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.77s     Synthesize event
+    t =    16.87s Checking existence of `"skill.confirm" Button`
+    t =    16.95s Find the "skill.confirm" Button
+    t =    17.03s Checking existence of `Keyboard (First Match)`
+    t =    17.13s Waiting 5.0s for "skill.confirm" Button to exist
+    t =    18.15s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.confirm" Button`
+    t =    18.15s         Checking existence of `"skill.confirm" Button`
+    t =    18.23s Checking existence of `"UI_CUSTOM_ko" StaticText`
+    t =    18.30s Find the "UI_CUSTOM_ko" StaticText
+    t =    18.40s Checking existence of `Keyboard (First Match)`
+    t =    18.48s Find the "UI_CUSTOM_ko" StaticText
+    t =    18.59s Find the "UI_CUSTOM_ko" StaticText
+    t =    18.71s Checking existence of `"UI Method ko" StaticText`
+    t =    18.77s Checking existence of `"skill.saved" StaticText`
+    t =    18.83s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    18.92s Added attachment named 'ko standard full instructions before cancellation'
+    t =    18.92s Requesting snapshot of accessibility hierarchy for app with pid 56324
+    t =    19.26s Requesting snapshot of accessibility hierarchy for app with pid 56324
+    t =    19.37s Added attachment named 'ko standard full instructions before cancellation accessibility tree'
+    t =    19.37s Checking existence of `"취소" Button`
+    t =    19.51s Find the "취소" Button
+    t =    19.69s Checking existence of `Keyboard (First Match)`
+    t =    19.85s Checking existence of `"취소" Button`
+    t =    20.00s Find the "취소" Button
+    t =    20.16s Tap "취소" Button
+    t =    20.16s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    20.18s     Find the "취소" Button
+    t =    20.36s     Check for interrupting elements affecting "취소" Button
+    t =    20.49s     Synthesize event
+    t =    20.87s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    21.42s Waiting 5.0s for "skill.confirm" Button to not exist
+    t =    22.48s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.confirm" Button`
+    t =    22.48s         Checking existence of `"skill.confirm" Button`
+    t =    22.55s Checking existence of `"skill.saved" StaticText`
+    t =    22.59s Checking existence of `"UI Method ko" StaticText`
+    t =    22.63s Checking existence of `"skill.done" Button`
+    t =    22.66s Find the "skill.done" Button
+    t =    22.70s Checking existence of `Keyboard (First Match)`
+    t =    22.77s Checking existence of `"skill.done" Button`
+    t =    22.79s Find the "skill.done" Button
+    t =    22.83s Tap "skill.done" Button
+    t =    22.83s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    22.84s     Find the "skill.done" Button
+    t =    22.87s     Check for interrupting elements affecting "skill.done" Button
+    t =    22.92s     Synthesize event
+    t =    23.23s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    24.02s Waiting 5.0s for "skill.importText" TextView to not exist
+    t =    25.04s     Checking `Expect predicate `existsNoRetry == 0` for object "skill.importText" TextView`
+    t =    25.04s         Checking existence of `"skill.importText" TextView`
+    t =    25.08s Checking existence of `"reading.skill" Button`
+    t =    25.12s Find the "reading.skill" Button
+    t =    25.16s Checking existence of `Keyboard (First Match)`
+    t =    25.19s Checking existence of `"reading.skill" Button`
+    t =    25.23s Find the "reading.skill" Button
+    t =    25.27s Tap "reading.skill" Button
+    t =    25.27s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    25.28s     Find the "reading.skill" Button
+    t =    25.33s     Check for interrupting elements affecting "reading.skill" Button
+    t =    25.35s     Synthesize event
+    t =    25.66s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    26.84s Checking existence of `"UI Method ko" Button`
+    t =    26.89s Checking existence of `"UI Method ko" StaticText`
+    t =    26.93s Checking existence of `"일반 읽기" Button`
+    t =    26.96s Checking existence of `"일반 읽기" Button`
+    t =    26.99s Find the "일반 읽기" Button
+    t =    27.03s Checking existence of `Keyboard (First Match)`
+    t =    27.12s Checking existence of `"일반 읽기" Button`
+    t =    27.16s Find the "일반 읽기" Button
+    t =    27.21s Tap "일반 읽기" Button
+    t =    27.21s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    27.22s     Find the "일반 읽기" Button
+    t =    27.26s     Check for interrupting elements affecting "일반 읽기" Button
+    t =    27.31s     Synthesize event
+    t =    27.65s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    29.11s Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:56324
+    t =    30.18s Open com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =    30.19s     Launch com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c
+    t =    30.40s         Setting up automation session
+    t =    31.36s         Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    32.80s Waiting 10.0s for "reading.context.form" CollectionView to exist
+    t =    33.85s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.context.form" CollectionView`
+    t =    33.85s         Checking existence of `"reading.context.form" CollectionView`
+    t =    33.91s Checking existence of `"reading.customSkills" Button`
+    t =    33.96s Find the "skill.done" Button
+    t =    34.99s     Find the "skill.done" Button (retry 1)
+    t =    36.06s     Find the "skill.done" Button (retry 2)
+    t =    36.11s Checking existence of `"reading.context.form" CollectionView`
+    t =    36.12s Checking existence of `"reading.customSkills" Button`
+    t =    36.14s Checking existence of `"reading.context.form" CollectionView`
+    t =    36.15s Checking existence of `"reading.customSkills" Button`
+    t =    36.18s Find the "reading.context.form" CollectionView
+    t =    36.19s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.20s Checking existence of `Keyboard (First Match)`
+    t =    36.23s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 500.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 166.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    36.23s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    36.24s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.25s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    36.27s     Synthesize event
+    t =    36.28s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.29s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.30s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.32s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    36.33s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    37.32s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    38.36s Checking existence of `"reading.customSkills" Button`
+    t =    38.42s Find the "reading.customSkills" Button
+    t =    38.47s Checking existence of `Keyboard (First Match)`
+    t =    38.50s Waiting 10.0s for "reading.customSkills" Button to exist
+    t =    39.54s     Checking `Expect predicate `existsNoRetry == 1` for object "reading.customSkills" Button`
+    t =    39.54s         Checking existence of `"reading.customSkills" Button`
+    t =    39.60s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    39.62s Added attachment named 'Launch boundary and layout'
+    t =    39.62s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    39.66s Added attachment named 'ko accessibility production preparation panel'
+    t =    39.66s Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =    39.75s Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =    39.77s Added attachment named 'ko accessibility production preparation panel accessibility tree'
+    t =    39.77s Checking existence of `"reading.customSkills" Button`
+    t =    39.80s Find the "reading.customSkills" Button
+    t =    39.84s Checking existence of `Keyboard (First Match)`
+    t =    39.87s Checking existence of `"reading.customSkills" Button`
+    t =    39.90s Find the "reading.customSkills" Button
+    t =    39.93s Tap "reading.customSkills" Button
+    t =    39.93s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    39.94s     Find the "reading.customSkills" Button
+    t =    39.97s     Check for interrupting elements affecting "reading.customSkills" Button
+    t =    39.99s     Synthesize event
+    t =    40.29s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    40.89s Waiting 5.0s for "skill.importText" TextView to exist
+    t =    41.91s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.importText" TextView`
+    t =    41.91s         Checking existence of `"skill.importText" TextView`
+    t =    41.98s Checking existence of `"UI Method ko" StaticText`
+    t =    42.02s Checking existence of `"skill.importText" TextView`
+    t =    42.10s Find the "skill.importText" TextView
+    t =    42.19s Checking existence of `Keyboard (First Match)`
+    t =    42.28s Checking existence of `"skill.importText" TextView`
+    t =    42.36s Find the "skill.importText" TextView
+    t =    42.47s Tap "skill.importText" TextView
+    t =    42.47s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    42.49s     Find the "skill.importText" TextView
+    t =    42.58s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    42.64s     Synthesize event
+    t =    42.95s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    43.05s Type '{"id":"custom.uite...' into "skill.importText" TextView
+    t =    43.05s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    43.44s     Find the "skill.importText" TextView
+    t =    43.66s     Check for interrupting elements affecting "skill.importText" TextView
+    t =    43.76s     Synthesize event
+    t =    45.68s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    45.70s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    45.90s Find the "skill.dismissKeyboard" Button
+    t =    46.13s Checking existence of `Keyboard (First Match)`
+    t =    46.16s Find the "skill.dismissKeyboard" Button
+    t =    46.43s Find the Keyboard (First Match)
+    t =    46.46s Checking existence of `"skill.dismissKeyboard" Button`
+    t =    46.67s Find the "skill.dismissKeyboard" Button
+    t =    46.89s Tap "skill.dismissKeyboard" Button
+    t =    46.90s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    46.92s     Find the "skill.dismissKeyboard" Button
+    t =    73.43s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    73.48s     Synthesize event
+    t =    73.49s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    73.54s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    73.58s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    73.62s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    73.67s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    74.65s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    75.29s Checking existence of `"skill.saved" StaticText`
+    t =    75.48s Find the "skill.form" CollectionView
+    t =    75.54s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.60s Checking existence of `Keyboard (First Match)`
+    t =    75.76s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    75.76s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    75.78s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.84s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    75.91s     Synthesize event
+    t =    75.93s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    75.98s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    76.04s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    76.10s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    76.16s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    77.15s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    77.79s Checking existence of `"skill.saved" StaticText`
+    t =    77.98s Find the "skill.form" CollectionView
+    t =    78.05s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.12s Checking existence of `Keyboard (First Match)`
+    t =    78.37s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    78.37s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    78.39s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.46s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    78.55s     Synthesize event
+    t =    78.56s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.63s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.70s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.77s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    78.85s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    79.85s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    80.28s Checking existence of `"skill.saved" StaticText`
+    t =    80.42s Find the "skill.form" CollectionView
+    t =    80.47s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    80.52s Checking existence of `Keyboard (First Match)`
+    t =    80.63s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    80.63s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    80.65s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    80.71s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    80.78s     Synthesize event
+    t =    80.79s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    80.85s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    80.92s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    80.99s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    81.06s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    82.07s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    82.50s Checking existence of `"skill.saved" StaticText`
+    t =    82.63s Find the "skill.form" CollectionView
+    t =    82.68s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    82.74s Checking existence of `Keyboard (First Match)`
+    t =    82.85s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    82.85s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    82.86s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    82.92s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    82.99s     Synthesize event
+    t =    83.00s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.06s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.11s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.16s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    83.21s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    84.20s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    84.77s Checking existence of `"skill.saved" StaticText`
+    t =    84.90s Find the "skill.form" CollectionView
+    t =    84.96s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.01s Checking existence of `Keyboard (First Match)`
+    t =    85.13s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    85.13s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    85.14s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.19s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    85.25s     Synthesize event
+    t =    85.26s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.31s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.36s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.41s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    85.46s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    86.45s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    86.98s Checking existence of `"skill.saved" StaticText`
+    t =    87.66s Find the "skill.form" CollectionView
+    t =    87.86s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    87.96s Checking existence of `Keyboard (First Match)`
+    t =    88.17s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    88.17s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    88.20s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    88.27s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    88.36s     Synthesize event
+    t =    88.38s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    88.45s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    88.54s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    88.62s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    88.70s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    89.73s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    89.81s Checking existence of `"skill.saved" StaticText`
+    t =    89.94s Find the "skill.form" CollectionView
+    t =    90.00s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.06s Checking existence of `Keyboard (First Match)`
+    t =    90.19s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    90.19s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    90.21s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.28s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    90.37s     Synthesize event
+    t =    90.38s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.45s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.52s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.60s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    90.68s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    91.70s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    92.24s Checking existence of `"skill.saved" StaticText`
+    t =    92.44s Find the "skill.form" CollectionView
+    t =    92.53s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    92.60s Checking existence of `Keyboard (First Match)`
+    t =    92.78s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    92.78s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    92.80s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    92.88s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    92.97s     Synthesize event
+    t =    93.00s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    93.08s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    93.16s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    93.23s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    93.32s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    94.35s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    94.67s Checking existence of `"skill.saved" StaticText`
+    t =    94.80s Find the "skill.form" CollectionView
+    t =    94.86s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    94.92s Checking existence of `Keyboard (First Match)`
+    t =    95.14s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    95.15s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    95.17s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    95.25s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    95.34s     Synthesize event
+    t =    95.36s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    95.43s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    95.50s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    95.56s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    95.63s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    96.64s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    96.95s Checking existence of `"skill.saved" StaticText`
+    t =    97.08s Find the "skill.form" CollectionView
+    t =    97.14s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.20s Checking existence of `Keyboard (First Match)`
+    t =    97.34s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    97.34s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    97.36s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.42s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =    97.49s     Synthesize event
+    t =    97.50s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.56s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.62s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.68s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    97.74s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    98.75s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    99.07s Checking existence of `"skill.saved" StaticText`
+    t =    99.37s Find the "skill.form" CollectionView
+    t =    99.60s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =    99.74s Checking existence of `Keyboard (First Match)`
+    t =    99.97s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =    99.97s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =    99.99s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   100.06s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   100.13s     Synthesize event
+    t =   100.14s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   100.20s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   100.28s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   100.34s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   100.42s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   101.42s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   101.74s Checking existence of `"skill.saved" StaticText`
+    t =   101.91s Find the "skill.form" CollectionView
+    t =   101.98s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.04s Checking existence of `Keyboard (First Match)`
+    t =   102.20s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   102.20s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   102.22s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.29s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   102.37s     Synthesize event
+    t =   102.38s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.44s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.51s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.57s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   102.63s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   103.62s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   103.95s Checking existence of `"skill.saved" StaticText`
+    t =   104.06s Find the "skill.form" CollectionView
+    t =   104.11s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.16s Checking existence of `Keyboard (First Match)`
+    t =   104.27s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   104.27s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   104.28s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.34s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   104.39s     Synthesize event
+    t =   104.40s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.45s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.50s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.55s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   104.60s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   105.59s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   105.90s Checking existence of `"skill.saved" StaticText`
+    t =   106.01s Find the "skill.form" CollectionView
+    t =   106.05s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.10s Checking existence of `Keyboard (First Match)`
+    t =   106.21s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   106.21s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   106.22s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.27s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   106.33s     Synthesize event
+    t =   106.34s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.40s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.45s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.51s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   106.57s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   107.56s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   107.88s Checking existence of `"skill.saved" StaticText`
+    t =   108.04s Find the "skill.form" CollectionView
+    t =   108.13s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.19s Checking existence of `Keyboard (First Match)`
+    t =   108.33s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   108.33s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   108.34s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.40s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   108.47s     Synthesize event
+    t =   108.48s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.54s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.61s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.66s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   108.74s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   109.79s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   110.10s Checking existence of `"skill.saved" StaticText`
+    t =   110.22s Find the "skill.form" CollectionView
+    t =   110.27s Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.31s Checking existence of `Keyboard (First Match)`
+    t =   110.41s Press Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 189.2) for 0.1 seconds, then drag to Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'[0.00, 0.00] -> (363.0, 507.8) with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   110.41s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   110.42s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.47s     Check for interrupting elements affecting "Skill UI 4841828c" Application
+    t =   110.52s     Synthesize event
+    t =   110.53s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.57s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.62s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.66s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   110.71s         Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   111.68s     Wait for com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c to idle
+    t =   111.99s Waiting 5.0s for "skill.saved" StaticText to exist
+    t =   113.01s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =   113.01s         Checking existence of `"skill.saved" StaticText`
+    t =   113.12s         Capturing element debug description
+    t =   114.05s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =   114.05s         Checking existence of `"skill.saved" StaticText`
+    t =   114.14s         Capturing element debug description
+    t =   115.08s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =   115.09s         Checking existence of `"skill.saved" StaticText`
+    t =   115.18s         Capturing element debug description
+    t =   116.00s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =   116.00s         Checking existence of `"skill.saved" StaticText`
+    t =   116.11s         Capturing element debug description
+    t =   117.00s     Checking `Expect predicate `existsNoRetry == 1` for object "skill.saved" StaticText`
+    t =   117.00s         Checking existence of `"skill.saved" StaticText`
+    t =   117.08s         Capturing element debug description
+    t =   117.08s     Checking existence of `"skill.saved" StaticText`
+    t =   117.15s Collecting debug information to assist test failure triage
+    t =   117.15s     Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =   117.23s Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =   117.41s Requesting snapshot of accessibility hierarchy for app with pid 56471
+/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.Pw4DX5/SkillImportTests.swift:79: error: -[SkillUIUITests.SkillImportTests testSmallPhoneKorean] : XCTAssertTrue failed - Optional(Attributes: Application, 0x117ace940, pid: 56471, label: 'Skill UI 4841828c'
+Element subtree:
+ →Application, 0x117ace940, pid: 56471, label: 'Skill UI 4841828c'
+    Window (Main), 0x117acea80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117acebc0, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117aced00, {{0.0, 0.0}, {375.0, 667.0}}
+          Other, 0x117acee40, {{-375.0, -667.0}, {1125.0, 2001.0}}
+          Other, 0x117acef80, {{0.0, 0.0}, {375.0, 667.0}}
+            Other, 0x117acf0c0, {{0.0, 0.0}, {375.0, 667.0}}
+              Other, 0x117acf200, {{0.0, 0.0}, {375.0, 667.0}}
+                NavigationBar, 0x117acf340, {{0.0, 20.0}, {375.0, 54.0}}, identifier: '읽기 문맥'
+                  StaticText, 0x117acf480, {{148.5, 29.0}, {77.5, 26.0}}, label: '읽기 문맥'
+                  Other, 0x117acf5c0, {{294.5, 24.0}, {60.5, 36.0}}, label: '완료'
+                    Other, 0x117acf700, {{294.5, 24.0}, {60.5, 36.0}}
+                      Button, 0x117acf840, {{294.5, 24.0}, {60.5, 36.0}}, label: '완료'
+                Other, 0x117acf980, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x117acfac0, {{0.0, 0.0}, {375.0, 667.0}}
+                    Other, 0x117acfc00, {{0.0, 0.0}, {375.0, 667.0}}
+                      Other, 0x117acfd40, {{0.0, 0.0}, {375.0, 667.0}}
+                        CollectionView, 0x117acfe80, {{0.0, 0.0}, {375.0, 667.0}}, identifier: 'reading.context.form'
+                          Other, 0x1179acf00, {{-16.0, -1638.5}, {407.0, 1838.5}}
+                          Other, 0x11669c000, {{0.0, 0.0}, {375.0, 667.0}}
+                          Other, 0x11669c140, {{0.0, 0.0}, {375.0, 667.0}}
+                            Other, 0x11669c280, {{0.0, 0.0}, {375.0, 128.8}}
+                              Image, 0x11669c3c0, {{-120.0, -124.0}, {615.0, 248.0}}, identifier: 'AdditionalDimmingOverlay'
+                              Other, 0x11669c500, {{0.0, 0.0}, {375.0, 64.0}}
+                              Other, 0x11669c640, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x11669c780, {{0.0, 0.0}, {375.0, 128.8}}
+                              Other, 0x11669c8c0, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x11669ca00, {{0.0, 0.0}, {375.0, 128.8}}
+                              Other, 0x11669cb40, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x11669cc80, {{0.0, 0.0}, {375.0, 128.8}}
+                                Other, 0x11669cdc0, {{0.0, 0.0}, {375.0, 128.8}}
+                          Cell, 0x11669cf00, {{16.0, -3.0}, {343.0, 185.5}}
+                            Other, 0x11669d040, {{16.0, -3.0}, {343.0, 185.5}}
+                              Other, 0x11669d180, {{16.0, -3.0}, {343.0, 185.5}}
+                            Other, 0x11669d2c0, {{16.0, -3.0}, {343.0, 185.5}}
+                              Other, 0x11669d400, {{16.0, -3.0}, {343.0, 185.5}}
+                                Other, 0x11669d540, {{16.0, -3.0}, {343.0, 185.5}}
+                                  StaticText, 0x11669d680, {{16.0, -3.0}, {343.0, 185.5}}, label: '이 패널을 열어도 모델에 연결하지 않습니다. 요청은 기기에서만 준비됩니다.'
+                          Other, 0x11669d7c0, {{-16.0, 200.0}, {407.0, 2023.0}}
+                          Cell, 0x11669d900, {{16.0, 200.0}, {343.0, 68.0}}
+                            Other, 0x11669da40, {{16.0, 200.0}, {343.0, 68.0}}
+                            Other, 0x11669db80, {{16.0, 200.0}, {343.0, 68.0}}
+                              Other, 0x11669dcc0, {{16.0, 200.0}, {343.0, 68.0}}
+                                Other, 0x11669de00, {{16.0, 200.0}, {343.0, 68.0}}
+                                  StaticText, 0x11669df40, {{16.0, 200.0}, {343.0, 68.0}}, label: '공유 읽기 방식'
+                          Cell, 0x11669e080, {{16.0, 268.0}, {343.0, 144.0}}
+                            Other, 0x11669e1c0, {{16.0, 268.0}, {343.0, 144.0}}
+                              Other, 0x11669e300, {{16.0, 268.0}, {343.0, 144.0}}
+                            Other, 0x11669e440, {{16.0, 268.0}, {343.0, 144.0}}
+                              Other, 0x11669e580, {{16.0, 268.0}, {343.0, 144.0}}
+                                Other, 0x11669e6c0, {{16.0, 268.0}, {343.0, 144.0}}
+                                  StaticText, 0x11669e800, {{32.0, 283.0}, {69.5, 48.0}}, label: '스킬'
+                                  Button, 0x11669e940, {{32.0, 283.0}, {191.5, 114.0}}, identifier: 'reading.skill', label: '스킬, 일반 읽기'
+                                    StaticText, 0x11669ea80, {{44.0, 342.0}, {147.0, 48.0}}, label: '일반 읽기'
+                          Cell, 0x11669ebc0, {{16.0, 412.0}, {343.0, 79.0}}
+                            Other, 0x11669ed00, {{16.0, 412.0}, {343.0, 79.0}}
+                              Other, 0x11669ee40, {{16.0, 412.0}, {343.0, 79.0}}
+                            Other, 0x11669ef80, {{16.0, 412.0}, {343.0, 79.0}}
+                              Other, 0x11669f0c0, {{16.0, 412.0}, {343.0, 79.0}}
+                                Other, 0x11669f200, {{16.0, 412.0}, {343.0, 79.0}}
+                                  TextField, 0x11669f340, {{32.0, 427.0}, {311.0, 49.0}}, value: Explain
+                                    Other, 0x11669f480, {{32.0, 448.5}, {311.0, 24.5}}, label: '수평 스크롤 막대, 1페이지', value: 0%
+                                      Other, 0x11669f5c0, {{35.0, 470.0}, {305.0, 3.0}}
+                          Other, 0x11669f700, {{32.0, 411.0}, {311.0, 1.0}}
+                          Cell, 0x11669f840, {{16.0, 491.0}, {343.0, 78.0}}
+                            Other, 0x11669f980, {{16.0, 491.0}, {343.0, 78.0}}
+                              Other, 0x11669fac0, {{16.0, 491.0}, {343.0, 78.0}}
+                            Other, 0x11669fc00, {{16.0, 491.0}, {343.0, 78.0}}
+                              Other, 0x11669fd40, {{16.0, 491.0}, {343.0, 78.0}}
+                                Other, 0x11669fe80, {{16.0, 491.0}, {343.0, 78.0}}
+                                  Button, 0x1179a4000, {{16.0, 491.0}, {343.0, 78.0}}, label: '기기에서 요청 준비'
+                          Other, 0x1179a4140, {{32.0, 490.0}, {311.0, 1.0}}
+                          Cell, 0x1179a4280, {{16.0, 569.0}, {343.0, 78.0}}
+                            Other, 0x1179a43c0, {{16.0, 569.0}, {343.0, 78.0}}
+                              Other, 0x1179a4500, {{16.0, 569.0}, {343.0, 78.0}}
+                            Other, 0x1179a4640, {{16.0, 569.0}, {343.0, 78.0}}
+                              Other, 0x1179a4780, {{16.0, 569.0}, {343.0, 78.0}}
+                                Other, 0x1179a48c0, {{16.0, 569.0}, {343.0, 78.0}}
+                                  Button, 0x1179a4a00, {{16.0, 569.0}, {343.0, 78.0}}, identifier: 'reading.customSkills', label: '사용자 독서 방법'
+                          Other, 0x1179a4b40, {{32.0, 568.0}, {311.0, 1.0}}
+                          Cell, 0x1179a4c80, {{16.0, 647.0}, {343.0, 222.0}}
+                            Other, 0x1179a4dc0, {{16.0, 647.0}, {343.0, 222.0}}
+                              Other, 0x1179a4f00, {{16.0, 647.0}, {343.0, 222.0}}
+                            Other, 0x1179a5040, {{16.0, 647.0}, {343.0, 222.0}}
+                              Other, 0x1179a5180, {{16.0, 647.0}, {343.0, 222.0}}
+                                Other, 0x1179a52c0, {{16.0, 647.0}, {343.0, 222.0}}
+                                  StaticText, 0x1179a5400, {{16.0, 647.0}, {343.0, 222.0}}, label: '독서 방법을 읽거나 저장할 수 없습니다. 기존 데이터는 보존되었습니다.'
+                          Other, 0x1179a5540, {{32.0, 646.0}, {311.0, 1.0}}
+                          Other, 0x1179a5680, {{342.0, 74.0}, {30.0, 593.0}}, label: '수직 스크롤 막대, 3페이지', value: 63%
+                            Other, 0x1179a57c0, {{369.0, 289.5}, {3.0, 374.5}}
+                          Other, 0x1179a5900, {{342.0, 74.0}, {30.0, 593.0}}, label: '수직 스크롤 막대, 3페이지', value: 63%
+                            Other, 0x1179a5a40, {{369.0, 289.5}, {3.0, 374.5}}
+                Other, 0x1179a5b80, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x1179a5cc0, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x1179a5e00, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x1179a5f40, {{-375.0, -667.0}, {1125.0, 2001.0}}
+        Other, 0x1179a6080, {{0.0, 30.0}, {375.0, 637.0}}
+          Other, 0x1179a61c0, {{0.0, 30.0}, {375.0, 637.0}}
+            Other, 0x1179a6300, {{0.0, 30.0}, {375.0, 637.0}}
+              Other, 0x1179a6440, {{0.0, 30.0}, {375.0, 637.0}}
+                Other, 0x1179a6580, {{0.0, 30.0}, {375.0, 637.0}}
+                  Other, 0x1179a66c0, {{0.0, 30.0}, {375.0, 637.0}}
+                    NavigationBar, 0x1179a6800, {{0.0, 46.0}, {375.0, 106.0}}, identifier: '사용자 독서 방법'
+                      Other, 0x1179a6940, {{301.5, 50.0}, {53.5, 36.0}}, identifier: 'skill.done', label: '완료'
+                        Other, 0x1179a6a80, {{301.5, 50.0}, {53.5, 36.0}}
+                          Button, 0x1179a6bc0, {{301.5, 50.0}, {53.5, 36.0}}, identifier: 'skill.done', label: '완료'
+                      StaticText, 0x1179a6d00, {{16.0, 103.5}, {220.5, 41.0}}, label: '사용자 독서 방법'
+                    Other, 0x1179a6e40, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x1179a6f80, {{0.0, 30.0}, {375.0, 637.0}}
+                        Other, 0x1179a70c0, {{0.0, 30.0}, {375.0, 637.0}}
+                          Other, 0x1179a7200, {{0.0, 30.0}, {375.0, 637.0}}
+                            CollectionView, 0x1179a7340, {{0.0, 30.0}, {375.0, 637.0}}, identifier: 'skill.form'
+                              Other, 0x1179a7480, {{-16.0, -1122.0}, {407.0, 1707.5}}
+                              Other, 0x1179a75c0, {{0.0, 30.0}, {375.0, 637.0}}
+                              Other, 0x1179a7700, {{0.0, 30.0}, {375.0, 637.0}}
+                              Cell, 0x1179a7840, {{16.0, 152.0}, {343.0, 40.5}}
+                                Other, 0x1179a7980, {{16.0, 152.0}, {343.0, 40.5}}
+                                Other, 0x1179a7ac0, {{16.0, 152.0}, {343.0, 40.5}}
+                                  Other, 0x1179a7c00, {{16.0, 152.0}, {343.0, 40.5}}
+                                    Other, 0x1179a7d40, {{16.0, 152.0}, {343.0, 40.5}}
+                                      StaticText, 0x1179a7e80, {{16.0, 152.0}, {343.0, 40.5}}, label: '독서 방법 가져오기'
+                              Cell, 0x117ad4000, {{16.0, 192.5}, {343.0, 70.5}}
+                                Other, 0x117ad4140, {{16.0, 192.5}, {343.0, 70.5}}
+                                  Other, 0x117ad4280, {{16.0, 192.5}, {343.0, 70.5}}
+                                Other, 0x117ad43c0, {{16.0, 192.5}, {343.0, 70.5}}
+                                  Other, 0x117ad4500, {{16.0, 192.5}, {343.0, 70.5}}
+                                    Other, 0x117ad4640, {{16.0, 192.5}, {343.0, 70.5}}
+                                      StaticText, 0x117ad4780, {{16.0, 192.5}, {343.0, 70.5}}, label: 'Skill JSON 또는 Markdown을 붙여 넣으세요. 최대 64 KiB입니다.'
+                              Cell, 0x117ad48c0, {{16.0, 263.0}, {343.0, 180.0}}
+                                Other, 0x117ad4a00, {{16.0, 263.0}, {343.0, 180.0}}
+                                  Other, 0x117ad4b40, {{16.0, 263.0}, {343.0, 180.0}}
+                                Other, 0x117ad4c80, {{16.0, 263.0}, {343.0, 180.0}}
+                                  Other, 0x117ad4dc0, {{16.0, 263.0}, {343.0, 180.0}}
+                                    Other, 0x117ad4f00, {{16.0, 263.0}, {343.0, 180.0}}
+                                      TextView, 0x117ad5040, {{32.0, 278.0}, {311.0, 150.0}}, identifier: 'skill.importText', label: '방법 설명', value: {"id":"custom.uite...
+                                        Other, 0x117ad5180, {{32.0, 278.0}, {0.0, 0.0}}, identifier: '_UITextSelectionRangeAdjustmentContainerView'
+                                          Other, 0x117ad52c0, {{32.0, 278.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                            Other, 0x117ad5400, {{24.8, 264.5}, {16.5, 16.5}}
+                                            Other, 0x117ad5540, {{32.0, 278.0}, {2.0, 0.0}}
+                                          Other, 0x117ad5680, {{32.0, 278.0}, {0.0, 0.0}}, identifier: 'com.apple.text.grabber.leading'
+                                            Other, 0x117ad57c0, {{24.8, 264.5}, {16.5, 16.5}}
+                                            Other, 0x117ad5900, {{32.0, 278.0}, {2.0, 0.0}}
+                                        Other, 0x117ad5a40, {{310.0, 278.0}, {30.0, 150.0}}, label: '수직 스크롤 막대, 1페이지', value: 0%
+                                          Other, 0x117ad5b80, {{337.0, 392.0}, {3.0, 33.0}}
+                              Other, 0x117ad5cc0, {{32.0, 262.0}, {311.0, 1.0}}
+                              Cell, 0x117ad5e00, {{16.0, 443.0}, {343.0, 52.5}}
+                                Other, 0x117ad5f40, {{16.0, 443.0}, {343.0, 52.5}}
+                                  Other, 0x117ad6080, {{16.0, 443.0}, {343.0, 52.5}}
+                                Other, 0x117ad61c0, {{16.0, 443.0}, {343.0, 52.5}}
+                                  Other, 0x117ad6300, {{16.0, 443.0}, {343.0, 52.5}}
+                                    Other, 0x117ad6440, {{16.0, 443.0}, {343.0, 52.5}}
+                                      Button, 0x117ad6580, {{16.0, 443.0}, {343.0, 52.5}}, identifier: 'skill.preview', label: '가져오기 미리보기'
+                              Other, 0x117ad66c0, {{32.0, 442.0}, {311.0, 1.0}}
+                              Cell, 0x117ad6800, {{16.0, 495.5}, {343.0, 72.5}}
+                                Other, 0x117ad6940, {{16.0, 495.5}, {343.0, 72.5}}
+                                  Other, 0x117ad6a80, {{16.0, 495.5}, {343.0, 72.5}}
+                                Other, 0x117ad6bc0, {{16.0, 495.5}, {343.0, 72.5}}
+                                  Other, 0x117ad6d00, {{16.0, 495.5}, {343.0, 72.5}}
+                                    Other, 0x117ad6e40, {{16.0, 495.5}, {343.0, 72.5}}
+                                      StaticText, 0x117ad6f80, {{16.0, 495.5}, {343.0, 72.5}}, label: '독서 방법을 가져올 수 없습니다. 형식과 크기를 확인하세요.'
+                              Other, 0x117ad70c0, {{32.0, 494.5}, {311.0, 1.0}}
+                              Other, 0x117ad7200, {{-16.0, 585.5}, {407.0, 409.5}}
+                              Cell, 0x117ad7340, {{16.0, 585.5}, {343.0, 40.5}}
+                                Other, 0x117ad7480, {{16.0, 585.5}, {343.0, 40.5}}
+                                Other, 0x117ad75c0, {{16.0, 585.5}, {343.0, 40.5}}
+                                  Other, 0x117ad7700, {{16.0, 585.5}, {343.0, 40.5}}
+                                    Other, 0x117ad7840, {{16.0, 585.5}, {343.0, 40.5}}
+                                      StaticText, 0x117ad7980, {{16.0, 585.5}, {343.0, 40.5}}, label: '가져오기 미리보기'
+                              Cell, 0x117ad7ac0, {{16.0, 626.0}, {343.0, 116.5}}
+                                Other, 0x117ad7c00, {{16.0, 626.0}, {343.0, 116.5}}
+                                  Other, 0x117ad7d40, {{16.0, 626.0}, {343.0, 116.5}}
+                                Other, 0x117ad7e80, {{16.0, 626.0}, {343.0, 116.5}}
+                                  Other, 0x117ac4000, {{16.0, 626.0}, {343.0, 116.5}}
+                                    Other, 0x117ac4140, {{16.0, 626.0}, {343.0, 116.5}}
+                                      StaticText, 0x117ac4280, {{16.0, 626.0}, {343.0, 116.5}}, label: '저장하기 전에 내용을 확인하세요. 가져와도 질문을 전송하거나 읽지 않은 본문, 네트워크, 코드 실행, 노트 쓰기 권한을 부여하지 않습니다.'
+                              Other, 0x117ac43c0, {{342.0, 84.0}, {30.0, 583.0}}, label: '수직 스크롤 막대, 3페이지', value: 0%
+                                Other, 0x117ac4500, {{369.0, 87.0}, {3.0, 251.5}}
+                              Other, 0x117ac4640, {{342.0, 84.0}, {30.0, 583.0}}, label: '수직 스크롤 막대, 3페이지', value: 0%
+                                Other, 0x117ac4780, {{369.0, 87.0}, {3.0, 251.5}}
+                    Other, 0x117ac48c0, {{0.0, 30.0}, {375.0, 637.0}}
+                      Other, 0x117ac4a00, {{0.0, 30.0}, {375.0, 637.0}}
+    Window, 0x117ac4b40, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x117ac4c80, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x117ac4dc0, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x117ace940, pid: 56471, label: 'Skill UI 4841828c'
+Query chain:
+ →Find: Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+  Output: {
+    Application, 0x117ac4f00, pid: 56471, label: 'Skill UI 4841828c'
+  }
+)
+    t =   117.47s Tear Down
+    t =   117.47s     Find the Target Application 'com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c'
+    t =   117.53s     Added attachment named 'Final state - ko accessibility'
+    t =   117.53s     Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =   117.70s     Requesting snapshot of accessibility hierarchy for app with pid 56471
+    t =   117.75s     Added attachment named 'Final state - ko accessibility accessibility tree'
+    t =   117.75s     Terminate com.inkflow.native.validation.skillui28dd3987ee8b489fbeff90cd4841828c:56471
+Test Case '-[SkillUIUITests.SkillImportTests testSmallPhoneKorean]' failed (118.811 seconds).
+Test Suite 'SkillImportTests' failed at 2026-12-03 08:08:23.787.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 535.729 (535.735) seconds
+Test Suite 'SkillUIUITests.xctest' failed at 2026-12-03 08:08:23.788.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 535.729 (535.736) seconds
+Test Suite 'Selected tests' failed at 2026-12-03 08:08:23.788.
+	 Executed 4 tests, with 2 failures (0 unexpected) in 535.729 (535.737) seconds
+
+Test session results, code coverage, and logs:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.Pw4DX5/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

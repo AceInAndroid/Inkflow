@@ -1,0 +1,1158 @@
+/Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/Info.plist: OK
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -project /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj -scheme InkflowNative -configuration Debug -destination "generic/platform=iOS Simulator" -derivedDataPath /tmp/inkflow-m7-custom-skills-source -clonedSourcePackagesDirPath /tmp/inkflow-m7-custom-skills-source/SourcePackages -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile ARCHS=arm64 CODE_SIGNING_ALLOWED=NO build-for-testing
+
+Build settings from command line:
+    ARCHS = arm64
+    CODE_SIGNING_ALLOWED = NO
+
+Resolve Package Graph
+
+Fetching from https://github.com/weichsel/ZIPFoundation.git (cached)
+
+Creating working copy of package ‘ZIPFoundation’
+
+Checking out 0.9.21 of package ‘ZIPFoundation’
+
+
+Resolved source packages:
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.21
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (5 targets)
+    Target 'InkflowNativeTests' in project 'InkflowNative'
+        ➜ Explicit dependency on target 'InkflowNative' in project 'InkflowNative'
+        ➜ Explicit dependency on target 'ZIPFoundation' in project 'ZIPFoundation'
+    Target 'InkflowNative' in project 'InkflowNative'
+        ➜ Explicit dependency on target 'ZIPFoundation' in project 'ZIPFoundation'
+    Target 'ZIPFoundation' in project 'ZIPFoundation'
+        ➜ Explicit dependency on target 'ZIPFoundation' in project 'ZIPFoundation'
+        ➜ Explicit dependency on target 'ZIPFoundation_ZIPFoundation' in project 'ZIPFoundation'
+    Target 'ZIPFoundation' in project 'ZIPFoundation'
+        ➜ Explicit dependency on target 'ZIPFoundation_ZIPFoundation' in project 'ZIPFoundation'
+    Target 'ZIPFoundation_ZIPFoundation' in project 'ZIPFoundation' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: f19067eb26eabebb159c55625de565d9
+Build description path: /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/XCBuildData/f19067eb26eabebb159c55625de565d9.xcbuilddata
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -o /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Products
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Products
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator
+
+CreateBuildDirectory /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-create-build-directory /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/empty-ZIPFoundation_ZIPFoundation.plist (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/empty-ZIPFoundation_ZIPFoundation.plist
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/ZIPFoundation_ZIPFoundation.DependencyMetadataFileList (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/ZIPFoundation_ZIPFoundation.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/ZIPFoundation_ZIPFoundation.DependencyStaticMetadataFileList (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/ZIPFoundation_ZIPFoundation.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyMetadataFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.modulemap (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.modulemap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyStaticMetadataFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_const_extract_protocols.json (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftConstValuesFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/resource_bundle_accessor.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/resource_bundle_accessor.swift
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.LinkFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.LinkFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/empty-ZIPFoundation_-14A6248D789D2CE9_PackageProduct.plist (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/empty-ZIPFoundation_-14A6248D789D2CE9_PackageProduct.plist
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-OutputFileMap.json (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.DependencyStaticMetadataFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.DependencyMetadataFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/Objects-normal/arm64/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.LinkFileList (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/Objects-normal/arm64/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.LinkFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/empty-InkflowNativeTests.plist (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/empty-InkflowNativeTests.plist
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ZIPFoundation.modulemap /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.modulemap (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.modulemap /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_const_extract_protocols.json (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftConstValuesFileList (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.LinkFileList (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.LinkFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-OutputFileMap.json (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyStaticMetadataFileList (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyMetadataFileList (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-project-headers.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-own-target-headers.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-generated-files.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-target-headers.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-non-framework-target-headers.hmap (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_const_extract_protocols.json (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_const_extract_protocols.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftConstValuesFileList (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.LinkFileList (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.LinkFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-OutputFileMap.json (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-OutputFileMap.json
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyStaticMetadataFileList (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyMetadataFileList (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyMetadataFileList
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-project-headers.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-project-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-own-target-headers.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-own-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-generated-files.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-generated-files.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-target-headers.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-non-framework-target-headers.hmap (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibPath-normal-arm64.txt (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibInstallName-normal-arm64.txt (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    write-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibInstallName-normal-arm64.txt
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks
+
+MkDir /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /bin/mkdir -p /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app
+
+CpResource /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Resources/PrivacyInfo.xcprivacy (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Resources/PrivacyInfo.xcprivacy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle
+
+ProcessInfoPlistFile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/Info.plist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/empty-ZIPFoundation_ZIPFoundation.plist (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-infoPlistUtility /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.build/empty-ZIPFoundation_ZIPFoundation.plist -producttype com.apple.product-type.bundle -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/Info.plist
+
+RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle
+
+Touch /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'ZIPFoundation_ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /usr/bin/touch -c /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle
+
+SwiftDriver ZIPFoundation normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZIPFoundation -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios12.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -package-name zipfoundation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_const_extract_protocols.json -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdarg-86VI985ROW6A6CT8ZHYTB4OL7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/SwiftShims-E1ZVYJT9GEXXZLMJ2MH88OPUO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_AvailabilityInternal-A50LDVZU2H1PJNU6QNM8B122Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_float-77R5DX49XEQO2BC1P00H9WUGY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stddef-2F60XJWJG9RZJ8MQ93MAX4DRW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_SwiftConcurrencyShims-3LN0UVQ74CPS1T0GUP8TEU9XS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ptrcheck-1P5Q5CI6MSMM34LMEML17H6UN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdbool-C5QEMWT2URBOTFFRZQTIR7Z7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ptrauth-9H8YNMZK8O38PIQGP9TPT40T0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation1-A7YE3HCCRAJ9NHUQS6NDMCIFR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation2-GMWT3QWLDD7JJXV99TQ28BJQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_limits-ED44O0ANSHK65Q7ZUU5J5HNN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdint-9PE9HXXJJAGGECBQE4PW7ECQI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/sys_types-76RPXFR829WJI42M4ENBNRHM6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation3-DCR5FUS7P7QEZC00DDE3VK37X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/zlib-EHAGVCT7QHAUL8AL794PLHFVQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_inttypes-MY8P2YUM8RU5XMRCAA5FJB32.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Darwin-16HSLVDWCO946TKIF6EQPMJFE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Compression-3OL54YC9UQQYVRIDNZCABUBTS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ObjectiveC-4TJA6IEXZ0591FSMR3JLB4UI9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/os_object-6IMXFJU7NOX3NYAGY4KPK2P2G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/os_workgroup-DMGT7X8U3APF3YBOU0WPXKIFQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Dispatch-4B2X6XHCI4W9V4RMLI8FIY76T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/XPC-754I83AR6O7LFGZIMW1LZUP18.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreFoundation-2UED7OX81F5Z42C0EQQMDKC2P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Security-86RISP60BLCBF38EJ9OFZYQQI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CFNetwork-1PVQTYTSKNY2BHUGJ039IH8PN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Foundation-6IY5A0MBGU75JTIM7OZALHCWB.pcm
+
+SwiftCompile normal arm64 Compiling\ Data+Compression.swift,\ Data+CompressionDeprecated.swift,\ Data+Serialization.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+Compression.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+CompressionDeprecated.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+Compression.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+CompressionDeprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Data+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ String+ZIP.swift,\ URL+ZIP.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/String+ZIP.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/URL+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/String+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/URL+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Error+ZIP.swift,\ FileManager+ZIP.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Error+ZIP.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Error+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ ZIPFoundation (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+EmitSwiftModule normal arm64 (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Archive+Reading.swift,\ Archive+ReadingDeprecated.swift,\ Archive+Writing.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Reading.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Writing.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Reading.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Writing.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Archive+Helpers.swift,\ Archive+MemoryFile.swift,\ Archive+Progress.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Helpers.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+MemoryFile.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Progress.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Helpers.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+MemoryFile.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Progress.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Entry+ZIP64.swift,\ Entry.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry+ZIP64.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry+ZIP64.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ FileManager+ZIPDeprecated.swift,\ Shims.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Shims.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Shims.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Archive+WritingDeprecated.swift,\ Archive+ZIP64.swift,\ Archive.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+WritingDeprecated.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+ZIP64.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+WritingDeprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+ZIP64.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ Date+ZIP.swift,\ Entry+Serialization.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Date+ZIP.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Date+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Entry+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ resource_bundle_accessor.swift,\ Archive+BackingConfiguration.swift,\ Archive+Deprecated.swift /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/resource_bundle_accessor.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+BackingConfiguration.swift /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Deprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/resource_bundle_accessor.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+BackingConfiguration.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftCompile normal arm64 /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation/Sources/ZIPFoundation/Archive+Deprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for ZIPFoundation (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Date+ZIP.swift, Entry+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriver\ Compilation\ Requirements ZIPFoundation normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZIPFoundation -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios12.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -package-name zipfoundation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_const_extract_protocols.json -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Archive+Reading.swift, Archive+ReadingDeprecated.swift, Archive+Writing.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling resource_bundle_accessor.swift, Archive+BackingConfiguration.swift, Archive+Deprecated.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftMergeGeneratedHeaders /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ZIPFoundation-Swift.h /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-swiftHeaderTool -arch arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h -o /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/ZIPFoundation-Swift.h
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.abi.json (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling Error+ZIP.swift, FileManager+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftsourceinfo (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Archive+WritingDeprecated.swift, Archive+ZIP64.swift, Archive.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FileManager+ZIPDeprecated.swift, Shims.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriver InkflowNative normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNative -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList -DDEBUG -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Entry+ZIP64.swift, Entry.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling String+ZIP.swift, URL+ZIP.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Data+Compression.swift, Data+CompressionDeprecated.swift, Data+Serialization.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriverJobDiscovery normal arm64 Compiling Archive+Helpers.swift, Archive+MemoryFile.swift, Archive+Progress.swift (in target 'ZIPFoundation' from project 'ZIPFoundation')
+
+SwiftDriver\ Compilation ZIPFoundation normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name ZIPFoundation -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios12.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -package-name zipfoundation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_const_extract_protocols.json -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.o normal (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios12.0-simulator -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -w -F/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -filelist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_lto.o -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-linker-args.resp -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.o
+
+ExtractAppIntentsMetadata (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ZIPFoundation --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk --xcode-version 17E192 --platform-family iOS --deployment-target 12.0 --bundle-identifier zipfoundation.ZIPFoundation --output /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.appintents --target-triple arm64-apple-ios12.0-simulator --binary-file /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.o --dependency-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation_dependency_info.dat --stringsdata-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftFileList --metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyMetadataFileList --static-metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/ZIPFoundation.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 07:18:43.083 appintentsmetadataprocessor[33120:8598144] Starting appintentsmetadataprocessor export
+2026-12-03 07:18:43.106 appintentsmetadataprocessor[33120:8598144] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.o (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation.o
+
+CpResource /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework
+
+ProcessInfoPlistFile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/Info.plist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/empty-ZIPFoundation_-14A6248D789D2CE9_PackageProduct.plist (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-infoPlistUtility /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/empty-ZIPFoundation_-14A6248D789D2CE9_PackageProduct.plist -producttype com.apple.product-type.framework -expandbuildsettings -format binary -platform iphonesimulator -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/Info.plist
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct normal (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios12.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -w -L/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -filelist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/Objects-normal/arm64/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.LinkFileList -install_name @rpath/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/Objects-normal/arm64/ZIPFoundation_-14A6248D789D2CE9_PackageProduct_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation\ product.build/Objects-normal/arm64/ZIPFoundation_-14A6248D789D2CE9_PackageProduct_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Wl,-no_warn_duplicate_libraries -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct -Xlinker -add_ast_path -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation.swiftmodule @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/ZIPFoundation.build/Debug-iphonesimulator/ZIPFoundation.build/Objects-normal/arm64/ZIPFoundation-linker-args.resp
+
+GenerateTAPI /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.tbd (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/tapi stubify -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct -o /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.tbd
+
+RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    builtin-RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework
+
+Touch /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework (in target 'ZIPFoundation' from project 'ZIPFoundation')
+    cd /tmp/inkflow-m7-custom-skills-source/SourcePackages/checkouts/ZIPFoundation
+    /usr/bin/touch -c /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework
+
+CpResource /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/ZIPFoundation-LICENSE.txt /Users/bingzhang/Documents/code/anx-reader/ios-native/ThirdParty/ZIPFoundation-LICENSE.txt (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/bingzhang/Documents/code/anx-reader/ios-native/ThirdParty/ZIPFoundation-LICENSE.txt /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/__preview.dylib normal (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -install_name @rpath/InkflowNative.debug.dylib -Xlinker -dead_strip -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_dependency_info.dat -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/__preview.dylib
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/libXCTestBundleInject.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCUnit.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCUIAutomation.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -remove-static-executable /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCTestSupport.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCTestCore.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCTest.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/Testing.framework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks
+
+ProcessInfoPlistFile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Info.plist /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/Info.plist (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-infoPlistUtility /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/Info.plist -producttype com.apple.product-type.application -genpkginfo /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PkgInfo -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework -scanforprivacyfile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/ZIPFoundation_ZIPFoundation.bundle -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Info.plist
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/DeveloperToolsSupport-92O8J76WN9XN28369LEODSBGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ptrcheck-AGVI1991BG46H2SVLEDNNF5F.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/SwiftShims-8LDCJZGZ6CNMS7V3F6BQ3L33D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ptrauth-CV4HKET8P36TP3V55P0K9050I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdarg-57HNIAOA2LZCG5BUCZR4NCE36.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stddef-1H5SYAT7KGCN34R5GAO9N3BNK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_SwiftConcurrencyShims-3GMGMVWVQ5MUGWNHD4QO41EYH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_float-5ICW90D613YIS5DZUG2H7X8Q0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdbool-B956WMR8WZKYHDWWWX9GN3619.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_AvailabilityInternal-6XGAVQE1U57KACAR44JN6BO9P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation1-1C8Z5XGD7UWB91PMM67NY34AP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_limits-D9PSDZCKOWFBN7FPD8A1J63TD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation2-DK9GDGDYWFAKPYTL5UF7GSBR1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/sys_types-D7DU1DVC02395Y7SSRALMYG9G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_tgmath-7SNH51P37FCAYC3CNFT73GP8U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdint-E54SJBG2J922V63WMVN4DQH3U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_intrinsics-14FL0UW5YQ2GIRATCXJKVZAN0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_stdatomic-B72UNNECT300FHL7AP2CT9EGJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_DarwinFoundation3-21Q1FB0BZWBLH6R8RHIB80SIH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/zlib-34O09L13WWQ2YU8MACYGPCCFF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/_Builtin_inttypes-AUW77GQ1L8DV4P24CBM26Q363.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Darwin-344X3M1WR5K71TUZK71AE8E5Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/simd-5Q4DNA2JFN65AVUKIRY2WC4XH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Compression-ELDQTBK45RWKZUMROHC9L6M3M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ObjectiveC-243UH9QZ5E6NYF5JJN3YHDPDF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/MachO-DL1XAVCQE9IQZWFDHRXY66505.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/os_object-2HHKEMREN08HNFTBL5UEVIOW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/os_workgroup-AZSPCDXZ23DVBQKGE39P7YY0S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Spatial-3K4UL20I47TKMWB5K9ILGUCA0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Dispatch-B69HCU9UIQVOIO5CX4V1LJ6U6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/XPC-58K4ZR5EJXHKZVIQS8D8Z2EWD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/dnssd-E45L9KMH57C0NEWH456GVGETW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreFoundation-7SHX6KMOQ99LEZRAXPSHY1XHD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/os-CU0FI9XIG4ZXN3QSONMAP5X0W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CFNetwork-EJYN9E9PDAOPUUAQJW2AHSEC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreAudioTypes-C0TU5WXJ8IZ4RB0HCYNM2L7QQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Security-AV03VSYN9HMMPZNTWUB9EMMLH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreGraphics-4HBFDD4ZY8G3Z7JMA296EY1BG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreAudio-9DRWP6M4DF8M2CTLKWFZAJDL2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Foundation-EAMVMX0JJ7P0PZ8J3AOEN25OK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/ImageIO-4AKPVHND18OHOVQ2KTKSW2BZS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreText-4E1MGNTZ68B26R5XRAZ3E22E8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Symbols-2YU12NWPSZMVCNNUBX8IWIF1D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/FileProvider-B1M9LH6TXAJNRY96207FF1IR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Accessibility-CMPYZ3VB090TK3OS7AWHJ81B0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreTransferable-6MTUA91QZL2QICHCOXGFG0HU4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreData-3OZ28JB8A7S6B7QDLCYORO4RI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/IOSurface-D6DHX6B5O0IU4H0YF71C9DKWN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/OSLog-7J64DBBU4XXOBXZ6CJEA4GEN5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/UserNotifications-2G0I3TX2F5HOPEH7G202O5W2X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/OpenGLES-7JEKG6621JUTXXDEQPWGSZIC3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Network-CREKZ2T9LA37OFNO8LPNNFN82.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/LocalAuthentication-7FFKEPG9VAUPVF1XWGFG7GYVS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreMIDI-ENXDL7TIDSXLZC2QSPRVHTF41.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/UniformTypeIdentifiers-66CRQRQXZFLPVF9JF1F0ILXQ9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Metal-7P6SVYRT49VOFISEFGE2C8F3K.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/UIUtilities-6QC3JMIE4WICQDAA7I6LD6KPJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/DataDetection-394YBPGGXWOP76XYEKFNPL2JV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/AVRouting-C1GOO3P6RKE819S0IUHX5YNDW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/AudioToolbox-1G1WNJ9AABF039PE60UF23H58.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreVideo-7IQG3D356VQU6B7X9SWG5HKSM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreImage-BPTMW4DIQUCXNKUG72F613KW1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/CoreMedia-97R01N797EON2M3BFF5PUN18Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/QuartzCore-3J4L9MOAOGZXVFXZL08YWRGTR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/SwiftUICore-K5N8FCU3AMNLNQ63RIOH0FB5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/UIKit-DAMHVO36SWQE58QVWLYYOE7YD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/AVFAudio-1HNK4CF1SX3404EZO3ZS01CFC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/MediaToolbox-1AIJYS8U79CG162ZS108M2X06.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/AVFoundation-4M3L23L7BIEHJ1Y246HB2DJUD.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/PDFKit-DLBEQN1O4N06AN6CIJR66GJ6S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/SwiftUI-DICFP3D69PNQ72L1I7CE3N3BB.pcm
+
+SwiftCompile normal arm64 Compiling\ EpubReaderView.swift,\ EpubXML.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubReaderView.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubXML.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubReaderView.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubXML.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ InkflowNative (in target 'InkflowNative' from project 'InkflowNative')
+
+EmitSwiftModule normal arm64 (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ NativeSkillLibraryView.swift,\ NativeSkillStore.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeSkillLibraryView.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeSkillStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeSkillLibraryView.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeSkillStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ TextPageLayout.swift,\ AppPreferences.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/TextPageLayout.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/AppPreferences.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/TextPageLayout.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/AppPreferences.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ HomeView.swift,\ InterfaceStrings.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/HomeView.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/InterfaceStrings.swift (in target 'InkflowNative' from project 'InkflowNative')
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/HomeView.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/InterfaceStrings.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ EpubArchive.swift,\ EpubModels.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubArchive.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubModels.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubArchive.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubModels.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ EpubRaster.swift,\ EpubSearch.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubRaster.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubSearch.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubRaster.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/EpubSearch.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ NativeRootView.swift,\ ReadingLocation.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeRootView.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/ReadingLocation.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeRootView.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/ReadingLocation.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ NativeReaderViews.swift,\ ReaderView.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeReaderViews.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/ReaderView.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/NativeReaderViews.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/ReaderView.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ InkflowNativeApp.swift,\ LibraryStore.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/InkflowNativeApp.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/LibraryStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/InkflowNativeApp.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/LibraryStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ SharedCoreBridge.swift,\ SpeechController.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/SharedCoreBridge.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/SpeechController.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/SharedCoreBridge.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNative/SpeechController.swift (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for InkflowNative (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftDriver\ Compilation\ Requirements InkflowNative normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNative -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList -DDEBUG -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling EpubRaster.swift, EpubSearch.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftMergeGeneratedHeaders /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources/InkflowNative-Swift.h /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-Swift.h (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-swiftHeaderTool -arch arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-Swift.h -o /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources/InkflowNative-Swift.h
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftdoc (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.abi.json (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftsourceinfo (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftDriver InkflowNativeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNativeTests -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-8GACGK0HAV3Y3ERO2C5VG1DAA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-5BF65H5WC5KWKFSQZTE2YKBYJ.pcm
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCUIAutomation-TKM91GMWUUV3.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling EpubArchive.swift, EpubModels.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftExplicitDependencyCompileModuleFromInterface arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/XCTest-4C6FWQN59S0V.swiftmodule
+
+SwiftDriverJobDiscovery normal arm64 Compiling SharedCoreBridge.swift, SpeechController.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TextPageLayout.swift, AppPreferences.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling NativeSkillLibraryView.swift, NativeSkillStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ InkflowNativeTests (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+EmitSwiftModule normal arm64 (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ SharedCoreBridgeTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/SharedCoreBridgeTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/SharedCoreBridgeTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ HomeLibraryTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/HomeLibraryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/HomeLibraryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ TextPageLayoutTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/TextPageLayoutTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/TextPageLayoutTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ EpubTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/EpubTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/EpubTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftCompile normal arm64 Compiling\ NativeSkillStoreTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/NativeSkillStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/NativeSkillStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling InkflowNativeApp.swift, LibraryStore.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 Compiling\ LibraryRecoveryTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/LibraryRecoveryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/LibraryRecoveryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling NativeReaderViews.swift, ReaderView.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 Compiling\ AppPreferencesTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/AppPreferencesTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/AppPreferencesTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for InkflowNativeTests (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriver\ Compilation\ Requirements InkflowNativeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNativeTests -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling NativeRootView.swift, ReadingLocation.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftCompile normal arm64 Compiling\ LibraryStoreTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/LibraryStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/LibraryStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling SharedCoreBridgeTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftMergeGeneratedHeaders /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources/InkflowNativeTests-Swift.h /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-Swift.h (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-swiftHeaderTool -arch arm64 /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-Swift.h -o /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources/InkflowNativeTests-Swift.h
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftdoc (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftdoc /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.abi.json (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.abi.json /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftsourceinfo (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftsourceinfo /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNativeTests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal arm64 Compiling\ EpubSearchTests.swift /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/EpubSearchTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftCompile normal arm64 /Users/bingzhang/Documents/code/anx-reader/ios-native/InkflowNativeTests/EpubSearchTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling EpubReaderView.swift, EpubXML.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling NativeSkillStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling HomeLibraryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryStoreTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppPreferencesTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling TextPageLayoutTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling LibraryRecoveryTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling EpubSearchTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriverJobDiscovery normal arm64 Compiling HomeView.swift, InterfaceStrings.swift (in target 'InkflowNative' from project 'InkflowNative')
+
+SwiftDriver\ Compilation InkflowNative normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNative -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList -DDEBUG -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib normal (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -filelist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.LinkFileList -install_name @rpath/InkflowNative.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.swiftmodule @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative-linker-args.resp -Wl,-no_warn_duplicate_libraries -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework Foundation /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib
+
+ConstructStubExecutorLinkFileList /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-ExecutorLinkFileList-normal-arm64.txt (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    construct-stub-executor-link-file-list /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'InkflowNative' from project 'InkflowNative')
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative normal (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative-ExecutorLinkFileList-normal-arm64.txt /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative
+
+CopySwiftLibs /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/SystemExtensions --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Extensions --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name InkflowNative --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk --xcode-version 17E192 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.inkflow.native --output /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app --target-triple arm64-apple-ios17.0-simulator --binary-file /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative --dependency-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative_dependency_info.dat --stringsdata-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftFileList --metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyMetadataFileList --static-metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/Objects-normal/arm64/InkflowNative.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 07:18:48.881 appintentsmetadataprocessor[33300:8599201] Starting appintentsmetadataprocessor export
+2026-12-03 07:18:48.882 appintentsmetadataprocessor[33300:8599201] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+SwiftDriverJobDiscovery normal arm64 Compiling EpubTests.swift (in target 'InkflowNativeTests' from project 'InkflowNative')
+
+SwiftDriver\ Compilation InkflowNativeTests normal arm64 com.apple.xcode.tools.swift.compiler (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name InkflowNativeTests -Onone @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList -DDEBUG -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -strict-concurrency\=targeted -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /tmp/inkflow-m7-custom-skills-source/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -F /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /tmp/inkflow-m7-custom-skills-source/SDKStatCaches.noindex/iphonesimulator26.4-23E237-686eebb5dc1d8ecb277353a59184f4aa.sdkstatcache -output-file-map /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -sdk-module-cache-path /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule -validate-clang-modules-once -clang-build-session-file /tmp/inkflow-m7-custom-skills-source/ModuleCache.noindex/Session.modulevalidation -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_const_extract_protocols.json -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-generated-files.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-own-target-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative-418e0bb44438263fb0028eb2c568fe05-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests-project-headers.hmap -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/include -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources-normal/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources/arm64 -Xcc -I/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-Swift.h -working-directory /Users/bingzhang/Documents/code/anx-reader/ios-native -experimental-emit-module-separately -disable-cmo
+
+AppIntentsSSUTraining (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Info.plist --temp-dir-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/ssu --bundle-id com.inkflow.native --product-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app --extracted-metadata-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Metadata.appintents --metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNative.build/InkflowNative.DependencyMetadataFileList --source-file /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/Info.plist --archive-ssu-assets
+2026-12-03 07:18:48.901 appintentsnltrainingprocessor[33301:8599204] Parsing options for appintentsnltrainingprocessor
+2026-12-03 07:18:48.901 appintentsnltrainingprocessor[33301:8599204] Starting AppIntents SSU YAML Generation
+2026-12-03 07:18:48.905 appintentsnltrainingprocessor[33301:8599204] No AppShortcuts found - Skipping.
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest
+
+Ld /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests normal (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0-simulator -bundle -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk -O0 -L/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -L/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -F/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk/Developer/Library/Frameworks -filelist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -bundle_loader /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative -Xlinker -object_path_lto -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.swiftmodule @/tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests-linker-args.resp -Wl,-no_warn_duplicate_libraries -Wl,-no_warn_duplicate_libraries -Xlinker -needed_framework -Xlinker XCTest -framework XCTest -Xlinker -needed-lXCTestSwiftSupport -lXCTestSwiftSupport -framework Foundation /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework/ZIPFoundation_-14A6248D789D2CE9_PackageProduct /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests
+
+Copy /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -remove-static-executable /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks
+
+ProcessInfoPlistFile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Info.plist /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/empty-InkflowNativeTests.plist (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-infoPlistUtility /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/empty-InkflowNativeTests.plist -producttype com.apple.product-type.bundle.unit-test -expandbuildsettings -format binary -platform iphonesimulator -scanforprivacyfile /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/ZIPFoundation_ZIPFoundation.bundle -o /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Info.plist
+
+CopySwiftLibs /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/PlugIns --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/SystemExtensions --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Extensions --scan-folder /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework --scan-folder /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/PackageFrameworks/ZIPFoundation_-14A6248D789D2CE9_PackageProduct.framework --platform iphonesimulator --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name InkflowNativeTests --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator26.4.sdk --xcode-version 17E192 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.inkflow.native.tests --output /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest --target-triple arm64-apple-ios17.0-simulator --binary-file /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests --dependency-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests_dependency_info.dat --stringsdata-file /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftFileList --metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyMetadataFileList --static-metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyStaticMetadataFileList --swift-const-vals-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/Objects-normal/arm64/InkflowNativeTests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-03 07:18:49.120 appintentsmetadataprocessor[33305:8599260] Starting appintentsmetadataprocessor export
+2026-12-03 07:18:49.121 appintentsmetadataprocessor[33305:8599260] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Info.plist --temp-dir-path /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/ssu --bundle-id com.inkflow.native.tests --product-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest --extracted-metadata-path /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Metadata.appintents --metadata-file-list /tmp/inkflow-m7-custom-skills-source/Build/Intermediates.noindex/InkflowNative.build/Debug-iphonesimulator/InkflowNativeTests.build/InkflowNativeTests.DependencyMetadataFileList --source-file /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/Info.plist --archive-ssu-assets
+2026-12-03 07:18:49.133 appintentsnltrainingprocessor[33306:8599261] Parsing options for appintentsnltrainingprocessor
+2026-12-03 07:18:49.133 appintentsnltrainingprocessor[33306:8599261] Starting AppIntents SSU YAML Generation
+2026-12-03 07:18:49.133 appintentsnltrainingprocessor[33306:8599261] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest
+
+Touch /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest (in target 'InkflowNativeTests' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /usr/bin/touch -c /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest
+
+RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-RegisterExecutionPolicyException /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app
+
+Validate /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    builtin-validationUtility /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app (in target 'InkflowNative' from project 'InkflowNative')
+    cd /Users/bingzhang/Documents/code/anx-reader/ios-native
+    /usr/bin/touch -c /tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app
+
+** TEST BUILD SUCCEEDED **
+
+source-only app and XCTest targets compiled/linked with locked dependencies. No runtime tests executed.

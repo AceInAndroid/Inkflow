@@ -1,0 +1,36 @@
+{
+  "devicesAndConfigurations": [
+    {
+      "device": {
+        "architecture": "arm64",
+        "deviceId": "22439CA5-0334-4DA2-962E-EB544555CA17",
+        "deviceName": "Inkflow M7 iPad",
+        "modelName": "iPad (A16)",
+        "osBuildNumber": "23E244",
+        "osVersion": "26.4",
+        "platform": "iOS Simulator"
+      },
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "passedTests": 18,
+      "skippedTests": 0,
+      "testPlanConfiguration": {
+        "configurationId": "1",
+        "configurationName": "Test Scheme Action"
+      }
+    }
+  ],
+  "environmentDescription": "InkflowNativeSharedCore \u00b7 Built with macOS 26.7",
+  "expectedFailures": 0,
+  "failedTests": 0,
+  "finishTime": 1796253724.96,
+  "passedTests": 18,
+  "result": "Passed",
+  "skippedTests": 0,
+  "startTime": 1796253671.189,
+  "statistics": [],
+  "testFailures": [],
+  "title": "Test - InkflowNativeSharedCore",
+  "topInsights": [],
+  "totalTestCount": 18
+}

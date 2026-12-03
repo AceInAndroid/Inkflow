@@ -1,0 +1,146 @@
+[
+  {
+    "role": "phone",
+    "language": "zhHans",
+    "stage": "preview",
+    "name": "zhHans accessibility full instructions before confirmation_0_EB18E18B-9974-4FFF-A615-E9AA1EBEB60D.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/8CFE0BB8-C57E-48A7-825B-B7F6ED83E1EB.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-zhHans-preview.png",
+    "sha256": "ad4643590a7aab175b935e61af65355ad0a3ce458ef97493489e773fac95acb4"
+  },
+  {
+    "role": "phone",
+    "language": "zhHans",
+    "stage": "saved",
+    "name": "zhHans confirmed saved status_0_6BCB8A3D-8C21-4ABE-95AE-CE27D51A913E.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/C9E3D63E-D4D1-46B7-A3B7-08BC71AE6400.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-zhHans-saved.png",
+    "sha256": "157a2e288227703c96a47a8947b1bce1385767e600dc8fe40755498dd8a05864"
+  },
+  {
+    "role": "phone",
+    "language": "en",
+    "stage": "preview",
+    "name": "en accessibility full instructions before confirmation_0_D69AC5D4-EE0C-493A-83CA-F9AF21A6046F.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/29837F81-2051-4053-BDA8-3544637DA389.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-en-preview.png",
+    "sha256": "5848d22596b80375d6334a17a32b72f49942546b59d520060452b667109d3d1e"
+  },
+  {
+    "role": "phone",
+    "language": "en",
+    "stage": "saved",
+    "name": "en confirmed saved status_0_ECAE87CA-E7BC-4A5D-8968-A6FDE1F97CC8.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/54B2F7BB-BFAB-4C07-86A8-10D0D015FEDA.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-en-saved.png",
+    "sha256": "a4369c37e42a24c7d1936af03702a29449ad7b69da783e783eca697490505086"
+  },
+  {
+    "role": "phone",
+    "language": "ja",
+    "stage": "preview",
+    "name": "ja accessibility full instructions before confirmation_0_D9A26994-84BF-4FA2-8A56-F18EF4F6A961.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/CEB89E1D-C2F2-4239-9B13-16AA137D94BD.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-ja-preview.png",
+    "sha256": "7f5f7ada10a30af3ccbb19c8f590bc10c8b0c4ba9f7c9c53ba0e6fd4995939b9"
+  },
+  {
+    "role": "phone",
+    "language": "ja",
+    "stage": "saved",
+    "name": "ja confirmed saved status_0_94C9CB11-F7C5-4FAC-8C19-805AC02638C1.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/823629D4-243C-433F-B5D4-F15055A29D9D.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-ja-saved.png",
+    "sha256": "8e788579bb1a2bcb9085f6796c5f0c56cedaa1bad15747d8ad29aeeb0f0ba86b"
+  },
+  {
+    "role": "phone",
+    "language": "ko",
+    "stage": "preview",
+    "name": "ko accessibility full instructions before confirmation_0_68D298ED-CC8C-42AA-A897-29FAA1F04BA6.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/BEE4866C-6710-4381-8AD8-CBED7E9EFE18.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-ko-preview.png",
+    "sha256": "3a9b012ff928cbaf8e9c1cd37241ced0cec9fc88bbcb78207d095f5697decff1"
+  },
+  {
+    "role": "phone",
+    "language": "ko",
+    "stage": "saved",
+    "name": "ko confirmed saved status_0_63281F8D-2C4C-42A6-B85F-1D0DE8553241.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-phone/7264E7D3-D316-43EE-B8ED-3AE329D41075.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/phone-ko-saved.png",
+    "sha256": "02c15c656083e7b3bc9e5bd284b4d6b2755c72cfb89aa17ff95be8d777f42454"
+  },
+  {
+    "role": "ipad",
+    "language": "zhHans",
+    "stage": "preview",
+    "name": "zhHans accessibility full instructions before confirmation_0_93985878-9208-4002-A0EB-7466E4DE01A3.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/D594883E-A5A5-489D-930C-04474ACC61A9.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-zhHans-preview.png",
+    "sha256": "c17062b464ce015964a31598a100a5e3a9e569175cfb1a9cfe46c7fb68595298"
+  },
+  {
+    "role": "ipad",
+    "language": "zhHans",
+    "stage": "saved",
+    "name": "zhHans confirmed saved status_0_42E10CC0-5E7F-46F4-B46E-F0E3E6539F76.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/91F8C4B0-47FD-4324-90EB-E08D87FD6812.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-zhHans-saved.png",
+    "sha256": "f699de7b6eeb8bf25083d3dfb28679ddcf5e01bcd65fabfb64dfe6c9c4e0297c"
+  },
+  {
+    "role": "ipad",
+    "language": "en",
+    "stage": "preview",
+    "name": "en accessibility full instructions before confirmation_0_B34D4D90-CE21-4E6F-853F-D07F68F4BCC4.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/70CFC3B3-95B4-4FA6-ACF2-F36FC3E98726.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-en-preview.png",
+    "sha256": "b7cd7dd523c511da154bd19f79cde8e9c589a8c30e82a6e5a771d596b354e15b"
+  },
+  {
+    "role": "ipad",
+    "language": "en",
+    "stage": "saved",
+    "name": "en confirmed saved status_0_2E9168D0-B17D-47CD-B6B2-96216D424480.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/7641A7D5-0E58-464C-A04F-819EBEF0EA28.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-en-saved.png",
+    "sha256": "f209170bf228cb3986ce04f2e817b0a03b6e9baeb6a40303557a53c894bbf5a6"
+  },
+  {
+    "role": "ipad",
+    "language": "ja",
+    "stage": "preview",
+    "name": "ja accessibility full instructions before confirmation_0_177B58A8-91F7-49E7-A612-C3DEEA6F30B4.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/0F2EB28F-E2D5-4EFE-8EFA-21DE197C79E1.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-ja-preview.png",
+    "sha256": "259d4c0f909136036fc62bdabd6aaa519fb154a957279496a4828154038b5fa5"
+  },
+  {
+    "role": "ipad",
+    "language": "ja",
+    "stage": "saved",
+    "name": "ja confirmed saved status_0_70CA96A4-9590-4251-B1ED-8F376F70C468.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/1C5AE4A7-67C7-48CC-B560-906E13430AF8.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-ja-saved.png",
+    "sha256": "9919ad49deb5074c208e79596f6c8dabefd40274572616a5c731f588883805a5"
+  },
+  {
+    "role": "ipad",
+    "language": "ko",
+    "stage": "preview",
+    "name": "ko accessibility full instructions before confirmation_0_120A7B80-8C5B-48A5-8519-715FAAE2A7D2.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/47497CB0-E8B6-4C5B-805D-E711AB261E67.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-ko-preview.png",
+    "sha256": "478a3944b8a2592d5e5d49ba287698aaa525874fa84f47b5d207b7c268a3ceb5"
+  },
+  {
+    "role": "ipad",
+    "language": "ko",
+    "stage": "saved",
+    "name": "ko confirmed saved status_0_264DFECA-BC12-4EA2-977B-42CC69442F59.png",
+    "source": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/attachments-ipad/06E9157E-B95A-4BB5-AD51-6313208BFA51.png",
+    "evidence": "ios-native/validation/2026-12-03/custom-skills/ipad-ko-saved.png",
+    "sha256": "558be3000a64dec67b0c3ad95239ccf1f5203d584e0f57ea70add17619355f22"
+  }
+]

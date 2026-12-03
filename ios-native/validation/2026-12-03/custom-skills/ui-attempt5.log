@@ -1,0 +1,66 @@
+Skill UI evidence: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.3ZIGTg
+Skill UI phone: D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4 (test; /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.3ZIGTg/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult)
+Skill UI phone failed (65): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.3ZIGTg/test-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.log
+                              Other, 0x119f3da40, {{16.0, 333.5}, {343.0, 107.5}}
+                                Other, 0x119f3f340, {{16.0, 333.5}, {343.0, 107.5}}
+                                  StaticText, 0x119f3f480, {{16.0, 333.5}, {343.0, 107.5}}, label: '표시 범위 UTF-16 위치: 6'
+                          Other, 0x119f3f5c0, {{32.0, 332.5}, {311.0, 1.0}}
+                          Cell, 0x119f3f700, {{16.0, 441.0}, {343.0, 185.5}}
+                            Other, 0x119f3f840, {{16.0, 441.0}, {343.0, 185.5}}
+                              Other, 0x119f3f980, {{16.0, 441.0}, {343.0, 185.5}}
+                            Other, 0x119f3fac0, {{16.0, 441.0}, {343.0, 185.5}}
+                              Other, 0x119f3fc00, {{16.0, 441.0}, {343.0, 185.5}}
+                                Other, 0x119f3fd40, {{16.0, 441.0}, {343.0, 185.5}}
+                                  StaticText, 0x119f3fe80, {{16.0, 441.0}, {343.0, 185.5}}, label: '이 패널을 열어도 모델에 연결하지 않습니다. 요청은 기기에서만 준비됩니다.'
+                          Other, 0x119f457c0, {{32.0, 440.0}, {311.0, 1.0}}
+                          Other, 0x119f47840, {{-16.0, 644.0}, {407.0, 1801.0}}
+                          Cell, 0x119f44b40, {{16.0, 644.0}, {343.0, 68.0}}
+                            Other, 0x119f46580, {{16.0, 644.0}, {343.0, 68.0}}
+                            Other, 0x119f46440, {{16.0, 644.0}, {343.0, 68.0}}
+                              Other, 0x119f47700, {{16.0, 644.0}, {343.0, 68.0}}
+                                Other, 0x119f47e80, {{16.0, 644.0}, {343.0, 68.0}}
+                                  StaticText, 0x119f475c0, {{16.0, 644.0}, {343.0, 68.0}}, label: '공유 읽기 방식'
+                          Other, 0x119f47c00, {{342.0, 74.0}, {30.0, 593.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                            Other, 0x119f45f40, {{369.0, 77.0}, {3.0, 352.5}}
+                          Other, 0x119f46bc0, {{342.0, 74.0}, {30.0, 593.0}}, label: '수직 스크롤 막대, 2페이지', value: 0%
+                            Other, 0x119f461c0, {{369.0, 77.0}, {3.0, 352.5}}
+                Other, 0x119f47d40, {{0.0, 0.0}, {375.0, 667.0}}
+                  Other, 0x119f46800, {{0.0, 0.0}, {375.0, 667.0}}
+    Window, 0x119f46a80, {{0.0, 0.0}, {375.0, 667.0}}
+      Other, 0x119f46d00, {{0.0, 0.0}, {375.0, 667.0}}
+        Other, 0x119f46940, {{0.0, 0.0}, {375.0, 667.0}}
+Path to element:
+ →Application, 0x119f3d400, pid: 49735, label: 'Skill UI 2915629e'
+Query chain:
+ →Find: Target Application 'com.inkflow.native.validation.skilluieceb64bafa2a4421ba1007e22915629e'
+  Output: {
+    Application, 0x119f452c0, pid: 49735, label: 'Skill UI 2915629e'
+  }
+)
+    t =   157.46s Tear Down
+    t =   157.46s     Find the Target Application 'com.inkflow.native.validation.skilluieceb64bafa2a4421ba1007e22915629e'
+    t =   157.56s     Added attachment named 'Final state - ko accessibility'
+    t =   157.56s     Requesting snapshot of accessibility hierarchy for app with pid 49735
+    t =   157.75s     Requesting snapshot of accessibility hierarchy for app with pid 49735
+    t =   157.80s     Added attachment named 'Final state - ko accessibility accessibility tree'
+    t =   157.80s     Terminate com.inkflow.native.validation.skilluieceb64bafa2a4421ba1007e22915629e:49735
+Test Case '-[SkillUIUITests.SkillImportTests testSmallPhoneKorean]' failed (159.119 seconds).
+Test Suite 'SkillImportTests' failed at 2026-12-03 07:52:57.736.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 648.653 (648.656) seconds
+Test Suite 'SkillUIUITests.xctest' failed at 2026-12-03 07:52:57.737.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 648.653 (648.657) seconds
+Test Suite 'Selected tests' failed at 2026-12-03 07:52:57.738.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 648.653 (648.658) seconds
+2026-12-03 07:53:18.219 xcodebuild[46152:8703461] [MT] IDETestOperationsObserverDebug: 671.146 elapsed -- Testing started completed.
+2026-12-03 07:53:18.219 xcodebuild[46152:8703461] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 07:53:18.219 xcodebuild[46152:8703461] [MT] IDETestOperationsObserverDebug: 671.146 sec, +671.146 sec -- end
+
+Test session results, code coverage, and logs:
+	/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.3ZIGTg/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult
+
+** TEST FAILED **
+
+Testing started
+Skill UI exit status: 65
+Skill UI evidence (preserved): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.3ZIGTg
+Requested result bundle: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.3ZIGTg/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult

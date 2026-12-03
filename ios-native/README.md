@@ -73,10 +73,12 @@ Supported now:
 - A **PDFKit** reader with native page gestures and zoom.
 - **AVSpeechSynthesizer** for the text selection/remaining TXT or current PDF page;
   speech stops when leaving the reader or deactivating the app.
-- A frozen reading-context panel. The shared-core scheme lists the existing KMP
-  skills and explicitly prepares a bounded request locally through
-  `InkflowCoreApi` → `AiContextAssembler`. Opening, selecting, reading, and restoring
-  never invoke a provider.
+- A frozen reading-context panel. The shared-core scheme lists built-in and
+  locally stored custom KMP Skills and explicitly prepares a bounded request
+  through `InkflowCoreApi` → `AiContextAssembler`. Its custom Skills sheet offers
+  paste preview, explicit copy-on-conflict confirmation and JSON/Markdown text
+  export/share. Opening, selecting, importing, reading and restoring never invoke
+  a provider. See the source scope and limits below; this is not M7 acceptance.
 
 This foundation does **not** implement general EPUB rendering, Android database or
 sync compatibility, background speech, PDF OCR, AI provider configuration/sending,
@@ -103,9 +105,11 @@ validating that state is covered by host tests. No reader is auto-opened on
 launch. Import reports are transient; successfully imported files/index entries
 persist independently of the report.
 
-The language resolver is explicit: CN/TW/HK/MO/SG map to zh-Hans, JP to ja, KR to
-ko, and US/GB/AU/CA/NZ/IE to en. Other regions fall through to the enumerated zone
-IDs in `AppPreferences.swift`. Unknown zones, arbitrary GMT offsets and broad
+The language resolver is explicit: CN/TW/HK/MO map to zh-Hans, JP to ja, KR to
+ko, and US/GB/AU/CA/NZ/IE to en. SG has no region override, and
+`Asia/Singapore` has no time-zone override. Unmapped regions fall through to the
+enumerated zone IDs in `AppPreferences.swift`, then supported system language
+tags, then English. Unknown zones, arbitrary GMT offsets and broad
 `Asia/*` prefixes are not guessed. Raw language tags are checked in order, with
 `zh` variants mapped to the supported Simplified Chinese UI. The four languages
 are declared in `Info.plist`; application copy is a typed four-column table.
@@ -346,20 +350,71 @@ same XCFramework's device slice. No build phase invokes Gradle behind the scenes
 
 ### Shared API and ownership
 
-`InkflowCoreApi.readingSkills()` projects `ReadingSkillRegistry`. Explicit
-`prepareReadingRequest(...)` validates registered skill/workload, authorization,
-UTF-16 offsets, and visible selection end, then uses `AiRequest` and the existing
-`AiContextAssembler`. Fractional progress is calculated from the captured
-chapter/page and offset; only preceding visible source enters the prompt.
-Preparation has no network or persistence side effects.
+`InkflowCoreApi.readingSkills()` projects `ReadingSkillRegistry`.
+`withStoredReadingSkills(storedDefinitions)` returns a new immutable configured
+facade using `SkillCodec.decodeStored`; it does not mutate the original facade.
+Its registry and assembler are reused for catalog lookup, import preview/merge,
+JSON/Markdown export and preparation. The shared `previewReadingSkills`,
+`mergeReadingSkills` and `exportReadingSkill` operations do not write files or
+call a provider. Swift retains this configured facade in `SharedCoreBridge`
+instead of decoding definitions or assembling prompts itself.
 
-The returned request can later be sent with `InkflowCoreApi.execute(request,
-gateway, onDelta)`, which delegates to **AiRequestGateway** for authorization,
-provider routing, bounded fallback, token usage, and stream delivery. A future iOS
-transport/provider settings implementation must plug into that gateway. This app
-ships no transport and makes no claim of model sending. Task/evidence/mutation
-features remain with the existing shared domain and need platform persistence
-before being exposed here; the starter creates no parallel implementation.
+Explicit `prepareReadingRequest(...)` validates registered skill/workload,
+authorization, UTF-16 offsets and visible selection end, then uses `AiRequest`
+and the existing `AiContextAssembler`. Fractional progress is calculated from
+the captured chapter/page and offset; only preceding visible source enters the
+prompt. Preparation has no network or persistence side effects.
+
+The returned request captures the complete skill definition. Future sending via
+`InkflowCoreApi.execute(request, gateway, onDelta)` checks equality against the
+gateway assembler's registry before calling **AiRequestGateway**. A matching ID
+with changed instructions or metadata, or a missing skill, is rejected before
+transport. `requestAssembler()` supplies the configured facade's assembler for
+gateway construction, preserving custom instructions during reassembly. The
+gateway retains authorization, routing, preflight, bounded fallback, usage and
+stream delivery. This guard covers facade-prepared execution; it does not change
+every direct gateway caller. A future iOS transport must use that boundary.
+Task/evidence/mutation features remain with the existing shared domain and need
+platform persistence before being exposed here.
+
+### M7 custom Skills: current source scope (2026-12-03)
+
+This describes the shared-workspace implementation, not final tests or milestone
+acceptance. In the SharedCore reader context panel, **Custom Skills** opens a
+paste-only JSON/Markdown sheet. Shared `SkillCodec` validation limits imports to
+64 KiB UTF-8 and 16,000 instruction characters per skill. Preview displays the
+name, ID, summary, full instructions and conflict notice without saving. Changing
+the pasted text, cancelling or closing the sheet invalidates the pending preview.
+Selecting a method or opening a panel never prepares or sends a model request;
+only explicit **Prepare** assembles the local result.
+
+Explicit confirmation re-reads disk, revalidates the captured input against the
+latest registry and merges through `SkillImportPreview` with `overwrite = false`.
+Built-in IDs become custom copies; duplicate custom IDs receive unique copy IDs.
+`NativeSkillStore` atomically writes only portable custom definitions/metadata to
+Application Support at `NativeReadingSkills/skills.json` (2 MiB storage limit),
+with its directory excluded from device backups. Only a successful write
+publishes the new configured bridge used by the picker and subsequent Prepare.
+Malformed/future/oversized or invalid UTF-8 files are preserved and reported;
+failed reloads or confirmations keep the previously working in-memory registry.
+
+Each custom method offers JSON and Markdown export as selectable text and a
+system share sheet. Export contains method definitions only, with no provider
+credentials/configuration, conversations, book source, reading state or task
+authorization. Built-in display titles follow the four interface languages;
+custom titles/instructions and stable IDs remain verbatim. Source-only builds
+have no replacement registry/codec and cannot import or prepare Skills.
+
+Absent from this iOS increment: Skill file/Files or WiFi import, existing-method
+editing or overwrite UI, persistence of global defaults or per-book bindings,
+Skill ZIP backup/WebDAV synchronization, and provider configuration/sending.
+The context picker starts at `reading.general` and is transient; saved method
+definitions do not save a selection or book binding. The shared APIs and Android
+features do not imply iOS parity. Skill metadata cannot grant tools, mutation
+rights, generation scope or unread access; local Prepare keeps the existing
+captured reading/UTF-16/spoiler limits. The app has no provider transport.
+
+The [2026-12-03 Skill acceptance](validation/2026-12-03/custom-skills/acceptance.md) records the fresh bounded results, screenshots, retained failed attempts and explicit gaps. Four-language workflows passed on small iPhone and iPad; true system large-text behavior remains unverified despite the temporary root font request.
 
 ## Tests and reproducibility
 
@@ -405,11 +460,12 @@ ios-native/scripts/test_foundation.sh
 
 This builds an isolated temporary Swift package using the exact locked
 ZIPFoundation 0.9.21 dependency; it does not execute SwiftUI, UIKit pagination,
-PDF rendering or speech. The iOS test target now contains 82 source-only-compatible
-methods plus four `SharedCoreBridgeTests` methods enabled when the real InkflowCore
-module is available. Those four execute the actual Kotlin registry, precise
-reading/spoiler boundary, authorization/unknown-identifier rejection and UTF-16
-validation, plus the Swift bridge's local-preparation display. They neither
+PDF rendering or speech. The earlier 82-source-only/four-bridge count is a historical snapshot. The
+current Skill increment has 11 store and seven bridge/display test methods
+when the real InkflowCore module is available, plus a source-only unavailability
+test. They execute the actual Kotlin registry, configured Skill persistence and
+export, precise reading/spoiler boundary, authorization/unknown-identifier
+rejection and UTF-16 validation, plus the Swift bridge's local-preparation display. They neither
 configure a provider nor call the gateway's execution method. The earlier 41-test
 foundation record and 77-test EPUB record are historical snapshots; see
 `VALIDATION.md` for the fresh search-slice evidence.

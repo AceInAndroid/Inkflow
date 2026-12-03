@@ -1,6 +1,6 @@
 # Inkflow native AI migration contract
 
-Updated 2026-11-28. The Flutter gateway cannot be called from the standalone
+Updated 2026-12-03. The Flutter gateway cannot be called from the standalone
 KMP/Android application. Native P0 first introduces the same reusable boundaries;
 features must extend these rather than instantiate another provider pipeline.
 
@@ -271,3 +271,75 @@ only those keys, not their values, source witnesses, user text or prompts. Old v
 rows without the optional field remain readable as empty; invalid arrays and a changed
 key list within the same attempt are rejected. Diagnostic failures cannot authorize,
 reroute, retry or stop an otherwise valid request.
+
+
+## M7 custom Skills: configured core and iOS local increment (2026-12-03)
+
+This section records the current shared-workspace source boundary, not final test
+results or M7 acceptance. It extends `ReadingSkillRegistry`, `SkillCodec`,
+`SkillImportPreview`, `InkflowCoreApi` and the existing request gateway; iOS does
+not introduce another decoder, registry, prompt assembler or provider pipeline.
+
+### Immutable configured facade and exact gateway guard
+
+`InkflowCoreApi.withStoredReadingSkills(storedDefinitions)` validates storage
+through `SkillCodec.decodeStored` and returns a new facade with its own registry
+and `AiContextAssembler`. The original facade remains unchanged. Catalog lookup,
+preview, merge, export and request preparation use that configured registry.
+`previewReadingSkills` uses the shared bounded codec and conflict preview;
+`mergeReadingSkills(preview, overwrite)` returns portable custom definitions for
+platform confirmation/storage without mutating the facade or writing files.
+`exportReadingSkill` uses the same JSON/Markdown codec. Import is limited to
+64 KiB UTF-8 and 16,000 instruction characters per skill; stored definitions have
+a separate 2 MiB limit. Invalid, unsupported or future storage is rejected.
+
+`prepareReadingRequest` captures the exact `ReadingSkill` definition alongside
+the immutable request. `InkflowCoreApi.execute` requires the gateway assembler's
+registry entry to equal that complete definition, including its schema version
+and metadata, before entering `AiRequestGateway.execute`. Matching only the ID
+is insufficient: a missing or changed definition fails before transport rather
+than silently substituting `reading.general` or different instructions. This is
+a guard on facade-prepared execution, not a new rule for every direct gateway
+caller. A platform gateway can use `requestAssembler()` from the configured
+facade to retain the same registry during reassembly; provider routing,
+preflight, observers, authorization, retries and usage stay with the gateway.
+
+### iOS preview, confirmation, copies, export and local store
+
+The SharedCore reader's context panel owns `NativeSkillStore`; its
+`SharedCoreBridge` retains an immutable configured core. The custom Skills sheet
+accepts pasted JSON or constrained Markdown text, shows title/ID/summary/full
+instructions and conflict notice, and requires explicit confirmation. Preview,
+cancel, opening the sheet and selecting a method have no storage or model side
+effects. Editing the pasted input invalidates its preview; cancellation,
+replacement or a failed preview cannot leave an older confirmation active.
+
+Confirmation re-reads current disk definitions, revalidates the captured input
+against that registry and calls the shared merge with `overwrite = false`.
+Built-in IDs become custom copies; conflicting custom IDs receive unique copy
+IDs. Existing methods are never replaced by this UI. Only portable custom
+method definitions/metadata are atomically written to Application Support at
+`NativeReadingSkills/skills.json`, in a directory excluded from device backups.
+The store publishes the new configured bridge only after the write succeeds,
+so subsequent explicit local Prepare uses the saved definitions. Malformed,
+future, oversized or invalid UTF-8 storage is preserved with an error; a failed
+reload/confirmation retains the previously working in-memory registry.
+
+Custom methods can be exported as shared-codec JSON or Markdown into selectable
+text and the system share sheet. Exports contain method data only, not provider
+configuration/credentials, conversations, book text, task grants or reading
+state. Built-in display names use the four interface languages without changing
+IDs or user-authored names/instructions. Source-only builds expose no substitute
+Skill implementation and cannot import or prepare requests.
+
+### Limits of this increment
+
+The iOS increment has no Skill file/Files or WiFi import, existing-method editing
+or overwrite UI, persisted global defaults or per-book bindings, Skill ZIP backup
+or WebDAV synchronization, or provider configuration/sending. The picker is
+transient and starts at `reading.general`; persisting definitions does not
+persist a selection or binding. Shared APIs and Android synchronization features
+do not establish those iOS capabilities. Skill metadata grants no tools,
+provider choice, mutation authority, generation scope or unread access. Explicit
+Prepare remains local and uses the existing captured reading/UTF-16/spoiler
+checks; ordinary reading, preview, confirmation and export never send a request.

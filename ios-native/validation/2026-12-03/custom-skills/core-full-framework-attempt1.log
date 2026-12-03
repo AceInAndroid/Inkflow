@@ -1,0 +1,41 @@
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :core:assembleInkflowCoreDebugXCFramework
+> Task :core:assembleDebugWatchosSimulatorFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:assembleDebugMacosFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:assembleDebugWatchosFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:assembleDebugTvosSimulatorFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:assembleDebugTvosFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :core:compileTestKotlinJvm UP-TO-DATE
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses UP-TO-DATE
+> Task :core:compileKotlinIosArm64
+> Task :core:compileKotlinIosSimulatorArm64
+> Task :core:jvmTest
+> Task :core:linkDebugFrameworkIosSimulatorArm64
+> Task :core:linkDebugFrameworkIosArm64
+> Task :core:assembleDebugIosSimulatorFatFrameworkForInkflowCoreXCFramework SKIPPED
+> Task :core:assembleDebugIosFatFrameworkForInkflowCoreXCFramework SKIPPED
+
+> Task :core:assembleInkflowCoreDebugXCFramework
+xcframework successfully written out to: /Users/bingzhang/Documents/code/anx-reader/android/core/build/XCFrameworks/debug/InkflowCore.xcframework
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7s
+10 actionable tasks: 7 executed, 3 up-to-date
+Configuration cache entry stored.

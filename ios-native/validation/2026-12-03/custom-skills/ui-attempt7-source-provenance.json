@@ -1,0 +1,109 @@
+[
+  {
+    "source": "ios-native/InkflowNative/AppPreferences.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/AppPreferences.swift",
+    "sha256": "c43ca37fb85011424b7e632b987f935f5e8344987c384e0f8e85ee420b8c8b34"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubArchive.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubArchive.swift",
+    "sha256": "037b81166c7b69221aa1b078edb589bc5c53075bd4897ad1488cccd9d3d386ac"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubModels.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubModels.swift",
+    "sha256": "cc6ac554c60e0250b10047254f02bac214fd1fb06d82c72e75b1fc4328d970ba"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubRaster.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubRaster.swift",
+    "sha256": "eac3c2e5fbb701f48276ca6524127909a8b3277feffee00c793a6d9bba00e2ee"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubReaderView.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubReaderView.swift",
+    "sha256": "b6f92437580c4fb602b6185a5e48d2110d132dcb87b664898f444f77143d0874"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubSearch.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubSearch.swift",
+    "sha256": "666ead40b3ca32041584a5396357438cf342a3ec54ca21f0705dd297bdb2d18a"
+  },
+  {
+    "source": "ios-native/InkflowNative/EpubXML.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/EpubXML.swift",
+    "sha256": "548be596ebfc7a4024b5d5e33ae759c611eff90e6ac0428aa85ed357ffd62c6b"
+  },
+  {
+    "source": "ios-native/InkflowNative/HomeView.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/HomeView.swift",
+    "sha256": "71e61138ff52d60ed8345454ddc59fd5642cf3a135f9c5fa0b9eaabd5460d20c"
+  },
+  {
+    "source": "ios-native/InkflowNative/InkflowNativeApp.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/InkflowNativeApp.swift",
+    "intentionalChange": "Synthetic @main mounts real production ContextPreparationView; language environment declarations retained",
+    "sourceSha256": "640563e970e524abe48bf40331194f2af71cf033e3e6546cde8b256a295885ff",
+    "temporarySha256": "13f31398a08060a05fe4897a139fb83d6f96dce4d189891be0f8112efe4aebca"
+  },
+  {
+    "source": "ios-native/InkflowNative/InterfaceStrings.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/InterfaceStrings.swift",
+    "sha256": "328995575c05dead99d8746c0e314e6b2a0ee56aff07eec0fba04970b7cc7c0c"
+  },
+  {
+    "source": "ios-native/InkflowNative/LibraryStore.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/LibraryStore.swift",
+    "sha256": "3851e5c296b109846f78692125a74e5db8d0df019f0279c51aa1f34abd659a76"
+  },
+  {
+    "source": "ios-native/InkflowNative/NativeReaderViews.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/NativeReaderViews.swift",
+    "sha256": "17feb2453de7dd2e6c8bccfeac0094f070d915d7ff5394997e96b638ad033265"
+  },
+  {
+    "source": "ios-native/InkflowNative/NativeRootView.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/NativeRootView.swift",
+    "sha256": "e398f6b54300573caacc5b60856de5bff7412044063aebef46785fda677fafc7"
+  },
+  {
+    "source": "ios-native/InkflowNative/NativeSkillLibraryView.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/NativeSkillLibraryView.swift",
+    "sha256": "1f6a7fb22a403fcf699a4ec9050882f2a8ee1081c60dfc2c53294fdaba66a6b1"
+  },
+  {
+    "source": "ios-native/InkflowNative/NativeSkillStore.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/NativeSkillStore.swift",
+    "sha256": "be606ee1b04ffbda2849ee74aaf3f1eeb6b378064064ba82b4db9e69334c6f2f"
+  },
+  {
+    "source": "ios-native/InkflowNative/ReaderView.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/ReaderView.swift",
+    "sha256": "d13c69b4050705636877ac7c52ba401b08c71cd665acfa184d6b72f6e383153f"
+  },
+  {
+    "source": "ios-native/InkflowNative/ReadingLocation.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/ReadingLocation.swift",
+    "sha256": "52429d319811a34128a2fc974b603ee3559c77cf20af4aa91bb73974a89c46ed"
+  },
+  {
+    "source": "ios-native/InkflowNative/SharedCoreBridge.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/SharedCoreBridge.swift",
+    "sha256": "2b20c1083885de2e590ac23c667abbf95fbde84f768101afb0b71d3712c1245e"
+  },
+  {
+    "source": "ios-native/InkflowNative/SpeechController.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/SpeechController.swift",
+    "sha256": "5a6406f08c4bae9097510a02fbc57b989f49b347174da4d13967543c615d0915"
+  },
+  {
+    "source": "ios-native/InkflowNative/TextPageLayout.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/InkflowNative/TextPageLayout.swift",
+    "sha256": "7b834b668afc64ab110215efe4c43fd7d61e6b86f4d7fd7645e2b04c1edc9401"
+  },
+  {
+    "source": "ios-native/scripts/private_epub_ui/SkillImportTests.swift",
+    "temporaryCopy": "/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.omcGJU/SkillImportTests.swift",
+    "sha256": "9ad2ad8fbcf4f40348a24a82f5ba4213cb9398331795bc1baef49948d1d553a3"
+  }
+]

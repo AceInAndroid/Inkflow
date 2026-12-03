@@ -1,0 +1,26 @@
+[
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib",
+    "sha256": "cacb6fa390221db60f84ad1f610a06e92a2b5a0f9a208e6d4f2b50e621410728"
+  },
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative",
+    "sha256": "62b65ed90f64cd99bb8c65dd9dfe0add76ce45c9996b07368c76307cfa347747"
+  },
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/__preview.dylib",
+    "sha256": "fc3745cd46e7cdc8d43258fcbd7c1abcbd9205e7a05560e77262bce55151aca4"
+  },
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/Frameworks/libXCTestSwiftSupport.dylib",
+    "sha256": "a4601a142ac364369fe3baeb4ecdf2fbf325547f1be7d433dee2903be27b7be6"
+  },
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/Frameworks/libXCTestBundleInject.dylib",
+    "sha256": "941e82f580632daa7d375f60e0bf666c95872f80bff511d88999426dea921abd"
+  },
+  {
+    "path": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests",
+    "sha256": "c104166bccfd4bc658e5fb4b9e142872529ae0e02693685d536740beed9159ff"
+  }
+]

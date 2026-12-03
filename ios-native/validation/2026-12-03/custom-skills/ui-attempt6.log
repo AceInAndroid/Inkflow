@@ -1,0 +1,9 @@
+Skill UI evidence: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5
+Skill UI build-for-testing: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-skill-ui.M7FNCk/derived
+Skill UI phone: D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4 (test-without-building; /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5/skill-ui-phone-D512BDD0-2ADF-417D-9FF8-1CA577F8AEE4.xcresult)
+Skill UI ipad: 22439CA5-0334-4DA2-962E-EB544555CA17 (test-without-building; /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5/skill-ui-ipad-22439CA5-0334-4DA2-962E-EB544555CA17.xcresult)
+Skill UI phone failed (65); see its preserved test log.
+Skill UI ipad failed (65); see its preserved test log.
+Skill UI exit status: 65
+Skill UI evidence (preserved): /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5
+Requested result bundle: /var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T//inkflow-skill-ui.Pw4DX5/skill-ui-ipad-22439CA5-0334-4DA2-962E-EB544555CA17.xcresult

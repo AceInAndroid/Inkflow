@@ -1,0 +1,54 @@
+[
+  {
+    "source": "android/app/build/outputs/apk/standard/debug/app-standard-debug.apk",
+    "artifact": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/m7-custom-skills/app-standard-debug.apk",
+    "sha256": "26aa58f2f425772284ba5a15803b08a0934516f646f47bab702b12e4928c6722",
+    "bytes": 34904289
+  },
+  {
+    "source": "android/app/build/outputs/apk/fullOcr/debug/app-fullOcr-debug.apk",
+    "artifact": "/Users/bingzhang/.codex/artifacts/inkflow/2026-12-03/m7-custom-skills/app-fullOcr-debug.apk",
+    "sha256": "ea5dc0380854bdc9810e779705ec8e832707a8cbb699107648140b2a48079460",
+    "bytes": 95928113
+  },
+  {
+    "framework": "android/core/build/XCFrameworks/debug/InkflowCore.xcframework/ios-arm64-simulator/InkflowCore.framework/InkflowCore",
+    "sha256": "1d50c8759c7698f51b7eab08d178e18b4e30c5e15c12ea026ab6fba0d3ce1b82",
+    "bytes": 26772528
+  },
+  {
+    "framework": "android/core/build/XCFrameworks/debug/InkflowCore.xcframework/ios-arm64/InkflowCore.framework/InkflowCore",
+    "sha256": "85c042d03dac25e96065686d25b6b59532bb7ad112eb859a3ad0730f1e633425",
+    "bytes": 26816240
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative",
+    "sha256": "62b65ed90f64cd99bb8c65dd9dfe0add76ce45c9996b07368c76307cfa347747",
+    "bytes": 40352
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib",
+    "sha256": "54f0e12c73506bc82ee082c45e43023abb80eaefe29608c25f38350e4b46a3a4",
+    "bytes": 10443192
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-check/Build/Products/SharedCore-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests",
+    "sha256": "c104166bccfd4bc658e5fb4b9e142872529ae0e02693685d536740beed9159ff",
+    "bytes": 2044272
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative",
+    "sha256": "eff6fbfcf0e683c482ab2fd31c98db11ff5d3bca059d55d543e9fb636099ef62",
+    "bytes": 40352
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/InkflowNative.debug.dylib",
+    "sha256": "aaa914dc86dabfae069cc7fca98afbd8aa44368448e35ba2f5570d26d43947fc",
+    "bytes": 4225416
+  },
+  {
+    "runtimeArtifact": "/tmp/inkflow-m7-custom-skills-source/Build/Products/Debug-iphonesimulator/InkflowNative.app/PlugIns/InkflowNativeTests.xctest/InkflowNativeTests",
+    "sha256": "c5dac66161b57dfb9c4eab9a9db2bda4880a47caef65a1bb33e530b0b5ffa39d",
+    "bytes": 1832848
+  }
+]

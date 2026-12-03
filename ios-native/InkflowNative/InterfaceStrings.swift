@@ -16,9 +16,36 @@ enum InterfaceText: CaseIterable {
     case invalidBookQuery, bookSearchResults, stopSearch, bookSearchFailed
     case jumpToPage, pageNumber, page, retry, defaultQuestion
 
+    case customSkills, importSkill, skillPasteHelp, skillPreview, skillConfirmImport, skillPreviewNotice, skillConflictCopy, skillInstructions, skillSaved, skillStorageError, skillImportError, skillExportJson, skillExportMarkdown, skillExported, skillUnavailable, skillGeneral, skillSocratic, skillArgument, skillCharacters, skillHistory, skillLanguage, skillRecap, skillConcepts, skillCritical, skillReflect
+
     func text(_ language: InterfaceLanguage) -> String {
         let values: (String, String, String, String)
         switch self {
+        case .customSkills: values = ("Custom reading methods", "自定义阅读方法", "カスタム読書メソッド", "사용자 독서 방법")
+        case .importSkill: values = ("Import a reading method", "导入阅读方法", "読書メソッドを読み込む", "독서 방법 가져오기")
+        case .skillPasteHelp: values = ("Paste Skill JSON or Markdown, up to 64 KiB.", "粘贴 Skill JSON 或 Markdown，上限 64 KiB。", "Skill の JSON または Markdown を貼り付けてください（最大64 KiB）。", "Skill JSON 또는 Markdown을 붙여 넣으세요. 최대 64 KiB입니다.")
+        case .skillPreview: values = ("Preview import", "预览导入", "読み込みをプレビュー", "가져오기 미리보기")
+        case .skillConfirmImport: values = ("Confirm import", "确认导入", "読み込みを確認", "가져오기 확인")
+        case .skillPreviewNotice: values = ("Review the method before saving. Importing does not send a question or grant access to unread text, the network, code execution or writing notes.", "保存前请检查阅读方法。导入不会发送问题，也不会授予读取未读正文、联网、执行代码或写入笔记的权限。", "保存前に内容を確認してください。読み込みで質問は送信されず、未読本文・ネットワークへのアクセス、コード実行、ノート書き込みの権限も付与されません。", "저장하기 전에 내용을 확인하세요. 가져와도 질문을 전송하거나 읽지 않은 본문, 네트워크, 코드 실행, 노트 쓰기 권한을 부여하지 않습니다.")
+        case .skillConflictCopy: values = ("Existing IDs will be saved as separate copies.", "已有相同 ID 的方法会另存为副本。", "同じ ID がある場合は別のコピーとして保存します。", "같은 ID가 있으면 별도 사본으로 저장합니다.")
+        case .skillInstructions: values = ("Instructions", "方法说明", "メソッドの指示", "방법 설명")
+        case .skillSaved: values = ("Reading methods saved", "阅读方法已保存", "読書メソッドを保存しました", "독서 방법을 저장했습니다")
+        case .skillStorageError: values = ("Reading methods could not be loaded or saved. Existing data has been preserved.", "无法读取或保存阅读方法，已有数据已保留。", "読書メソッドを読み込み・保存できません。既存データは保持されています。", "독서 방법을 읽거나 저장할 수 없습니다. 기존 데이터는 보존되었습니다.")
+        case .skillImportError: values = ("This reading method could not be imported. Check its format and size.", "无法导入此阅读方法，请检查格式和大小。", "読書メソッドを読み込めません。形式とサイズを確認してください。", "독서 방법을 가져올 수 없습니다. 형식과 크기를 확인하세요.")
+        case .skillExportJson: values = ("Export JSON", "导出 JSON", "JSON を書き出す", "JSON 내보내기")
+        case .skillExportMarkdown: values = ("Export Markdown", "导出 Markdown", "Markdown を書き出す", "Markdown 내보내기")
+        case .skillExported: values = ("Exported reading method", "导出的阅读方法", "書き出した読書メソッド", "내보낸 독서 방법")
+        case .skillUnavailable: values = ("Reading method import requires the linked shared core.", "导入阅读方法需要接入共享核心。", "読書メソッドの読み込みには共有コアが必要です。", "독서 방법을 가져오려면 공유 코어가 연결되어 있어야 합니다.")
+        case .skillGeneral: values = ("General reading", "通用阅读", "一般読書", "일반 읽기")
+        case .skillSocratic: values = ("Socratic reading", "苏格拉底教学", "対話で学ぶ", "문답식 읽기")
+        case .skillArgument: values = ("Argument analysis", "论证拆解", "論証分析", "논증 분석")
+        case .skillCharacters: values = ("Character tracking", "人物追踪", "登場人物を追う", "등장인물 추적")
+        case .skillHistory: values = ("Historical context", "史料核查", "史料の確認", "사료 확인")
+        case .skillLanguage: values = ("Close language reading", "外语精读", "外国語の精読", "외국어 정독")
+        case .skillRecap: values = ("Chapter recap", "章节回顾", "章の振り返り", "장 복습")
+        case .skillConcepts: values = ("Concept connections", "概念梳理", "概念の整理", "개념 정리")
+        case .skillCritical: values = ("Critical reading", "批判阅读", "批判的読書", "비판적 읽기")
+        case .skillReflect: values = ("Reading reflection", "阅读反思", "読書の省察", "독서 성찰")
         case .searchThisBook: values = ("Search this book", "搜索本书", "この本を検索", "이 책 검색")
         case .bookSearchPrompt: values = ("Exact text in this book", "输入本书原文", "この本の原文を入力", "이 책의 원문 입력")
         case .bookSearchHelp: values = ("Local text only. Case-sensitive exact match, 1–256 UTF-16 units; up to 200 results. Searching does not move your reading position.", "仅搜索本书本地文本，区分大小写、按原文精确匹配，限 1–256 个 UTF-16 单位；最多显示 200 项。搜索不会移动阅读位置。", "本のローカル本文のみ。大文字・小文字を区別する原文の完全一致（1〜256 UTF-16 単位）、最大200件。検索で読書位置は移動しません。", "책의 로컬 본문만 검색합니다. 대소문자를 구분하는 원문 일치(1–256 UTF-16 단위), 최대 200건. 검색은 읽기 위치를 옮기지 않습니다.")

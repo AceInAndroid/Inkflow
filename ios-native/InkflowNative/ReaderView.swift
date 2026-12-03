@@ -152,7 +152,8 @@ struct ReaderView: View {
 
 struct ContextPreparationView: View {
     let context: CapturedReadingContext
-    private let bridge = SharedCoreBridge()
+    @StateObject private var skillStore = NativeSkillStore()
+    @State private var managingSkills = false
     @Environment(\.interfaceLanguage) private var language
     @Environment(\.dismiss) private var dismiss
     @State private var skill = "reading.general"
@@ -171,12 +172,18 @@ struct ContextPreparationView: View {
                     Text(InterfaceText.localPreparation.text(language))
                         .font(.caption).foregroundStyle(.secondary)
                 }
-                if bridge.isLinked {
+                if skillStore.isAvailable {
                     Section(InterfaceText.readingMethod.text(language)) {
-                        Picker(InterfaceText.skill.text(language), selection: $skill) { ForEach(bridge.skills()) { Text($0.title).tag($0.id) } }
+                        Picker(InterfaceText.skill.text(language), selection: $skill) { ForEach(skillStore.skills) { Text($0.displayTitle(language)).tag($0.id) } }
+                            .accessibilityIdentifier("reading.skill")
                         TextField(InterfaceText.question.text(language), text: $prompt, axis: .vertical)
-                        Button(InterfaceText.prepare.text(language)) { result = bridge.prepare(context, prompt: prompt, skillID: skill) }
+                        Button(InterfaceText.prepare.text(language)) { result = skillStore.bridge.prepare(context, prompt: prompt, skillID: skill) }
                             .disabled(prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        Button(InterfaceText.customSkills.text(language)) { managingSkills = true }
+                            .accessibilityIdentifier("reading.customSkills")
+                        if skillStore.error != nil {
+                            Text(InterfaceText.skillStorageError.text(language)).foregroundStyle(.red)
+                        }
                     }
                 } else {
                     Section(InterfaceText.sourceOnly.text(language)) {
@@ -184,8 +191,10 @@ struct ContextPreparationView: View {
                     }
                 }
                 if !result.isEmpty { Section(InterfaceText.prepared.text(language)) { Text(result).textSelection(.enabled).font(.callout) } }
-            }.navigationTitle(InterfaceText.readingContext.text(language))
+            }.accessibilityIdentifier("reading.context.form")
+                .navigationTitle(InterfaceText.readingContext.text(language))
                 .toolbar { ToolbarItem(placement: .confirmationAction) { Button(InterfaceText.done.text(language)) { dismiss() } } }
         }.presentationDetents([.medium, .large])
+            .sheet(isPresented: $managingSkills) { NativeSkillLibraryView(store: skillStore) }
     }
 }
