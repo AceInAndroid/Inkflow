@@ -1,0 +1,5 @@
+{
+  "android/core/src/commonMain/kotlin/com/aceinandroid/inkflow/core/ai/ChapterSelfTestContract.kt": "e8cb176be28f1f911b66bb1d932808dfd4fff13094a929239b95b48f472ea771",
+  "android/core/src/commonMain/kotlin/com/aceinandroid/inkflow/core/ai/ChapterSelfTestJson.kt": "43141ac950e539954c988c3803ac45bf3b3dd24ac45e7e124db85fe9578b5209",
+  "android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/ChapterSelfTestContractTest.kt": "4efe6f491c854af9039541ce8c67a34966af31bd7c4e2a144b6d79d17bbcf34f"
+}

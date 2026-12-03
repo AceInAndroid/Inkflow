@@ -245,3 +245,10 @@ iOS 本机 Skill 界面正在独立验收；此核心增量不代表 M7 或 M0�
 ## M7 iOS 本机 Skill 管理增量（2026-12-03）
 
 本机粘贴 JSON/Markdown、完整预览/确认、同 ID 副本、原子保存、JSON/Markdown 导出及配置后的本地请求准备已接入；损坏/未来/超限存储保留。四语内置展示名使用稳定 ID，自定义内容不翻译；不发模型请求。真实 SharedCore 的 iPhone/iPad 定向 XCTest 各18/18，source-only拒绝边界1/1；UI最终四语操作链路两设备各4/4，零失败。截图核对发现根视图请求的 accessibility3 未确证传入弹窗，因此真实系统大字号不计通过。保存失败的磁盘事件及此前 UI 驱动失败全部保留。Files/WiFi、持久绑定、备份同步、provider发送/任务及完整平台对齐继续待实现。详见[本批验收](../../ios-native/validation/2026-12-03/custom-skills/acceptance.md)。不放行 M7 或 M0—M7 整体。
+
+
+## M5 章节自测结构与来源契约增量（2026-12-03）
+
+共享层增加只读版本化输出校验：三题各覆盖回忆/结构/反思、每题3–5答案加不确定，限制JSON/文本预算并复用既有Evidence解析和冻结已读边界。专项20/20、完整core437/437通过，零跳过；独立静态复查未发现具体缺陷。见[契约](../architecture/chapter-self-test-contract.md)及[分项验收](../../android/validation/2026-12-03/chapter-self-test/acceptance.md)。
+
+教练仍禁用；注册请求、调度、授权写入、v22适配、作答反馈和平台UI尚未接入。本批不是可安装教练功能，也不放行M5/M7或M0–M7整体。

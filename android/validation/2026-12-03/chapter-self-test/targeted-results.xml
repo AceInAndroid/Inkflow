@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2026-12-03T01:11:47.516Z" hostname="MacBook-Air-5.local" time="0.094">
+  <properties/>
+  <testcase name="threeToFiveAnswersPlusUnsureAndMultipleChoiceAreSupported[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.046"/>
+  <testcase name="identitiesSurviveQuestionOptionReorderingAndRepeatedParsing[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.002"/>
+  <testcase name="unsureExitAndCorrectReferencesAreValidatedWithoutGrading[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.005"/>
+  <testcase name="surrogateSplittingAtEitherChunkBoundaryIsRejected[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="fabricatedTinyEmptyAndCrossChunkEvidenceRejectTheEntireResult[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.003"/>
+  <testcase name="validOutputHasThreeQuestionsAndResolvedOriginalEvidence[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="everyModelSourceIdentityMustMatchTheFrozenInput[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.002"/>
+  <testcase name="changedWholeChapterInvalidatesEvenAnUnchangedEvidenceChunk[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="safeQuoteCannotLaunderAnUnreadChunkTail[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.0"/>
+  <testcase name="idsAreStrictUniqueAndNeverRepairedOrCoerced[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.003"/>
+  <testcase name="corruptChunksAndOversizedSlicesCannotSupplyEvidence[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="textAndOutputBudgetsRejectOversizeBlankControlsAndInvalidUnicode[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.008"/>
+  <testcase name="unreadOrUnknownExactBoundariesAndNonFiniteProgressFailClosed[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="purposeCoverageIsStructuralAndIndependentOfOrderAndQuestionText[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.0"/>
+  <testcase name="normalizedEvidenceReturnsOriginalUtf16SliceAfterEmojiAndWhitespace[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="malformedMissingDuplicateAndFutureSchemaFieldsFailClosed[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.005"/>
+  <testcase name="duplicateQuestionTextUsesTheSameDisplayNormalizationAsOptions[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.002"/>
+  <testcase name="questionCountIsExactAndNoInvalidRowCanBeDropped[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.001"/>
+  <testcase name="optionCountsAndDisplayDuplicatesAreRejected[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.007"/>
+  <testcase name="missingMalformedUnknownAndDuplicatePurposesFailClosed[jvm]" classname="com.aceinandroid.inkflow.core.ai.ChapterSelfTestContractTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
