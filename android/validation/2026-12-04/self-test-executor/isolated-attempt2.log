@@ -1,0 +1,170 @@
+Reusing configuration cache.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preStandardDebugUnitTestBuild UP-TO-DATE
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :app:generateStandardDebugResValues UP-TO-DATE
+> Task :app:javaPreCompileStandardDebugUnitTest UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:createStandardDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:generateFullOcrDebugBuildConfig UP-TO-DATE
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:processJvmMainResources SKIPPED
+> Task :app:preFullOcrDebugUnitTestBuild UP-TO-DATE
+> Task :app:checkStandardDebugAarMetadata UP-TO-DATE
+> Task :app:preStandardDebugAndroidTestBuild SKIPPED
+> Task :app:createFullOcrDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:generateFullOcrDebugResValues UP-TO-DATE
+> Task :app:extractDeepLinksStandardDebug UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebug UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugUnitTest UP-TO-DATE
+> Task :app:extractDeepLinksFullOcrDebug UP-TO-DATE
+> Task :app:processStandardDebugMainManifest UP-TO-DATE
+> Task :app:processStandardDebugManifest UP-TO-DATE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :app:generateFullOcrDebugResources UP-TO-DATE
+> Task :app:mapStandardDebugSourceSetPaths UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:packageFullOcrDebugResources UP-TO-DATE
+> Task :app:parseFullOcrDebugLocalResources UP-TO-DATE
+> Task :app:processStandardDebugManifestForPackage UP-TO-DATE
+> Task :app:preFullOcrDebugAndroidTestBuild SKIPPED
+> Task :app:generateStandardDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mergeStandardDebugResources UP-TO-DATE
+> Task :app:mapStandardDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:checkStandardDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestManifest UP-TO-DATE
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :app:checkFullOcrDebugAarMetadata UP-TO-DATE
+> Task :app:mapFullOcrDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestManifest UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResValues UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:mapFullOcrDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugResources UP-TO-DATE
+> Task :app:processStandardDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugMainManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifest UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :app:processFullOcrDebugManifestForPackage UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugResources UP-TO-DATE
+> Task :app:compileFullOcrDebugKotlin UP-TO-DATE
+> Task :app:compileStandardDebugKotlin UP-TO-DATE
+> Task :app:processFullOcrDebugJavaRes
+> Task :app:processStandardDebugJavaRes
+> Task :app:compileStandardDebugJavaWithJavac
+> Task :app:compileFullOcrDebugJavaWithJavac
+> Task :app:bundleStandardDebugClassesToCompileJar
+> Task :app:bundleStandardDebugClassesToRuntimeJar
+> Task :app:bundleFullOcrDebugClassesToCompileJar
+> Task :app:bundleFullOcrDebugClassesToRuntimeJar
+> Task :core:compileTestKotlinJvm
+> Task :app:compileStandardDebugUnitTestKotlin
+> Task :app:compileStandardDebugAndroidTestKotlin
+> Task :app:compileFullOcrDebugUnitTestKotlin
+> Task :app:compileFullOcrDebugAndroidTestKotlin
+
+> Task :core:compileTestKotlinJvm
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/AiRequestPreflightTest.kt:19:37 The corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses
+> Task :app:compileStandardDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processStandardDebugUnitTestJavaRes
+> Task :app:compileFullOcrDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processFullOcrDebugUnitTestJavaRes
+
+> Task :app:testStandardDebugUnitTest
+
+NativeEpubOriginalPreviewPolicyTest > megabyteCssIdentifiersWithoutFunctionsStayBoundedInlineAndLinked FAILED
+    org.junit.runners.model.TestTimedOutException at NativeEpubOriginalPreviewPolicyTest.kt:301
+
+> Task :core:jvmTest
+
+> Task :app:testFullOcrDebugUnitTest
+
+NativeEpubOriginalPreviewPolicyTest > megabyteCssIdentifiersWithoutFunctionsStayBoundedInlineAndLinked FAILED
+    org.junit.runners.model.TestTimedOutException at NativeEpubOriginalPreviewPolicyTest.kt:305
+
+> Task :app:testStandardDebugUnitTest FAILED
+
+317 tests completed, 1 failed, 1 skipped
+
+> Task :app:testFullOcrDebugUnitTest
+
+317 tests completed, 1 failed, 1 skipped
+
+> Task :app:testFullOcrDebugUnitTest FAILED
+
+> Task :app:compileStandardDebugAndroidTestKotlin
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeAiPersistenceTest.kt:36:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEnglishDictionaryTest.kt:29:36 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEnglishDictionaryTest.kt:62:36 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:589:62 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:710:38 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativePortablePreferenceStateResetTest.kt:88:65 Type argument for reified type parameter 'T' was inferred to the intersection of ['Comparable<*>' & 'Serializable']. Reification of an intersection type results in the common supertype being used. This may lead to subtle issues and an explicit type argument is encouraged. This will become an error in a future release. See https://youtrack.jetbrains.com/issue/KT-71420.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceObservationUiTest.kt:734:98 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceSettingsUiTest.kt:150:89 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineReaderDeviceTest.kt:463:101 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineUiDeviceTest.kt:623:84 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/translate/NativeTranslationAdapterTest.kt:80:28 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderCrossPageSelectionDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderTouchHighlightDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+
+> Task :app:compileFullOcrDebugAndroidTestKotlin
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeAiPersistenceTest.kt:36:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEnglishDictionaryTest.kt:29:36 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeEnglishDictionaryTest.kt:62:36 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:589:62 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:710:38 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativePortablePreferenceStateResetTest.kt:88:65 Type argument for reified type parameter 'T' was inferred to the intersection of ['Comparable<*>' & 'Serializable']. Reification of an intersection type results in the common supertype being used. This may lead to subtle issues and an explicit type argument is encouraged. This will become an error in a future release. See https://youtrack.jetbrains.com/issue/KT-71420.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceObservationUiTest.kt:734:98 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceSettingsUiTest.kt:150:89 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineReaderDeviceTest.kt:463:101 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineUiDeviceTest.kt:623:84 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/translate/NativeTranslationAdapterTest.kt:80:28 'fun create(contentType: MediaType?, content: String): ResponseBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderCrossPageSelectionDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderTouchHighlightDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:testStandardDebugUnitTest'.
+> There were failing tests. See the report at: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/build/reports/tests/testStandardDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:testFullOcrDebugUnitTest'.
+> There were failing tests. See the report at: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/build/reports/tests/testFullOcrDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+==============================================================================
+
+BUILD FAILED in 4m 11s
+71 actionable tasks: 19 executed, 52 up-to-date
+Configuration cache entry reused.

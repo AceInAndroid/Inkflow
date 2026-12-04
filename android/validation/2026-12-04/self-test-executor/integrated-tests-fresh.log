@@ -1,0 +1,81 @@
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :core:compileTestKotlinJvm UP-TO-DATE
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :core:jvmTestClasses UP-TO-DATE
+> Task :core:jvmTest
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :app:checkStandardDebugAarMetadata UP-TO-DATE
+> Task :app:generateStandardDebugResValues UP-TO-DATE
+> Task :app:mapStandardDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :app:mergeStandardDebugResources UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:createStandardDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksStandardDebug UP-TO-DATE
+> Task :app:processStandardDebugMainManifest UP-TO-DATE
+> Task :app:processStandardDebugManifest UP-TO-DATE
+> Task :app:processStandardDebugManifestForPackage UP-TO-DATE
+> Task :app:processStandardDebugResources UP-TO-DATE
+> Task :app:compileStandardDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:compileStandardDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleStandardDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleStandardDebugClassesToCompileJar UP-TO-DATE
+> Task :app:compileStandardDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preStandardDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileStandardDebugUnitTest UP-TO-DATE
+> Task :app:compileStandardDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processStandardDebugJavaRes UP-TO-DATE
+> Task :app:processStandardDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testStandardDebugUnitTest
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :app:generateFullOcrDebugBuildConfig UP-TO-DATE
+> Task :app:checkFullOcrDebugAarMetadata UP-TO-DATE
+> Task :app:generateFullOcrDebugResValues UP-TO-DATE
+> Task :app:mapFullOcrDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugResources UP-TO-DATE
+> Task :app:packageFullOcrDebugResources UP-TO-DATE
+> Task :app:parseFullOcrDebugLocalResources UP-TO-DATE
+> Task :app:createFullOcrDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksFullOcrDebug UP-TO-DATE
+> Task :app:processFullOcrDebugMainManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifestForPackage UP-TO-DATE
+> Task :app:processFullOcrDebugResources UP-TO-DATE
+> Task :app:compileFullOcrDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebug UP-TO-DATE
+> Task :app:compileFullOcrDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleFullOcrDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleFullOcrDebugClassesToCompileJar UP-TO-DATE
+> Task :app:compileFullOcrDebugUnitTestKotlin UP-TO-DATE
+> Task :app:preFullOcrDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugUnitTest UP-TO-DATE
+> Task :app:compileFullOcrDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processFullOcrDebugJavaRes UP-TO-DATE
+> Task :app:processFullOcrDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testFullOcrDebugUnitTest
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 28s
+53 actionable tasks: 4 executed, 49 up-to-date

@@ -1,0 +1,112 @@
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :app:testStandardDebugUnitTest :app:testFullOcrDebugUnitTest :app:compileStandardDebugAndroidTestKotlin :app:compileFullOcrDebugAndroidTestKotlin
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :app:generateStandardDebugBuildConfig UP-TO-DATE
+> Task :core:compileKotlinJvm UP-TO-DATE
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses UP-TO-DATE
+> Task :core:jvmJar UP-TO-DATE
+> Task :app:checkStandardDebugAarMetadata UP-TO-DATE
+> Task :app:generateStandardDebugResValues UP-TO-DATE
+> Task :core:compileTestKotlinJvm UP-TO-DATE
+> Task :app:mapStandardDebugSourceSetPaths UP-TO-DATE
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :app:generateStandardDebugResources UP-TO-DATE
+> Task :core:jvmTestClasses UP-TO-DATE
+> Task :app:mergeStandardDebugResources UP-TO-DATE
+> Task :core:jvmTest UP-TO-DATE
+> Task :app:createStandardDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksStandardDebug UP-TO-DATE
+> Task :app:packageStandardDebugResources UP-TO-DATE
+> Task :app:parseStandardDebugLocalResources UP-TO-DATE
+> Task :app:javaPreCompileStandardDebug UP-TO-DATE
+> Task :app:preStandardDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileStandardDebugUnitTest UP-TO-DATE
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :app:processStandardDebugMainManifest UP-TO-DATE
+> Task :app:processStandardDebugManifest UP-TO-DATE
+> Task :app:generateFullOcrDebugBuildConfig UP-TO-DATE
+> Task :app:processStandardDebugManifestForPackage UP-TO-DATE
+> Task :app:checkFullOcrDebugAarMetadata UP-TO-DATE
+> Task :app:generateFullOcrDebugResValues UP-TO-DATE
+> Task :app:processStandardDebugResources UP-TO-DATE
+> Task :app:mapFullOcrDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateFullOcrDebugResources UP-TO-DATE
+> Task :app:compileStandardDebugKotlin UP-TO-DATE
+> Task :app:compileStandardDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleStandardDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:bundleStandardDebugClassesToCompileJar UP-TO-DATE
+> Task :app:compileStandardDebugUnitTestKotlin UP-TO-DATE
+> Task :app:compileStandardDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processStandardDebugJavaRes UP-TO-DATE
+> Task :app:processStandardDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testStandardDebugUnitTest UP-TO-DATE
+> Task :app:packageFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeFullOcrDebugResources UP-TO-DATE
+> Task :app:parseFullOcrDebugLocalResources UP-TO-DATE
+> Task :app:extractDeepLinksFullOcrDebug UP-TO-DATE
+> Task :app:createFullOcrDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebug UP-TO-DATE
+> Task :app:preFullOcrDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileFullOcrDebugUnitTest UP-TO-DATE
+> Task :app:preStandardDebugAndroidTestBuild SKIPPED
+> Task :app:processFullOcrDebugMainManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifest UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestManifest UP-TO-DATE
+> Task :app:processFullOcrDebugManifestForPackage UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:checkStandardDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mapStandardDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :app:generateStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processFullOcrDebugResources UP-TO-DATE
+> Task :app:mergeStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:processStandardDebugAndroidTestResources UP-TO-DATE
+> Task :app:compileStandardDebugAndroidTestKotlin
+> Task :app:preFullOcrDebugAndroidTestBuild SKIPPED
+> Task :app:processFullOcrDebugAndroidTestManifest
+> Task :app:generateFullOcrDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :app:checkFullOcrDebugAndroidTestAarMetadata
+> Task :app:generateFullOcrDebugAndroidTestResValues UP-TO-DATE
+> Task :app:mapFullOcrDebugAndroidTestSourceSetPaths
+> Task :app:generateFullOcrDebugAndroidTestResources
+> Task :app:mergeFullOcrDebugAndroidTestResources
+> Task :app:processFullOcrDebugAndroidTestResources
+> Task :app:compileFullOcrDebugKotlin
+> Task :app:processFullOcrDebugJavaRes UP-TO-DATE
+> Task :app:compileFullOcrDebugJavaWithJavac UP-TO-DATE
+> Task :app:bundleFullOcrDebugClassesToCompileJar
+> Task :app:bundleFullOcrDebugClassesToRuntimeJar
+> Task :app:compileFullOcrDebugUnitTestKotlin
+> Task :app:compileFullOcrDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processFullOcrDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:testFullOcrDebugUnitTest
+> Task :app:compileFullOcrDebugAndroidTestKotlin
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeAiPersistenceTest.kt:36:25 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'File?'.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:589:62 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeNextReadingActionUiDeviceTest.kt:710:38 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceObservationUiTest.kt:734:98 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReaderPreferenceSettingsUiTest.kt:150:89 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineReaderDeviceTest.kt:463:101 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/NativeReadingOutlineUiDeviceTest.kt:623:84 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderCrossPageSelectionDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///Users/bingzhang/Documents/code/anx-reader/android/app/src/androidTest/kotlin/com/aceinandroid/inkflow/ui/reader/ReaderTouchHighlightDeviceTest.kt:63:95 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+
+[Incubating] Problems report is available at: file:///Users/bingzhang/Documents/code/anx-reader/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 49s
+71 actionable tasks: 14 executed, 57 up-to-date
+Configuration cache entry stored.

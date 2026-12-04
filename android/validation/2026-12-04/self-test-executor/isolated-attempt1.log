@@ -1,0 +1,138 @@
+Calculating task graph as no cached configuration is available for tasks: :core:jvmTest :app:testStandardDebugUnitTest :app:testFullOcrDebugUnitTest :app:compileStandardDebugAndroidTestKotlin :app:compileFullOcrDebugAndroidTestKotlin
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preBuild UP-TO-DATE
+> Task :core:kmpPartiallyResolvedDependenciesChecker
+> Task :app:preStandardDebugUnitTestBuild UP-TO-DATE
+> Task :app:preStandardDebugBuild UP-TO-DATE
+> Task :core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:preFullOcrDebugBuild UP-TO-DATE
+> Task :core:jvmProcessResources NO-SOURCE
+> Task :core:processJvmMainResources SKIPPED
+> Task :core:jvmTestProcessResources NO-SOURCE
+> Task :core:processJvmTestResources SKIPPED
+> Task :app:generateFullOcrDebugResValues
+> Task :app:javaPreCompileStandardDebug
+> Task :app:createStandardDebugCompatibleScreenManifests
+> Task :app:javaPreCompileStandardDebugUnitTest
+> Task :app:generateStandardDebugResValues
+> Task :app:generateStandardDebugBuildConfig
+> Task :app:generateFullOcrDebugBuildConfig
+> Task :app:createFullOcrDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFullOcrDebug
+> Task :app:extractDeepLinksStandardDebug
+> Task :app:javaPreCompileFullOcrDebug
+> Task :app:preFullOcrDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateFullOcrDebugResources
+> Task :app:generateStandardDebugResources
+> Task :app:mapStandardDebugSourceSetPaths
+> Task :app:processStandardDebugMainManifest
+> Task :app:packageStandardDebugResources
+> Task :app:processStandardDebugManifest
+> Task :app:checkStandardDebugAarMetadata
+> Task :app:processStandardDebugManifestForPackage
+> Task :app:preStandardDebugAndroidTestBuild SKIPPED
+> Task :app:javaPreCompileFullOcrDebugUnitTest
+> Task :app:checkStandardDebugAndroidTestAarMetadata
+> Task :app:generateStandardDebugAndroidTestResValues
+> Task :app:mapStandardDebugAndroidTestSourceSetPaths
+> Task :app:generateStandardDebugAndroidTestResources
+> Task :app:processStandardDebugAndroidTestManifest
+> Task :app:generateStandardDebugAndroidTestBuildConfig
+> Task :app:preFullOcrDebugAndroidTestBuild SKIPPED
+> Task :app:mapFullOcrDebugSourceSetPaths
+> Task :app:checkFullOcrDebugAndroidTestAarMetadata
+> Task :app:generateFullOcrDebugAndroidTestResValues
+> Task :app:checkFullOcrDebugAarMetadata
+> Task :app:processFullOcrDebugAndroidTestManifest
+> Task :app:generateFullOcrDebugAndroidTestResources
+> Task :app:mapFullOcrDebugAndroidTestSourceSetPaths
+> Task :app:generateFullOcrDebugAndroidTestBuildConfig
+> Task :app:parseStandardDebugLocalResources
+> Task :app:packageFullOcrDebugResources
+> Task :app:processFullOcrDebugMainManifest
+> Task :app:processFullOcrDebugManifest
+> Task :app:processFullOcrDebugManifestForPackage
+> Task :app:mergeFullOcrDebugAndroidTestResources
+> Task :app:parseFullOcrDebugLocalResources
+> Task :app:mergeStandardDebugAndroidTestResources
+> Task :app:processFullOcrDebugAndroidTestResources
+> Task :app:processStandardDebugAndroidTestResources
+> Task :app:mergeStandardDebugResources
+> Task :app:processStandardDebugResources
+> Task :app:mergeFullOcrDebugResources
+> Task :app:processFullOcrDebugResources
+> Task :core:compileKotlinJvm
+> Task :core:compileJvmMainJava NO-SOURCE
+> Task :core:jvmMainClasses
+> Task :core:jvmJar
+> Task :core:compileTestKotlinJvm
+> Task :app:compileFullOcrDebugKotlin
+> Task :app:compileStandardDebugKotlin
+
+> Task :core:compileTestKotlinJvm
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/core/src/commonTest/kotlin/com/aceinandroid/inkflow/core/ai/AiRequestPreflightTest.kt:19:37 The corresponding parameter in the supertype 'Continuation' is named 'result'. This may cause problems when calling this function with named arguments.
+
+> Task :core:compileJvmTestJava NO-SOURCE
+> Task :core:jvmTestClasses
+
+> Task :core:jvmTest
+
+AiPreferenceAdoptionTest[jvm] > onlyRegisteredInteractiveReadingConsultsTypedProjection[jvm] FAILED
+    java.lang.AssertionError at AiPreferenceAdoptionTest.kt:51
+
+442 tests completed, 1 failed
+
+> Task :core:jvmTest FAILED
+
+> Task :app:compileFullOcrDebugKotlin
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:61:35 'static field FLAG_HANDLES_MEDIA_BUTTONS: Int' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:61:78 'static field FLAG_HANDLES_TRANSPORT_CONTROLS: Int' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:167:67 'constructor(p0: Context!): Notification.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:182:50 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:183:46 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:205:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:214:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:227:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:343:90 'val scale: Float' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:65:45 'fun create(contentType: MediaType?, content: ByteArray, offset: Int = ..., byteCount: Int = ...): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:96:65 'fun create(contentType: MediaType?, content: ByteArray, offset: Int = ..., byteCount: Int = ...): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:110:32 'fun create(contentType: MediaType?, file: File): RequestBody' is deprecated. Moved to extension function. Put the 'file' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeAiClient.kt:46:31 'fun create(contentType: MediaType?, content: String): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/translate/NativeTranslationAdapter.kt:95:50 'fun create(contentType: MediaType?, content: String): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+
+> Task :app:compileStandardDebugKotlin
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:61:35 'static field FLAG_HANDLES_MEDIA_BUTTONS: Int' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:61:78 'static field FLAG_HANDLES_TRANSPORT_CONTROLS: Int' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:167:67 'constructor(p0: Context!): Notification.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:182:50 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NarrationPlaybackService.kt:183:46 'constructor(p0: Int, p1: CharSequence!, p2: PendingIntent?): Notification.Action.Builder' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:205:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:214:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:227:30 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/NativeEpubFragmentRenderer.kt:343:90 'val scale: Float' is deprecated. Deprecated in Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:65:45 'fun create(contentType: MediaType?, content: ByteArray, offset: Int = ..., byteCount: Int = ...): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:96:65 'fun create(contentType: MediaType?, content: ByteArray, offset: Int = ..., byteCount: Int = ...): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/WebDavTransport.kt:110:32 'fun create(contentType: MediaType?, file: File): RequestBody' is deprecated. Moved to extension function. Put the 'file' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/ai/NativeAiClient.kt:46:31 'fun create(contentType: MediaType?, content: String): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+w: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/app/src/main/kotlin/com/aceinandroid/inkflow/translate/NativeTranslationAdapter.kt:95:50 'fun create(contentType: MediaType?, content: String): RequestBody' is deprecated. Moved to extension function. Put the 'content' argument first to fix Java.
+
+[Incubating] Problems report is available at: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':core:jvmTest'.
+> There were failing tests. See the report at: file:///private/var/folders/sx/688jp_316pdf2_crtd6lnvv80000gn/T/inkflow-commit-check.ups_sy37/android/core/build/reports/tests/jvmTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 2m 44s
+55 actionable tasks: 55 executed
+Configuration cache entry stored.

@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "baselineCommit": "102e66e7",
+  "integrationCommit": "bcc921ac2d8a11d3a96220d45792879a5827c46e",
+  "isolatedSelfTestSnapshot": {
+    "scope": "Pre-integration staged self-test files only; excludes the unified-agent workstream. Not acceptance of bcc921ac.",
+    "results": {
+      "core/build/test-results/jvmTest": {
+        "totals": {
+          "tests": 442,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "failures": []
+      },
+      "app/build/test-results/testStandardDebugUnitTest": {
+        "totals": {
+          "tests": 317,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 1
+        },
+        "failures": [
+          {
+            "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewPolicyTest",
+            "method": "megabyteCssIdentifiersWithoutFunctionsStayBoundedInlineAndLinked",
+            "message": "org.junit.runners.model.TestTimedOutException: test timed out after 4000 milliseconds"
+          }
+        ]
+      },
+      "app/build/test-results/testFullOcrDebugUnitTest": {
+        "totals": {
+          "tests": 317,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 1
+        },
+        "failures": [
+          {
+            "class": "com.aceinandroid.inkflow.NativeEpubOriginalPreviewPolicyTest",
+            "method": "megabyteCssIdentifiersWithoutFunctionsStayBoundedInlineAndLinked",
+            "message": "org.junit.runners.model.TestTimedOutException: test timed out after 4000 milliseconds"
+          }
+        ]
+      }
+    }
+  },
+  "flutterCompatibility": {
+    "tests": 8,
+    "failures": 0
+  },
+  "notRun": [
+    "Android instrumented execution (API31/API34)",
+    "Real model or private EPUB",
+    "APK assembly",
+    "Strict lint",
+    "Physical device tests",
+    "User-facing self-test and answer-saving workflow"
+  ],
+  "integratedVerification": {
+    "commit": "bcc921ac2d8a11d3a96220d45792879a5827c46e",
+    "testExecution": "Test task up-to-date checks disabled via a temporary Gradle init script; max-workers=1. Production source unchanged.",
+    "results": {
+      "core/build/test-results/jvmTest": {
+        "totals": {
+          "tests": 451,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "skipped": []
+      },
+      "app/build/test-results/testStandardDebugUnitTest": {
+        "totals": {
+          "tests": 319,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "skipped": [
+          {
+            "class": "com.aceinandroid.inkflow.WebDavServerInteropTest",
+            "method": "apacheAuthenticatedCollectionConditionalUpdateAndDownload",
+            "reason": "Requires a disposable local HTTPS WebDAV server"
+          }
+        ]
+      },
+      "app/build/test-results/testFullOcrDebugUnitTest": {
+        "totals": {
+          "tests": 319,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "skipped": [
+          {
+            "class": "com.aceinandroid.inkflow.WebDavServerInteropTest",
+            "method": "apacheAuthenticatedCollectionConditionalUpdateAndDownload",
+            "reason": "Requires a disposable local HTTPS WebDAV server"
+          }
+        ]
+      }
+    },
+    "instrumentation": "Both flavor AndroidTest Kotlin source sets compiled; no instrumented tests executed."
+  },
+  "logs": {
+    "flutter-compatibility.log": "98c5bbc4e7aa5eb0e8eda030e94e621c680875acec8f0db4c9fe7c120720e62f",
+    "integrated-build.log": "318cf8e9905d51f33e5c3c0c7a1508b8f69238992933898dbb936fdcb129761a",
+    "integrated-tests-fresh.log": "4915e78e11b8aaa680e207b05b4acd076ea1b50f002696a5a3ea80ec9f795558",
+    "isolated-attempt1.log": "bfcaf2e93401d84711a5dd668168171003abbcf538df38cba44bd086a46c5609",
+    "isolated-attempt2.log": "97dc4e322eda4ce809428e5d5c1b8b902e1d293c8f09f18314fc0dbff4cec53e"
+  }
+}
