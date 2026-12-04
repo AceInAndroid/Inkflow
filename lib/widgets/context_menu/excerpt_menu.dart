@@ -165,7 +165,13 @@ class ExcerptMenu extends StatelessWidget {
     final rangeButtonStyle = OutlinedButton.styleFrom(
       minimumSize: Size(48, minimum),
       foregroundColor: bubbleFg,
-      side: BorderSide(color: isEInk ? Colors.black : bubbleDivider),
+      side: BorderSide(
+        color: isEInk ? Colors.black : bubbleDivider,
+        width: isEInk ? 1.2 : 1,
+      ),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
+      ),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
     );
 
@@ -499,37 +505,44 @@ class ExcerptMenu extends StatelessWidget {
       bool highlighted = false,
       double? width,
     }) {
-      final itemColor = highlighted ? accent : fg;
+      final isInvertedEInk = isEInk && highlighted;
+      final itemColor = isInvertedEInk
+          ? Colors.white
+          : (highlighted ? accent : fg);
       return SizedBox(
         width: width,
-        child: InkWell(
-          key: key,
+        child: Material(
+          color: isInvertedEInk ? Colors.black : Colors.transparent,
           borderRadius: BorderRadius.circular(isEInk ? 0 : 10),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minWidth: 46, minHeight: minimum),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(icon, size: 20, color: itemColor),
-                  const SizedBox(height: 3),
-                  Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 11,
-                      height: 1.15,
-                      fontWeight:
-                          highlighted ? FontWeight.w600 : FontWeight.w500,
-                      color: itemColor,
+          child: InkWell(
+            key: key,
+            borderRadius: BorderRadius.circular(isEInk ? 0 : 10),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minWidth: 46, minHeight: minimum),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, size: 20, color: itemColor),
+                    const SizedBox(height: 3),
+                    Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 11,
+                        height: 1.15,
+                        fontWeight:
+                            highlighted ? FontWeight.w600 : FontWeight.w500,
+                        color: itemColor,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -821,6 +834,7 @@ class ExcerptMenu extends StatelessWidget {
             borderRadius: BorderRadius.circular(isEInk ? 0 : 10),
             border: Border.all(
               color: isEInk ? Colors.black : dividerColor,
+              width: isEInk ? 1.2 : 1,
             ),
           ),
           child: Row(

@@ -143,7 +143,27 @@ class StyleWidgetState extends State<StyleWidget> {
               ),
               selected: current == mode,
               showCheckmark: false,
-              side: isEInk ? const BorderSide(color: Colors.black) : null,
+              color: isEInk
+                  ? WidgetStateProperty.resolveWith((states) =>
+                      states.contains(WidgetState.selected)
+                          ? Colors.black
+                          : Colors.white)
+                  : null,
+              shape: isEInk
+                  ? const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    )
+                  : null,
+              side: isEInk
+                  ? const BorderSide(color: Colors.black, width: 1.2)
+                  : null,
+              labelStyle: isEInk
+                  ? TextStyle(
+                      color: current == mode ? Colors.white : Colors.black,
+                      fontWeight:
+                          current == mode ? FontWeight.w700 : FontWeight.w500,
+                    )
+                  : null,
               onSelected: (_) {
                 setState(() {
                   Prefs().pageTurnStyle = mode;
@@ -183,6 +203,18 @@ class StyleWidgetState extends State<StyleWidget> {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(Prefs().eInkMode ? 0 : 12),
           ),
+          enabledBorder: Prefs().eInkMode
+              ? const OutlineInputBorder(
+                  borderRadius: BorderRadius.zero,
+                  borderSide: BorderSide(color: Colors.black, width: 1.2),
+                )
+              : null,
+          focusedBorder: Prefs().eInkMode
+              ? const OutlineInputBorder(
+                  borderRadius: BorderRadius.zero,
+                  borderSide: BorderSide(color: Colors.black, width: 1.8),
+                )
+              : null,
         ),
         onSelected: (FontModel? selected) async {
           if (selected == null) return;
@@ -282,6 +314,7 @@ class StyleWidgetState extends State<StyleWidget> {
   }
 
   Row fontSizeSlider() {
+    final isEInk = Prefs().eInkMode;
     bool enabled = !Prefs().useBookStyles;
     void applyFontSize(double next) {
       final clamped = (next.clamp(0.5, 3.0) * 10).round() / 10.0;
@@ -292,14 +325,20 @@ class StyleWidgetState extends State<StyleWidget> {
       });
     }
 
+    final stepBtnStyle = OutlinedButton.styleFrom(
+      minimumSize: Size(isEInk ? 52 : 44, isEInk ? 48 : 36),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      side: isEInk ? const BorderSide(color: Colors.black, width: 1.2) : null,
+      shape: isEInk
+          ? const RoundedRectangleBorder(borderRadius: BorderRadius.zero)
+          : null,
+    );
+
     return Row(
       children: [
         OutlinedButton(
           onPressed: enabled ? () => applyFontSize(bookStyle.fontSize - 0.1) : null,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(44, 36),
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-          ),
+          style: stepBtnStyle,
           child: const Text('A-'),
         ),
         Expanded(
@@ -314,10 +353,7 @@ class StyleWidgetState extends State<StyleWidget> {
         ),
         OutlinedButton(
           onPressed: enabled ? () => applyFontSize(bookStyle.fontSize + 0.1) : null,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size(44, 36),
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-          ),
+          style: stepBtnStyle,
           child: const Text('A+'),
         ),
       ],

@@ -1335,10 +1335,12 @@ class Reader {
     view.addEventListener('draw-annotation', e => {
       const { draw, annotation } = e.detail
       const { color, type, note, hasIdea } = annotation
+      const eInkMode = Boolean(selectionConfiguration.eInkMode)
       const opts = {
-        color,
+        color: eInkMode ? '#000000' : color,
         writingMode: this.view.renderer.writingMode,
         hasIdea: Boolean(hasIdea),
+        eInkMode,
       }
       if (type === 'highlight') draw(Overlayer.highlight, { ...opts })
       else if (type === 'squiggly') draw(Overlayer.squiggly, { ...opts })
@@ -1824,8 +1826,10 @@ class Reader {
 
   #showBookmarkIcon = (deltaY) => {
     let bookmarkIcon = document.getElementById('bookmark-icon');
+    const isEInk = Boolean(selectionConfiguration.eInkMode);
+    const fill = isEInk ? '#000000' : '#215a8f';
 
-    const bookMarkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 24"><g data-name="Layer 2"><g data-name="bookmark"><rect width="8" height="24" opacity="0"/><path d="M2 21a1 1 0 0 1-.49-.13A1 1 0 0 1 1 20V5.33A2.28 2.28 0 0 1 3.2 3h1.6A2.28 2.28 0 0 1 7 5.33V20a1 1 0 0 1-.5.86 1 1 0 0 1-1 0L4 19.07l-1.5 1.79A1 1 0 0 1 2 21z" fill="#215a8f"/></g></g></svg>`
+    const bookMarkSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 24"><g data-name="Layer 2"><g data-name="bookmark"><rect width="8" height="24" opacity="0"/><path d="M2 21a1 1 0 0 1-.49-.13A1 1 0 0 1 1 20V5.33A2.28 2.28 0 0 1 3.2 3h1.6A2.28 2.28 0 0 1 7 5.33V20a1 1 0 0 1-.5.86 1 1 0 0 1-1 0L4 19.07l-1.5 1.79A1 1 0 0 1 2 21z" fill="${fill}"/></g></g></svg>`
 
     if (!bookmarkIcon) {
       bookmarkIcon = document.createElement('div');
@@ -1839,15 +1843,32 @@ class Reader {
         right: 20px;
         font-size: 24px;
         opacity: 0;
-        transition: opacity 0.2s ease;
+        transition: ${isEInk ? 'none' : 'opacity 0.2s ease'};
         z-index: 1000;
         pointer-events: none;
       `;
       document.body.appendChild(bookmarkIcon);
+    } else {
+      bookmarkIcon.innerHTML = bookMarkSvg;
+      bookmarkIcon.style.transition = isEInk ? 'none' : 'opacity 0.2s ease';
     }
 
     const opacity = Math.min(deltaY / 60, 1);
     bookmarkIcon.style.opacity = opacity;
+  }
+
+  refreshEInkVisuals = () => {
+    const list = this.annotations.get(this.#index)
+    if (list && list.length) {
+      for (const anno of list) {
+        if (anno.type !== 'bookmark') {
+          this.view.addAnnotation(anno)
+        }
+      }
+    }
+    if (this.#bookmarkInfo?.exists) {
+      this.#showBookmarkIcon(60)
+    }
   }
 
   #hideBookmarkIcon = () => {
@@ -2180,10 +2201,14 @@ window.setReaderOverlayState = config => {
 }
 
 window.configureSelection = config => {
+  const prevEInk = Boolean(selectionConfiguration.eInkMode)
   selectionConfiguration = { ...selectionConfiguration, ...(config || {}) }
   selectionControllers.forEach(controller => controller.configure(selectionConfiguration))
   globalThis.reader?.view?.renderer?.setAttribute?.('swipe-to-turn-page',
     String(selectionConfiguration.swipeToTurnPage === true))
+  if (prevEInk !== Boolean(selectionConfiguration.eInkMode)) {
+    globalThis.reader?.refreshEInkVisuals?.()
+  }
   return true
 }
 

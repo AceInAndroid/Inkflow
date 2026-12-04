@@ -37,6 +37,7 @@ class QueryBackCapsule extends StatelessWidget {
           color: isEInk
               ? Colors.black
               : theme.colorScheme.outlineVariant.withValues(alpha: 0.25),
+          width: isEInk ? 1.5 : 1,
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -76,7 +77,11 @@ class QueryBackCapsule extends StatelessWidget {
             ),
           ),
           if (onForward != null) ...[
-            Container(width: 1, height: 18, color: fg.withValues(alpha: 0.2)),
+            Container(
+              width: 1,
+              height: 18,
+              color: isEInk ? Colors.black : fg.withValues(alpha: 0.2),
+            ),
             InkWell(
               key: const ValueKey('query-back-forward'),
               onTap: onForward,
@@ -90,7 +95,11 @@ class QueryBackCapsule extends StatelessWidget {
             ),
           ],
           if (onDismiss != null) ...[
-            Container(width: 1, height: 18, color: fg.withValues(alpha: 0.2)),
+            Container(
+              width: 1,
+              height: 18,
+              color: isEInk ? Colors.black : fg.withValues(alpha: 0.2),
+            ),
             InkWell(
               key: const ValueKey('query-back-dismiss'),
               onTap: onDismiss,

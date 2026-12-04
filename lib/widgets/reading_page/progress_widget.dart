@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/page/book_player/epub_player.dart';
 import 'package:flutter/material.dart';
@@ -39,9 +40,21 @@ class _ProgressWidgetState extends State<ProgressWidget> {
   Widget build(BuildContext context) {
     final player = widget.epubPlayerKey.currentState;
     final theme = Theme.of(context);
+    final isEInk = Prefs().isEInkMode;
     final chapterTitle = player?.chapterTitle ?? '';
     final currentPage = player?.chapterCurrentPage ?? 0;
     final totalPages = player?.chapterTotalPages ?? 0;
+    final navBtnStyle = isEInk
+        ? IconButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.white,
+            side: const BorderSide(color: Colors.black, width: 1.2),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+          )
+        : null;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -59,6 +72,7 @@ class _ProgressWidgetState extends State<ProgressWidget> {
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w600,
+                    color: isEInk ? Colors.black : null,
                   ),
                 ),
               ),
@@ -66,8 +80,8 @@ class _ProgressWidgetState extends State<ProgressWidget> {
               Text(
                 '${(_readProgress * 100).toStringAsFixed(1)}%',
                 style: theme.textTheme.labelLarge?.copyWith(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.w600,
+                  color: isEInk ? Colors.black : theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
@@ -76,6 +90,7 @@ class _ProgressWidgetState extends State<ProgressWidget> {
           Row(
             children: [
               IconButton(
+                style: navBtnStyle,
                 icon: const Icon(Icons.chevron_left_rounded),
                 onPressed: () {
                   player?.prevChapter();
@@ -110,6 +125,7 @@ class _ProgressWidgetState extends State<ProgressWidget> {
                 ),
               ),
               IconButton(
+                style: navBtnStyle,
                 icon: const Icon(Icons.chevron_right_rounded),
                 onPressed: () {
                   player?.nextChapter();
@@ -124,22 +140,32 @@ class _ProgressWidgetState extends State<ProgressWidget> {
               ),
             ],
           ),
-          const SizedBox(height: 4),
-          Row(
-            children: [
-              ProgressDisplay(
-                mainText: currentPage.toString(),
-                subText: L10n.of(context).readingPageCurrentPage,
-              ),
-              ProgressDisplay(
-                mainText: totalPages.toString(),
-                subText: L10n.of(context).readingPageChapterPages,
-              ),
-              ProgressDisplay(
-                mainText: '${(_readProgress * 100).toStringAsFixed(1)}%',
-                subText: L10n.of(context).readingBarProgress,
-              ),
-            ],
+          SizedBox(height: isEInk ? 10 : 4),
+          Container(
+            padding: isEInk ? const EdgeInsets.only(top: 10) : EdgeInsets.zero,
+            decoration: isEInk
+                ? const BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: Colors.black, width: 1),
+                    ),
+                  )
+                : null,
+            child: Row(
+              children: [
+                ProgressDisplay(
+                  mainText: currentPage.toString(),
+                  subText: L10n.of(context).readingPageCurrentPage,
+                ),
+                ProgressDisplay(
+                  mainText: totalPages.toString(),
+                  subText: L10n.of(context).readingPageChapterPages,
+                ),
+                ProgressDisplay(
+                  mainText: '${(_readProgress * 100).toStringAsFixed(1)}%',
+                  subText: L10n.of(context).readingBarProgress,
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/constants/note_annotations.dart';
 import 'package:anx_reader/models/book_note.dart';
 import 'package:anx_reader/utils/time_to_human.dart';
@@ -32,10 +33,13 @@ class BookNoteTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = Color(int.tryParse('0xaa${note.color}') ?? 0xaa555555);
-    final infoStyle = const TextStyle(
+    final isEInk = Prefs().isEInkMode;
+    final iconColor = isEInk
+        ? Colors.black
+        : Color(int.tryParse('0xaa${note.color}') ?? 0xaa555555);
+    final infoStyle = TextStyle(
       fontSize: 14,
-      color: Colors.grey,
+      color: isEInk ? const Color(0xFF222222) : Colors.grey,
     );
 
     return GestureDetector(
@@ -44,7 +48,7 @@ class BookNoteTile extends StatelessWidget {
       onSecondaryTap: onLongPress,
       behavior: HitTestBehavior.opaque,
       child: FilledContainer(
-        color: backgroundColor,
+        color: isEInk ? Colors.white : backgroundColor,
         padding: const EdgeInsets.all(8.0),
         margin: margin,
         child: Row(
@@ -60,8 +64,9 @@ class BookNoteTile extends StatelessWidget {
                 children: [
                   Text(
                     note.content,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
+                      color: isEInk ? Colors.black : null,
                     ),
                   ),
                   if (note.readerNote != null && note.readerNote!.isNotEmpty)
@@ -73,14 +78,17 @@ class BookNoteTile extends StatelessWidget {
                         IntrinsicHeight(
                           child: Row(
                             children: [
-                              const VerticalDivider(
-                                thickness: 3,
+                              VerticalDivider(
+                                thickness: isEInk ? 2.5 : 3,
+                                color: isEInk ? Colors.black : null,
                               ),
                               Expanded(
                                 child: Text(
                                   note.readerNote!,
                                   style: infoStyle.copyWith(
-                                    color: Colors.grey.shade600,
+                                    color: isEInk
+                                        ? Colors.black
+                                        : Colors.grey.shade600,
                                   ),
                                 ),
                               ),
@@ -92,8 +100,9 @@ class BookNoteTile extends StatelessWidget {
                     ),
                   Divider(
                     indent: 4,
-                    height: 3,
-                    color: Colors.grey.shade300,
+                    height: isEInk ? 10 : 3,
+                    thickness: isEInk ? 1 : null,
+                    color: isEInk ? Colors.black : Colors.grey.shade300,
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,

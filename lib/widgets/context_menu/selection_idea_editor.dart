@@ -159,6 +159,7 @@ class _SelectionIdeaEditorState extends State<SelectionIdeaEditor> {
               color: isEInk
                   ? Colors.black
                   : theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+              width: isEInk ? 1.2 : 1,
             ),
           ),
           child: Row(
@@ -220,10 +221,39 @@ class _SelectionIdeaEditorState extends State<SelectionIdeaEditor> {
               ChoiceChip(
                 key: ValueKey('idea-tag-${tag.kind.name}'),
                 showCheckmark: false,
-                avatar: Icon(tag.icon, size: 16),
+                color: isEInk
+                    ? WidgetStateProperty.resolveWith((states) =>
+                        states.contains(WidgetState.selected)
+                            ? Colors.black
+                            : Colors.white)
+                    : null,
+                shape: isEInk
+                    ? const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.zero,
+                      )
+                    : null,
+                avatar: Icon(
+                  tag.icon,
+                  size: 16,
+                  color: isEInk
+                      ? (_selectedTag == tag.kind ? Colors.white : Colors.black)
+                      : null,
+                ),
                 label: Text(tag.label),
+                labelStyle: isEInk
+                    ? TextStyle(
+                        color: _selectedTag == tag.kind
+                            ? Colors.white
+                            : Colors.black,
+                        fontWeight: _selectedTag == tag.kind
+                            ? FontWeight.w600
+                            : FontWeight.w500,
+                      )
+                    : null,
                 selected: _selectedTag == tag.kind,
-                side: isEInk ? const BorderSide(color: Colors.black) : null,
+                side: isEInk
+                    ? const BorderSide(color: Colors.black, width: 1.2)
+                    : null,
                 onSelected: (_) => _toggleTag(tag),
               ),
           ],
@@ -248,6 +278,18 @@ class _SelectionIdeaEditorState extends State<SelectionIdeaEditor> {
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
             ),
+            enabledBorder: isEInk
+                ? const OutlineInputBorder(
+                    borderRadius: BorderRadius.zero,
+                    borderSide: BorderSide(color: Colors.black, width: 1.2),
+                  )
+                : null,
+            focusedBorder: isEInk
+                ? const OutlineInputBorder(
+                    borderRadius: BorderRadius.zero,
+                    borderSide: BorderSide(color: Colors.black, width: 1.8),
+                  )
+                : null,
           ),
         ),
         const SizedBox(height: 16),
@@ -259,6 +301,12 @@ class _SelectionIdeaEditorState extends State<SelectionIdeaEditor> {
                 onPressed: widget.editorUnavailable ? null : widget.onClearIdeaOnly,
                 style: OutlinedButton.styleFrom(
                   minimumSize: Size(48, minHeight),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
+                  ),
+                  side: isEInk
+                      ? const BorderSide(color: Colors.black, width: 1.2)
+                      : null,
                 ),
                 child: Text(l.selectionDeleteIdeaOnly),
               ),

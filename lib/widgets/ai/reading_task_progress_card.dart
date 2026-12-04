@@ -85,11 +85,14 @@ class ReadingTaskProgressCard extends StatelessWidget {
     if (!busy && task == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final l10n = L10n.of(context);
-    final disableAnimations = MediaQuery.disableAnimationsOf(context);
+    final isEInk = theme.colorScheme.primary == Colors.black &&
+        theme.colorScheme.secondary == Colors.black &&
+        theme.colorScheme.surface == Colors.white;
+    final disableAnimations = MediaQuery.disableAnimationsOf(context) || isEInk;
     final current = task;
     if (current == null) {
       return Card(
-        color: theme.colorScheme.surfaceContainerHighest,
+        color: isEInk ? Colors.white : theme.colorScheme.surfaceContainerHighest,
         child: ListTile(
           leading: disableAnimations
               ? const Icon(Icons.hourglass_empty_outlined)
@@ -124,7 +127,7 @@ class ReadingTaskProgressCard extends StatelessWidget {
     final canResume = readingTaskScheduler.canResume(current.id) ||
         (current.type == 'fiction.backfill' && onResume != null);
     return Card(
-      color: theme.colorScheme.surfaceContainerHighest,
+      color: isEInk ? Colors.white : theme.colorScheme.surfaceContainerHighest,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
         child: Column(
@@ -174,7 +177,23 @@ class ReadingTaskProgressCard extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
             const SizedBox(height: 8),
-            LinearProgressIndicator(value: progress),
+            if (isEInk)
+              Container(
+                height: 8,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  border: Border.all(color: Colors.black, width: 1),
+                ),
+                alignment: Alignment.centerLeft,
+                child: FractionallySizedBox(
+                  widthFactor: progress,
+                  heightFactor: 1,
+                  child: const ColoredBox(color: Colors.black),
+                ),
+              )
+            else
+              LinearProgressIndicator(value: progress),
             if (current.status == ReadingTaskStatus.failed)
               Padding(
                 padding: const EdgeInsets.only(top: 8),

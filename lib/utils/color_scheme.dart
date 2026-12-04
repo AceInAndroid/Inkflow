@@ -34,13 +34,34 @@ ThemeData colorSchema(
           primary: Colors.black,
           onPrimary: Colors.white,
           primaryContainer: Colors.black,
-          onPrimaryContainer: Colors.black,
+          onPrimaryContainer: Colors.white,
           secondary: Colors.black,
           onSecondary: Colors.white,
-          secondaryContainer: Color(0xFFE0E0E0),
+          secondaryContainer: Color(0xFFEAEAEA),
           onSecondaryContainer: Colors.black,
+          tertiary: Colors.black,
+          onTertiary: Colors.white,
+          tertiaryContainer: Colors.white,
+          onTertiaryContainer: Colors.black,
+          error: Colors.black,
+          onError: Colors.white,
+          errorContainer: Colors.white,
+          onErrorContainer: Colors.black,
           surface: Colors.white,
           onSurface: Colors.black,
+          onSurfaceVariant: Color(0xFF222222),
+          outline: Colors.black,
+          outlineVariant: Colors.black87,
+          shadow: Colors.transparent,
+          scrim: Colors.transparent,
+          inverseSurface: Colors.black,
+          onInverseSurface: Colors.white,
+          inversePrimary: Colors.white,
+          surfaceContainerLowest: Colors.white,
+          surfaceContainerLow: Colors.white,
+          surfaceContainer: Colors.white,
+          surfaceContainerHigh: Colors.white,
+          surfaceContainerHighest: Colors.white,
         )
       : switch (brightness) {
           Brightness.light => ColorScheme.fromSeed(
@@ -106,32 +127,155 @@ ThemeData colorSchema(
                 )
               : null,
           cardTheme: isEinkMode
-              ? CardThemeData(
+              ? const CardThemeData(
                   elevation: 0,
                   color: Colors.white,
                   surfaceTintColor: Colors.transparent,
                   shape: RoundedRectangleBorder(
-                    side: const BorderSide(color: Colors.black54),
-                    borderRadius: BorderRadius.circular(4),
+                    side: BorderSide(color: Colors.black, width: 1.2),
+                    borderRadius: BorderRadius.zero,
                   ),
                 )
               : null,
-          sliderTheme: const SliderThemeData(year2023: false),
-          progressIndicatorTheme:
-              const ProgressIndicatorThemeData(year2023: false),
+          chipTheme: isEinkMode
+              ? ChipThemeData(
+                  backgroundColor: Colors.white,
+                  selectedColor: Colors.black,
+                  disabledColor: Colors.white,
+                  checkmarkColor: Colors.white,
+                  surfaceTintColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  elevation: 0,
+                  pressElevation: 0,
+                  side: const BorderSide(color: Colors.black, width: 1.2),
+                  shape: const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.zero,
+                  ),
+                  labelStyle: const TextStyle(color: Colors.black),
+                  secondaryLabelStyle: const TextStyle(color: Colors.white),
+                )
+              : null,
+          outlinedButtonTheme: isEinkMode
+              ? OutlinedButtonThemeData(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.black,
+                    backgroundColor: Colors.white,
+                    side: const BorderSide(color: Colors.black, width: 1.2),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    ),
+                    elevation: 0,
+                  ),
+                )
+              : null,
+          filledButtonTheme: isEinkMode
+              ? FilledButtonThemeData(
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    backgroundColor: Colors.black,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.zero,
+                    ),
+                    elevation: 0,
+                  ),
+                )
+              : null,
+          popupMenuTheme: isEinkMode
+              ? const PopupMenuThemeData(
+                  color: Colors.white,
+                  surfaceTintColor: Colors.transparent,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(color: Colors.black, width: 1.5),
+                    borderRadius: BorderRadius.zero,
+                  ),
+                )
+              : null,
+          snackBarTheme: isEinkMode
+              ? const SnackBarThemeData(
+                  backgroundColor: Colors.white,
+                  contentTextStyle: TextStyle(color: Colors.black),
+                  actionTextColor: Colors.black,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    side: BorderSide(color: Colors.black, width: 1.5),
+                    borderRadius: BorderRadius.zero,
+                  ),
+                )
+              : null,
+          tabBarTheme: isEinkMode
+              ? const TabBarThemeData(
+                  labelColor: Colors.black,
+                  unselectedLabelColor: Color(0xFF333333),
+                  indicatorColor: Colors.black,
+                  dividerColor: Colors.black,
+                  indicatorSize: TabBarIndicatorSize.tab,
+                )
+              : null,
+          sliderTheme: isEinkMode
+              ? SliderThemeData(
+                  year2023: false,
+                  activeTrackColor: Colors.black,
+                  inactiveTrackColor: const Color(0xFFCCCCCC),
+                  thumbColor: Colors.black,
+                  overlayShape: SliderComponentShape.noOverlay,
+                )
+              : const SliderThemeData(year2023: false),
+          switchTheme: isEinkMode
+              ? SwitchThemeData(
+                  thumbColor: WidgetStateProperty.resolveWith((states) {
+                    return states.contains(WidgetState.selected)
+                        ? Colors.white
+                        : Colors.black;
+                  }),
+                  trackColor: WidgetStateProperty.resolveWith((states) {
+                    return states.contains(WidgetState.selected)
+                        ? Colors.black
+                        : Colors.white;
+                  }),
+                  trackOutlineColor:
+                      const WidgetStatePropertyAll(Colors.black),
+                  trackOutlineWidth: const WidgetStatePropertyAll(1.5),
+                )
+              : null,
+          progressIndicatorTheme: isEinkMode
+              ? const ProgressIndicatorThemeData(
+                  year2023: false,
+                  color: Colors.black,
+                  linearTrackColor: Color(0xFFD9D9D9),
+                )
+              : const ProgressIndicatorThemeData(year2023: false),
           scaffoldBackgroundColor: gropedBackgroundColor,
-          bottomSheetTheme: BottomSheetThemeData()
-              .copyWith(backgroundColor: gropedBackgroundColor),
-          drawerTheme: DrawerThemeData()
-              .copyWith(backgroundColor: gropedBackgroundColor),
+          bottomSheetTheme: BottomSheetThemeData(
+            backgroundColor: gropedBackgroundColor,
+            elevation: isEinkMode ? 0 : null,
+            surfaceTintColor: isEinkMode ? Colors.transparent : null,
+            shape: isEinkMode
+                ? const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.zero,
+                    side: BorderSide(color: Colors.black, width: 1.5),
+                  )
+                : null,
+          ),
+          drawerTheme: DrawerThemeData(
+            backgroundColor: gropedBackgroundColor,
+            elevation: isEinkMode ? 0 : null,
+            surfaceTintColor: isEinkMode ? Colors.transparent : null,
+            shape: isEinkMode
+                ? const RoundedRectangleBorder(
+                    borderRadius: BorderRadius.zero,
+                    side: BorderSide(color: Colors.black, width: 1.5),
+                  )
+                : null,
+          ),
           dialogTheme: DialogThemeData().copyWith(
             backgroundColor: gropedBackgroundColor,
             elevation: isEinkMode ? 0 : null,
             surfaceTintColor: isEinkMode ? Colors.transparent : null,
             shape: isEinkMode
-                ? RoundedRectangleBorder(
-                    side: const BorderSide(color: Colors.black),
-                    borderRadius: BorderRadius.circular(4),
+                ? const RoundedRectangleBorder(
+                    side: BorderSide(color: Colors.black, width: 1.5),
+                    borderRadius: BorderRadius.zero,
                   )
                 : null,
           ))

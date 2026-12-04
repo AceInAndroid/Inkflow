@@ -102,14 +102,15 @@ export class Overlayer {
         }
         return []
     }
-    static #appendIdeaMarker(g, rects, { color = '#E65100', writingMode } = {}) {
+    static #appendIdeaMarker(g, rects, { color = '#E65100', writingMode, eInkMode = false } = {}) {
         if (!rects || !rects.length) return
+        const strokeColor = eInkMode ? '#000000' : color
         const accent = createSVGElement('g')
         accent.setAttribute('fill', 'none')
-        accent.setAttribute('stroke', color)
-        accent.setAttribute('stroke-width', '1.4')
+        accent.setAttribute('stroke', strokeColor)
+        accent.setAttribute('stroke-width', eInkMode ? '1.5' : '1.4')
         accent.setAttribute('stroke-dasharray', '2.5 3')
-        accent.setAttribute('opacity', '0.85')
+        accent.setAttribute('opacity', eInkMode ? '1' : '0.85')
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr') {
             for (const { right, top, bottom } of rects) {
                 const line = createSVGElement('line')
@@ -124,7 +125,7 @@ export class Overlayer {
             dot.setAttribute('cx', last.right + 3.5)
             dot.setAttribute('cy', last.bottom + 2)
             dot.setAttribute('r', '2.6')
-            dot.setAttribute('fill', color)
+            dot.setAttribute('fill', strokeColor)
             dot.setAttribute('stroke', 'none')
             accent.append(dot)
         } else {
@@ -141,17 +142,18 @@ export class Overlayer {
             dot.setAttribute('cx', last.right + 2)
             dot.setAttribute('cy', last.bottom + 3.5)
             dot.setAttribute('r', '2.6')
-            dot.setAttribute('fill', color)
+            dot.setAttribute('fill', strokeColor)
             dot.setAttribute('stroke', 'none')
             accent.append(dot)
         }
         g.append(accent)
     }
     static underline(rects, options = {}) {
-        const { color = 'red', width: strokeWidth = 2.2, padding = 0.5, writingMode, hasIdea = false } = options
+        const { color = 'red', width: strokeWidth = 2.2, padding = 0.5, writingMode, hasIdea = false, eInkMode = false } = options
+        const effectiveColor = eInkMode ? '#000000' : color
         const g = createSVGElement('g')
         const lines = createSVGElement('g')
-        lines.setAttribute('fill', color)
+        lines.setAttribute('fill', effectiveColor)
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
             for (const { right, top, height } of rects) {
                 const el = createSVGElement('rect')
@@ -159,7 +161,7 @@ export class Overlayer {
                 el.setAttribute('y', top)
                 el.setAttribute('height', height)
                 el.setAttribute('width', strokeWidth)
-                el.setAttribute('rx', strokeWidth / 2)
+                if (!eInkMode) el.setAttribute('rx', strokeWidth / 2)
                 lines.append(el)
             }
         else for (const { left, bottom, width } of rects) {
@@ -168,18 +170,18 @@ export class Overlayer {
             el.setAttribute('y', bottom - strokeWidth / 2 + padding)
             el.setAttribute('height', strokeWidth)
             el.setAttribute('width', width)
-            el.setAttribute('rx', strokeWidth / 2)
+            if (!eInkMode) el.setAttribute('rx', strokeWidth / 2)
             lines.append(el)
         }
         g.append(lines)
-        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color: effectiveColor, writingMode, eInkMode })
         return g
     }
     static dashedUnderline(rects, options = {}) {
-        const { color = 'black', width: strokeWidth = 2, padding = 1, writingMode } = options
+        const { color = 'black', width: strokeWidth = 2, padding = 1, writingMode, eInkMode = false } = options
         const g = createSVGElement('g')
         g.setAttribute('fill', 'none')
-        g.setAttribute('stroke', color)
+        g.setAttribute('stroke', eInkMode ? '#000000' : color)
         g.setAttribute('stroke-width', strokeWidth)
         g.setAttribute('stroke-dasharray', '4 3')
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
@@ -225,11 +227,12 @@ export class Overlayer {
         return g
     }
     static squiggly(rects, options = {}) {
-        const { color = 'red', width: strokeWidth = 2, padding = 0.5, writingMode, hasIdea = false } = options
+        const { color = 'red', width: strokeWidth = 2, padding = 0.5, writingMode, hasIdea = false, eInkMode = false } = options
+        const effectiveColor = eInkMode ? '#000000' : color
         const g = createSVGElement('g')
         const waves = createSVGElement('g')
         waves.setAttribute('fill', 'none')
-        waves.setAttribute('stroke', color)
+        waves.setAttribute('stroke', effectiveColor)
         waves.setAttribute('stroke-width', strokeWidth)
         waves.setAttribute('stroke-linecap', 'round')
         waves.setAttribute('stroke-linejoin', 'round')
@@ -265,30 +268,58 @@ export class Overlayer {
             waves.append(el)
         }
         g.append(waves)
-        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color: effectiveColor, writingMode, eInkMode })
         return g
     }
     static highlight(rects, options = {}) {
-        const { color = 'red', padding = 0, writingMode, hasIdea = false } = options
+        const { color = 'red', padding = 0, writingMode, hasIdea = false, eInkMode = false } = options
+        const effectiveColor = eInkMode ? '#000000' : color
         const g = createSVGElement('g')
         const fills = createSVGElement('g')
-        fills.setAttribute('fill', color)
-        fills.style.opacity = 'var(--overlayer-highlight-opacity, .32)'
-        fills.style.mixBlendMode = 'var(--overlayer-highlight-blend-mode, normal)'
-        const padX = padding + 1.5
-        const padY = padding + 0.5
+        fills.setAttribute('fill', effectiveColor)
+        fills.style.opacity = eInkMode ? '0.12' : 'var(--overlayer-highlight-opacity, .32)'
+        fills.style.mixBlendMode = eInkMode ? 'normal' : 'var(--overlayer-highlight-blend-mode, normal)'
+        const padX = eInkMode ? padding : padding + 1.5
+        const padY = eInkMode ? padding : padding + 0.5
         for (const { left, top, height, width } of rects) {
             const el = createSVGElement('rect')
             el.setAttribute('x', left - padX)
             el.setAttribute('y', top - padY)
             el.setAttribute('height', height + padY * 2)
             el.setAttribute('width', width + padX * 2)
-            el.setAttribute('rx', '3')
-            el.setAttribute('ry', '3')
+            if (!eInkMode) {
+                el.setAttribute('rx', '3')
+                el.setAttribute('ry', '3')
+            }
             fills.append(el)
         }
         g.append(fills)
-        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
+        if (eInkMode) {
+            // Add a crisp 1.2px monochrome baseline so highlights stay unmistakable on 16-gray E-INK.
+            const rules = createSVGElement('g')
+            rules.setAttribute('fill', '#000000')
+            if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr') {
+                for (const { right, top, height } of rects) {
+                    const el = createSVGElement('rect')
+                    el.setAttribute('x', right)
+                    el.setAttribute('y', top)
+                    el.setAttribute('width', '1.2')
+                    el.setAttribute('height', height)
+                    rules.append(el)
+                }
+            } else {
+                for (const { left, bottom, width } of rects) {
+                    const el = createSVGElement('rect')
+                    el.setAttribute('x', left)
+                    el.setAttribute('y', bottom)
+                    el.setAttribute('width', width)
+                    el.setAttribute('height', '1.2')
+                    rules.append(el)
+                }
+            }
+            g.append(rules)
+        }
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color: effectiveColor, writingMode, eInkMode })
         return g
     }
     static outline(rects, options = {}) {

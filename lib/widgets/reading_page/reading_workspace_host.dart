@@ -99,16 +99,39 @@ class ReadingWorkspaceHost extends StatelessWidget {
                   child: TickerMode(
                     enabled: visible,
                     child: Material(
-                      color: Theme.of(context).colorScheme.surface,
-                      elevation: wide ? 0 : 8,
-                      child: SafeArea(
-                        top: !wide && (expanded || keyboard > 0),
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            left: wide && !atBottom ? 1 : 0,
-                            top: !wide || atBottom ? 1 : 0,
+                      color: eInkMode
+                          ? Colors.white
+                          : Theme.of(context).colorScheme.surface,
+                      surfaceTintColor: eInkMode ? Colors.transparent : null,
+                      elevation: (wide || eInkMode) ? 0 : 8,
+                      child: DecoratedBox(
+                        decoration: eInkMode
+                            ? BoxDecoration(
+                                border: Border(
+                                  left: wide && !atBottom
+                                      ? const BorderSide(
+                                          color: Colors.black,
+                                          width: 1.5,
+                                        )
+                                      : BorderSide.none,
+                                  top: !wide || atBottom
+                                      ? const BorderSide(
+                                          color: Colors.black,
+                                          width: 1.5,
+                                        )
+                                      : BorderSide.none,
+                                ),
+                              )
+                            : const BoxDecoration(),
+                        child: SafeArea(
+                          top: !wide && (expanded || keyboard > 0),
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              left: wide && !atBottom ? 1 : 0,
+                              top: !wide || atBottom ? 1 : 0,
+                            ),
+                            child: panel,
                           ),
-                          child: panel,
                         ),
                       ),
                     ),
@@ -133,8 +156,16 @@ class ReadingWorkspaceHost extends StatelessWidget {
                               atBottom ? -details.delta.dy : -details.delta.dx),
                       child: Center(
                         child: atBottom
-                            ? const Divider(height: 1)
-                            : const VerticalDivider(width: 1),
+                            ? Divider(
+                                height: eInkMode ? 1.5 : 1,
+                                thickness: eInkMode ? 1.5 : 1,
+                                color: eInkMode ? Colors.black : null,
+                              )
+                            : VerticalDivider(
+                                width: eInkMode ? 1.5 : 1,
+                                thickness: eInkMode ? 1.5 : 1,
+                                color: eInkMode ? Colors.black : null,
+                              ),
                       ),
                     ),
                   ),

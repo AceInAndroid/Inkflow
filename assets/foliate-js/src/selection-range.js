@@ -527,7 +527,7 @@ export class SelectionRangeController {
     while (svg.firstChild) svg.removeChild(svg.firstChild)
 
     const isEInk = this.eInkMode
-    const fill = isEInk ? 'rgba(0, 0, 0, 0.22)' : 'rgba(59, 130, 246, 0.24)'
+    const fill = isEInk ? 'rgba(0, 0, 0, 0.09)' : 'rgba(59, 130, 246, 0.24)'
     const accent = isEInk ? '#000000' : '#2563EB'
     const radius = isEInk ? 0 : 3
 
@@ -544,7 +544,7 @@ export class SelectionRangeController {
       rectEl.setAttribute('fill', fill)
       if (isEInk) {
         rectEl.setAttribute('stroke', '#000000')
-        rectEl.setAttribute('stroke-width', '1')
+        rectEl.setAttribute('stroke-width', '1.5')
       }
       svg.appendChild(rectEl)
     }

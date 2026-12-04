@@ -800,7 +800,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
       ),
       body: coach.when(
         loading: () => Center(
-          child: Prefs().reduceMotion
+          child: (Prefs().reduceMotion || Prefs().isEInkMode)
               ? const Text('Loading...')
               : const CircularProgressIndicator(),
         ),
@@ -884,11 +884,16 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
     required String subtitle,
     required Widget child,
   }) {
+    final isEInk = Prefs().isEInkMode;
     return Card(
       elevation: 0,
+      color: isEInk ? Colors.white : null,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Theme.of(context).dividerColor),
-        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: isEInk ? Colors.black : Theme.of(context).dividerColor,
+          width: isEInk ? 1.2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -1574,21 +1579,26 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
     bool multiple = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
+    final isEInk = Prefs().isEInkMode;
+    final contentColor = selected ? scheme.onPrimaryContainer : scheme.onSurface;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
         color: selected ? scheme.primaryContainer : Colors.transparent,
         shape: RoundedRectangleBorder(
           side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
+            color: isEInk
+                ? Colors.black
+                : (selected ? scheme.primary : scheme.outlineVariant),
+            width: isEInk ? (selected ? 1.5 : 1.0) : 1.0,
           ),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
         ),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
+            constraints: BoxConstraints(minHeight: isEInk ? 52 : 48),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
@@ -1602,6 +1612,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
                             ? Icons.check_box_outline_blank
                             : Icons.radio_button_unchecked),
                     size: 20,
+                    color: contentColor,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1610,6 +1621,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
+                        color: contentColor,
                         fontWeight:
                             selected ? FontWeight.w700 : FontWeight.w400,
                       ),
@@ -2458,7 +2470,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
       ),
       body: state.when(
         loading: () => Center(
-          child: Prefs().reduceMotion
+          child: (Prefs().reduceMotion || Prefs().isEInkMode)
               ? const Text('Loading...')
               : const CircularProgressIndicator(),
         ),

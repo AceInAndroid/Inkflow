@@ -39,7 +39,9 @@ Future<void> showReadingCatalogSheet({
       context: context,
       barrierDismissible: true,
       barrierLabel: L10n.of(context).readingBarContents,
-      barrierColor: Colors.black.withValues(alpha: 0.32),
+      barrierColor: isEInk
+          ? Colors.transparent
+          : Colors.black.withValues(alpha: 0.32),
       transitionDuration: isEInk
           ? Duration.zero
           : const Duration(milliseconds: 220),
@@ -47,8 +49,16 @@ Future<void> showReadingCatalogSheet({
         alignment: Alignment.centerLeft,
         child: PointerInterceptor(
           child: Material(
-            color: Theme.of(dialogContext).colorScheme.surface,
+            color: isEInk
+                ? Colors.white
+                : Theme.of(dialogContext).colorScheme.surface,
+            surfaceTintColor: isEInk ? Colors.transparent : null,
             elevation: isEInk ? 0 : 8,
+            shape: isEInk
+                ? const Border(
+                    right: BorderSide(color: Colors.black, width: 1.5),
+                  )
+                : null,
             child: SizedBox(
               width: math.min(MediaQuery.sizeOf(dialogContext).width * 0.45, 420),
               height: double.infinity,
@@ -331,6 +341,18 @@ class _ReadingCatalogSheetState extends ConsumerState<ReadingCatalogSheet>
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(isEInk ? 0 : 24),
               ),
+              enabledBorder: isEInk
+                  ? const OutlineInputBorder(
+                      borderRadius: BorderRadius.zero,
+                      borderSide: BorderSide(color: Colors.black, width: 1.2),
+                    )
+                  : null,
+              focusedBorder: isEInk
+                  ? const OutlineInputBorder(
+                      borderRadius: BorderRadius.zero,
+                      borderSide: BorderSide(color: Colors.black, width: 1.8),
+                    )
+                  : null,
             ),
             onChanged: (_) => setState(() {}),
             onSubmitted: (value) {
@@ -344,7 +366,31 @@ class _ReadingCatalogSheetState extends ConsumerState<ReadingCatalogSheet>
           ),
           if (isSearching) ...[
             const SizedBox(height: 8),
-            LinearProgressIndicator(value: progressValue),
+            if (isEInk)
+              progressValue != null
+                  ? Container(
+                      height: 8,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(color: Colors.black, width: 1),
+                      ),
+                      alignment: Alignment.centerLeft,
+                      child: FractionallySizedBox(
+                        widthFactor: progressValue,
+                        heightFactor: 1,
+                        child: const ColoredBox(color: Colors.black),
+                      ),
+                    )
+                  : Text(
+                      '${l.readingCatalogSearchTab}…',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                    )
+            else
+              LinearProgressIndicator(value: progressValue),
           ],
           const SizedBox(height: 8),
           Expanded(
@@ -390,7 +436,31 @@ class _ReadingCatalogSheetState extends ConsumerState<ReadingCatalogSheet>
                 ChoiceChip(
                   key: ValueKey('catalog-note-filter-${filter.name}'),
                   selected: _noteFilter == filter,
-                  side: isEInk ? const BorderSide(color: Colors.black) : null,
+                  showCheckmark: !isEInk,
+                  color: isEInk
+                      ? WidgetStateProperty.resolveWith((states) =>
+                          states.contains(WidgetState.selected)
+                              ? Colors.black
+                              : Colors.white)
+                      : null,
+                  shape: isEInk
+                      ? const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.zero,
+                        )
+                      : null,
+                  side: isEInk
+                      ? const BorderSide(color: Colors.black, width: 1.2)
+                      : null,
+                  labelStyle: isEInk
+                      ? TextStyle(
+                          color: _noteFilter == filter
+                              ? Colors.white
+                              : Colors.black,
+                          fontWeight: _noteFilter == filter
+                              ? FontWeight.w600
+                              : FontWeight.w500,
+                        )
+                      : null,
                   label: Text(switch (filter) {
                     ReadingCatalogNoteFilter.all => l.readingCatalogFilterAll,
                     ReadingCatalogNoteFilter.ideas =>
@@ -468,8 +538,14 @@ class _ReadingCatalogSheetState extends ConsumerState<ReadingCatalogSheet>
                       },
                     );
                   },
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
+                  loading: () => Center(
+                    child: isEInk
+                        ? const Text(
+                            'Loading...',
+                            style: TextStyle(color: Colors.black),
+                          )
+                        : const CircularProgressIndicator(),
+                  ),
                   error: (err, _) => Center(child: Text('$err')),
                 ),
         ),

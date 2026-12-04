@@ -2454,7 +2454,9 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
             readingInfoWidget(),
             translationProgressWidget(),
             if (showHistory) _buildHistoryCapsule(),
-            if (Prefs().openBookAnimation && !Prefs().reduceMotion)
+            if (Prefs().openBookAnimation &&
+                !Prefs().reduceMotion &&
+                _animation != null)
               SizedBox.expand(
                   child: IgnorePointer(
                 ignoring: true,

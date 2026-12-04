@@ -242,6 +242,7 @@ class _TranslationMenuState extends State<TranslationMenu> {
           color: isEInk
               ? Colors.black
               : theme.colorScheme.outlineVariant.withValues(alpha: 0.55),
+          width: isEInk ? 1.2 : 1,
         ),
       ),
       child: child,
@@ -491,6 +492,8 @@ class _TranslationMenuState extends State<TranslationMenu> {
     final minHeight = isEInk ? 56.0 : 48.0;
     final buttonStyle = OutlinedButton.styleFrom(
       minimumSize: Size(48, minHeight),
+      foregroundColor: isEInk ? Colors.black : null,
+      side: isEInk ? const BorderSide(color: Colors.black, width: 1.2) : null,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(isEInk ? 0 : 10),
       ),

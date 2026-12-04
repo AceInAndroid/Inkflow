@@ -101,11 +101,17 @@ class _ReadingAgentStepTileState extends State<ReadingAgentStepTile> {
                 FilledButton(
                   onPressed: _applying || _applied ? null : _confirm,
                   child: _applying
-                      ? const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
+                      ? ((MediaQuery.disableAnimationsOf(context) ||
+                              (Theme.of(context).colorScheme.primary ==
+                                      Colors.black &&
+                                  Theme.of(context).colorScheme.surface ==
+                                      Colors.white))
+                          ? const Text('…')
+                          : const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ))
                       : Text(_applied ? '已保存' : '确认保存'),
                 ),
               ],

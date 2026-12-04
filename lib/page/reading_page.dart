@@ -3487,11 +3487,19 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   Widget _buildReadingWorkspace() {
     final l10n = L10n.of(context);
     final wide = _usesAiSplitLayout(context);
+    final isEInk = Prefs().eInkMode;
     return PageStorage(
         bucket: _workspaceStorage,
         child: Column(children: [
-          SizedBox(
-              height: Prefs().eInkMode ? 56 : 48,
+          Container(
+              height: isEInk ? 56 : 48,
+              decoration: isEInk
+                  ? const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: Colors.black, width: 1.2),
+                      ),
+                    )
+                  : null,
               child: Row(children: [
                 const SizedBox(width: 8),
                 if (aiWorkspaceController.selectionPanelPage != null ||
@@ -3502,6 +3510,15 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                       alignment: Alignment.centerLeft,
                       child: TextButton.icon(
                         onPressed: _returnToSelection,
+                        style: isEInk
+                            ? TextButton.styleFrom(
+                                foregroundColor: Colors.black,
+                                minimumSize: const Size(48, 44),
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.zero,
+                                ),
+                              )
+                            : null,
                         icon: const Icon(Icons.arrow_back),
                         label: Text(l10n.selectionReturn),
                       ),
@@ -3509,7 +3526,9 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                   )
                 else
                   for (final surface in AiWorkspaceSurface.values)
-                    TextButton(
+                    Padding(
+                      padding: EdgeInsets.only(right: isEInk ? 6 : 0),
+                      child: TextButton(
                         onPressed: () {
                           if (surface == AiWorkspaceSurface.assistant) {
                             unawaited(showAiChat());
@@ -3517,16 +3536,38 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                             unawaited(_showBookHub());
                           }
                         },
-                        style: TextButton.styleFrom(
-                            foregroundColor:
-                                aiWorkspaceController.surface == surface
-                                    ? Theme.of(context).colorScheme.primary
-                                    : Theme.of(context)
-                                        .colorScheme
-                                        .onSurfaceVariant),
+                        style: isEInk
+                            ? TextButton.styleFrom(
+                                backgroundColor:
+                                    aiWorkspaceController.surface == surface
+                                        ? Colors.black
+                                        : Colors.white,
+                                foregroundColor:
+                                    aiWorkspaceController.surface == surface
+                                        ? Colors.white
+                                        : Colors.black,
+                                minimumSize: const Size(56, 40),
+                                side: const BorderSide(
+                                  color: Colors.black,
+                                  width: 1.2,
+                                ),
+                                shape: const RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.zero,
+                                ),
+                              )
+                            : TextButton.styleFrom(
+                                foregroundColor:
+                                    aiWorkspaceController.surface == surface
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant,
+                              ),
                         child: Text(surface == AiWorkspaceSurface.assistant
                             ? 'AI'
-                            : l10n.readingWorkspaceBook)),
+                            : l10n.readingWorkspaceBook),
+                      ),
+                    ),
                 if (aiWorkspaceController.selectionPanelPage == null &&
                     (aiWorkspaceController.selection == null ||
                         aiWorkspaceController.selectionDockVisible))
@@ -4025,32 +4066,39 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   }) {
     final isEInk = Prefs().eInkMode;
     final theme = Theme.of(context);
-    final color = selected
-        ? (isEInk ? Colors.black : theme.colorScheme.primary)
-        : (isEInk ? Colors.black : theme.colorScheme.onSurfaceVariant);
+    final isInvertedEInk = isEInk && selected;
+    final color = isInvertedEInk
+        ? Colors.white
+        : selected
+            ? (isEInk ? Colors.black : theme.colorScheme.primary)
+            : (isEInk ? Colors.black : theme.colorScheme.onSurfaceVariant);
 
     return Expanded(
-      child: InkWell(
-        onTap: onTap,
+      child: Material(
+        color: isInvertedEInk ? Colors.black : Colors.transparent,
         borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: isEInk ? 10 : 8),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 22, color: color),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
-                  color: color,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: isEInk ? 10 : 8),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 22, color: color),
+                const SizedBox(height: 3),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
+                    color: color,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -4165,6 +4213,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                 AppBar(
                   toolbarHeight: 56,
                   elevation: isEInk ? 0 : 1,
+                  surfaceTintColor: isEInk ? Colors.transparent : null,
                   titleSpacing: 0,
                   title: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -4276,6 +4325,12 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                     ),
                   ],
                 ),
+                if (isEInk)
+                  const Divider(
+                    height: 1.5,
+                    thickness: 1.5,
+                    color: Colors.black,
+                  ),
                 if (Prefs().readingAgentBetaEnabled &&
                     _readingInterventionPolicy.decide(
                           state: readingAgentRuntime.state,
@@ -4567,7 +4622,10 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                               borderRadius:
                                   BorderRadius.circular(isEInk ? 0 : 12),
                               side: isEInk
-                                  ? const BorderSide(color: Colors.black)
+                                  ? const BorderSide(
+                                      color: Colors.black,
+                                      width: 1.5,
+                                    )
                                   : BorderSide.none,
                             ),
                             child: Padding(
