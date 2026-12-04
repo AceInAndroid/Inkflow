@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 
 /// Keeps the reader and companion mounted in the same slots at every width.
 /// Changing presentation changes constraints, never the reading WebView.
@@ -12,9 +13,11 @@ class ReadingWorkspaceHost extends StatelessWidget {
     required this.visible,
     required this.expanded,
     this.atBottom = false,
+    this.eInkMode = false,
     this.panelWidth = 0,
     this.panelHeight = 280,
     this.onResize,
+    this.onDismissBackdrop,
   });
 
   final Widget reader;
@@ -22,9 +25,11 @@ class ReadingWorkspaceHost extends StatelessWidget {
   final bool visible;
   final bool expanded;
   final bool atBottom;
+  final bool eInkMode;
   final double panelWidth;
   final double panelHeight;
   final ValueChanged<double>? onResize;
+  final VoidCallback? onDismissBackdrop;
 
   static bool usesSplit(double width) => width >= 840;
 
@@ -58,6 +63,32 @@ class ReadingWorkspaceHost extends StatelessWidget {
                 bottom: visible && wide && atBottom ? height + keyboard : 0,
                 child: reader,
               ),
+              if (visible && !wide && !expanded && keyboard <= 0)
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: height + keyboard,
+                  child: PointerInterceptor(
+                    child: GestureDetector(
+                      key: const ValueKey('reading-workspace-mobile-backdrop'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onDismissBackdrop,
+                      onHorizontalDragStart: (_) {},
+                      onHorizontalDragUpdate: (_) {},
+                      onHorizontalDragEnd: (_) {},
+                      onVerticalDragStart: (_) {},
+                      onVerticalDragUpdate: (_) {},
+                      onVerticalDragEnd: (_) {},
+                      onLongPressStart: (_) {},
+                      child: ColoredBox(
+                        color: eInkMode
+                            ? Colors.transparent
+                            : Colors.black.withAlpha(28),
+                      ),
+                    ),
+                  ),
+                ),
               Positioned(
                 right: 0,
                 bottom: keyboard,

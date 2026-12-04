@@ -724,12 +724,40 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     setAwakeTimer(Prefs().awakeTime);
   }
 
+  void _syncReaderOverlayLock() {
+    if (!mounted) return;
+    final mobileSheetVisible =
+        aiWorkspaceController.visible && !_usesAiSplitLayout(context);
+    final bool blocked;
+    final String reason;
+    if (!bottomBarOffstage) {
+      blocked = true;
+      reason = 'toolbar';
+    } else if (mobileSheetVisible) {
+      blocked = true;
+      reason = 'mobileSheet';
+    } else if (aiWorkspaceController.selectionDockVisible) {
+      blocked = true;
+      reason = 'selectionBubble';
+    } else {
+      blocked = false;
+      reason = 'none';
+    }
+    unawaited(
+      epubPlayerKey.currentState?.setReaderOverlayState(
+        blocked: blocked,
+        reason: reason,
+      ),
+    );
+  }
+
   void showBottomBar() {
     setState(() {
       showStatusBarWithoutResize();
       bottomBarOffstage = false;
       _releaseReaderFocus();
     });
+    _syncReaderOverlayLock();
   }
 
   void hideBottomBar() {
@@ -742,6 +770,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
       }
       _requestReaderFocus();
     });
+    _syncReaderOverlayLock();
   }
 
   void showOrHideAppBarAndBottomBar(bool show) {
@@ -999,6 +1028,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     _workspaceWasVisible = aiWorkspaceController.visible;
     _lastWorkspaceSurface = aiWorkspaceController.surface;
     setState(() {});
+    _syncReaderOverlayLock();
   }
 
   Future<void> _ensureReadingSession() async {
@@ -4111,8 +4141,13 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                   showOrHideAppBarAndBottomBar(false);
                 },
                 behavior: HitTestBehavior.opaque,
+                onHorizontalDragStart: (_) {},
+                onHorizontalDragUpdate: (_) {},
+                onHorizontalDragEnd: (_) {},
+                onVerticalDragStart: (_) {},
                 onVerticalDragUpdate: (details) {},
                 onVerticalDragEnd: (details) {},
+                onLongPressStart: (_) {},
                 child: Container(
                   color: isEInk
                       ? Colors.transparent
@@ -4390,6 +4425,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                       expanded: aiWorkspaceController.sheetExpanded,
                       atBottom:
                           Prefs().aiPanelPosition == AiPanelPositionEnum.bottom,
+                      eInkMode: isEInk,
                       panelWidth: _aiChatWidth,
                       panelHeight: _aiChatHeight,
                       onResize: (delta) {
@@ -4407,6 +4443,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                           }
                         });
                       },
+                      onDismissBackdrop: _dismissTopReadingHelp,
                       panel:
                           PointerInterceptor(child: _buildReadingWorkspace()),
                       reader: MouseRegion(

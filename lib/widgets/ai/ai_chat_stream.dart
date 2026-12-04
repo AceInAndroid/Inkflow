@@ -1072,27 +1072,34 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
       body: EnvVar.isAppStore &&
               Prefs().shouldShowHint(HintKey.aiDataSharingConsent)
           ? _buildDataSharingConsent(context)
-          : Column(
-              children: [
-                if (widget.onReturnToQuestion != null)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: widget.onReturnToQuestion,
-                      icon: const Icon(Icons.undo, size: 18),
-                      label: Text(L10n.of(context).readingAssistantReturn),
-                    ),
-                  ),
-                if (widget.pendingContext != null)
-                  Flexible(
-                    flex: 0,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                          maxHeight: MediaQuery.sizeOf(context).height * .32),
-                      child:
-                          SingleChildScrollView(child: widget.pendingContext),
-                    ),
-                  ),
+          : LayoutBuilder(
+              builder: (context, bodyConstraints) {
+                final maxPendingHeight = (bodyConstraints.maxHeight - 140.0)
+                    .clamp(72.0, MediaQuery.sizeOf(context).height * .32)
+                    .toDouble();
+                return Column(
+                  children: [
+                    if (widget.onReturnToQuestion != null)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: widget.onReturnToQuestion,
+                          icon: const Icon(Icons.undo, size: 18),
+                          label: Text(L10n.of(context).readingAssistantReturn),
+                        ),
+                      ),
+                    if (widget.pendingContext != null)
+                      Flexible(
+                        flex: 0,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: maxPendingHeight,
+                          ),
+                          child: SingleChildScrollView(
+                            child: widget.pendingContext,
+                          ),
+                        ),
+                      ),
                 Expanded(
                   child: _messageStream != null
                       ? StreamBuilder<List<ChatMessage>>(
@@ -1150,8 +1157,10 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                       ],
                     ),
                   ),
-                inputBox,
-              ],
+                    inputBox,
+                  ],
+                );
+              },
             ),
     );
   }

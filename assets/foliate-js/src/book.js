@@ -143,15 +143,20 @@ const buildRangeContextText = (range) => {
 const selectionControllers = new Map()
 let activeSelectionController = null
 let selectionConfiguration = {
-  swipeToTurnPage: false,
+  swipeToTurnPage: true,
   longPressMode: 'word',
   eInkMode: false,
   platform: 'android',
 }
+globalThis.__anxOverlayBlocked = false
+globalThis.__anxOverlayReason = 'none'
+globalThis.__anxDragSelecting = false
+globalThis.__anxHasActiveSelection = false
 
 const handleSelection = (view, doc, index, controller = selectionControllers.get(doc)) => {
+  if (globalThis.__anxDragSelecting) return false;
   const selection = doc.getSelection();
-  const range = getSelectionRange(selection);
+  const range = controller?.getActiveRange?.() || getSelectionRange(selection);
 
   if (!range) return false;
 
@@ -167,13 +172,11 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
   const cfi = view.getCFI(index, range);
   const lang = 'en-US'
 
-  let text = selection.toString();
+  let text = range.toString();
   if (!text) {
-    const newSelection = range.startContainer.ownerDocument.getSelection();
-    newSelection.removeAllRanges();
-    newSelection.addRange(range);
-    text = newSelection.toString();
+    text = selection?.toString?.() || '';
   }
+  if (!text.trim()) return false;
 
   const contextText = buildRangeContextText(range);
 
@@ -187,6 +190,7 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
     supportsRangeSelection: false,
   }
   activeSelectionController = controller || null
+  globalThis.__anxHasActiveSelection = true
 
   onSelectionEnd({
     index,
@@ -214,12 +218,40 @@ const setSelectionHandler = (view, doc, index) => {
   doc.__anxSelectionClearedAt = 0;
   doc.__anxSuppressClick = false;
 
+  // Prevent native touch-callout & WebView handle hijacking on touch screens
+  // so SelectionRangeController owns long-press drag-selection & 800ms edge-turn.
+  if (!doc.getElementById('anx-touch-selection-guard')) {
+    const guardStyle = doc.createElement('style')
+    guardStyle.id = 'anx-touch-selection-guard'
+    guardStyle.textContent = `
+      @media (pointer: coarse) {
+        html, body, body * {
+          -webkit-touch-callout: none !important;
+          -webkit-user-select: none !important;
+          user-select: none !important;
+        }
+        input, textarea, [contenteditable="true"] {
+          -webkit-user-select: text !important;
+          user-select: text !important;
+        }
+      }
+    `
+    ;(doc.head || doc.documentElement)?.appendChild(guardStyle)
+  }
+
   const rangeController = new SelectionRangeController({
     doc,
     index,
     longPressMode: selectionConfiguration.longPressMode,
     pageAdapter: createSelectionPageAdapter(view, doc, index),
     emitSelection: () => handleSelection(view, doc, index, rangeController),
+    onDragStart: () => callFlutter('onSelectionDragStart'),
+    onDragEnd: () => callFlutter('onSelectionDragEnd'),
+    onHaptic: kind => callFlutter('onSelectionHaptic', kind),
+    onClearSelection: () => {
+      globalThis.__anxHasActiveSelection = false
+      callFlutter('onSelectionCleared')
+    },
     requestWordBoundary: payload => {
       activeSelectionController = rangeController
       callFlutter('onWordBoundaryRequest', payload)
@@ -382,11 +414,13 @@ const setSelectionHandler = (view, doc, index) => {
     var androidDebounceTimerId = undefined;
 
     const scheduleAndroidSelection = (delay = 600) => {
+      if (globalThis.__anxDragSelecting) return;
       const selRange = getSelectionRange(doc.getSelection());
       if (!selRange || selRange.toString().trim().length === 0) return;
 
       clearTimeout(androidDebounceTimerId);
       androidDebounceTimerId = setTimeout(() => {
+        if (globalThis.__anxDragSelecting) return;
         const currentRange = getSelectionRange(doc.getSelection());
         if (currentRange && currentRange.toString().trim().length > 0) {
           if (hasNativeSelectionStarted && rangeController.expandLongPressSelection()) {
@@ -1514,7 +1548,10 @@ class Reader {
     // Layout may temporarily collapse native selection. Restore its DOM range
     // without navigating or moving the reader.
     const controller = selectionControllers.get(this.#doc)
-    if (controller && !controller.extending) controller.restoreReportedSelection()
+    if (controller && !controller.extending) {
+      controller.restoreReportedSelection()
+      controller.refreshVisualOverlay?.()
+    }
     const loc = pageItem
       ? `Page ${pageItem.label}`
       : `Loc ${location.current}`
@@ -1532,6 +1569,13 @@ class Reader {
   }
 
   #onClickView({ detail: { x, y } }) {
+    if (globalThis.__anxDragSelecting || globalThis.__anxHasActiveSelection) {
+      return
+    }
+    const controller = selectionControllers.get(this.#doc)
+    if (controller?.getActiveRange?.()) {
+      return
+    }
     const selection = this.#doc?.getSelection?.()
     if (selection && getSelectionRange(selection)) {
       return
@@ -1679,6 +1723,9 @@ class Reader {
   }
 
   getSelection = () => {
+    const controller = selectionControllers.get(this.#doc)
+    const active = controller?.getActiveRange?.()
+    if (active) return active
     const selection = this.#doc.getSelection();
     const range = getSelectionRange(selection);
     return range;
@@ -1690,6 +1737,7 @@ class Reader {
 
 
   #onTouchStart = ({ detail: e }) => {
+    if (globalThis.__anxOverlayBlocked || globalThis.__anxDragSelecting || globalThis.__anxHasActiveSelection) return;
     if (getSelectionRange(this.#doc?.getSelection?.())) return;
     if (this.#ignoreTouch()) return;
 
@@ -1705,6 +1753,7 @@ class Reader {
   }
 
   #onTouchMove = ({ detail: e }) => {
+    if (globalThis.__anxOverlayBlocked || globalThis.__anxDragSelecting || globalThis.__anxHasActiveSelection) return;
     if (getSelectionRange(this.#doc?.getSelection?.())) return;
     if (this.#ignoreTouch()) return;
 
@@ -1712,22 +1761,20 @@ class Reader {
     if (e.touchState.direction === 'vertical') {
       const deltaY = e.touchState.delta.y;
 
-      if (deltaY > 0) {
-        // Only show bookmark pull-down UI if touch did not start from top 10%
+      if (deltaY > 12) {
+        // Only show bookmark pull-down UI on deliberate downward drag outside top 10%
         if (!this.#ignoreBookmarkGesture) {
           mainView.style.transform = `translateY(${Math.sqrt(deltaY * 50)}px)`;
           this.#showBookmarkIcon(deltaY);
         }
-      } else if (deltaY < -60) {
-        if (!this.#upTriggered) {
-          this.#upTriggered = true;
-          window.pullUp()
-        }
       }
+      // Upward pull-up toolbar trigger intentionally removed to eliminate
+      // conflicts with diagonal page turns, drag selection, and Ask AI sheet.
     }
   }
 
   #onTouchEnd = ({ detail: e }) => {
+    if (globalThis.__anxOverlayBlocked || globalThis.__anxDragSelecting || globalThis.__anxHasActiveSelection) return;
     if (getSelectionRange(this.#doc?.getSelection?.())) return;
     if (this.#ignoreTouch()) {
       if (!selectionConfiguration.swipeToTurnPage) return;
@@ -1735,7 +1782,7 @@ class Reader {
         const renderer = this.view.renderer;
         const scrollTop = renderer.shadowRoot.querySelector('#container').scrollTop;
         const deltaY = e.touchState.delta.y;
-        const swipeThreshold = 60;
+        const swipeThreshold = 85;
 
         if (deltaY > swipeThreshold && scrollTop <= 1) {
           renderer.shadowRoot.querySelector('#container').scrollTop = 0;
@@ -1751,9 +1798,7 @@ class Reader {
     if (e.touchState.direction === 'vertical') {
       const deltaY = e.touchState.delta.y;
 
-      if (deltaY < -60) {
-        // console.log('UP');
-      } else if (deltaY > 60) {
+      if (deltaY > 85) {
         // Only handle bookmark if touch did not start from top 10% of screen
         if (!this.#ignoreBookmarkGesture) {
           if (this.#bookMarkExists) {
@@ -2114,12 +2159,24 @@ window.showContextMenu = () => {
 window.getSelection = () => reader.getSelection()
 
 window.clearSelection = () => {
+  globalThis.__anxHasActiveSelection = false
+  globalThis.__anxDragSelecting = false
   selectionControllers.forEach(controller => {
+    controller.clearSelection?.()
     controller.lastReportedSelection = null
     controller.extensionHistory = []
     controller.revision += 1
   })
   reader.view.deselect()
+}
+
+window.setReaderOverlayState = config => {
+  globalThis.__anxOverlayBlocked = Boolean(config?.blocked)
+  globalThis.__anxOverlayReason = config?.reason || 'none'
+  if (globalThis.__anxOverlayBlocked) {
+    selectionControllers.forEach(controller => controller.cancelPendingLongPress?.())
+  }
+  return true
 }
 
 window.configureSelection = config => {

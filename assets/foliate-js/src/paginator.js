@@ -877,7 +877,27 @@ export class Paginator extends HTMLElement {
         element.style[overflowProp] = prevOverflow
       })
   }
+  #isGestureBlocked(e) {
+    if (globalThis.__anxOverlayBlocked || globalThis.__anxDragSelecting || globalThis.__anxHasActiveSelection) {
+      return true
+    }
+    const targetDoc = e?.target?.ownerDocument || (e?.target?.nodeType === 9 ? e.target : null)
+    const docSel = targetDoc?.getSelection?.()
+    if (docSel && !docSel.isCollapsed && docSel.toString().trim().length > 0) {
+      return true
+    }
+    const winSel = window.getSelection?.()
+    if (winSel && !winSel.isCollapsed && winSel.toString().trim().length > 0) {
+      return true
+    }
+    return false
+  }
   #onTouchStart(e) {
+    if (this.#isGestureBlocked(e)) {
+      this.#touchState = null
+      this.#touchScrolled = false
+      return
+    }
     const touch = e.changedTouches[0]
     const scrollProp = this.scrollProp
     this.#touchState = {
@@ -906,11 +926,18 @@ export class Paginator extends HTMLElement {
     }))
   }
   #onTouchMove(e) {
-    if (window.getSelection()?.toString()) return
+    const state = this.#touchState
+    if (this.#isGestureBlocked(e)) {
+      if (state && !this.scrolled && this.scrollProp === 'scrollLeft' && state.startScroll != null) {
+        this.#container.scrollLeft = state.startScroll
+      }
+      this.#touchState = null
+      this.#touchScrolled = false
+      return
+    }
 
     const touch = e.changedTouches[0]
-    const state = this.#touchState
-    if (!state) return
+    if (!state || !touch) return
 
     const deltaX = touch.screenX - state.startTouch.x
     const deltaY = touch.screenY - state.startTouch.y
@@ -921,24 +948,16 @@ export class Paginator extends HTMLElement {
     state.delta.x = deltaX
     state.delta.y = deltaY
 
+    const threshold = 12
 
-
-    const threshold = 5
-
-    const notHorizontal = state.direction === 'horizontal' && absDeltaY > absDeltaX;
-    const notVertical = state.direction === 'vertical' && absDeltaX > absDeltaY;
-
-    if (state.direction !== 'none' || (notHorizontal && notVertical)) {
+    if (state.direction === 'none') {
       if (absDeltaX < threshold && absDeltaY < threshold) return;
-    }
-
-    if ((absDeltaX > threshold || absDeltaY > threshold) && state.direction === 'none') {
-      if (absDeltaX > absDeltaY) {
-        state.direction = 'horizontal'
-      } else {
+      if (absDeltaY > absDeltaX * 1.8) {
         state.direction = 'vertical'
         if (this.scrollProp === 'scrollLeft' && state.lockedOffset == null)
           state.lockedOffset = state.startScroll ?? this.#container.scrollLeft
+      } else {
+        state.direction = 'horizontal'
       }
     }
 
@@ -1007,6 +1026,11 @@ export class Paginator extends HTMLElement {
   }
   #onTouchEnd(e) {
     const state = this.#touchState
+    if (this.#isGestureBlocked(e) || !state) {
+      this.#touchScrolled = false
+      this.#touchState = null
+      return
+    }
     this.dispatchEvent(new CustomEvent('doctouchend', {
       detail: {
         touch: e.changedTouches[0],

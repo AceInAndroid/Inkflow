@@ -56,12 +56,14 @@ import 'package:anx_reader/widgets/context_menu/context_menu.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/diagram.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/types_and_icons.dart';
 import 'package:anx_reader/widgets/reading_page/query_back_capsule.dart';
+import 'package:anx_reader/widgets/reading_page/reading_workspace_host.dart';
 import 'package:anx_reader/widgets/reading_page/style_widget.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
@@ -188,9 +190,27 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   bool _webViewReady = false;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
   String? _lastSelectionPreferences;
+  bool _lastOverlayBlocked = false;
+  String _lastOverlayReason = 'none';
 
   String get _selectionPreferences =>
       '${Prefs().longPressSelectionMode.name}:${Prefs().swipeToTurnPage}:${Prefs().eInkMode}';
+
+  Future<void> setReaderOverlayState({
+    required bool blocked,
+    required String reason,
+  }) async {
+    if (_lastOverlayBlocked == blocked && _lastOverlayReason == reason) return;
+    _lastOverlayBlocked = blocked;
+    _lastOverlayReason = reason;
+    if (!_webViewReady) return;
+    await webViewController.evaluateJavascript(source: '''
+      window.setReaderOverlayState && window.setReaderOverlayState({
+        blocked: $blocked,
+        reason: ${jsonEncode(reason)}
+      });
+    ''');
+  }
 
   Future<void> configureSelection() async {
     if (!_webViewReady) return;
@@ -202,6 +222,10 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
         swipeToTurnPage: ${Prefs().swipeToTurnPage},
         eInkMode: ${Prefs().eInkMode},
         platform: ${jsonEncode(AnxPlatform.type.name)}
+      });
+      window.setReaderOverlayState && window.setReaderOverlayState({
+        blocked: $_lastOverlayBlocked,
+        reason: ${jsonEncode(_lastOverlayReason)}
       });
     ''');
   }
@@ -282,8 +306,19 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       ModalRoute.of(context)?.isCurrent ?? false;
 
   bool _consumeSelectionPageTurn() {
-    final workspace = readingPageKey.currentState?.aiWorkspaceController;
+    final page = readingPageKey.currentState;
+    final workspace = page?.aiWorkspaceController;
+    if (page != null && !page.bottomBarOffstage) {
+      widget.showOrHideAppBarAndBottomBar(false);
+      return true;
+    }
     if (workspace?.selectionPanelPage != null) return true;
+    if (workspace != null &&
+        workspace.visible &&
+        !ReadingWorkspaceHost.usesSplit(MediaQuery.sizeOf(context).width)) {
+      workspace.hide();
+      return true;
+    }
     if (workspace?.selectionDockVisible == true) {
       clearReaderSelection();
       return true;
@@ -1264,6 +1299,29 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
           _selectionMenuGeneration++;
           widget.onSelectionCleared?.call();
           removeOverlay();
+        });
+    controller.addJavaScriptHandler(
+        handlerName: 'onSelectionDragStart',
+        callback: (args) {
+          readingPageKey.currentState?.aiWorkspaceController
+              .setSelectionDragging(true);
+        });
+    controller.addJavaScriptHandler(
+        handlerName: 'onSelectionDragEnd',
+        callback: (args) {
+          readingPageKey.currentState?.aiWorkspaceController
+              .setSelectionDragging(false);
+        });
+    controller.addJavaScriptHandler(
+        handlerName: 'onSelectionHaptic',
+        callback: (args) {
+          if (Prefs().eInkMode) return;
+          final kind = args.isNotEmpty ? args.first?.toString() : 'longPress';
+          if (kind == 'edgeTurn') {
+            HapticFeedback.lightImpact();
+          } else {
+            HapticFeedback.mediumImpact();
+          }
         });
     controller.addJavaScriptHandler(
         handlerName: 'onAnnotationClick',

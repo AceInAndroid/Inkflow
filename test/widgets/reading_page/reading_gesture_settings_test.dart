@@ -58,18 +58,18 @@ void main() {
       );
       final toggle =
           find.descendant(of: setting, matching: find.byType(Switch));
-      expect(tester.widget<Switch>(toggle).value, isFalse);
+      expect(tester.widget<Switch>(toggle).value, isTrue);
       expect(find.textContaining('swipe on text to select a sentence'),
           findsOneWidget);
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(Prefs().swipeToTurnPage, isTrue);
+      expect(Prefs().swipeToTurnPage, isFalse);
       expect(Prefs().longPressSelectionMode, longPress);
       expect(Prefs().pageTurnStyle, animation);
       expect(Prefs().selectionMenuActionOrder, actions);
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(Prefs().swipeToTurnPage, isFalse);
+      expect(Prefs().swipeToTurnPage, isTrue);
       // Framework reports any layout exception at test completion.
       await tester.runAsync(() async {
         final boundary = capture.currentContext!.findRenderObject()!

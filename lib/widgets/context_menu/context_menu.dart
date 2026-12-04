@@ -99,7 +99,7 @@ SelectionBubblePlacement computeSelectionBubblePlacement({
   );
   final left = (anchorCenterX - width / 2).clamp(minLeft, maxLeft).toDouble();
 
-  const verticalGap = 12.0;
+  const verticalGap = 22.0;
   final belowTop = anchorBottomPx + verticalGap;
   final aboveTop = anchorTopPx - estimatedHeight - verticalGap;
 
@@ -189,7 +189,9 @@ Future<void> showContextMenu(
     builder: (context) => ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        if (!controller.selectionDockVisible || controller.selection == null) {
+        if (!controller.selectionDockVisible ||
+            controller.selectionDragging ||
+            controller.selection == null) {
           return const SizedBox.shrink();
         }
         final renderBox =

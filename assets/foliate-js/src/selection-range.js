@@ -1,5 +1,5 @@
 const BLOCK_SELECTOR = 'p,li,blockquote,h1,h2,h3,h4,h5,h6,td,th,pre,figcaption,dd,dt'
-const SKIP_SELECTOR = 'script,style,noscript,input,textarea,button,select,[hidden],.anx-translated,.translation'
+const SKIP_SELECTOR = 'script,style,noscript,input,textarea,button,select,[hidden],.anx-translated,.translation,.anx-selection-overlay'
 const WORD_CHAR = /[A-Za-z0-9'\u2019\-]/
 const CJK_CHAR = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/
 const SENTENCE_END = /[.!?\u3002\uff01\uff1f]/
@@ -8,9 +8,23 @@ const ABBREVIATIONS = new Set([
   'mr.', 'mrs.', 'ms.', 'dr.', 'prof.', 'sr.', 'jr.', 'st.', 'vs.',
   'etc.', 'e.g.', 'i.e.', 'no.',
 ])
+const LONG_PRESS_DELAY_MS = 400
+const LONG_PRESS_MOVE_SLOP = 10
+const EDGE_TURN_DELAY_MS = 800
+const EDGE_TURN_MAX_PAGES = 5
+const EDGE_ZONE_RATIO = 0.11
+const EDGE_ZONE_MIN_PX = 44
+const SCROLL_EDGE_RATIO = 0.12
+const SCROLL_STEP_PX = 180
 let nextSelectionSessionId = 0
 
+const isValidRange = range => Boolean(
+  range && !range.collapsed &&
+  range.startContainer?.isConnected && range.endContainer?.isConnected
+)
+
 const selectedRange = doc => {
+  if (isValidRange(doc.__anxActiveRange)) return doc.__anxActiveRange
   const selection = doc.getSelection()
   return selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null
 }
@@ -136,6 +150,43 @@ const caretRangeFromPoint = (doc, x, y) => {
   range.setStart(point.offsetNode, point.offset)
   range.collapse(true)
   return range
+}
+
+const resolveTextCaretPoint = (doc, x, y) => {
+  const TextNode = domConstants(doc).Node.TEXT_NODE
+  const probeAt = (px, py) => {
+    const r = caretRangeFromPoint(doc, px, py)
+    if (!r || !r.startContainer) return null
+    if (r.startContainer.nodeType === TextNode) {
+      const parent = r.startContainer.parentElement
+      if (parent && !parent.closest(SKIP_SELECTOR) && r.startContainer.nodeValue?.trim()) {
+        return { node: r.startContainer, offset: r.startOffset }
+      }
+    }
+    return null
+  }
+  const direct = probeAt(x, y)
+  if (direct) return direct
+  const offsets = [
+    [0, -8], [0, 8], [-10, 0], [10, 0],
+    [0, -16], [0, 16], [-20, 0], [20, 0],
+    [0, -24], [0, 24],
+  ]
+  for (const [dx, dy] of offsets) {
+    const found = probeAt(x + dx, y + dy)
+    if (found) return found
+  }
+  return null
+}
+
+const compareDomPoints = (doc, a, b) => {
+  const ra = doc.createRange()
+  ra.setStart(a.node, a.offset)
+  ra.collapse(true)
+  const rb = doc.createRange()
+  rb.setStart(b.node, b.offset)
+  rb.collapse(true)
+  return ra.compareBoundaryPoints(doc.defaultView.Range.START_TO_START, rb)
 }
 
 const nearestBlock = (doc, node) => {
@@ -291,12 +342,52 @@ export const createSelectionPageAdapter = (view, doc, index) => {
       const visible = view.lastLocation?.range
       return visible?.endContainer.ownerDocument === doc ? visible.cloneRange() : null
     },
+    turn: async direction => {
+      if (!supported()) return null
+      const renderer = view.renderer
+      if (!renderer) return null
+      if (renderer.scrolled) {
+        const container = renderer.shadowRoot?.querySelector('#container')
+        if (!container) return null
+        const before = container.scrollTop
+        container.scrollBy({ top: direction > 0 ? SCROLL_STEP_PX : -SCROLL_STEP_PX, behavior: 'smooth' })
+        await new Promise(resolve => setTimeout(resolve, 180))
+        if (Math.abs(container.scrollTop - before) < 2) return null
+        const visible = view.lastLocation?.range
+        return visible?.endContainer.ownerDocument === doc ? visible.cloneRange() : null
+      }
+      if (direction > 0) {
+        if (renderer.page >= renderer.pages - 2) return null
+        await view.next()
+      } else {
+        if (renderer.page <= 1) return null
+        await view.prev()
+      }
+      const visible = view.lastLocation?.range
+      if (!visible) return null
+      if (visible.startContainer.ownerDocument !== doc || visible.endContainer.ownerDocument !== doc) {
+        return null
+      }
+      return visible.cloneRange()
+    },
+    isRtl: () => Boolean(view.book?.dir === 'rtl' || view.renderer?.getAttribute?.('dir') === 'rtl'),
   }
 }
 
 
 export class SelectionRangeController {
-  constructor({ doc, index, emitSelection, requestWordBoundary, pageAdapter = null, longPressMode = 'word' }) {
+  constructor({
+    doc,
+    index,
+    emitSelection,
+    requestWordBoundary,
+    pageAdapter = null,
+    longPressMode = 'word',
+    onDragStart = null,
+    onDragEnd = null,
+    onHaptic = null,
+    onClearSelection = null,
+  }) {
     this.doc = doc
     this.index = index
     this.pageAdapter = pageAdapter
@@ -305,9 +396,14 @@ export class SelectionRangeController {
     this.extending = false
     this.emitSelection = emitSelection
     this.requestWordBoundary = requestWordBoundary
+    this.onDragStart = onDragStart
+    this.onDragEnd = onDragEnd
+    this.onHaptic = onHaptic
+    this.onClearSelection = onClearSelection
     this.longPressMode = longPressMode
-    this.swipeToTurnPage = false
+    this.swipeToTurnPage = true
     this.offlineDictionaryMode = false
+    this.eInkMode = false
     this.sessionId = 0
     this.rangeType = 'custom'
     this.trigger = 'manual'
@@ -316,12 +412,23 @@ export class SelectionRangeController {
     this.lastTouch = null
     this.pendingWordTimer = null
     this.pendingWordRequest = null
+    this.activeRange = null
     // Android can report the temporary native selection before the configured
     // long-press range (word/sentence) has been applied. Keep that state in
     // the controller so the temporary range never opens a second menu.
     this.nativeSelectionStarted = false
     this.longPressExpandedForTouch = false
     this.lastReportedSelection = null
+    // Touch drag-selection & 800ms edge auto-turn state
+    this.longPressTimer = null
+    this.edgeTurnTimer = null
+    this.edgeTurnDirection = 0
+    this.edgeTurnCount = 0
+    this.dragState = null // { mode: 'longPress'|'handle', anchorStart, anchorEnd, handle }
+    this.lastDragViewportPoint = null
+    this.visualOverlayEl = null
+    this.edgeIndicatorEl = null
+    this.handleCoords = { start: null, end: null }
   }
 
   configure(config) {
@@ -334,6 +441,419 @@ export class SelectionRangeController {
     if (typeof config.offlineDictionaryMode === 'boolean') {
       this.offlineDictionaryMode = config.offlineDictionaryMode
     }
+    if (typeof config.eInkMode === 'boolean') {
+      this.eInkMode = config.eInkMode
+      if (this.getActiveRange()) this.refreshVisualOverlay()
+    }
+  }
+
+  getActiveRange() {
+    if (isValidRange(this.activeRange)) return this.activeRange
+    const native = selectedRange(this.doc)
+    if (isValidRange(native)) {
+      this.activeRange = native.cloneRange()
+      this.doc.__anxActiveRange = this.activeRange
+      return this.activeRange
+    }
+    return null
+  }
+
+  cancelPendingLongPress() {
+    if (this.longPressTimer) {
+      clearTimeout(this.longPressTimer)
+      this.longPressTimer = null
+    }
+    this._cancelEdgeAutoTurn()
+  }
+
+  clearSelection() {
+    this.cancelPendingLongPress()
+    this.dragState = null
+    this.lastDragViewportPoint = null
+    this.activeRange = null
+    this.doc.__anxActiveRange = null
+    globalThis.__anxDragSelecting = false
+    globalThis.__anxHasActiveSelection = false
+    this.clearVisualOverlay()
+  }
+
+  clearVisualOverlay() {
+    this.handleCoords = { start: null, end: null }
+    if (this.visualOverlayEl && this.visualOverlayEl.parentNode) {
+      this.visualOverlayEl.parentNode.removeChild(this.visualOverlayEl)
+    }
+    this.visualOverlayEl = null
+    this._hideEdgeIndicator()
+  }
+
+  refreshVisualOverlay() {
+    const range = this.getActiveRange()
+    if (!range) {
+      this.clearVisualOverlay()
+      return
+    }
+    this.renderVisualOverlay({ showHandles: !this.dragState })
+  }
+
+  renderVisualOverlay({ showHandles = true } = {}) {
+    const range = this.getActiveRange()
+    if (!range) {
+      this.clearVisualOverlay()
+      return
+    }
+    const doc = this.doc
+    const rawRects = Array.from(range.getClientRects()).filter(r => r.width > 0.5 && r.height > 0.5)
+    if (!rawRects.length) {
+      this.clearVisualOverlay()
+      return
+    }
+    if (!this.visualOverlayEl || !this.visualOverlayEl.isConnected) {
+      const svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.classList.add('anx-selection-overlay')
+      Object.assign(svg.style, {
+        position: 'fixed',
+        top: '0',
+        left: '0',
+        width: '100vw',
+        height: '100vh',
+        overflow: 'visible',
+        pointerEvents: 'none',
+        zIndex: '2147483640',
+      })
+      ;(doc.documentElement || doc.body).appendChild(svg)
+      this.visualOverlayEl = svg
+    }
+    const svg = this.visualOverlayEl
+    while (svg.firstChild) svg.removeChild(svg.firstChild)
+
+    const isEInk = this.eInkMode
+    const fill = isEInk ? 'rgba(0, 0, 0, 0.22)' : 'rgba(59, 130, 246, 0.24)'
+    const accent = isEInk ? '#000000' : '#2563EB'
+    const radius = isEInk ? 0 : 3
+
+    for (const r of rawRects) {
+      const rectEl = doc.createElementNS('http://www.w3.org/2000/svg', 'rect')
+      rectEl.setAttribute('x', String(r.left))
+      rectEl.setAttribute('y', String(r.top))
+      rectEl.setAttribute('width', String(r.width))
+      rectEl.setAttribute('height', String(r.height))
+      if (radius > 0) {
+        rectEl.setAttribute('rx', String(radius))
+        rectEl.setAttribute('ry', String(radius))
+      }
+      rectEl.setAttribute('fill', fill)
+      if (isEInk) {
+        rectEl.setAttribute('stroke', '#000000')
+        rectEl.setAttribute('stroke-width', '1')
+      }
+      svg.appendChild(rectEl)
+    }
+
+    const firstRect = rawRects[0]
+    const lastRect = rawRects[rawRects.length - 1]
+    const stemWidth = isEInk ? 2.5 : 2
+    const knobR = isEInk ? 7 : 6.5
+
+    // Start handle (teardrop knob sits cleanly above top-left of first rect)
+    const startX = firstRect.left
+    const startStemTop = firstRect.top
+    const startStemBottom = firstRect.bottom
+    const startKnobY = startStemTop - knobR - 3
+
+    // End handle (teardrop knob sits cleanly below bottom-right of last rect)
+    const endX = lastRect.right
+    const endStemTop = lastRect.top
+    const endStemBottom = lastRect.bottom
+    const endKnobY = endStemBottom + knobR + 3
+
+    this.handleCoords = {
+      start: { cx: startX, cy: startKnobY, lineTop: startStemTop, lineBottom: startStemBottom },
+      end: { cx: endX, cy: endKnobY, lineTop: endStemTop, lineBottom: endStemBottom },
+    }
+
+    if (showHandles) {
+      const drawHandle = (x, stemTop, stemBottom, knobY, isStart) => {
+        const line = doc.createElementNS('http://www.w3.org/2000/svg', 'line')
+        line.setAttribute('x1', String(x))
+        line.setAttribute('y1', String(stemTop))
+        line.setAttribute('x2', String(x))
+        line.setAttribute('y2', String(stemBottom))
+        line.setAttribute('stroke', accent)
+        line.setAttribute('stroke-width', String(stemWidth))
+        svg.appendChild(line)
+
+        if (isEInk) {
+          const box = doc.createElementNS('http://www.w3.org/2000/svg', 'rect')
+          box.setAttribute('x', String(x - knobR))
+          box.setAttribute('y', String(knobY - knobR))
+          box.setAttribute('width', String(knobR * 2))
+          box.setAttribute('height', String(knobR * 2))
+          box.setAttribute('fill', '#000000')
+          box.setAttribute('stroke', '#FFFFFF')
+          box.setAttribute('stroke-width', '1.5')
+          svg.appendChild(box)
+        } else {
+          // WeRead-style crisp teardrop / circle handle
+          const circle = doc.createElementNS('http://www.w3.org/2000/svg', 'circle')
+          circle.setAttribute('cx', String(x))
+          circle.setAttribute('cy', String(knobY))
+          circle.setAttribute('r', String(knobR))
+          circle.setAttribute('fill', accent)
+          circle.setAttribute('stroke', '#FFFFFF')
+          circle.setAttribute('stroke-width', '1.8')
+          svg.appendChild(circle)
+        }
+      }
+      drawHandle(startX, startStemTop, startStemBottom, startKnobY, true)
+      drawHandle(endX, endStemTop, endStemBottom, endKnobY, false)
+    }
+  }
+
+  _hitTestHandle(clientX, clientY) {
+    const hitR = this.eInkMode ? 32 : 26
+    const start = this.handleCoords.start
+    const end = this.handleCoords.end
+    const dStart = start && clientY <= start.lineTop
+      ? Math.hypot(clientX - start.cx, clientY - start.cy)
+      : Infinity
+    const dEnd = end && clientY >= end.lineBottom
+      ? Math.hypot(clientX - end.cx, clientY - end.cy)
+      : Infinity
+    if (Math.min(dStart, dEnd) > hitR) return null
+    return dStart <= dEnd ? 'start' : 'end'
+  }
+
+  _toViewportPoint(clientX, clientY) {
+    const frameEl = this.doc.defaultView?.frameElement
+    if (!frameEl) return { x: clientX, y: clientY }
+    const rect = frameEl.getBoundingClientRect()
+    return { x: rect.left + clientX, y: rect.top + clientY }
+  }
+
+  _toDocPoint(viewportX, viewportY) {
+    const frameEl = this.doc.defaultView?.frameElement
+    if (!frameEl) return { x: viewportX, y: viewportY }
+    const rect = frameEl.getBoundingClientRect()
+    return { x: viewportX - rect.left, y: viewportY - rect.top }
+  }
+
+  _viewportSize() {
+    const topWin = this.doc.defaultView?.parent || this.doc.defaultView || globalThis
+    return {
+      width: topWin.innerWidth || this.doc.documentElement?.clientWidth || 360,
+      height: topWin.innerHeight || this.doc.documentElement?.clientHeight || 640,
+    }
+  }
+
+  _showEdgeIndicator(direction) {
+    const hostDoc = this.doc.defaultView?.parent?.document || this.doc
+    if (!hostDoc?.body) return
+    if (!this.edgeIndicatorEl || !this.edgeIndicatorEl.isConnected) {
+      const el = hostDoc.createElement('div')
+      el.className = 'anx-selection-overlay'
+      Object.assign(el.style, {
+        position: 'fixed',
+        top: '50%',
+        transform: 'translateY(-50%)',
+        zIndex: '2147483645',
+        pointerEvents: 'none',
+        padding: '10px 8px',
+        borderRadius: this.eInkMode ? '0px' : '16px',
+        fontSize: '12px',
+        fontWeight: '600',
+        letterSpacing: '0.5px',
+        writingMode: 'vertical-rl',
+        textOrientation: 'upright',
+        boxShadow: this.eInkMode ? 'none' : '0 4px 16px rgba(0,0,0,0.28)',
+        border: this.eInkMode ? '1.5px solid #000000' : '1px solid rgba(255,255,255,0.18)',
+        background: this.eInkMode ? '#FFFFFF' : 'rgba(32, 35, 42, 0.90)',
+        color: this.eInkMode ? '#000000' : '#F2F4F8',
+        overflow: 'hidden',
+      })
+      hostDoc.body.appendChild(el)
+      this.edgeIndicatorEl = el
+    }
+    const el = this.edgeIndicatorEl
+    const isRtl = this.pageAdapter?.isRtl?.() === true
+    const atRight = isRtl ? direction < 0 : direction > 0
+    el.style.left = atRight ? 'auto' : '8px'
+    el.style.right = atRight ? '8px' : 'auto'
+    const label = direction > 0 ? '下一页' : '上一页'
+    if (this.eInkMode) {
+      el.innerHTML = `<span>${label}</span>`
+    } else {
+      el.innerHTML = `
+        <span style="position:relative;z-index:1;">${label}</span>
+        <div class="anx-edge-fill" style="position:absolute;left:0;right:0;bottom:0;height:0%;background:rgba(96,165,250,0.38);transition:height ${EDGE_TURN_DELAY_MS}ms linear;"></div>
+      `
+      // Trigger smooth 800ms progress fill on next frame
+      const fill = el.querySelector('.anx-edge-fill')
+      if (fill) {
+        requestAnimationFrame(() => {
+          fill.style.height = '100%'
+        })
+      }
+    }
+  }
+
+  _hideEdgeIndicator() {
+    if (this.edgeIndicatorEl && this.edgeIndicatorEl.parentNode) {
+      this.edgeIndicatorEl.parentNode.removeChild(this.edgeIndicatorEl)
+    }
+    this.edgeIndicatorEl = null
+  }
+
+  _cancelEdgeAutoTurn() {
+    if (this.edgeTurnTimer) {
+      clearTimeout(this.edgeTurnTimer)
+      this.edgeTurnTimer = null
+    }
+    this.edgeTurnDirection = 0
+    this._hideEdgeIndicator()
+  }
+
+  _detectEdgeDirection(viewportX, viewportY) {
+    const { width, height } = this._viewportSize()
+    const flow = this.pageAdapter?.state?.()?.flow || 'paginated'
+    if (flow === 'scrolled') {
+      const edgeH = Math.max(48, Math.round(height * SCROLL_EDGE_RATIO))
+      if (viewportY >= height - edgeH) return 1
+      if (viewportY <= edgeH) return -1
+      return 0
+    }
+    const edgeW = Math.max(EDGE_ZONE_MIN_PX, Math.round(width * EDGE_ZONE_RATIO))
+    const isRtl = this.pageAdapter?.isRtl?.() === true
+    if (viewportX >= width - edgeW) return isRtl ? -1 : 1
+    if (viewportX <= edgeW) return isRtl ? 1 : -1
+    return 0
+  }
+
+  _updateEdgeAutoTurn(viewportX, viewportY) {
+    if (!this.dragState || !this.pageAdapter) {
+      this._cancelEdgeAutoTurn()
+      return
+    }
+    const dir = this._detectEdgeDirection(viewportX, viewportY)
+    if (dir === 0) {
+      this._cancelEdgeAutoTurn()
+      return
+    }
+    if (this.edgeTurnCount >= EDGE_TURN_MAX_PAGES) {
+      this._cancelEdgeAutoTurn()
+      return
+    }
+    if (dir === this.edgeTurnDirection && this.edgeTurnTimer) {
+      return
+    }
+    this._cancelEdgeAutoTurn()
+    this.edgeTurnDirection = dir
+    this._showEdgeIndicator(dir)
+    this.edgeTurnTimer = setTimeout(() => {
+      this.edgeTurnTimer = null
+      this._performEdgeAutoTurn(dir)
+    }, EDGE_TURN_DELAY_MS)
+  }
+
+  async _performEdgeAutoTurn(direction) {
+    if (!this.dragState || this.extending || this.edgeTurnCount >= EDGE_TURN_MAX_PAGES) {
+      this._cancelEdgeAutoTurn()
+      return
+    }
+    this._hideEdgeIndicator()
+    this.edgeTurnDirection = 0
+    const turnFn = this.pageAdapter?.turn
+      ? () => this.pageAdapter.turn(direction)
+      : (direction > 0 && this.pageAdapter?.advance ? () => this.pageAdapter.advance() : null)
+    if (!turnFn) return
+
+    this.extending = true
+    try {
+      this.onHaptic?.('edgeTurn')
+      const visible = await turnFn()
+      if (!this.dragState || !visible) return
+      this.edgeTurnCount += 1
+
+      // Allow one frame (~16ms) for layout & scrollLeft to settle after page turn
+      // (use setTimeout rather than rAF so headless/throttled WebViews never stall).
+      await new Promise(resolve => setTimeout(resolve, 16))
+      if (!this.dragState) return
+
+      const vp = this.lastDragViewportPoint
+      const { width, height } = this._viewportSize()
+      const frameEl = this.doc.defaultView?.frameElement
+      const frameRect = frameEl?.getBoundingClientRect?.()
+      let focusPoint = null
+      if (vp) {
+        const clampedVpX = Math.max(24, Math.min(width - 24, vp.x))
+        const clampedVpY = Math.max(24, Math.min(height - 24, vp.y))
+        const docPt = this._toDocPoint(clampedVpX, clampedVpY)
+        const insideFrame = !frameRect || (
+          clampedVpX >= frameRect.left && clampedVpX <= frameRect.right &&
+          clampedVpY >= frameRect.top && clampedVpY <= frameRect.bottom
+        )
+        if (insideFrame) {
+          focusPoint = resolveTextCaretPoint(this.doc, docPt.x, docPt.y)
+        }
+      }
+      if (!focusPoint) {
+        focusPoint = direction > 0
+          ? { node: visible.endContainer, offset: visible.endOffset }
+          : { node: visible.startContainer, offset: visible.startOffset }
+      }
+      this._updateDragRangeToPoint(focusPoint)
+
+      // If the user is still holding inside the edge zone, arm the next 800ms turn
+      if (this.dragState && this.lastDragViewportPoint) {
+        this._updateEdgeAutoTurn(this.lastDragViewportPoint.x, this.lastDragViewportPoint.y)
+      }
+    } finally {
+      this.extending = false
+    }
+  }
+
+  _updateDragRangeToPoint(focusPoint) {
+    if (!this.dragState || !focusPoint?.node?.isConnected) return false
+    const { anchorStart, anchorEnd } = this.dragState
+    if (!anchorStart?.node?.isConnected || !anchorEnd?.node?.isConnected) return false
+    const doc = this.doc
+    let startPt
+    let endPt
+    if (this.dragState.mode === 'handle') {
+      const fixed = this.dragState.handle === 'start' ? anchorEnd : anchorStart
+      const cmp = compareDomPoints(doc, focusPoint, fixed)
+      if (cmp === 0) return false
+      if (cmp < 0) {
+        startPt = focusPoint
+        endPt = fixed
+      } else {
+        startPt = fixed
+        endPt = focusPoint
+      }
+    } else {
+      // Long-press drag: keep the initial anchor word/char included in both directions
+      const cmpStart = compareDomPoints(doc, focusPoint, anchorStart)
+      const cmpEnd = compareDomPoints(doc, focusPoint, anchorEnd)
+      if (cmpStart < 0) {
+        startPt = focusPoint
+        endPt = anchorEnd
+      } else if (cmpEnd > 0) {
+        startPt = anchorStart
+        endPt = focusPoint
+      } else {
+        startPt = anchorStart
+        endPt = anchorEnd
+      }
+    }
+    const nextRange = doc.createRange()
+    try {
+      nextRange.setStart(startPt.node, startPt.offset)
+      nextRange.setEnd(endPt.node, endPt.offset)
+    } catch (_) {
+      return false
+    }
+    if (nextRange.collapsed || !nextRange.toString().trim()) return false
+    this.trigger = this.dragState.mode === 'handle' ? 'handleDrag' : 'longPressDrag'
+    return this.applyRange(nextRange, 'custom', { emit: false, showHandles: false })
   }
 
   install() {
@@ -347,15 +867,15 @@ export class SelectionRangeController {
     }, true)
     this.doc.addEventListener('touchstart', event => {
       const touch = event.touches && event.touches[0]
-      const selection = this.doc.getSelection()
+      const active = this.getActiveRange()
       if (touch) {
         this.longPressExpandedForTouch = false
-        if (!selection || selection.isCollapsed) this.nativeSelectionStarted = false
+        if (!active) this.nativeSelectionStarted = false
         this.lastTouch = {
           x: touch.clientX,
           y: touch.clientY,
           at: Date.now(),
-          hadSelection: Boolean(selection && !selection.isCollapsed),
+          hadSelection: Boolean(active),
         }
       }
     }, { passive: true, capture: true })
@@ -371,8 +891,11 @@ export class SelectionRangeController {
   }
 
   consumeNavigation() {
+    const active = this.getActiveRange()
     const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed) return false
+    const hadNative = Boolean(selection && !selection.isCollapsed)
+    if (!active && !hadNative) return false
+    this.clearSelection()
     this.lastReportedSelection = null
     this.extensionHistory = []
     this.pendingWordRequest = null
@@ -380,62 +903,199 @@ export class SelectionRangeController {
     this.revision += 1
     this.doc.__anxSelectionClearedAt = Date.now()
     this.doc.__anxSuppressClick = true
-    selection.removeAllRanges()
+    if (selection) selection.removeAllRanges()
+    this.onClearSelection?.()
     return true
   }
 
   installGestureGuard() {
     const doc = this.doc
-    // Capture the gesture which exits selection before paginator listeners,
-    // including its trailing synthetic click. Native handle drags remain native.
+    // Unified single-winner gesture guard:
+    // 1. Overlay blocked (toolbar/AI sheet/annotation bubble) -> block paginator, tap outside dismisses bubble
+    // 2. Active handle hit -> DRAG_HANDLE (with 800ms edge auto-page-turn)
+    // 3. Long-press 400ms (<10px slop) -> DRAG_SELECTING (with 800ms edge auto-page-turn)
+    // 4. Swipe before 400ms -> cancel long-press, let paginator turn page cleanly
     let selectionTouch = null
     let sentenceSwipe = null
+    let pressCandidate = null
     const stopGesture = event => {
       event.stopImmediatePropagation()
       if (event.cancelable) event.preventDefault()
     }
+    const finishDragSession = event => {
+      const wasDragging = Boolean(this.dragState)
+      this.cancelPendingLongPress()
+      this.dragState = null
+      this.lastDragViewportPoint = null
+      this.edgeTurnCount = 0
+      globalThis.__anxDragSelecting = false
+      if (!wasDragging) return false
+      this.onDragEnd?.()
+      const finalRange = this.getActiveRange()
+      if (finalRange) {
+        this.renderVisualOverlay({ showHandles: true })
+        this.emitSelection(this)
+      }
+      doc.__anxConsumedSelectionClickUntil = Date.now() + 500
+      doc.__anxSuppressClick = true
+      if (event) stopGesture(event)
+      return true
+    }
     doc.addEventListener('touchstart', event => {
+      this.cancelPendingLongPress()
       sentenceSwipe = null
-      const range = selectedRange(doc)
+      pressCandidate = null
+      selectionTouch = null
+
       const touch = event.touches?.[0]
-      if (!range || !touch) {
-        selectionTouch = null
-        // A fresh gesture is allowed immediately; only the trailing click of
-        // the gesture which dismissed selection must be consumed.
-        doc.__anxConsumedSelectionClickUntil = 0
-        doc.__anxSuppressClick = false
-        doc.__anxSelectionClearedAt = 0
-        if (touch && event.touches.length === 1 && !this.swipeToTurnPage &&
-            (globalThis.visualViewport?.scale ?? 1) <= 1 &&
-            !event.target.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) {
-          sentenceSwipe = { x: touch.clientX, y: touch.clientY,
-            onText: Boolean(nearestBlock(doc, event.target)), moved: false,
-            scrollMode: this.pageAdapter?.state?.().flow === 'scrolled' }
+      if (!touch || event.touches.length !== 1) return
+
+      // Toolbar or mobile AI sheet open: block all page gestures immediately
+      if (globalThis.__anxOverlayBlocked && globalThis.__anxOverlayReason !== 'selectionBubble') {
+        stopGesture(event)
+        return
+      }
+
+      const range = this.getActiveRange()
+
+      // 1. Check custom start/end teardrop handle drag first
+      if (range) {
+        const hitHandle = this._hitTestHandle(touch.clientX, touch.clientY)
+        if (hitHandle) {
+          this.dragState = {
+            mode: 'handle',
+            handle: hitHandle,
+            anchorStart: { node: range.startContainer, offset: range.startOffset },
+            anchorEnd: { node: range.endContainer, offset: range.endOffset },
+          }
+          this.edgeTurnCount = 0
+          this.lastDragViewportPoint = this._toViewportPoint(touch.clientX, touch.clientY)
+          globalThis.__anxDragSelecting = true
+          this.onDragStart?.()
+          this.renderVisualOverlay({ showHandles: false })
+          stopGesture(event)
+          return
+        }
+      }
+
+      // 2. Active selection OR existing highlight bubble open: block paginator & dismiss on outside tap
+      if (range || globalThis.__anxOverlayReason === 'selectionBubble') {
+        const nearSelection = range
+          ? Array.from(range.getClientRects()).some(rect =>
+              touch.clientX >= rect.left - 28 && touch.clientX <= rect.right + 28 &&
+              touch.clientY >= rect.top - 28 && touch.clientY <= rect.bottom + 28)
+          : false
+        selectionTouch = { range: range ? range.cloneRange() : null, outside: !nearSelection }
+        event.stopImmediatePropagation()
+        if (!nearSelection) {
+          if (range) this.consumeNavigation()
+          else this.onClearSelection?.()
+          doc.__anxConsumedSelectionClickUntil = Date.now() + 500
+          doc.__anxSuppressClick = true
+          if (event.cancelable) event.preventDefault()
         }
         return
       }
-      const nearSelection = Array.from(range.getClientRects()).some(rect =>
-        touch.clientX >= rect.left - 28 && touch.clientX <= rect.right + 28 &&
-        touch.clientY >= rect.top - 28 && touch.clientY <= rect.bottom + 28)
-      selectionTouch = { range: range.cloneRange(), outside: !nearSelection }
-      event.stopImmediatePropagation()
-      if (!nearSelection) {
-        this.consumeNavigation()
-        if (event.cancelable) event.preventDefault()
+
+      // 3. Clean IDLE state: arm 400ms long-press drag-selection (and opt-in sentenceSwipe if swipeToTurnPage == false)
+      doc.__anxConsumedSelectionClickUntil = 0
+      doc.__anxSuppressClick = false
+      doc.__anxSelectionClearedAt = 0
+
+      if ((globalThis.visualViewport?.scale ?? 1) <= 1 &&
+          !event.target.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) {
+        const vp = this._toViewportPoint(touch.clientX, touch.clientY)
+        pressCandidate = {
+          clientX: touch.clientX,
+          clientY: touch.clientY,
+          viewportX: vp.x,
+          viewportY: vp.y,
+        }
+        this.longPressTimer = setTimeout(() => {
+          this.longPressTimer = null
+          if (!pressCandidate || globalThis.__anxOverlayBlocked) return
+          const startX = pressCandidate.clientX
+          const startY = pressCandidate.clientY
+          const startVp = { x: pressCandidate.viewportX, y: pressCandidate.viewportY }
+          pressCandidate = null
+          sentenceSwipe = null
+
+          // Start long-press selection without popping bubble yet (bubble shows on touchend)
+          const ok = this.selectAtPoint(startX, startY, this.longPressMode, 'longPress', {
+            emit: false,
+            showHandles: false,
+          })
+          const initial = ok ? this.getActiveRange() : null
+          if (!initial) return
+
+          this.dragState = {
+            mode: 'longPress',
+            handle: 'end',
+            anchorStart: { node: initial.startContainer, offset: initial.startOffset },
+            anchorEnd: { node: initial.endContainer, offset: initial.endOffset },
+          }
+          this.edgeTurnCount = 0
+          this.lastDragViewportPoint = startVp
+          globalThis.__anxDragSelecting = true
+          this.onHaptic?.('longPress')
+          this.onDragStart?.()
+          this.renderVisualOverlay({ showHandles: false })
+        }, LONG_PRESS_DELAY_MS)
+
+        if (!this.swipeToTurnPage) {
+          sentenceSwipe = {
+            x: touch.clientX,
+            y: touch.clientY,
+            onText: Boolean(nearestBlock(doc, event.target)),
+            moved: false,
+            scrollMode: this.pageAdapter?.state?.().flow === 'scrolled',
+          }
+        }
       }
     }, { capture: true, passive: false })
+
     doc.addEventListener('touchmove', event => {
+      const touch = event.touches?.[0]
+      if (!touch || event.touches.length !== 1) {
+        if (this.dragState) finishDragSession(event)
+        this.cancelPendingLongPress()
+        pressCandidate = null
+        sentenceSwipe = null
+        return
+      }
+
+      // Active drag-selection or handle-drag owns the entire gesture stream
+      if (this.dragState) {
+        stopGesture(event)
+        const vp = this._toViewportPoint(touch.clientX, touch.clientY)
+        this.lastDragViewportPoint = vp
+        const focusPoint = resolveTextCaretPoint(doc, touch.clientX, touch.clientY)
+        if (focusPoint) {
+          this._updateDragRangeToPoint(focusPoint)
+        }
+        this._updateEdgeAutoTurn(vp.x, vp.y)
+        return
+      }
+
+      // Cancel pending 400ms long-press as soon as finger starts swiping (>= 10px)
+      if (pressCandidate) {
+        const moveDist = Math.hypot(
+          touch.clientX - pressCandidate.clientX,
+          touch.clientY - pressCandidate.clientY,
+        )
+        if (moveDist >= LONG_PRESS_MOVE_SLOP) {
+          this.cancelPendingLongPress()
+          pressCandidate = null
+        }
+      }
+
       if (sentenceSwipe) {
-        const touch = event.touches?.[0]
-        if (!touch || event.touches.length !== 1 ||
-            this.nativeSelectionStarted || selectedRange(doc)) {
+        if (this.nativeSelectionStarted || this.getActiveRange()) {
           sentenceSwipe = null
         } else {
           const dx = Math.abs(touch.clientX - sentenceSwipe.x)
           const dy = Math.abs(touch.clientY - sentenceSwipe.y)
           if (Math.max(dx, dy) >= 5) {
-            // Continuous reading still scrolls vertically. Horizontal swipes
-            // select sentences; paginated text accepts either swipe axis.
             if (sentenceSwipe.scrollMode && dy >= dx) sentenceSwipe = null
             else {
               sentenceSwipe.blocked = true
@@ -446,17 +1106,26 @@ export class SelectionRangeController {
           }
         }
       }
+
       if (!selectionTouch) return
       event.stopImmediatePropagation()
       if (selectionTouch.outside || !this.nativeSelectionStarted) {
         if (event.cancelable) event.preventDefault()
       }
     }, { capture: true, passive: false })
+
     doc.addEventListener('touchend', event => {
+      this.cancelPendingLongPress()
+      pressCandidate = null
+      if (finishDragSession(event)) {
+        sentenceSwipe = null
+        selectionTouch = null
+        return
+      }
       if (sentenceSwipe?.blocked) {
         const swipe = sentenceSwipe
         sentenceSwipe = null
-        if (swipe.moved && swipe.onText && !this.nativeSelectionStarted && !selectedRange(doc)) {
+        if (swipe.moved && swipe.onText && !this.nativeSelectionStarted && !this.getActiveRange()) {
           this.selectAtPoint(swipe.x, swipe.y, 'sentence', 'swipe')
         }
         doc.__anxConsumedSelectionClickUntil = Date.now() + 500
@@ -466,22 +1135,28 @@ export class SelectionRangeController {
       }
       sentenceSwipe = null
       if (!selectionTouch) return
-      const current = selectedRange(doc)
-      const unchanged = sameRange(current, selectionTouch.range)
+      const current = this.getActiveRange()
+      const unchanged = !current || sameRange(current, selectionTouch.range)
       if (selectionTouch.outside || unchanged) {
-        this.consumeNavigation()
+        if (current) this.consumeNavigation()
+        else this.onClearSelection?.()
         doc.__anxConsumedSelectionClickUntil = Date.now() + 500
         stopGesture(event)
       } else event.stopImmediatePropagation()
       selectionTouch = null
     }, { capture: true, passive: false })
+
     doc.addEventListener('touchcancel', () => {
+      this.cancelPendingLongPress()
+      pressCandidate = null
+      if (this.dragState) finishDragSession(null)
       selectionTouch = null
       sentenceSwipe = null
     }, true)
+
     doc.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'mouse' || event.button !== 0) return
-      const range = selectedRange(doc)
+      const range = this.getActiveRange()
       if (!range) {
         doc.__anxConsumedSelectionClickUntil = 0
         doc.__anxSuppressClick = false
@@ -497,6 +1172,7 @@ export class SelectionRangeController {
         stopGesture(event)
       }
     }, true)
+
     const navigationKeys = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
       'PageUp', 'PageDown', ' ', 'Space', 'AudioVolumeUp', 'AudioVolumeDown'])
     const blockedKeys = new Set()
@@ -514,7 +1190,10 @@ export class SelectionRangeController {
       const key = event.code || event.key
       if (blockedKeys.delete(key)) stopGesture(event)
     }, true)
-    doc.defaultView.addEventListener('blur', () => blockedKeys.clear())
+    doc.defaultView.addEventListener('blur', () => {
+      blockedKeys.clear()
+      this.cancelPendingLongPress()
+    })
     doc.addEventListener('click', event => {
       if (Date.now() < (doc.__anxConsumedSelectionClickUntil || 0)) {
         doc.__anxConsumedSelectionClickUntil = 0
@@ -577,16 +1256,23 @@ export class SelectionRangeController {
     }
   }
 
-  selectAtPoint(x, y, type, trigger) {
-    const caret = caretRangeFromPoint(this.doc, x, y)
-    if (!caret) return false
-    const block = nearestBlock(this.doc, caret.startContainer)
+  selectAtPoint(x, y, type, trigger, options = {}) {
+    let caret = caretRangeFromPoint(this.doc, x, y)
+    let caretNode = caret?.startContainer
+    let caretOffset = caret?.startOffset ?? 0
+    if (!caretNode || !nearestBlock(this.doc, caretNode)) {
+      const resolved = resolveTextCaretPoint(this.doc, x, y)
+      if (!resolved) return false
+      caretNode = resolved.node
+      caretOffset = resolved.offset
+    }
+    const block = nearestBlock(this.doc, caretNode)
     if (!block || block.closest(SKIP_SELECTOR)) return false
     let map = buildTextMap(block)
-    const offset = offsetForPoint(map, caret.startContainer, caret.startOffset)
+    const offset = offsetForPoint(map, caretNode, caretOffset)
     if (offset < 0) return false
     if (type === 'paragraph' && block.classList.contains('textLayer')) {
-      map = pdfParagraphMap(block, caret.startContainer)
+      map = pdfParagraphMap(block, caretNode)
       if (!map) return false
     }
     this.anchor = { block, map, offset }
@@ -595,25 +1281,28 @@ export class SelectionRangeController {
       this.extensionHistory = []
     }
     this.trigger = trigger
-    if (type === 'paragraph') return this.applyBounds(0, map.text.length, 'paragraph')
+    if (type === 'paragraph') return this.applyBounds(0, map.text.length, 'paragraph', options)
     if (type === 'sentence') {
       const bounds = sentenceBounds(map.text, offset)
-      return bounds ? this.applyBounds(bounds.start, bounds.end, 'sentence') : false
+      return bounds ? this.applyBounds(bounds.start, bounds.end, 'sentence', options) : false
     }
     if (type === 'character') {
       const bounds = characterBounds(map.text, offset)
-      return bounds ? this.applyBounds(bounds.start, bounds.end, 'character') : false
+      return bounds ? this.applyBounds(bounds.start, bounds.end, 'character', options) : false
     }
     const bounds = wordBounds(map.text, offset)
-    if (!bounds) return false
+    if (!bounds) {
+      const charBounds = characterBounds(map.text, offset)
+      return charBounds ? this.applyBounds(charBounds.start, charBounds.end, 'character', options) : false
+    }
     // Long press selects the touched character; dictionary expansion belongs
     // to an explicit range action, independently of connectivity.
     if (trigger === 'longPress' &&
         bounds.needsDictionary) {
-      return this.applyBounds(bounds.start, bounds.end, 'character')
+      return this.applyBounds(bounds.start, bounds.end, 'character', options)
     }
     if (!bounds.needsDictionary || !this.requestWordBoundary) {
-      return this.applyBounds(bounds.start, bounds.end, 'word')
+      return this.applyBounds(bounds.start, bounds.end, 'word', options)
     }
     const contextStart = Math.max(0, offset - 12)
     const contextEnd = Math.min(map.text.length, offset + 13)
@@ -628,7 +1317,7 @@ export class SelectionRangeController {
     })
     clearTimeout(this.pendingWordTimer)
     this.pendingWordTimer = setTimeout(() => {
-      if (this.sessionId === requestSession && this.revision === requestRevision && this.anchor === requestAnchor) this.applyBounds(bounds.start, bounds.end, 'word')
+      if (this.sessionId === requestSession && this.revision === requestRevision && this.anchor === requestAnchor) this.applyBounds(bounds.start, bounds.end, 'word', options)
     }, 180)
     return true
   }
@@ -647,32 +1336,43 @@ export class SelectionRangeController {
     return this.applyBounds(contextStart + startOffset, contextStart + endOffset, 'word')
   }
 
-  applyBounds(start, end, type) {
+  applyBounds(start, end, type, options = {}) {
     if (!this.anchor) return false
     const range = rangeFromOffsets(this.doc, this.anchor.map, start, end)
     if (!range || !range.toString().trim()) return false
-    return this.applyRange(range, type)
+    return this.applyRange(range, type, options)
   }
 
-  applyRange(range, type = 'custom') {
+  applyRange(range, type = 'custom', { emit = true, showHandles = true } = {}) {
     if (!range || range.collapsed || !range.toString().trim()) return false
     this.pendingWordRequest = null
     clearTimeout(this.pendingWordTimer)
     this.programmatic = true
+    this.activeRange = range.cloneRange()
+    this.doc.__anxActiveRange = this.activeRange
+    globalThis.__anxHasActiveSelection = true
     const selection = this.doc.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
+    if (selection) {
+      try {
+        selection.removeAllRanges()
+        selection.addRange(range)
+      } catch (_) {
+        // Touch mode may disable native selection; activeRange + SVG overlay remain authoritative.
+      }
+    }
     this.rangeType = type
-    this.emitSelection(this)
+    this.renderVisualOverlay({ showHandles })
+    if (emit) {
+      this.emitSelection(this)
+    }
     setTimeout(() => { this.programmatic = false }, 0)
     return true
   }
 
   changeRange(type) {
     if (!['character', 'word', 'sentence', 'paragraph'].includes(type)) return false
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return false
-    const range = selection.getRangeAt(0)
+    const range = this.getActiveRange()
+    if (!range) return false
     const block = nearestBlock(this.doc, range.startContainer)
     if (!block) return false
     let map = buildTextMap(block)
@@ -703,9 +1403,8 @@ export class SelectionRangeController {
   }
 
   adjacentSentence(direction, apply) {
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return false
-    const range = selection.getRangeAt(0)
+    const range = this.getActiveRange()
+    if (!range) return false
     const block = nearestBlock(this.doc, range.startContainer)
     if (!block) return false
     let map = buildTextMap(block)
@@ -740,9 +1439,8 @@ export class SelectionRangeController {
   }
 
   adjacentCharacter(direction, apply) {
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return false
-    const range = selection.getRangeAt(0)
+    const range = this.getActiveRange()
+    if (!range) return false
     const block = nearestBlock(this.doc, range.startContainer)
     if (!block) return false
     let targetBlock = block
@@ -784,9 +1482,8 @@ export class SelectionRangeController {
   }
 
   boundaryMap() {
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return null
-    const range = selection.getRangeAt(0)
+    const range = this.getActiveRange()
+    if (!range) return null
     const block = nearestBlock(this.doc, range.startContainer)
     // PDF range adjustment stays inside the current page's text layer.
     const root = block?.classList.contains('textLayer') ? block : this.doc.body
@@ -844,16 +1541,16 @@ export class SelectionRangeController {
 
   async extendPage() {
     if (this.extending || !this.extensionState().canExtendNextPage) return false
-    const selection = this.doc.getSelection()
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return false
-    const range = selection.getRangeAt(0).cloneRange()
+    const active = this.getActiveRange()
+    if (!active) return false
+    const range = active.cloneRange()
     const sessionId = this.sessionId
     const revision = this.revision
     const page = this.pageAdapter.capture()
     this.extending = true
     try {
       const visible = await this.pageAdapter.advance()
-      if (sessionId !== this.sessionId || revision !== this.revision || !sameRange(selectedRange(this.doc), range) || !visible ||
+      if (sessionId !== this.sessionId || revision !== this.revision || !sameRange(this.getActiveRange(), range) || !visible ||
           visible.endContainer.ownerDocument !== this.doc) {
         await this.pageAdapter.restore(page)
         return false
@@ -879,13 +1576,13 @@ export class SelectionRangeController {
     if (this.extending || !this.extensionHistory.length) return false
     const previous = this.extensionHistory[this.extensionHistory.length - 1]
     const page = this.pageAdapter.capture()
-    const current = selectedRange(this.doc)?.cloneRange()
+    const current = this.getActiveRange()?.cloneRange()
     const sessionId = this.sessionId
     const revision = this.revision
     this.extending = true
     try {
       await this.pageAdapter.restore(previous.page)
-      if (sessionId !== this.sessionId || revision !== this.revision || !sameRange(selectedRange(this.doc), current)) return false
+      if (sessionId !== this.sessionId || revision !== this.revision || !sameRange(this.getActiveRange(), current)) return false
       this.extensionHistory.pop()
       this.trigger = 'undoExtension'
       return this.applyRange(previous.range)
@@ -899,7 +1596,7 @@ export class SelectionRangeController {
 
   async showEnd() {
     if (this.extending || !this.pageAdapter?.showEnd) return false
-    const current = selectedRange(this.doc)?.cloneRange()
+    const current = this.getActiveRange()?.cloneRange()
     if (!current) return false
     const revision = this.revision
     const sessionId = this.sessionId
@@ -907,7 +1604,7 @@ export class SelectionRangeController {
     try {
       if (!await this.pageAdapter.showEnd(current)) return false
       if (revision !== this.revision || sessionId !== this.sessionId ||
-          !sameRange(selectedRange(this.doc), current)) return false
+          !sameRange(this.getActiveRange(), current)) return false
       // Even the same range needs a fresh report: its end may now be visible,
       // changing the evidence boundary from unknown to safely covered.
       return this.restoreRange(current)
@@ -925,18 +1622,24 @@ export class SelectionRangeController {
   restoreReportedSelection() {
     const range = this.lastReportedSelection?.range
     if (!range || !range.startContainer.isConnected || !range.endContainer.isConnected) return false
+    this.activeRange = range.cloneRange()
+    this.doc.__anxActiveRange = this.activeRange
+    globalThis.__anxHasActiveSelection = true
     const selection = this.doc.getSelection()
-    if (selection && !selection.isCollapsed) return false
-    this.programmatic = true
-    selection.removeAllRanges()
-    selection.addRange(range.cloneRange())
-    setTimeout(() => { this.programmatic = false }, 0)
+    if (selection && selection.isCollapsed) {
+      this.programmatic = true
+      try {
+        selection.removeAllRanges()
+        selection.addRange(range.cloneRange())
+      } catch (_) {}
+      setTimeout(() => { this.programmatic = false }, 0)
+    }
+    this.renderVisualOverlay({ showHandles: !this.dragState })
     return true
   }
 
   snapshot() {
-    const selection = this.doc.getSelection()
-    const range = selection && !selection.isCollapsed && selection.rangeCount ? selection.getRangeAt(0) : null
+    const range = this.getActiveRange()
     const block = range ? nearestBlock(this.doc, range.startContainer) : null
     const boundaryState = this.boundaryMap()
     return {

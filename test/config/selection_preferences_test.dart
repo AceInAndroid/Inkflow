@@ -8,21 +8,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('default gestures separate sentence selection from page animation',
+  test('default gestures enable swipe page turn and allow opting into sentence swipe',
       () async {
     SharedPreferences.setMockInitialValues({});
     Prefs().prefs = await SharedPreferences.getInstance();
-    expect(Prefs().swipeToTurnPage, isFalse);
+    expect(Prefs().swipeToTurnPage, isTrue);
     expect(Prefs().volumeKeyTurnPage, isTrue);
 
-    Prefs().swipeToTurnPage = true;
+    Prefs().swipeToTurnPage = false;
     Prefs().volumeKeyTurnPage = false;
     Prefs().prefs = await SharedPreferences.getInstance();
-    expect(Prefs().swipeToTurnPage, isTrue);
+    expect(Prefs().swipeToTurnPage, isFalse);
     expect(Prefs().volumeKeyTurnPage, isFalse);
   });
 
-  test('legacy volume choice is retained without enabling swipe page turns',
+  test('legacy volume choice is retained with swipe page turning enabled by default',
       () async {
     SharedPreferences.setMockInitialValues({
       'volumeKeyTurnPage': false,
@@ -31,7 +31,7 @@ void main() {
     });
     Prefs().prefs = await SharedPreferences.getInstance();
     expect(Prefs().volumeKeyTurnPage, isFalse);
-    expect(Prefs().swipeToTurnPage, isFalse);
+    expect(Prefs().swipeToTurnPage, isTrue);
     expect(Prefs().pageTurnStyle.name, 'slide');
     expect(Prefs().longPressSelectionMode, LongPressSelectionMode.sentence);
   });

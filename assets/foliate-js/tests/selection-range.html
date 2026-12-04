@@ -582,6 +582,103 @@ await test('Shift-arrow native selection adjustment is not consumed', () => {
   equal(event.defaultPrevented, false)
   equal(text(), '第一句。')
 })
+await test('Fast horizontal swipe before 400ms cancels long-press and allows page turn', async () => {
+  controller.consumeNavigation()
+  controller.configure({ swipeToTurnPage: true })
+  const r = doc.createRange()
+  r.setStart(first, 0)
+  r.setEnd(first, 1)
+  const rect = r.getBoundingClientRect()
+  const x = rect.left + 2, y = rect.top + 4
+  const start = touchEvent('touchstart', x, y)
+  doc.body.dispatchEvent(start)
+  equal(start.defaultPrevented, false)
+  const move = touchEvent('touchmove', x + 40, y)
+  doc.body.dispatchEvent(move)
+  equal(move.defaultPrevented, false)
+  await new Promise(resolve => setTimeout(resolve, 450))
+  equal(Boolean(controller.dragState), false)
+  equal(controller.getActiveRange(), null)
+  doc.body.dispatchEvent(touchEvent('touchend', x + 40, y))
+})
+await test('Long-press 400ms enters drag-selection, updates live, and shows handles on release', async () => {
+  controller.consumeNavigation()
+  controller.configure({ swipeToTurnPage: true, longPressMode: 'word' })
+  const r0 = doc.createRange(); r0.setStart(first, 0); r0.setEnd(first, 1)
+  const r5 = doc.createRange(); r5.setStart(first, 5); r5.setEnd(first, 6)
+  const rect0 = r0.getBoundingClientRect()
+  const rect5 = r5.getBoundingClientRect()
+  doc.body.dispatchEvent(touchEvent('touchstart', rect0.left + 2, rect0.top + 4))
+  await new Promise(resolve => setTimeout(resolve, 450))
+  truthy(controller.dragState)
+  equal(globalThis.__anxDragSelecting, true)
+  const move = touchEvent('touchmove', rect5.right, rect5.top + 4)
+  doc.body.dispatchEvent(move)
+  truthy(move.defaultPrevented)
+  truthy(text().length >= 5)
+  doc.body.dispatchEvent(touchEvent('touchend', rect5.right, rect5.top + 4))
+  equal(globalThis.__anxDragSelecting, false)
+  truthy(controller.handleCoords.start)
+  truthy(controller.handleCoords.end)
+})
+await test('Dragging custom end teardrop handle adjusts selection cleanly', () => {
+  select(first, 0, 4)
+  const endKnob = controller.handleCoords.end
+  truthy(endKnob)
+  const r7 = doc.createRange(); r7.setStart(first, 7); r7.setEnd(first, 8)
+  const rect7 = r7.getBoundingClientRect()
+  const start = touchEvent('touchstart', endKnob.cx, endKnob.cy)
+  doc.body.dispatchEvent(start)
+  truthy(start.defaultPrevented)
+  equal(controller.dragState?.mode, 'handle')
+  doc.body.dispatchEvent(touchEvent('touchmove', rect7.right, rect7.top + 4))
+  doc.body.dispatchEvent(touchEvent('touchend', rect7.right, rect7.top + 4))
+  equal(controller.dragState, null)
+  truthy(text().includes('第二句'))
+})
+await test('Dragging to screen edge turns page after 800ms dwell and cancels if moved away early', async () => {
+  page = 0
+  controller.consumeNavigation()
+  controller.configure({ swipeToTurnPage: true, longPressMode: 'word' })
+  const r0 = doc.createRange(); r0.setStart(first, 0); r0.setEnd(first, 1)
+  const rect0 = r0.getBoundingClientRect()
+  doc.body.dispatchEvent(touchEvent('touchstart', rect0.left + 2, rect0.top + 4))
+  await new Promise(resolve => setTimeout(resolve, 450))
+  truthy(controller.dragState)
+  const vpW = window.innerWidth
+  const frameLeft = frame.getBoundingClientRect().left
+  const edgeClientX = vpW - 10 - frameLeft
+  // Enter edge zone then leave after 300ms -> must NOT turn page
+  doc.body.dispatchEvent(touchEvent('touchmove', edgeClientX, rect0.top + 4))
+  await new Promise(resolve => setTimeout(resolve, 300))
+  doc.body.dispatchEvent(touchEvent('touchmove', rect0.left + 10, rect0.top + 4))
+  await new Promise(resolve => setTimeout(resolve, 600))
+  equal(page, 0)
+  // Re-enter edge zone and hold full 800ms -> MUST turn page and extend selection
+  doc.body.dispatchEvent(touchEvent('touchmove', edgeClientX, rect0.top + 4))
+  await new Promise(resolve => setTimeout(resolve, 920))
+  equal(page, 1)
+  truthy(text().includes('第二句'))
+  doc.body.dispatchEvent(touchEvent('touchend', edgeClientX, rect0.top + 4))
+})
+await test('Overlay lock blocks touch gestures when toolbar or mobile AI sheet is open', async () => {
+  controller.consumeNavigation()
+  globalThis.__anxOverlayBlocked = true
+  globalThis.__anxOverlayReason = 'mobileSheet'
+  try {
+    const r0 = doc.createRange(); r0.setStart(first, 0); r0.setEnd(first, 1)
+    const rect0 = r0.getBoundingClientRect()
+    const start = touchEvent('touchstart', rect0.left + 2, rect0.top + 4)
+    doc.body.dispatchEvent(start)
+    truthy(start.defaultPrevented)
+    await new Promise(resolve => setTimeout(resolve, 450))
+    equal(controller.dragState, null)
+    equal(controller.getActiveRange(), null)
+  } finally {
+    globalThis.__anxOverlayBlocked = false
+    globalThis.__anxOverlayReason = 'none'
+  }
+})
 const failures = results.filter(item => !item.passed)
 document.querySelector('#results').textContent = JSON.stringify({ passed: results.length - failures.length, failed: failures.length, results }, null, 2)
 document.title = failures.length ? 'FAIL' : 'PASS'

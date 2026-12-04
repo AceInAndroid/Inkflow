@@ -68,6 +68,7 @@ class AiWorkspaceController extends ChangeNotifier {
   bool selectionDockAtTop = false;
   bool selectionUsesMouse = false;
   bool selectionDockVisible = false;
+  bool selectionDragging = false;
   Rect? selectionAnchorRect;
   bool selectionStyleBarExpanded = false;
   SelectionToolPage selectionToolPage = SelectionToolPage.actions;
@@ -161,6 +162,7 @@ class AiWorkspaceController extends ChangeNotifier {
     selectionAnnotationId =
         fresh ? annotationId : annotationId ?? selectionAnnotationId;
     selectionFootnote = footnote;
+    selectionDragging = false;
     selectionDockVisible = selectionPanelPage == null;
     if (anchorRect != null) {
       selectionAnchorRect = anchorRect;
@@ -192,6 +194,7 @@ class AiWorkspaceController extends ChangeNotifier {
     selectionAnchorRect = null;
     selectionStyleBarExpanded = false;
     selectionDockVisible = false;
+    selectionDragging = false;
     selectionToolPage = SelectionToolPage.actions;
     if (selectionPanelPage == null) {
       selectionEditingAnnotation = null;
@@ -199,6 +202,12 @@ class AiWorkspaceController extends ChangeNotifier {
       selectionStyleColor = null;
       selectionNoteDraft = '';
     }
+    notifyListeners();
+  }
+
+  void setSelectionDragging(bool dragging) {
+    if (selectionDragging == dragging) return;
+    selectionDragging = dragging;
     notifyListeners();
   }
 

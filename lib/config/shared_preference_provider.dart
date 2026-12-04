@@ -1325,7 +1325,7 @@ class Prefs extends ChangeNotifier {
     notifyListeners();
   }
 
-  bool get swipeToTurnPage => prefs.getBool('swipeToTurnPage') ?? false;
+  bool get swipeToTurnPage => prefs.getBool('swipeToTurnPage') ?? true;
 
   set keyboardShortcutTurnPage(bool status) {
     prefs.setBool('keyboardShortcutTurnPage', status);
