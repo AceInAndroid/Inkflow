@@ -588,4 +588,135 @@ class NativeBookGenerationTest {
         assertEquals(.6, f.book.progress, 0.0)
     } }
 
+    private fun selfTestResponse(request: AiRequest, store: BookStore): String {
+        val source = NativeChapterSelfTestSourceResolver(store).capture(request)
+        return JSONObject().put("schemaVersion", 1).put("kind", "chapter_self_test")
+            .put("bookId", source.bookId).put("attemptId", source.attemptId)
+            .put("chapterHref", source.chunk.chapterHref).put("chapterContentHash", source.chapterContentHash)
+            .put("chunkId", source.chunk.id).put("questions", JSONArray().apply {
+                listOf("recall", "structure", "reflection").forEachIndexed { index, purpose ->
+                    put(JSONObject().put("id", "q$index").put("kind", "single_choice").put("purpose", purpose)
+                        .put("question", "Which supported point is relevant to $purpose?")
+                        .put("options", JSONArray().apply {
+                            listOf("a", "b", "c", "u").forEach { id ->
+                                put(JSONObject().put("id", id).put("kind", if (id == "u") "unsure" else "answer")
+                                    .put("text", if (id == "u") "Not sure" else "Choice $id"))
+                            }
+                        }).put("correct", JSONArray(listOf("a"))).put("evidence", source.chunk.content.trim().take(80)))
+                }
+            }).toString()
+    }
+
+    @Test fun fragmentSelfTestPlanningIsLocalAndKeepsOnlyFirstChunkOfLastCompletedNarrative() = runBlocking { fixture { f ->
+        var calls = 0
+        val service = NativeChapterSelfTestService(f.store, NativeBookRequestExecutor { _, _ -> calls++; result })
+        val earlier = f.snapshot().copy(chapterIndex = 2, chapterTitle = f.document.chapters[2].title,
+            progressPercent = 40, readingProgress = .4, selectedText = "UNRELATED_SELECTION", precedingContext = "UNRELATED_CONTEXT")
+        val plan = service.plan(f.book, earlier)
+        assertEquals(1, plan.chapterIndex)
+        assertTrue(plan.characters in 1..6000)
+        assertEquals(f.chunks().first().id, plan.chunkId)
+        assertNull(plan.snapshot.selectedText); assertEquals("", plan.snapshot.precedingContext)
+        assertTrue(rejected { service.create(plan, false) } is IllegalArgumentException)
+        service.create(plan, true)
+        assertEquals(0, calls); assertEquals(0, f.count("tb_reading_quizzes"))
+        assertTrue(rejected { service.plan(f.book, earlier.copy(chapterIndex = -1)) } is IllegalArgumentException)
+    } }
+
+    @Test fun registeredFragmentSelfTestCommitsThreeQuestionsAndCheckpointThroughExistingDispatch() = runBlocking { fixture { f ->
+        val calls = mutableListOf<AiRequest>()
+        val executor = NativeBookRequestExecutor { request, delta ->
+            calls += request
+            assertEquals("reading.self_test", request.workload)
+            assertEquals(GenerationScope.READ_BOUNDARY, request.generationAuthorization!!.scope)
+            assertEquals(1, request.generationAuthorization!!.chapterHrefs.size)
+            assertTrue(request.history.isEmpty()); assertTrue(request.bookContext.isEmpty())
+            assertFalse(request.prompt.contains("CURRENT_CHAPTER_SECRET")); assertFalse(request.prompt.contains("UNREAD_CHAPTER_SECRET"))
+            delta(selfTestResponse(request, f.store)); result
+        }
+        val service = NativeChapterSelfTestService(f.store, executor)
+        val task = service.create(service.plan(f.book, f.snapshot()), true)
+        NativeBookGenerationService(f.store, executor).run(f.bookId, task.id, true)
+        assertEquals(1, calls.size); assertEquals(1, f.count("tb_reading_quizzes"))
+        val row = ReadingSql.rows(f.store.readableDatabase, "tb_reading_quizzes", "book_id = ?", arrayOf(f.bookId.toString())).single()
+        assertEquals(3, JSONArray(row.getString("questions")).length())
+        assertEquals("{}", row.getString("answers")); assertTrue(row.isNull("mastery")); assertEquals(0, row.getInt("completed"))
+        val completed = ReadingTaskRepository(f.store).get(f.bookId, task.id)!!
+        assertEquals("completed", completed.state.status)
+        assertEquals(task.id, JSONObject(completed.checkpoint).getString("attemptId"))
+        assertEquals(.6, f.book.progress, 0.0)
+    } }
+
+    @Test fun selfTestMalformedOutputHasOneSameProviderCorrectionAndNeverWidensScope() = runBlocking { fixture { f ->
+        val calls = mutableListOf<AiRequest>()
+        val service = NativeChapterSelfTestService(f.store, NativeBookRequestExecutor { request, delta ->
+            calls += request
+            delta(if (calls.size == 1) "malformed" else selfTestResponse(request, f.store)); result
+        })
+        val task = service.create(service.plan(f.book, f.snapshot()), true)
+        service.run(f.bookId, task.id, true)
+        assertEquals(2, calls.size); assertEquals("fixture", calls.last().requiredProviderId)
+        assertEquals(calls.first().generationAuthorization, calls.last().generationAuthorization)
+        assertEquals(calls.first().generationSource, calls.last().generationSource)
+        assertEquals("${calls.first().id}:repair", calls.last().id)
+        assertEquals(1, f.count("tb_reading_quizzes"))
+    } }
+
+    @Test fun selfTestFailedCorrectionPreservesEmptySafePointAndExplicitFailedTask() = runBlocking { fixture { f ->
+        var calls = 0
+        val service = NativeChapterSelfTestService(f.store, NativeBookRequestExecutor { _, delta -> calls++; delta("invalid"); result })
+        val task = service.create(service.plan(f.book, f.snapshot()), true)
+        assertTrue(rejected { service.run(f.bookId, task.id, true) } is IllegalArgumentException)
+        assertEquals(2, calls); assertEquals(0, f.count("tb_reading_quizzes"))
+        val failed = ReadingTaskRepository(f.store).get(f.bookId, task.id)!!
+        assertEquals("failed", failed.state.status); assertEquals("{}", failed.checkpoint)
+    } }
+
+    @Test fun selfTestPauseDuringResponseCannotCommitOrLaunchCorrection() = runBlocking { fixture { f ->
+        var calls = 0
+        val tasks = ReadingTaskRepository(f.store)
+        val service = NativeChapterSelfTestService(f.store, NativeBookRequestExecutor { request, delta ->
+            calls++
+            val response = selfTestResponse(request, f.store)
+            tasks.transition(tasks.get(f.bookId, request.generationAuthorization!!.taskId)!!, ReadingTaskEvent.PAUSE)
+            delta(response); result
+        })
+        val task = service.create(service.plan(f.book, f.snapshot()), true)
+        assertNotNull(rejected { service.run(f.bookId, task.id, true) })
+        assertEquals(1, calls); assertEquals(0, f.count("tb_reading_quizzes"))
+        assertEquals("paused", tasks.get(f.bookId, task.id)!!.state.status)
+    } }
+
+    @Test fun selfTestMovingReadingBoundaryBackwardRejectsLateResult() = runBlocking { fixture { f ->
+        var calls = 0
+        val service = NativeChapterSelfTestService(f.store, NativeBookRequestExecutor { request, delta ->
+            calls++; val response = selfTestResponse(request, f.store)
+            f.store.savePosition(f.bookId, 0, progress = 0.0)
+            delta(response); result
+        })
+        val task = service.create(service.plan(f.book, f.snapshot()), true)
+        assertNotNull(rejected { service.run(f.bookId, task.id, true) })
+        assertEquals(1, calls); assertEquals(0, f.count("tb_reading_quizzes"))
+        assertEquals("{}", ReadingTaskRepository(f.store).get(f.bookId, task.id)!!.checkpoint)
+    } }
+
+    @Test fun selfTestRestoreNeverSendsAndNewAttemptDoesNotInheritCompletedCheckpoint() = runBlocking { fixture { f ->
+        var calls = 0
+        val executor = NativeBookRequestExecutor { request, delta -> calls++; delta(selfTestResponse(request, f.store)); result }
+        var service = NativeChapterSelfTestService(f.store, executor)
+        val first = service.create(service.plan(f.book, f.snapshot()), true)
+        f.reopen()
+        val tasks = ReadingTaskRepository(f.store)
+        tasks.restorePaused(f.bookId)
+        assertEquals(0, calls); assertEquals("paused", tasks.get(f.bookId, first.id)!!.state.status)
+        service = NativeChapterSelfTestService(f.store, executor)
+        assertNotNull(rejected { service.run(f.bookId, first.id, false) })
+        assertEquals(0, calls)
+        service.run(f.bookId, first.id, true)
+        val second = service.create(service.plan(f.book, f.snapshot()), true)
+        assertNotEquals(first.id, second.id)
+        service.run(f.bookId, second.id, true)
+        assertEquals(2, calls); assertEquals(2, f.count("tb_reading_quizzes"))
+    } }
+
 }

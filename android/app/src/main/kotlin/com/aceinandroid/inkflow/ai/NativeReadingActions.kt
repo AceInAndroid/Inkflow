@@ -26,6 +26,13 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
             capture = { key -> snapshot(listOf(Scope("tb_reader_profile_items", "profile_key", key))) },
             record = { key, before, after, kind, now -> journal("profile", key, null, before, after, "profile.$kind", now) })
     }
+    internal val selfTests: NativeChapterSelfTestActions by lazy {
+        NativeChapterSelfTestActions(store, clock,
+            capture = { id -> snapshot(listOf(Scope("tb_reading_quizzes", "id", id))) },
+            record = { id, bookId, before, after, now ->
+                journal("memory", id, bookId, before, after, "self_test.generate", now)
+            })
+    }
     private data class Scope(val table: String, val key: String, val value: String, val restore: Boolean = true)
     private val allowed = mapOf(
         "tb_book_wiki_entries" to "id", "tb_book_wiki_entry_sources" to "entry_id",
@@ -34,9 +41,10 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         "tb_reading_note_ai_suggestions" to "id", "tb_reading_notes" to "id",
         "tb_reading_note_blocks" to "note_id", "tb_reading_note_sources" to "note_id",
         "tb_reading_note_tags" to "note_id", "tb_reading_note_revisions" to "note_id", "tb_notes" to "id", "tb_reading_tags" to "id", "tb_reading_goals" to "id",
-        "tb_reading_checkpoints" to "id", "tb_reading_difficulties" to "id",
+        "tb_reading_checkpoints" to "id", "tb_reading_difficulties" to "id", "tb_reading_quizzes" to "id",
         "tb_reading_knowledge_cards" to "id", "tb_reading_card_reviews" to "card_id",
         "tb_reading_card_sources" to "card_id", "tb_reading_memory_sources" to "id",
+        "tb_reading_memory_documents" to "id",
         "tb_reading_sync_tombstones" to "entity_id",
     )
     private fun noteScopes(id: String) = listOf("tb_reading_notes", "tb_reading_note_blocks", "tb_reading_note_sources",
@@ -75,6 +83,59 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
                     .put("chapterIndex", snapshot.chapterIndex).put("readOffset", snapshot.readOffset)).toString()); put("created_at", now)
             })
             journal("note", id, bookId, before, snapshot(scopes), "note-save", now)
+        }
+    }
+
+    /** Persist a per-book Markdown memory document atomically with a 30-day conflict-safe undo journal. */
+    fun saveMemoryDocument(
+        bookId: Long,
+        docId: String,
+        title: String,
+        markdown: String,
+        sourceRefsJson: String,
+        userAuthorized: Boolean,
+    ): String {
+        require(userAuthorized) { "Explicit save is required" }
+        require(docId.isNotBlank() && docId.length <= 180) { "Invalid memory document ID" }
+        require(title.isNotBlank() && title.length <= 300) { "Invalid memory title" }
+        require(markdown.length <= 100_000 && sourceRefsJson.length <= 64_000) { "Memory document exceeds size limit" }
+        return ReadingSql.transaction(db) {
+            activeBook(bookId)
+            val scopes = listOf(Scope("tb_reading_memory_documents", "id", docId))
+            val existing = ReadingSql.rows(db, "tb_reading_memory_documents", "id = ?", arrayOf(docId)).singleOrNull()
+            if (existing != null) require(existing.getLong("book_id") == bookId) { "Memory document belongs to another book" }
+            val before = snapshot(scopes)
+            val now = clock()
+            val values = ContentValues().apply {
+                put("id", docId)
+                put("book_id", bookId)
+                put("title", title.trim())
+                put("markdown", markdown)
+                put("source_refs_json", sourceRefsJson)
+                put("updated_at", now)
+            }
+            if (existing == null) {
+                values.put("created_at", now)
+                db.insertOrThrow("tb_reading_memory_documents", null, values)
+            } else {
+                check(db.update("tb_reading_memory_documents", values, "id = ? AND book_id = ?", arrayOf(docId, bookId.toString())) == 1)
+            }
+            journal("memory", docId, bookId, before, snapshot(scopes), "memory.update", now)
+        }
+    }
+
+    fun deleteMemoryDocument(bookId: Long, docId: String, userAuthorized: Boolean): String {
+        require(userAuthorized) { "Explicit delete is required" }
+        require(docId.isNotBlank())
+        return ReadingSql.transaction(db) {
+            activeBook(bookId)
+            val existing = ReadingSql.rows(db, "tb_reading_memory_documents", "id = ? AND book_id = ?", arrayOf(docId, bookId.toString())).singleOrNull()
+                ?: error("Memory document not found")
+            require(existing.getLong("book_id") == bookId)
+            val scopes = listOf(Scope("tb_reading_memory_documents", "id", docId))
+            val before = snapshot(scopes)
+            check(db.delete("tb_reading_memory_documents", "id = ? AND book_id = ?", arrayOf(docId, bookId.toString())) == 1)
+            journal("memory", docId, bookId, before, snapshot(scopes), "memory.delete", clock())
         }
     }
 
@@ -743,6 +804,8 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
         if (clock() >= action.getLong("expires_at")) return@transaction NativeReadingUndoResult.EXPIRED
         val before = JSONObject(action.getString("before_snapshot"))
         val after = JSONObject(action.getString("after_snapshot"))
+        if (NativeChapterSelfTestActions.owns(action, before, after))
+            return@transaction selfTests.undo(action, before, after)
         if (action.getString("session_id").startsWith("native.reading:completion."))
             return@transaction undoBookCompletion(action, before, after)
         val mystery = after.optJSONObject("mysteryAction")
@@ -854,11 +917,11 @@ class NativeReadingActions(private val store: BookStore, private val clock: () -
             db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
                 WHERE $localProfiles ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
         } else {
-            // Keep the existing book/coach/mystery policies; book writes never prune global profiles.
+            // Keep full undo windows for coach/mystery/self-test actions; book writes never prune global profiles.
             db.delete("tb_agent_actions", "session_id LIKE 'native.reading:%' AND expires_at < ? AND action_type != 'profile'",
                 arrayOf(now.toString()))
             db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (SELECT id FROM tb_agent_actions
-                WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%' AND action_type != 'profile'
+                WHERE session_id LIKE 'native.reading:%' AND session_id NOT LIKE 'native.reading:coach.%' AND session_id NOT LIKE 'native.reading:mystery.%' AND session_id NOT LIKE 'native.reading:self_test.%' AND action_type != 'profile'
                 ORDER BY created_at DESC, rowid DESC LIMIT -1 OFFSET 200)""")
         }
         return id

@@ -251,8 +251,11 @@ internal class NativeAnnotationActions(private val db: SQLiteDatabase) {
             put("expires_at", now + 30L * 24 * 60 * 60 * 1000)
         })
         db.delete("tb_agent_actions", "expires_at < ?", arrayOf(now.toString()))
+        // Self-test generation keeps its full undo window across every native writer.
+        // Expired rows were removed above; all other action domains retain this writer's cap.
         db.execSQL("""DELETE FROM tb_agent_actions WHERE id IN (
-            SELECT id FROM tb_agent_actions ORDER BY created_at DESC LIMIT -1 OFFSET 200)""")
+            SELECT id FROM tb_agent_actions WHERE session_id NOT GLOB 'native.reading:self_test.*'
+            ORDER BY created_at DESC LIMIT -1 OFFSET 200)""")
         return actionId
     }
 

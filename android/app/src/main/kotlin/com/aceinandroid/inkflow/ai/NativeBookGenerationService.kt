@@ -110,6 +110,10 @@ class NativeBookGenerationService(
     suspend fun run(bookId: Long, taskId: String, userAuthorized: Boolean,
                     onProgress: (StoredReadingTask) -> Unit = {}) = withContext(Dispatchers.IO) {
         require(userAuthorized)
+        if (tasks.get(bookId, taskId)?.state?.type == NativeChapterSelfTestService.TASK_TYPE) {
+            NativeChapterSelfTestService(store, executor).run(bookId, taskId, userAuthorized, onProgress)
+            return@withContext
+        }
         if (tasks.get(bookId, taskId)?.state?.type == NativeNoteOrganizationRepository.TASK_TYPE) {
             NativeNoteOrganizationService(store, executor).run(bookId, taskId, userAuthorized, onProgress)
             return@withContext

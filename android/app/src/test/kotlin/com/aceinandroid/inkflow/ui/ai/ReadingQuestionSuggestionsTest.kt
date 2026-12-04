@@ -134,13 +134,13 @@ class ReadingQuestionSuggestionsTest {
         assertTrue(effects.isNotEmpty())
         effects.forEach { effect ->
             val body = braceBody(source, effect.range.last)
-            assertFalse(body, Regex("(?:sendPrompt|onSend|executeWithEvents|\\.send)\\s*\\(").containsMatchIn(body))
+            assertFalse(body, Regex("(?:sendPrompt|onSend|executeWithEvents|executeAgentTurn|\\.send)\\s*\\(").containsMatchIn(body))
         }
         assertTrue(source.contains("openMaterialsRequest: Int = 0"))
         val materials = source.indexOf("LaunchedEffect(bookId, openMaterialsRequest)")
         assertTrue(materials >= 0)
         assertTrue(braceBody(source, source.indexOf('{', materials)).contains("bookTab = true"))
-        assertTrue(source.contains("draft = question\n                                        sendPrompt(question)"))
+        assertTrue(source.contains("onSend = { text -> sendPrompt(text) }"))
         val projection = sourceFile("ReadingQuestionSuggestions.kt").readText()
         assertFalse(Regex("NativeAi|AiRequest|onSend|sendPrompt|kotlinx.coroutines").containsMatchIn(projection))
     }

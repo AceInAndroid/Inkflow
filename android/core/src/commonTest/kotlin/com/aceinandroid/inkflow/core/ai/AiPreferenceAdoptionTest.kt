@@ -43,16 +43,16 @@ class AiPreferenceAdoptionTest {
             "interruptionTolerance" to "high")
         val assembler = AiContextAssembler(readerPreferences = { reads++; selected })
         for (workload in AiWorkloads.registered.keys + "future.unknown") {
-            val prepared = assembler.assemble(request.copy(workload = workload))
-            val eligible = workload in setOf("reading.chat", "reading.explain")
+            val prepared = assembler.assemble(if (workload == "reading.self_test") confirmedFragmentSelfTestRequest() else request.copy(workload = workload))
+            val eligible = workload in setOf("reading.agent", "reading.chat", "reading.explain")
             assertEquals(if (eligible) selected.adoptedKeys else emptyList(), prepared.adoptedPreferenceKeys)
             selected.instructions.forEach { assertEquals(eligible, it in prepared.systemPrompt) }
         }
-        assertEquals(2, reads)
+        assertEquals(3, reads)
         assertEquals(listOf("explanationDepth", "teachingStyle"), selected.adoptedKeys)
         // Reassembly consults current state even for the same request object.
         assembler.assemble(request)
-        assertEquals(3, reads)
+        assertEquals(4, reads)
     }
 
     @Test fun fixedHintsFollowReadingMethodAndDoNotChangeFilteringOrViewPermissions() {

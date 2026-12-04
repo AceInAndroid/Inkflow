@@ -9,6 +9,10 @@ class InkflowCoreApi private constructor(private val registry: ReadingSkillRegis
 
     fun readingSkills(): List<InkflowSkill> = registry.skills.map { InkflowSkill(it.id, it.title, it.summary) }
 
+    fun slashCommands(): List<SlashCommand> = SlashCommandRegistry.allCommands(registry)
+
+    fun agentToolDefinitionsJson(): String = ReadingAgentToolCatalog.toMcpToolsListJson()
+
     /** Immutable configured facade. Malformed/future storage never replaces a working registry. */
     @Throws(Exception::class)
     fun withStoredReadingSkills(storedDefinitions: String): InkflowCoreApi =

@@ -54,6 +54,8 @@ data class AiChatMessage(
     val sourceChapterTitle: String = "",
     val sourceProgress: Double = visibleFromProgress / 100.0,
     val citations: List<com.aceinandroid.inkflow.core.ai.AiCitation> = emptyList(),
+    val toolTraces: List<com.aceinandroid.inkflow.core.ai.AgentToolTrace> = emptyList(),
+    val proposals: List<com.aceinandroid.inkflow.core.ai.AgentActionProposal> = emptyList(),
 )
 
 enum class AiQuickAction(val id: String) {

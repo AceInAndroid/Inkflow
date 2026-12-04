@@ -7,7 +7,7 @@ enum class ReadingTaskEvent { START, RESUME, PAUSE, COMPLETE, FAIL, CANCEL }
 
 class ReadingTaskStateMachine {
     companion object {
-        val supportedTypes = setOf("native.book.wiki.v1", "native.book.atlas.v1", "native.book.notes.v1", "native.notes.organize.v1")
+        val supportedTypes = setOf("native.book.wiki.v1", "native.book.atlas.v1", "native.book.notes.v1", "native.notes.organize.v1", "native.book.self_test.v1")
         val supportedStatuses = setOf("queued", "running", "paused", "completed", "failed", "cancelled")
     }
     fun transition(state: ReadingTaskState, event: ReadingTaskEvent, userAuthorized: Boolean = false): ReadingTaskState {

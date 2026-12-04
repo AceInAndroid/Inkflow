@@ -26,6 +26,7 @@ internal class NativeAiRequestValidator(private val store: BookStore) {
             "native.book.wiki.v1" -> "WIKI" to "reading.wiki"
             "native.book.atlas.v1" -> "ATLAS" to "reading.atlas"
             "native.book.notes.v1" -> "NOTES" to "reading.notes"
+            "native.book.self_test.v1" -> "SELF_TEST" to "reading.self_test"
             else -> error("Task cannot use a generation grant")
         }
         require(request.workload == kind.second)
@@ -41,6 +42,14 @@ internal class NativeAiRequestValidator(private val store: BookStore) {
         require(scope == grant.scope && chapters == grant.chapterHrefs && payload.getDouble("boundary") == grant.boundary)
         // Never manufacture a legacy source hash from today's file. The owner must migrate/reconfirm it.
         require(payload.getString("contentHash") == grant.contentHash) { "Unverifiable generation source" }
+        if (request.workload == "reading.self_test") {
+            require(version.toInt() == 2 && scope == GenerationScope.READ_BOUNDARY && chapters.size == 1 &&
+                payload.opt("selfTestVersion") == 1 && payload.optString("sourceSelection") == "first_fragment") {
+                "Unknown or expanded self-test scope"
+            }
+            require(request.history.isEmpty() && request.bookContext.isEmpty() && request.bookViewAuthorization == null &&
+                request.snapshot.selectedText == null && request.snapshot.precedingContext.isEmpty()) { "Self-test context changed" }
+        }
         val captured = payload.getJSONObject("snapshot")
         require(request.snapshot.bookTitle == captured.getString("bookTitle") &&
             request.snapshot.progressPercent == captured.getInt("progressPercent") &&
@@ -66,6 +75,16 @@ internal class NativeAiRequestValidator(private val store: BookStore) {
         val text = BookParser.readChapter(book.file, chapter)
         val canonical = ReadingChunker().chunk(chapter.path, text).firstOrNull { it.id == chunk.id }
         require(canonical == chunk && request.prompt.contains(chunk.content)) { "Generation source slice changed" }
+        if (request.workload == "reading.self_test") {
+            require(request.snapshot.chapterIndex > source.chapterIndex && request.snapshot.readOffset >= 0 &&
+                generationStructure(document)[source.chapterIndex].kind == ReadingChapterSemanticKind.NARRATIVE)
+            require(ReadingChunker().chunk(chapter.path, text).firstOrNull() == chunk &&
+                payload.getString("chunkId") == chunk.id &&
+                payload.getString("chapterContentHash") == readingContentHash(text) &&
+                payload.getDouble("sourceProgress") == (source.chapterIndex + chunk.endOffset.toDouble() / text.length) / document.chapters.size) {
+                "Self-test frozen fragment changed"
+            }
+        }
         require(request.id == "${task.id}:${chunk.id}" || request.id == "${task.id}:${chunk.id}:repair") { "Generation request identity changed" }
         // Recheck after source IO too: a task pause/source replacement cannot win a validation race.
         require(tasks.get(grant.bookId, grant.taskId) == task) { "Generation task changed or stopped" }
@@ -76,6 +95,7 @@ internal class NativeAiRequestValidator(private val store: BookStore) {
 
     /** Canonical persisted text only. Caller-supplied context cannot label arbitrary text as verified. */
     fun context(request: AiRequest): List<BookContextNode> {
+        if (request.workload == "reading.self_test") return emptyList()
         if (request.workload == "reading.atlas" && request.generationAuthorization != null) {
             val catalog = NativeGenerationMysteryCatalog(store)
             return catalog.context(catalog.capture(request))

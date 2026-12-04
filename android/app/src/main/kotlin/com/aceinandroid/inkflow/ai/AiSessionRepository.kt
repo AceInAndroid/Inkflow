@@ -92,6 +92,20 @@ class AiSessionRepository(private val store: BookStore) {
                         put("chapterIndex", source.chapterIndex); put("endOffset", source.endOffset)
                     }))
                 } })
+                if (m.toolTraces.isNotEmpty()) {
+                    put("toolTraces", JSONArray().apply {
+                        m.toolTraces.forEach { trace ->
+                            put(JSONObject().apply {
+                                put("callId", trace.callId); put("toolName", trace.toolName)
+                                put("label", trace.label); put("summary", trace.summary)
+                                put("isError", trace.isError); put("completed", trace.completed)
+                            })
+                        }
+                    })
+                }
+                if (m.proposals.isNotEmpty()) {
+                    put("proposals", encodeProposals(m.proposals))
+                }
                 put("visibleFromProgress", m.visibleFromProgress); put("chapterIndex", m.chapterIndex); put("readOffset", m.readOffset); put("sourceChapterTitle", m.sourceChapterTitle); put("sourceProgress", m.sourceProgress)
             }) }
         }
@@ -110,8 +124,131 @@ class AiSessionRepository(private val store: BookStore) {
                                 com.aceinandroid.inkflow.core.ai.BookMaterialSource(source.getString("href"), source.getString("title"), source.optString("cfi"),
                                     source.getString("text"), source.getDouble("progress"), source.getInt("chapterIndex"), source.getInt("endOffset")))
                         }.getOrNull()
-                    } } ?: emptyList()))
+                    } } ?: emptyList(),
+                    toolTraces = obj.optJSONArray("toolTraces")?.let { rows -> (0 until minOf(rows.length(), 24)).mapNotNull { index ->
+                        runCatching {
+                            val row = rows.getJSONObject(index)
+                            com.aceinandroid.inkflow.core.ai.AgentToolTrace(
+                                row.getString("callId"), row.getString("toolName"), row.optString("label"),
+                                row.optString("summary"), row.optBoolean("isError"), row.optBoolean("completed", true),
+                            )
+                        }.getOrNull()
+                    } } ?: emptyList(),
+                    proposals = decodeProposals(obj.optJSONArray("proposals"))))
             } }
         }.getOrDefault(emptyList())
+
+        private fun encodeProposals(proposals: List<com.aceinandroid.inkflow.core.ai.AgentActionProposal>): JSONArray = JSONArray().apply {
+            proposals.forEach { proposal ->
+                val obj = JSONObject().put("id", proposal.id).put("status", proposal.status.name)
+                when (proposal) {
+                    is com.aceinandroid.inkflow.core.ai.AgentActionProposal.MemoryUpdate -> {
+                        obj.put("type", "memory_update").put("scope", proposal.scope.id)
+                            .put("section", proposal.section?.id).put("title", proposal.title)
+                            .put("summary", proposal.summary).put("markdown", proposal.markdown)
+                            .put("append", proposal.append).put("appliedActionId", proposal.appliedActionId)
+                    }
+                    is com.aceinandroid.inkflow.core.ai.AgentActionProposal.NoteSave -> {
+                        obj.put("type", "note_save").put("title", proposal.title)
+                            .put("content", proposal.content).put("quote", proposal.quote)
+                            .put("chapterTitle", proposal.chapterTitle).put("appliedActionId", proposal.appliedActionId)
+                    }
+                    is com.aceinandroid.inkflow.core.ai.AgentActionProposal.ChapterQuiz -> {
+                        obj.put("type", "chapter_quiz").put("chapterTitle", proposal.chapterTitle)
+                            .put("chapterHref", proposal.chapterHref).put("questions", JSONArray().apply {
+                                proposal.questions.forEach { q ->
+                                    put(JSONObject().put("id", q.id).put("purpose", q.purpose).put("prompt", q.prompt)
+                                        .put("options", JSONArray(q.options)).put("correctIndex", q.correctIndex)
+                                        .put("explanation", q.explanation).put("evidenceQuote", q.evidenceQuote)
+                                        .put("chapterTitle", q.chapterTitle).put("chapterHref", q.chapterHref)
+                                        .put("chapterIndex", q.chapterIndex).put("endOffset", q.endOffset)
+                                        .put("sourceProgress", q.sourceProgress))
+                                }
+                            })
+                    }
+                    is com.aceinandroid.inkflow.core.ai.AgentActionProposal.BatchOrganize -> {
+                        obj.put("type", "batch_organize").put("targetKind", proposal.targetKind)
+                            .put("suggestedScope", proposal.suggestedScope.name).put("reason", proposal.reason)
+                    }
+                }
+                put(obj)
+            }
+        }
+
+        private fun decodeProposals(array: JSONArray?): List<com.aceinandroid.inkflow.core.ai.AgentActionProposal> {
+            if (array == null) return emptyList()
+            return (0 until minOf(array.length(), 12)).mapNotNull { index ->
+                runCatching {
+                    val obj = array.getJSONObject(index)
+                    val id = obj.getString("id")
+                    val status = com.aceinandroid.inkflow.core.ai.AgentProposalStatus.entries
+                        .firstOrNull { it.name == obj.optString("status") }
+                        ?: com.aceinandroid.inkflow.core.ai.AgentProposalStatus.PENDING
+                    when (obj.optString("type")) {
+                        "memory_update" -> com.aceinandroid.inkflow.core.ai.AgentActionProposal.MemoryUpdate(
+                            id = id,
+                            scope = com.aceinandroid.inkflow.core.ai.MemoryTargetScope.fromId(obj.optString("scope"))
+                                ?: com.aceinandroid.inkflow.core.ai.MemoryTargetScope.BOOK,
+                            section = com.aceinandroid.inkflow.core.ai.BookMemorySection.fromId(obj.optString("section")),
+                            title = obj.optString("title"),
+                            summary = obj.optString("summary"),
+                            markdown = obj.optString("markdown"),
+                            append = obj.optBoolean("append", true),
+                            status = status,
+                            appliedActionId = obj.optString("appliedActionId").takeIf { it.isNotBlank() && it != "null" },
+                        )
+                        "note_save" -> com.aceinandroid.inkflow.core.ai.AgentActionProposal.NoteSave(
+                            id = id,
+                            title = obj.optString("title"),
+                            content = obj.optString("content"),
+                            quote = obj.optString("quote").takeIf { it.isNotBlank() && it != "null" },
+                            chapterTitle = obj.optString("chapterTitle"),
+                            status = status,
+                            appliedActionId = obj.optString("appliedActionId").takeIf { it.isNotBlank() && it != "null" },
+                        )
+                        "chapter_quiz" -> {
+                            val rows = obj.optJSONArray("questions") ?: JSONArray()
+                            val questions = (0 until minOf(rows.length(), 6)).mapNotNull { qi ->
+                                runCatching {
+                                    val q = rows.getJSONObject(qi)
+                                    val opts = q.getJSONArray("options")
+                                    com.aceinandroid.inkflow.core.ai.ChapterQuizItem(
+                                        id = q.optString("id", "q-$qi"),
+                                        purpose = q.optString("purpose"),
+                                        prompt = q.getString("prompt"),
+                                        options = (0 until opts.length()).map { opts.getString(it) },
+                                        correctIndex = q.optInt("correctIndex", 0),
+                                        explanation = q.optString("explanation"),
+                                        evidenceQuote = q.optString("evidenceQuote"),
+                                        chapterTitle = q.optString("chapterTitle"),
+                                        chapterHref = q.optString("chapterHref"),
+                                        chapterIndex = q.optInt("chapterIndex", -1),
+                                        endOffset = q.optInt("endOffset", -1),
+                                        sourceProgress = q.optDouble("sourceProgress", 0.0),
+                                    )
+                                }.getOrNull()
+                            }
+                            com.aceinandroid.inkflow.core.ai.AgentActionProposal.ChapterQuiz(
+                                id = id,
+                                chapterTitle = obj.optString("chapterTitle"),
+                                chapterHref = obj.optString("chapterHref"),
+                                questions = questions,
+                                status = status,
+                            )
+                        }
+                        "batch_organize" -> com.aceinandroid.inkflow.core.ai.AgentActionProposal.BatchOrganize(
+                            id = id,
+                            targetKind = obj.optString("targetKind", "wiki"),
+                            suggestedScope = runCatching {
+                                com.aceinandroid.inkflow.core.ai.GenerationScope.valueOf(obj.optString("suggestedScope"))
+                            }.getOrDefault(com.aceinandroid.inkflow.core.ai.GenerationScope.READ_BOUNDARY),
+                            reason = obj.optString("reason"),
+                            status = status,
+                        )
+                        else -> null
+                    }
+                }.getOrNull()
+            }
+        }
     }
 }

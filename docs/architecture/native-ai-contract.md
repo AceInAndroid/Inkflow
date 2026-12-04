@@ -369,3 +369,31 @@ spoiler-safe projection. A parser result conveys no write or unread authority.
 The [validation record](../../android/validation/2026-12-03/chapter-self-test/acceptance.md)
 separates 20 targeted / 437 complete JVM tests, both Android JVM suites and native
 Kotlin compilation from still-unverified platform integration/model quality.
+
+## Unified Reading Agent & Local Markdown Memory (2026-12-03)
+
+Interactive reading now consolidates chat, selection explanation, chapter summary,
+character/outline mapping, note synthesis, chapter self-test, and Reading Skills into
+one `reading.agent` workload executed through `ReadingAgentLoop` (`:core`) and
+`NativeAiGateway.executeAgentTurn`:
+
+- **Multi-step native tool calling**: `NativeAiClient` implements `AgentTurnTransport`
+  for OpenAI-compatible `delta.tool_calls` and Anthropic `tool_use`/`input_json_delta`
+  SSE streams, with a single automatic fallback when an endpoint rejects `tools`.
+  `AgentBridgeContract` and `ReadingAgentToolCatalog.toMcpToolsListJson` reserve
+  MCP-compatible schemas for future external Codex/Claude/MCP bridge adapters.
+- **Sandboxed local tools**: `NativeReadingToolExecutor` exposes 9 registered tools.
+  Read tools (`get_reading_context`, `read_chapter_slice`, `search_book`, `read_memory`,
+  `search_notes`) strictly enforce the captured reading boundary unless an explicit
+  per-book `BookViewAuthorization` is active. Write-capable tools (`propose_memory_update`,
+  `propose_note_save`, `generate_chapter_quiz`, `propose_batch_organization`) only emit
+  interactive confirmation cards and never mutate storage silently.
+- **Hierarchical local Markdown memory**: `NativeLocalMemoryStore` stores per-book
+  Markdown sections (`overview`, `characters`, `concepts`, `questions`, `reflections`)
+  in existing SQLite v22 `tb_reading_memory_documents` via `NativeReadingActions.saveMemoryDocument`
+  (transactional, 30-day conflict-safe undo, WebDAV `ReadingAgentDelta` & ZIP compatible),
+  aggregates legacy Wiki/Story Atlas/user notes read-only, and persists global reader
+  memory atomically to `filesDir/reading_memory/global_memory.md` (<= 32 KiB UTF-8).
+  Conversations inject only a compact `<local_memory_index>` (<= 900 chars) and fetch
+  full bodies on demand via `read_memory`. Ordinary reading and opening the Book Memory
+  view remain zero-model-call.

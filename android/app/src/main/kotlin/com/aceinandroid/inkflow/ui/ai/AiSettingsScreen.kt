@@ -43,6 +43,7 @@ fun AiSettingsScreen(onDismiss: () -> Unit, bookStore: BookStore? = null) {
     var importSource by remember { mutableStateOf("") }
     var preview by remember { mutableStateOf<SkillImportPreview?>(null) }
     var exportText by remember { mutableStateOf("") }
+    var globalMemoryOpen by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     fun save(updated: AiProviderRegistry) { store.saveRegistry(updated); registry = updated }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -93,6 +94,15 @@ fun AiSettingsScreen(onDismiss: () -> Unit, bookStore: BookStore? = null) {
             Column(Modifier.padding(20.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(stringResource(R.string.ai_settings), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.ai_roles_hint), style = MaterialTheme.typography.bodySmall)
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text(stringResource(R.string.agent_ui_memory_global_title), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.agent_ui_memory_global_hint), style = MaterialTheme.typography.bodySmall)
+                        TextButton(onClick = { globalMemoryOpen = true }) {
+                            Text(stringResource(R.string.agent_ui_edit_before_save))
+                        }
+                    }
+                }
                 bookStore?.let { ReaderPreferenceSettings(it) }
                 registry.providers.forEach { provider ->
                     Card(Modifier.fillMaxWidth()) {
@@ -186,6 +196,9 @@ fun AiSettingsScreen(onDismiss: () -> Unit, bookStore: BookStore? = null) {
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) }
             }
         }
+    }
+    if (globalMemoryOpen) {
+        GlobalReaderMemoryDialog(store = bookStore, onDismiss = { globalMemoryOpen = false })
     }
     editorText?.let { initial ->
         SkillTextEditor(initial, onDismiss = { editorText = null }, onPreview = { source ->

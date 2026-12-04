@@ -5,6 +5,14 @@ enum class AiExecutionStage { READING_MATERIALS, CONTEXT_READY, GENERATING, VALI
 data class AiCitation(val id: String, val bookId: Long, val source: BookMaterialSource)
 sealed interface AiResponseEvent {
     data class Status(val stage: AiExecutionStage) : AiResponseEvent
+    data class ToolCallStarted(val callId: String, val toolName: String, val label: String) : AiResponseEvent
+    data class ToolCallCompleted(
+        val callId: String,
+        val toolName: String,
+        val summary: String,
+        val isError: Boolean = false,
+    ) : AiResponseEvent
+    data class ProposalReady(val proposal: AgentActionProposal) : AiResponseEvent
     data class TextDelta(val text: String) : AiResponseEvent
     data class Citation(val citation: AiCitation) : AiResponseEvent
     data class Finished(val result: AiRequestResult) : AiResponseEvent
