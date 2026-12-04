@@ -9,6 +9,8 @@ class SelectionActionPolicy {
     required this.moreActions,
   });
 
+  static const int defaultPrimaryCount = 5;
+
   final bool isDictionaryLookup;
   final List<SelectionMenuAction> primaryActions;
   final List<SelectionMenuAction> moreActions;
@@ -21,6 +23,7 @@ class SelectionActionPolicy {
     List<SelectionMenuAction>? actionOrder,
     Set<SelectionMenuAction>? enabledActions,
     ReadingLookupCandidate? candidate,
+    int primaryCount = defaultPrimaryCount,
   }) {
     final isDictionaryLookup =
         (candidate ?? ReadingLookupCandidateResolver.resolve(text))
@@ -44,8 +47,8 @@ class SelectionActionPolicy {
       }
       return true;
     }).toList(growable: false);
-    final primary = eligible.take(3).toList(growable: false);
-    final more = eligible.skip(3).toList(growable: false);
+    final primary = eligible.take(primaryCount).toList(growable: false);
+    final more = eligible.skip(primaryCount).toList(growable: false);
     return SelectionActionPolicy._(
       isDictionaryLookup: isDictionaryLookup,
       primaryActions: List.unmodifiable(primary),

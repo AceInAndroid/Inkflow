@@ -614,7 +614,33 @@ class Prefs extends ChangeNotifier {
   }
 
   String get annotationColor {
-    return prefs.getString('annotationColor') ?? '66CCFF';
+    return prefs.getString('annotationColor') ?? 'F6D55C';
+  }
+
+  String annotationColorForStyle(String style) {
+    final saved = prefs.getString('annotationColor_$style');
+    if (saved != null && saved.isNotEmpty) return saved;
+    return switch (style) {
+      'underline' => '64B5F6',
+      'squiggly' => 'F28B82',
+      _ => prefs.getString('annotationColor') ?? 'F6D55C',
+    };
+  }
+
+  void setAnnotationColorForStyle(String style, String color) {
+    prefs.setString('annotationColor_$style', color);
+    prefs.setString('annotationColor', color);
+    notifyListeners();
+  }
+
+  double get readingBrightness {
+    final value = prefs.getDouble('readingBrightness') ?? 1.0;
+    return value.clamp(0.35, 1.0).toDouble();
+  }
+
+  set readingBrightness(double value) {
+    prefs.setDouble('readingBrightness', value.clamp(0.35, 1.0).toDouble());
+    notifyListeners();
   }
 
   set ttsVolume(double volume) {

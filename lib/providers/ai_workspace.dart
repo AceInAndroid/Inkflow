@@ -7,6 +7,7 @@ import 'package:anx_reader/service/ai/reading_experience_profile_service.dart';
 import 'package:anx_reader/models/reading_agent.dart';
 import 'package:anx_reader/service/ai/reading_skills.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/painting.dart' show Rect;
 import 'package:anx_reader/models/selection_snapshot.dart';
 import 'package:anx_reader/models/book_note.dart';
 
@@ -67,6 +68,8 @@ class AiWorkspaceController extends ChangeNotifier {
   bool selectionDockAtTop = false;
   bool selectionUsesMouse = false;
   bool selectionDockVisible = false;
+  Rect? selectionAnchorRect;
+  bool selectionStyleBarExpanded = false;
   SelectionToolPage selectionToolPage = SelectionToolPage.actions;
   SelectionPanelPage? selectionPanelPage;
   int selectionPanelRevision = 0;
@@ -89,6 +92,51 @@ class AiWorkspaceController extends ChangeNotifier {
   bool _selectionPreviousVisibility = false;
   bool _selectionPreviousExpanded = false;
   final List<SelectionPanelPage> _selectionPanelHistory = [];
+  final Map<String, String> _ideaDraftsByCfi = {};
+
+  String ideaDraftForCfi(String cfi) => _ideaDraftsByCfi[cfi] ?? '';
+
+  void saveIdeaDraft(String cfi, String text) {
+    if (cfi.isEmpty) return;
+    if (text.trim().isEmpty) {
+      _ideaDraftsByCfi.remove(cfi);
+    } else {
+      _ideaDraftsByCfi[cfi] = text;
+    }
+  }
+
+  void clearIdeaDraft(String cfi) {
+    _ideaDraftsByCfi.remove(cfi);
+  }
+
+  /// Attaches a newly saved or updated annotation to the active selection
+  /// without closing the bubble (WeRead in-place highlight style workflow).
+  void attachSavedAnnotation(BookNote note, {bool expandStyleBar = true}) {
+    selectionAnnotationId = note.id;
+    selectionEditingAnnotation = note;
+    selectionStyleType = note.type;
+    selectionStyleColor = note.color;
+    selectionStyleBarExpanded = expandStyleBar;
+    selectionBusy = false;
+    selectionError = null;
+    if (selectionTarget != null) {
+      selectionTargetAnnotationId = note.id;
+    }
+    notifyListeners();
+  }
+
+  void setEditingAnnotationLoaded(BookNote note) {
+    selectionEditingAnnotation = note;
+    selectionStyleType ??= note.type;
+    selectionStyleColor ??= note.color;
+    final cfi = selectionTarget?.cfi ?? selection?.cfi ?? note.cfi;
+    final savedDraft = ideaDraftForCfi(cfi);
+    if (selectionNoteDraft.isEmpty) {
+      selectionNoteDraft =
+          savedDraft.isNotEmpty ? savedDraft : (note.readerNote ?? '');
+    }
+    notifyListeners();
+  }
 
   /// Selection updates are local. They never submit a request or persist data.
   bool updateSelection(
@@ -97,6 +145,7 @@ class AiWorkspaceController extends ChangeNotifier {
     bool footnote = false,
     bool dockAtTop = false,
     bool nearbyMenu = false,
+    Rect? anchorRect,
   }) {
     final previous = selection;
     if (previous?.sessionId == value.sessionId &&
@@ -113,10 +162,14 @@ class AiWorkspaceController extends ChangeNotifier {
         fresh ? annotationId : annotationId ?? selectionAnnotationId;
     selectionFootnote = footnote;
     selectionDockVisible = selectionPanelPage == null;
+    if (anchorRect != null) {
+      selectionAnchorRect = anchorRect;
+    }
     if (fresh) {
       selectionUsesMouse = nearbyMenu;
       selectionDockAtTop = dockAtTop;
       selectionToolPage = SelectionToolPage.actions;
+      selectionStyleBarExpanded = annotationId != null;
       selectionError = null;
       if (selectionPanelPage == null) {
         _selectionPreviousVisibility = visible;
@@ -124,7 +177,7 @@ class AiWorkspaceController extends ChangeNotifier {
         selectionEditingAnnotation = null;
         selectionStyleType = null;
         selectionStyleColor = null;
-        selectionNoteDraft = '';
+        selectionNoteDraft = ideaDraftForCfi(value.cfi);
       }
     }
     clearSelectionUndo(notify: false);
@@ -136,6 +189,8 @@ class AiWorkspaceController extends ChangeNotifier {
     selectionPanelRevision++;
     selection = null;
     selectionAnnotationId = null;
+    selectionAnchorRect = null;
+    selectionStyleBarExpanded = false;
     selectionDockVisible = false;
     selectionToolPage = SelectionToolPage.actions;
     if (selectionPanelPage == null) {
@@ -170,16 +225,32 @@ class AiWorkspaceController extends ChangeNotifier {
       _selectionPanelHistory.add(selectionPanelPage!);
     }
     final previousTarget = selectionTarget;
-    selectionTarget = target ?? previousTarget ?? selection;
-    selectionTargetAnnotationId = target != null
+    final nextTarget = target ?? previousTarget ?? selection;
+    final nextAnnotationId = target != null
         ? annotationId
         : previousTarget != null
             ? selectionTargetAnnotationId
             : selectionAnnotationId;
-    selectionEditingAnnotation = null;
-    selectionNoteDraft = '';
-    selectionStyleType = null;
-    selectionStyleColor = null;
+    final keepLoadedAnnotation = nextAnnotationId != null &&
+        selectionEditingAnnotation?.id == nextAnnotationId;
+    selectionTarget = nextTarget;
+    selectionTargetAnnotationId = nextAnnotationId;
+    if (!keepLoadedAnnotation) {
+      selectionEditingAnnotation = null;
+    }
+    final existingDraft =
+        nextTarget == null ? '' : ideaDraftForCfi(nextTarget.cfi);
+    selectionNoteDraft = existingDraft.isNotEmpty
+        ? existingDraft
+        : (keepLoadedAnnotation
+            ? (selectionEditingAnnotation?.readerNote ?? '')
+            : '');
+    selectionStyleType = keepLoadedAnnotation
+        ? (selectionStyleType ?? selectionEditingAnnotation?.type)
+        : null;
+    selectionStyleColor = keepLoadedAnnotation
+        ? (selectionStyleColor ?? selectionEditingAnnotation?.color)
+        : null;
     selectionPanelPage = page;
     selectionDockVisible = false;
     selectionError = null;

@@ -103,11 +103,10 @@ void main() {
       SelectionMenuAction.copy,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
-    ]);
-    expect(policy.moreActions, [
       SelectionMenuAction.highlight,
       SelectionMenuAction.bringToQuestion,
     ]);
+    expect(policy.moreActions, isEmpty);
     expect(enabled, isNot(contains(SelectionMenuAction.note)));
     expect(enabled, isNot(contains(SelectionMenuAction.narrate)));
     expect(Prefs().prefs.getStringList('selectionMenuActionOrder'),
@@ -129,8 +128,10 @@ void main() {
     expect(Prefs().prefs.containsKey('selectionMenuKnownActions'), isFalse);
     expect(Prefs().enabledSelectionMenuActions,
         SelectionMenuAction.values.toSet());
-    expect(Prefs().selectionMenuActionOrder.take(3), [
+    expect(Prefs().selectionMenuActionOrder.take(5), [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);

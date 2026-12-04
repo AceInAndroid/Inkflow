@@ -3,7 +3,7 @@ import 'package:anx_reader/enums/selection_menu_action.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('word selection prioritizes explicit mark, lookup, and explanation', () {
+  test('word selection prioritizes WeRead-style 5 primary actions', () {
     final policy = SelectionActionPolicy.forSelection(
       'reading',
       aiEnabled: true,
@@ -13,17 +13,18 @@ void main() {
 
     expect(policy.isDictionaryLookup, isTrue);
     expect(policy.primaryActions, [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);
-    expect(policy.moreActions, contains(SelectionMenuAction.copy));
+    expect(policy.moreActions, contains(SelectionMenuAction.narrate));
+    expect(policy.moreActions, contains(SelectionMenuAction.addToVocabulary));
     expect(policy.moreActions, contains(SelectionMenuAction.saveDifficulty));
   });
 
-  test(
-      'passage selection prioritizes explicit mark, translation, and explanation',
-      () {
+  test('passage selection prioritizes WeRead-style 5 primary actions', () {
     final policy = SelectionActionPolicy.forSelection(
       'A selected sentence with several words.',
       aiEnabled: true,
@@ -33,7 +34,9 @@ void main() {
 
     expect(policy.isDictionaryLookup, isFalse);
     expect(policy.primaryActions, [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);
@@ -52,7 +55,11 @@ void main() {
       policy.primaryActions,
       isNot(contains(SelectionMenuAction.addToVocabulary)),
     );
-    expect(policy.moreActions, isNot(contains(SelectionMenuAction.note)));
+    expect(policy.primaryActions, isNot(contains(SelectionMenuAction.note)));
+    expect(
+      policy.primaryActions,
+      isNot(contains(SelectionMenuAction.highlight)),
+    );
     expect(
       policy.moreActions,
       isNot(contains(SelectionMenuAction.saveDifficulty)),
@@ -89,6 +96,8 @@ void main() {
       SelectionMenuAction.copy,
       SelectionMenuAction.note,
       SelectionMenuAction.ai,
+      SelectionMenuAction.lookupOrTranslate,
+      SelectionMenuAction.narrate,
     ]);
     expect(policy.moreActions, isNot(contains(SelectionMenuAction.webSearch)));
     expect(

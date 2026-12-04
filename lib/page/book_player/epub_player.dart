@@ -55,6 +55,7 @@ import 'package:anx_reader/widgets/bookshelf/book_cover.dart';
 import 'package:anx_reader/widgets/context_menu/context_menu.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/diagram.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/types_and_icons.dart';
+import 'package:anx_reader/widgets/reading_page/query_back_capsule.dart';
 import 'package:anx_reader/widgets/reading_page/style_widget.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -598,15 +599,21 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       webViewController.evaluateJavascript(source: "goToCfi('$cfi')");
 
   void addAnnotation(BookNote bookNote) {
-    final noteContent =
-        (bookNote.content).replaceAll('\n', ' ').replaceAll("'", "\\'");
+    final encodedNote = jsonEncode(bookNote.content.replaceAll('\n', ' '));
+    final trimmedIdea = bookNote.readerNote?.trim() ?? '';
+    final encodedIdea = jsonEncode(trimmedIdea);
+    final encodedCfi = jsonEncode(bookNote.cfi);
+    final encodedType = jsonEncode(bookNote.type);
+    final encodedColor = jsonEncode('#${bookNote.color}');
     webViewController.evaluateJavascript(source: '''
       addAnnotation({
         id: ${bookNote.id},
-        type: '${bookNote.type}',
-        value: '${bookNote.cfi}',
-        color: '#${bookNote.color}',
-        note: '$noteContent',
+        type: $encodedType,
+        value: $encodedCfi,
+        color: $encodedColor,
+        note: $encodedNote,
+        readerNote: $encodedIdea,
+        hasIdea: ${trimmedIdea.isNotEmpty},
       })
       ''');
   }
@@ -1926,81 +1933,17 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   }
 
   Widget _buildHistoryCapsule() {
-    final l10n = L10n.of(context);
-    final buttonColor = Color(int.parse('0x$textColor')).withAlpha(200);
-
-    // Common button style for all history navigation buttons
-    final buttonStyle = TextButton.styleFrom(
-      minimumSize: const Size(0, 32),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(32),
-      ),
-    );
-
-    // Helper method to create history navigation buttons
-    Widget createHistoryButton(
-        IconData icon, String label, VoidCallback onPressed) {
-      return TextButton.icon(
-        icon: Icon(icon, size: 18, color: buttonColor),
-        label: Text(label, style: TextStyle(color: buttonColor, fontSize: 14)),
-        onPressed: onPressed,
-        style: buttonStyle,
-      );
-    }
-
-    // Build buttons list
-    final List<Widget> buttons = [];
-
-    if (canGoBack) {
-      buttons.add(createHistoryButton(
-        Icons.arrow_back,
-        l10n.historyBack,
-        backHistory,
-      ));
-    }
-
-    buttons.add(createHistoryButton(
-      Icons.close,
-      l10n.historyClose,
-      () => setState(() => showHistory = false),
-    ));
-
-    if (canGoForward) {
-      buttons.add(createHistoryButton(
-        Icons.arrow_forward,
-        l10n.historyForward,
-        forwardHistory,
-      ));
-    }
+    if (!canGoBack && !canGoForward) return const SizedBox.shrink();
     return Align(
       alignment: Alignment.bottomCenter,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 40),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
-            child: Container(
-              height: 32,
-              decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainer
-                    .withAlpha(123),
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline,
-                  width: 0.5,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: buttons,
-              ),
-            ),
-          ),
+        padding: const EdgeInsets.only(bottom: 36),
+        child: QueryBackCapsule(
+          onReturn: canGoBack
+              ? backHistory
+              : () => setState(() => showHistory = false),
+          onForward: canGoForward ? forwardHistory : null,
+          onDismiss: () => setState(() => showHistory = false),
         ),
       ),
     );

@@ -1300,9 +1300,14 @@ class Reader {
 
     view.addEventListener('draw-annotation', e => {
       const { draw, annotation } = e.detail
-      const { color, type, note } = annotation
-      const opts = { color, writingMode: this.view.renderer.writingMode }
+      const { color, type, note, hasIdea } = annotation
+      const opts = {
+        color,
+        writingMode: this.view.renderer.writingMode,
+        hasIdea: Boolean(hasIdea),
+      }
       if (type === 'highlight') draw(Overlayer.highlight, { ...opts })
+      else if (type === 'squiggly') draw(Overlayer.squiggly, { ...opts })
       else if (type === 'underline' && note === 'reading-difficulty')
         draw(Overlayer.dashedUnderline, { ...opts })
       else if (type === 'underline') draw(Overlayer.underline, { ...opts })
@@ -1349,7 +1354,7 @@ class Reader {
   renderAnnotation(annotations) {
     const annos = annotations ?? allAnnotations ?? []
     for (const anno of annos) {
-      const { value, type, color, note, annotationKey } = anno
+      const { value, type, color, note, annotationKey, readerNote, hasIdea } = anno
       const annotation = {
         id: anno.id,
         value,
@@ -1357,6 +1362,8 @@ class Reader {
         color,
         note,
         annotationKey,
+        readerNote: readerNote ?? '',
+        hasIdea: Boolean(hasIdea || (typeof readerNote === 'string' && readerNote.trim().length > 0)),
       }
 
       this.addAnnotation(annotation)

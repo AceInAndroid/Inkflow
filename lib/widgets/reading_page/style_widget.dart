@@ -17,7 +17,6 @@ import 'package:anx_reader/dao/theme.dart';
 import 'package:anx_reader/main.dart';
 import 'package:anx_reader/models/read_theme.dart';
 import 'package:anx_reader/page/book_player/epub_player.dart';
-import 'package:anx_reader/widgets/reading_page/widgets/bgimg_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
@@ -62,31 +61,18 @@ class StyleWidgetState extends State<StyleWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final l = L10n.of(context);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          widgetTitle(L10n.of(context).readingPageStyle, ReadingSettings.theme),
+          widgetTitle(l.readingBarLayout, ReadingSettings.style),
           sliders(),
           const SizedBox(height: 10),
-          fontAndPageTurn(),
-          const Divider(),
-          Row(
-            children: [
-              Expanded(child: themeSelector()),
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                ),
-                onPressed: () {
-                  widget.setCurrentPage(const BgimgSelector());
-                },
-                icon: const Icon(Icons.arrow_forward_ios),
-                iconAlignment: IconAlignment.end,
-                label: Text(L10n.of(context).readingPageStyleBackground),
-              )
-            ],
-          ),
+          pageTurnSegmented(),
+          const SizedBox(height: 10),
+          fontSelectorRow(),
         ],
       ),
     );
@@ -140,8 +126,40 @@ class StyleWidgetState extends State<StyleWidget> {
     return fontList;
   }
 
-  Widget fontAndPageTurn() {
-    FontModel? font = fonts().firstWhere(
+  Widget pageTurnSegmented() {
+    final isEInk = Prefs().eInkMode;
+    final current = Prefs().pageTurnStyle;
+    return Row(
+      children: [
+        for (final mode in PageTurn.values) ...[
+          Expanded(
+            child: ChoiceChip(
+              label: Center(
+                child: Text(
+                  mode.getLabel(context),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              selected: current == mode,
+              showCheckmark: false,
+              side: isEInk ? const BorderSide(color: Colors.black) : null,
+              onSelected: (_) {
+                setState(() {
+                  Prefs().pageTurnStyle = mode;
+                  epubPlayerKey.currentState?.changePageTurnStyle(mode);
+                });
+              },
+            ),
+          ),
+          if (mode != PageTurn.values.last) const SizedBox(width: 8),
+        ],
+      ],
+    );
+  }
+
+  Widget fontSelectorRow() {
+    FontModel font = fonts().firstWhere(
         (element) => element.path == Prefs().font.path,
         orElse: () => FontModel(
             label: L10n.of(context).followBook, name: 'book', path: 'book'));
@@ -155,70 +173,46 @@ class StyleWidgetState extends State<StyleWidget> {
       return null;
     }
 
-    return Row(children: [
-      Expanded(
-        child: DropdownMenu<PageTurn>(
-          label: Text(L10n.of(context).readingPagePageTurningMethod),
-          initialSelection: Prefs().pageTurnStyle,
-          expandedInsets: const EdgeInsets.only(right: 5),
-          inputDecorationTheme: InputDecorationTheme(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(50),
-            ),
+    return SizedBox(
+      width: double.infinity,
+      child: DropdownMenu<FontModel>(
+        label: Text(L10n.of(context).font),
+        expandedInsets: EdgeInsets.zero,
+        initialSelection: font,
+        inputDecorationTheme: InputDecorationTheme(
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(Prefs().eInkMode ? 0 : 12),
           ),
-          onSelected: (PageTurn? value) {
-            if (value != null) {
-              Prefs().pageTurnStyle = value;
-              epubPlayerKey.currentState!.changePageTurnStyle(value);
-            }
-          },
-          dropdownMenuEntries: PageTurn.values
-              .map((e) => DropdownMenuEntry(
-                    value: e,
-                    label: e.getLabel(context),
-                  ))
-              .toList(),
         ),
+        onSelected: (FontModel? selected) async {
+          if (selected == null) return;
+          if (selected.name == 'newFont') {
+            widget.hideAppBarAndBottomBar(false);
+            await importFont();
+            return;
+          } else if (selected.name == 'download') {
+            widget.hideAppBarAndBottomBar(false);
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const FontsSettingPage(),
+              ),
+            );
+            return;
+          } else {
+            epubPlayerKey.currentState!.changeFont(selected);
+            Prefs().font = selected;
+          }
+        },
+        dropdownMenuEntries: fonts()
+            .map((item) => DropdownMenuEntry(
+                  value: item,
+                  label: item.label,
+                  leadingIcon: leadingIcon(item.name),
+                ))
+            .toList(),
       ),
-      Expanded(
-        child: DropdownMenu<FontModel>(
-          label: Text(L10n.of(context).font),
-          expandedInsets: const EdgeInsets.only(left: 5),
-          initialSelection: font,
-          inputDecorationTheme: InputDecorationTheme(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(50),
-            ),
-          ),
-          onSelected: (FontModel? font) async {
-            if (font == null) return;
-            if (font.name == 'newFont') {
-              widget.hideAppBarAndBottomBar(false);
-              await importFont();
-              return;
-            } else if (font.name == 'download') {
-              widget.hideAppBarAndBottomBar(false);
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const FontsSettingPage()),
-              );
-              return;
-            } else {
-              epubPlayerKey.currentState!.changeFont(font);
-              Prefs().font = font;
-            }
-          },
-          dropdownMenuEntries: fonts()
-              .map((font) => DropdownMenuEntry(
-                    value: font,
-                    label: font.label,
-                    leadingIcon: leadingIcon(font.name),
-                  ))
-              .toList(),
-        ),
-      ),
-    ]);
+    );
   }
 
   Padding sliders() {
@@ -289,29 +283,42 @@ class StyleWidgetState extends State<StyleWidget> {
 
   Row fontSizeSlider() {
     bool enabled = !Prefs().useBookStyles;
+    void applyFontSize(double next) {
+      final clamped = (next.clamp(0.5, 3.0) * 10).round() / 10.0;
+      setState(() {
+        bookStyle.fontSize = clamped;
+        widget.epubPlayerKey.currentState?.changeStyle(bookStyle);
+        Prefs().saveBookStyleToPrefs(bookStyle);
+      });
+    }
+
     return Row(
       children: [
-        IconAndText(
-          icon: const Icon(Icons.format_size),
-          text: L10n.of(context).readingPageFontSize,
+        OutlinedButton(
+          onPressed: enabled ? () => applyFontSize(bookStyle.fontSize - 0.1) : null,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(44, 36),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          child: const Text('A-'),
         ),
         Expanded(
           child: Slider(
-            value: bookStyle.fontSize,
-            onChanged: enabled
-                ? (double value) {
-                    setState(() {
-                      bookStyle.fontSize = value;
-                      widget.epubPlayerKey.currentState!.changeStyle(bookStyle);
-                      Prefs().saveBookStyleToPrefs(bookStyle);
-                    });
-                  }
-                : null,
+            value: bookStyle.fontSize.clamp(0.5, 3.0),
+            onChanged: enabled ? applyFontSize : null,
             min: 0.5,
             max: 3.0,
             divisions: 25,
-            label: bookStyle.fontSize.toStringAsFixed(2),
+            label: bookStyle.fontSize.toStringAsFixed(1),
           ),
+        ),
+        OutlinedButton(
+          onPressed: enabled ? () => applyFontSize(bookStyle.fontSize + 0.1) : null,
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(44, 36),
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+          ),
+          child: const Text('A+'),
         ),
       ],
     );

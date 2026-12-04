@@ -6,10 +6,11 @@ class BookNoteDao extends BaseDao {
 
   static const String table = 'tb_notes';
 
-  /// Annotation types for highlight/underline notes (excludes book reviews)
+  /// Annotation types for highlight/underline/squiggly notes (excludes book reviews)
   static const List<String> annotationTypes = [
     'highlight',
     'underline',
+    'squiggly',
     'bookmark'
   ];
 

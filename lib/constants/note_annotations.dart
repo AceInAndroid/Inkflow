@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:iconsx_plus/iconsx_plus.dart';
 
 class NoteTypeOption {
   final String type;
@@ -11,21 +10,33 @@ class NoteTypeOption {
   });
 }
 
+/// Curated 5-color reading palette (WeRead-inspired soft tones).
+/// Legacy hex colors already saved in SQLite continue rendering as-is.
 const List<String> notesColors = [
-  '66CCFF',
-  'FF0000',
-  '00FF00',
-  'EB3BFF',
-  'FFD700',
+  'F6D55C', // Warm yellow (default for highlighter)
+  'F28B82', // Coral red (default for squiggly)
+  '7BC96F', // Soft green
+  '64B5F6', // Sky blue (default for straight underline)
+  'C59CE8', // Soft purple
 ];
 
 const List<NoteTypeOption> notesType = [
   NoteTypeOption(
     type: 'highlight',
-    icon: AntDesign.highlight_outline,
+    icon: Icons.brush_outlined,
   ),
   NoteTypeOption(
     type: 'underline',
-    icon: Icons.format_underline,
+    icon: Icons.format_underlined,
+  ),
+  NoteTypeOption(
+    type: 'squiggly',
+    icon: Icons.waves_rounded,
   ),
 ];
+
+String defaultColorForAnnotationType(String type) => switch (type) {
+      'underline' => '64B5F6',
+      'squiggly' => 'F28B82',
+      _ => 'F6D55C',
+    };

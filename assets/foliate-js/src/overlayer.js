@@ -102,10 +102,56 @@ export class Overlayer {
         }
         return []
     }
+    static #appendIdeaMarker(g, rects, { color = '#E65100', writingMode } = {}) {
+        if (!rects || !rects.length) return
+        const accent = createSVGElement('g')
+        accent.setAttribute('fill', 'none')
+        accent.setAttribute('stroke', color)
+        accent.setAttribute('stroke-width', '1.4')
+        accent.setAttribute('stroke-dasharray', '2.5 3')
+        accent.setAttribute('opacity', '0.85')
+        if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr') {
+            for (const { right, top, bottom } of rects) {
+                const line = createSVGElement('line')
+                line.setAttribute('x1', right + 3.5)
+                line.setAttribute('x2', right + 3.5)
+                line.setAttribute('y1', top)
+                line.setAttribute('y2', bottom)
+                accent.append(line)
+            }
+            const last = rects[rects.length - 1]
+            const dot = createSVGElement('circle')
+            dot.setAttribute('cx', last.right + 3.5)
+            dot.setAttribute('cy', last.bottom + 2)
+            dot.setAttribute('r', '2.6')
+            dot.setAttribute('fill', color)
+            dot.setAttribute('stroke', 'none')
+            accent.append(dot)
+        } else {
+            for (const { left, right, bottom } of rects) {
+                const line = createSVGElement('line')
+                line.setAttribute('x1', left)
+                line.setAttribute('x2', right)
+                line.setAttribute('y1', bottom + 3.5)
+                line.setAttribute('y2', bottom + 3.5)
+                accent.append(line)
+            }
+            const last = rects[rects.length - 1]
+            const dot = createSVGElement('circle')
+            dot.setAttribute('cx', last.right + 2)
+            dot.setAttribute('cy', last.bottom + 3.5)
+            dot.setAttribute('r', '2.6')
+            dot.setAttribute('fill', color)
+            dot.setAttribute('stroke', 'none')
+            accent.append(dot)
+        }
+        g.append(accent)
+    }
     static underline(rects, options = {}) {
-        const { color = 'red', width: strokeWidth = 2, padding = 0, writingMode } = options
+        const { color = 'red', width: strokeWidth = 2.2, padding = 0.5, writingMode, hasIdea = false } = options
         const g = createSVGElement('g')
-        g.setAttribute('fill', color)
+        const lines = createSVGElement('g')
+        lines.setAttribute('fill', color)
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
             for (const { right, top, height } of rects) {
                 const el = createSVGElement('rect')
@@ -113,7 +159,8 @@ export class Overlayer {
                 el.setAttribute('y', top)
                 el.setAttribute('height', height)
                 el.setAttribute('width', strokeWidth)
-                g.append(el)
+                el.setAttribute('rx', strokeWidth / 2)
+                lines.append(el)
             }
         else for (const { left, bottom, width } of rects) {
             const el = createSVGElement('rect')
@@ -121,8 +168,11 @@ export class Overlayer {
             el.setAttribute('y', bottom - strokeWidth / 2 + padding)
             el.setAttribute('height', strokeWidth)
             el.setAttribute('width', width)
-            g.append(el)
+            el.setAttribute('rx', strokeWidth / 2)
+            lines.append(el)
         }
+        g.append(lines)
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
         return g
     }
     static dashedUnderline(rects, options = {}) {
@@ -175,47 +225,70 @@ export class Overlayer {
         return g
     }
     static squiggly(rects, options = {}) {
-        const { color = 'red', width: strokeWidth = 2, padding = 0, writingMode } = options
+        const { color = 'red', width: strokeWidth = 2, padding = 0.5, writingMode, hasIdea = false } = options
         const g = createSVGElement('g')
-        g.setAttribute('fill', 'none')
-        g.setAttribute('stroke', color)
-        g.setAttribute('stroke-width', strokeWidth)
-        const block = strokeWidth * 1.5
+        const waves = createSVGElement('g')
+        waves.setAttribute('fill', 'none')
+        waves.setAttribute('stroke', color)
+        waves.setAttribute('stroke-width', strokeWidth)
+        waves.setAttribute('stroke-linecap', 'round')
+        waves.setAttribute('stroke-linejoin', 'round')
+        const halfWave = 4.5
+        const amp = 1.9
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
             for (const { right, top, height } of rects) {
+                if (height <= 0) continue
                 const el = createSVGElement('path')
-                const n = Math.round(height / block / 1.5)
-                const inline = height / n
-                const ls = Array.from({ length: n },
-                    (_, i) => `l${i % 2 ? -block : block} ${inline}`).join('')
-                el.setAttribute('d', `M${right - strokeWidth / 2 + padding} ${top}${ls}`)
-                g.append(el)
+                const steps = Math.max(2, Math.round(height / halfWave))
+                const dy = height / steps
+                const x = right + padding
+                let d = `M${x} ${top}`
+                for (let i = 0; i < steps; i++) {
+                    const dir = i % 2 === 0 ? amp : -amp
+                    d += ` q${dir} ${dy / 2} 0 ${dy}`
+                }
+                el.setAttribute('d', d)
+                waves.append(el)
             }
         else for (const { left, bottom, width } of rects) {
+            if (width <= 0) continue
             const el = createSVGElement('path')
-            const n = Math.round(width / block / 1.5)
-            const inline = width / n
-            const ls = Array.from({ length: n },
-                (_, i) => `l${inline} ${i % 2 ? block : -block}`).join('')
-            el.setAttribute('d', `M${left} ${bottom + strokeWidth / 2 + padding}${ls}`)
-            g.append(el)
+            const steps = Math.max(2, Math.round(width / halfWave))
+            const dx = width / steps
+            const y = bottom + padding
+            let d = `M${left} ${y}`
+            for (let i = 0; i < steps; i++) {
+                const dir = i % 2 === 0 ? -amp : amp
+                d += ` q${dx / 2} ${dir} ${dx} 0`
+            }
+            el.setAttribute('d', d)
+            waves.append(el)
         }
+        g.append(waves)
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
         return g
     }
     static highlight(rects, options = {}) {
-        const { color = 'red', padding = 0 } = options
+        const { color = 'red', padding = 0, writingMode, hasIdea = false } = options
         const g = createSVGElement('g')
-        g.setAttribute('fill', color)
-        g.style.opacity = 'var(--overlayer-highlight-opacity, .3)'
-        g.style.mixBlendMode = 'var(--overlayer-highlight-blend-mode, normal)'
+        const fills = createSVGElement('g')
+        fills.setAttribute('fill', color)
+        fills.style.opacity = 'var(--overlayer-highlight-opacity, .32)'
+        fills.style.mixBlendMode = 'var(--overlayer-highlight-blend-mode, normal)'
+        const padX = padding + 1.5
+        const padY = padding + 0.5
         for (const { left, top, height, width } of rects) {
             const el = createSVGElement('rect')
-            el.setAttribute('x', left - padding)
-            el.setAttribute('y', top - padding)
-            el.setAttribute('height', height + padding * 2)
-            el.setAttribute('width', width + padding * 2)
-            g.append(el)
+            el.setAttribute('x', left - padX)
+            el.setAttribute('y', top - padY)
+            el.setAttribute('height', height + padY * 2)
+            el.setAttribute('width', width + padX * 2)
+            el.setAttribute('rx', '3')
+            el.setAttribute('ry', '3')
+            fills.append(el)
         }
+        g.append(fills)
+        if (hasIdea) Overlayer.#appendIdeaMarker(g, rects, { color, writingMode })
         return g
     }
     static outline(rects, options = {}) {

@@ -43,12 +43,15 @@ class BookNote {
   }
 
   Map<String, dynamic> toJson() {
+    final trimmedIdea = readerNote?.trim() ?? '';
     return {
       'id': id,
       'note': content,
       'value': cfi,
       'type': type,
       'color': '#$color',
+      'readerNote': trimmedIdea,
+      'hasIdea': trimmedIdea.isNotEmpty,
     };
   }
 

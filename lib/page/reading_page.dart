@@ -79,14 +79,15 @@ import 'package:anx_reader/utils/toast/common.dart';
 import 'package:anx_reader/utils/ui/status_bar.dart';
 import 'package:anx_reader/widgets/ai/ai_chat_stream.dart';
 import 'package:anx_reader/widgets/ai/ai_reading_workspace.dart';
-import 'package:anx_reader/widgets/reading_page/notes_widget.dart';
 import 'package:anx_reader/widgets/reading_page/reading_book_hub.dart';
 import 'package:anx_reader/models/reading_time.dart';
 import 'package:anx_reader/widgets/reading_page/progress_widget.dart';
+import 'package:anx_reader/widgets/reading_page/query_back_capsule.dart';
+import 'package:anx_reader/widgets/reading_page/reading_catalog_sheet.dart';
+import 'package:anx_reader/widgets/reading_page/theme_brightness_widget.dart';
 import 'package:anx_reader/widgets/reading_page/tts_fab.dart';
 import 'package:anx_reader/widgets/reading_page/tts_widget.dart';
 import 'package:anx_reader/widgets/reading_page/style_widget.dart';
-import 'package:anx_reader/widgets/reading_page/toc_widget.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -123,12 +124,17 @@ final GlobalKey<ReadingPageState> readingPageKey =
     GlobalKey<ReadingPageState>();
 final epubPlayerKey = GlobalKey<EpubPlayerState>();
 
+enum _ReaderBottomTab { none, progress, theme, layout, tts }
+
 class ReadingPageState extends ConsumerState<ReadingPage>
     with WidgetsBindingObserver, TickerProviderStateMixin {
   static const empty = SizedBox.shrink();
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   late Book _book;
   late Widget _currentPage = empty;
+  _ReaderBottomTab _activeBottomTab = _ReaderBottomTab.none;
+  double _readingBrightness = 1.0;
+  bool _queryBackDismissed = false;
   final Stopwatch _readTimeWatch = Stopwatch();
   DateTime? _sessionStart;
   Timer? _awakeTimer;
@@ -144,6 +150,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   bool _readingAgentCapsuleDismissed = false;
   static const _readingInterventionPolicy = ReadingInterventionPolicy();
   String? _lastReadingAgentSnackActionId;
+  bool _suppressManualAnnotationAgentSnack = false;
   BookReadingProfile? _readingProfile;
   BookReadingCoverage? _readingCoverage;
   bool _resumeContextAvailable = false;
@@ -266,9 +273,10 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   void initState() {
     _readerFocusNode = FocusNode(debugLabel: 'reading_page_focus');
 
-    // Initialize AI panel sizes from persistent storage
+    // Initialize AI panel sizes and reading dimmer from persistent storage
     _aiChatWidth = Prefs().aiPanelWidth >= 360 ? Prefs().aiPanelWidth : 0;
     _aiChatHeight = Prefs().aiPanelHeight;
+    _readingBrightness = Prefs().readingBrightness;
 
     if (widget.book.isDeleted) {
       Navigator.pop(context);
@@ -469,6 +477,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     final action = readingAgentRuntime.state.lastAgentAction;
     if (action == null || action.id == _lastReadingAgentSnackActionId) return;
     _lastReadingAgentSnackActionId = action.id;
+    if (_suppressManualAnnotationAgentSnack) return;
     if (aiWorkspaceController.visible &&
         aiWorkspaceController.surface == AiWorkspaceSurface.assistant) {
       return;
@@ -726,6 +735,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   void hideBottomBar() {
     setState(() {
       _currentPage = empty;
+      _activeBottomTab = _ReaderBottomTab.none;
       bottomBarOffstage = true;
       if (Prefs().hideStatusBar) {
         hideStatusBar();
@@ -742,19 +752,39 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     }
   }
 
-  Future<void> tocHandler() async {
+  Future<void> _openCatalogSheet({
+    ReadingCatalogTab initialTab = ReadingCatalogTab.toc,
+    String? initialSearchQuery,
+  }) async {
     hideBottomBar();
-    _scaffoldKey.currentState?.openDrawer();
+    await showReadingCatalogSheet(
+      context: context,
+      book: _book,
+      epubPlayerKey: epubPlayerKey,
+      hideAppBarAndBottomBar: showOrHideAppBarAndBottomBar,
+      initialTab: initialTab,
+      initialSearchQuery: initialSearchQuery,
+      onNavigateCfi: (cfi) {
+        _queryBackDismissed = false;
+        ReaderCommandGateway.instance.navigateToCfi(
+          bookId: _book.id,
+          cfi: cfi,
+        );
+        if (mounted) setState(() {});
+      },
+    );
   }
 
-  void noteHandler() {
-    setState(() {
-      _currentPage = ReadingNotes(book: _book);
-    });
-  }
+  Future<void> tocHandler() => _openCatalogSheet();
 
   void progressHandler() {
     setState(() {
+      if (_activeBottomTab == _ReaderBottomTab.progress) {
+        _activeBottomTab = _ReaderBottomTab.none;
+        _currentPage = empty;
+        return;
+      }
+      _activeBottomTab = _ReaderBottomTab.progress;
       _currentPage = ProgressWidget(
         epubPlayerKey: epubPlayerKey,
         showOrHideAppBarAndBottomBar: showOrHideAppBarAndBottomBar,
@@ -762,9 +792,47 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     });
   }
 
-  Future<void> styleHandler(StateSetter modalSetState) async {
+  Future<void> themeHandler(StateSetter modalSetState) async {
+    if (_activeBottomTab == _ReaderBottomTab.theme) {
+      setState(() {
+        _activeBottomTab = _ReaderBottomTab.none;
+        _currentPage = empty;
+      });
+      return;
+    }
     List<ReadTheme> themes = await themeDao.selectThemes();
+    if (!mounted) return;
     setState(() {
+      _activeBottomTab = _ReaderBottomTab.theme;
+      _currentPage = ThemeBrightnessWidget(
+        themes: themes,
+        epubPlayerKey: epubPlayerKey,
+        onBrightnessChanged: (value) {
+          if (mounted) {
+            setState(() => _readingBrightness = value);
+          }
+        },
+        setCurrentPage: (Widget page) {
+          modalSetState(() {
+            _currentPage = page;
+          });
+        },
+      );
+    });
+  }
+
+  Future<void> styleHandler(StateSetter modalSetState) async {
+    if (_activeBottomTab == _ReaderBottomTab.layout) {
+      setState(() {
+        _activeBottomTab = _ReaderBottomTab.none;
+        _currentPage = empty;
+      });
+      return;
+    }
+    List<ReadTheme> themes = await themeDao.selectThemes();
+    if (!mounted) return;
+    setState(() {
+      _activeBottomTab = _ReaderBottomTab.layout;
       _currentPage = StyleWidget(
         themes: themes,
         epubPlayerKey: epubPlayerKey,
@@ -780,6 +848,12 @@ class ReadingPageState extends ConsumerState<ReadingPage>
 
   Future<void> ttsHandler() async {
     setState(() {
+      if (_activeBottomTab == _ReaderBottomTab.tts) {
+        _activeBottomTab = _ReaderBottomTab.none;
+        _currentPage = empty;
+        return;
+      }
+      _activeBottomTab = _ReaderBottomTab.tts;
       _currentPage = TtsWidget(epubPlayerKey: epubPlayerKey);
     });
   }
@@ -1296,6 +1370,57 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     return true;
   }
 
+  Future<void> preloadEditingAnnotation(int annotationId) async {
+    try {
+      await _ensureReadingSession();
+      if (!mounted) return;
+      final note = await AgentActionService().readAnnotation(annotationId);
+      if (!mounted || note == null || note.bookId != _book.id) return;
+      if (aiWorkspaceController.selectionAnnotationId != annotationId &&
+          aiWorkspaceController.selectionTargetAnnotationId != annotationId) {
+        return;
+      }
+      aiWorkspaceController.setEditingAnnotationLoaded(note);
+    } catch (_) {
+      // Quietly ignore preload errors; explicit edit panel still reloads with error feedback.
+    }
+  }
+
+  Future<void> updateSelectionAnnotationStyle({
+    required String type,
+    required String color,
+  }) async {
+    final source = aiWorkspaceController.selectionTarget ??
+        aiWorkspaceController.selection;
+    if (source == null || aiWorkspaceController.selectionBusy) return;
+    final targetId = aiWorkspaceController.selectionTarget != null
+        ? aiWorkspaceController.selectionTargetAnnotationId
+        : aiWorkspaceController.selectionAnnotationId;
+    aiWorkspaceController.selectionStyleType = type;
+    aiWorkspaceController.selectionStyleColor = color;
+    await _saveSelectionAnnotation(
+      source: source,
+      annotationId: targetId,
+      keepOpenInPlace: true,
+    );
+  }
+
+  Future<void> _clearSelectionIdeaOnly() async {
+    final source = aiWorkspaceController.selectionTarget ??
+        aiWorkspaceController.selection;
+    final targetId = aiWorkspaceController.selectionTarget != null
+        ? aiWorkspaceController.selectionTargetAnnotationId
+        : aiWorkspaceController.selectionAnnotationId;
+    if (source == null || targetId == null) return;
+    aiWorkspaceController.selectionNoteDraft = '';
+    aiWorkspaceController.clearIdeaDraft(source.cfi);
+    await _saveSelectionAnnotation(
+      source: source,
+      annotationId: targetId,
+      explicitReaderNote: '',
+    );
+  }
+
   Future<void> handleSelectionAction(SelectionMenuAction action) async {
     final source = aiWorkspaceController.selectionTarget ??
         aiWorkspaceController.selection;
@@ -1305,7 +1430,21 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         : aiWorkspaceController.selectionAnnotationId;
     switch (action) {
       case SelectionMenuAction.highlight:
-        await _saveSelectionAnnotation(source: source, annotationId: targetId);
+        if (targetId != null) {
+          // WeRead toggle: tapping active highlight removes it.
+          await _saveSelectionAnnotation(
+            source: source,
+            annotationId: targetId,
+            delete: true,
+          );
+        } else {
+          // WeRead create: highlight in place, keep bubble open & expand style/color bar.
+          await _saveSelectionAnnotation(
+            source: source,
+            annotationId: null,
+            keepOpenInPlace: true,
+          );
+        }
       case SelectionMenuAction.lookupOrTranslate:
         await openSelectionPanel(SelectionPanelPage.lookup,
             target: source, annotationId: targetId);
@@ -1405,10 +1544,13 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     }
   }
 
-  Future<void> _saveSelectionAnnotation(
-      {SelectionSnapshot? source,
-      int? annotationId,
-      bool delete = false}) async {
+  Future<void> _saveSelectionAnnotation({
+    SelectionSnapshot? source,
+    int? annotationId,
+    bool delete = false,
+    bool keepOpenInPlace = false,
+    String? explicitReaderNote,
+  }) async {
     source ??= aiWorkspaceController.selectionTarget ??
         aiWorkspaceController.selection;
     if (source == null ||
@@ -1422,6 +1564,8 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         aiWorkspaceController.selectionAnnotationId;
     final editor = aiWorkspaceController.selectionEditingAnnotation;
     if (id != null &&
+        !delete &&
+        !keepOpenInPlace &&
         (aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note ||
             aiWorkspaceController.selectionPanelPage ==
                 SelectionPanelPage.style) &&
@@ -1441,12 +1585,13 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         Prefs().annotationType;
     final color = aiWorkspaceController.selectionStyleColor ??
         editor?.color ??
-        Prefs().annotationColor;
-    final body =
-        aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note
+        Prefs().annotationColorForStyle(type);
+    final body = explicitReaderNote ??
+        (aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note
             ? aiWorkspaceController.selectionNoteDraft
-            : null;
+            : null);
     aiWorkspaceController.setSelectionFeedback(busy: true);
+    _suppressManualAnnotationAgentSnack = true;
     try {
       await _ensureReadingSession();
       if (!mounted) return;
@@ -1472,40 +1617,56 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                   snapshot.visibleFromProgress ?? _visibleReadingProgress,
               expectedUpdatedAt: editor?.updateTime);
       if (!mounted) return;
+      _lastReadingAgentSnackActionId = mutation.action.id;
       if (!delete) {
         Prefs().annotationType = type;
-        Prefs().annotationColor = color;
-      }
-      if (aiWorkspaceController.selection?.sessionId == snapshot.sessionId &&
-          aiWorkspaceController.selection?.revision == snapshot.revision) {
-        finishSelection();
-      }
-      aiWorkspaceController.setSelectionFeedback();
-      aiWorkspaceController.setSelectionUndo(() async {
-        if (aiWorkspaceController.selectionBusy) return;
-        aiWorkspaceController.setSelectionFeedback(busy: true);
-        try {
-          final result = await service.undo(mutation.action);
-          if (!mounted) return;
-          if (result == UndoResult.undone ||
-              result == UndoResult.alreadyUndone) {
-            aiWorkspaceController.clearSelectionUndo();
-          } else {
-            aiWorkspaceController.selectionUndoFailed = true;
-          }
-          _bookMaterials = _loadBookMaterials();
-        } catch (_) {
-          if (mounted) aiWorkspaceController.selectionUndoFailed = true;
-        } finally {
-          if (mounted) aiWorkspaceController.setSelectionFeedback();
+        Prefs().setAnnotationColorForStyle(type, color);
+        if (body != null) {
+          aiWorkspaceController.clearIdeaDraft(snapshot.cfi);
         }
-      });
+      } else {
+        aiWorkspaceController.clearIdeaDraft(snapshot.cfi);
+      }
+
+      if (keepOpenInPlace && !delete) {
+        aiWorkspaceController.attachSavedAnnotation(
+          mutation.value,
+          expandStyleBar: true,
+        );
+      } else {
+        if (aiWorkspaceController.selection?.sessionId == snapshot.sessionId &&
+            aiWorkspaceController.selection?.revision == snapshot.revision) {
+          finishSelection();
+        }
+        aiWorkspaceController.setSelectionFeedback();
+        aiWorkspaceController.setSelectionUndo(() async {
+          if (aiWorkspaceController.selectionBusy) return;
+          aiWorkspaceController.setSelectionFeedback(busy: true);
+          try {
+            final result = await service.undo(mutation.action);
+            if (!mounted) return;
+            if (result == UndoResult.undone ||
+                result == UndoResult.alreadyUndone) {
+              aiWorkspaceController.clearSelectionUndo();
+            } else {
+              aiWorkspaceController.selectionUndoFailed = true;
+            }
+            _bookMaterials = _loadBookMaterials();
+          } catch (_) {
+            if (mounted) aiWorkspaceController.selectionUndoFailed = true;
+          } finally {
+            if (mounted) aiWorkspaceController.setSelectionFeedback();
+          }
+        });
+      }
       _bookMaterials = _loadBookMaterials();
     } catch (_) {
       if (mounted) {
         aiWorkspaceController.setSelectionFeedback(
             error: L10n.of(context).selectionOperationFailed);
       }
+    } finally {
+      _suppressManualAnnotationAgentSnack = false;
     }
   }
 
@@ -3052,7 +3213,9 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     final navigated = target.startsWith('epubcfi(')
         ? gateway.navigateToCfi(bookId: _book.id, cfi: target)
         : gateway.navigateToHref(bookId: _book.id, href: target);
-    if (!navigated) {
+    if (navigated) {
+      _queryBackDismissed = false;
+    } else {
       AnxToast.show(L10n.of(context).readingWorkspaceSourceUnavailable);
     }
     if (mounted) setState(() {});
@@ -3399,7 +3562,20 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                     onAction: handleSelectionAction,
                     onSave: () => _saveSelectionAnnotation(),
                     onDelete: () => _saveSelectionAnnotation(delete: true),
+                    onClearIdeaOnly: _clearSelectionIdeaOnly,
                     onStyle: () => openSelectionPanel(SelectionPanelPage.style),
+                    onSearchInBook: () {
+                      final query =
+                          aiWorkspaceController.selectionTarget?.text.trim() ??
+                              '';
+                      finishSelection();
+                      if (query.isNotEmpty) {
+                        unawaited(_openCatalogSheet(
+                          initialTab: ReadingCatalogTab.search,
+                          initialSearchQuery: query,
+                        ));
+                      }
+                    },
                     onSearch: (engine) async {
                       final target = aiWorkspaceController.selectionTarget;
                       if (target == null) return;
@@ -3806,11 +3982,110 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     }
   }
 
+  Widget _buildBottomNavItem({
+    required IconData icon,
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    final isEInk = Prefs().eInkMode;
+    final theme = Theme.of(context);
+    final color = selected
+        ? (isEInk ? Colors.black : theme.colorScheme.primary)
+        : (isEInk ? Colors.black : theme.colorScheme.onSurfaceVariant);
+
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: isEInk ? 10 : 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _copyCurrentChapter() async {
+    try {
+      var content = await epubPlayerKey.currentState?.theChapterContent();
+      var len = content?.length ?? 0;
+      if (len > 0) {
+        await Clipboard.setData(ClipboardData(text: content!));
+      }
+      if (!mounted) return;
+      AnxToast.show(L10n.of(context).readingPageCopiedCharacters(len));
+    } catch (_) {
+      if (!mounted) return;
+      AnxToast.show(L10n.of(context).readingPageErrorCopyingContent);
+    }
+  }
+
+  void _openBookDetailsPage() {
+    Navigator.push(
+      context,
+      CupertinoPageRoute(
+        builder: (context) => BookDetail(
+          book: widget.book,
+          onOrganizeStoryArchive: () async {
+            final readerRoute = ModalRoute.of(context);
+            if (readerRoute != null) {
+              Navigator.of(context).popUntil((route) => route == readerRoute);
+            }
+            final coverage = _readingCoverage;
+            if (coverage != null) {
+              await _confirmAndBackfill(coverage);
+            }
+          },
+          onOpenReadingLocation: (target) async {
+            final readerRoute = ModalRoute.of(context);
+            if (readerRoute != null) {
+              Navigator.of(context).popUntil((route) => route == readerRoute);
+            }
+            _queryBackDismissed = false;
+            if (target.startsWith('epubcfi(')) {
+              ReaderCommandGateway.instance.navigateToCfi(
+                bookId: _book.id,
+                cfi: target,
+              );
+            } else {
+              ReaderCommandGateway.instance.navigateToHref(
+                bookId: _book.id,
+                href: target,
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final isEInk = Prefs().eInkMode;
+    final theme = Theme.of(context);
+    final currentChapter = epubPlayerKey.currentState?.chapterTitle ?? '';
+
     var aiButton = IconButton(
-      tooltip: L10n.of(context).aiChat,
-      icon: const Icon(Icons.auto_awesome),
+      tooltip: l10n.aiChat,
+      icon: const Icon(Icons.auto_awesome_outlined),
       onPressed: () async {
         final shouldShowAsSplit = _usesAiSplitLayout(context);
 
@@ -3838,54 +4113,52 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                 behavior: HitTestBehavior.opaque,
                 onVerticalDragUpdate: (details) {},
                 onVerticalDragEnd: (details) {},
-                child: Container(color: Colors.black.withAlpha(30)),
+                child: Container(
+                  color: isEInk
+                      ? Colors.transparent
+                      : Colors.black.withAlpha(36),
+                ),
               ),
             ),
             Column(
               children: [
                 AppBar(
-                  title: Text(_book.title, overflow: TextOverflow.ellipsis),
+                  toolbarHeight: 56,
+                  elevation: isEInk ? 0 : 1,
+                  titleSpacing: 0,
+                  title: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        _book.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (currentChapter.isNotEmpty)
+                        Text(
+                          '$currentChapter · ${(_visibleReadingProgress * 100).toStringAsFixed(1)}%',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
+                  ),
                   leading: IconButton(
                     icon: const Icon(Icons.arrow_back),
                     onPressed: () {
-                      // close reading page
                       Navigator.pop(context);
                     },
                   ),
                   actions: [
                     if (EnvVar.enableAIFeature) aiButton,
                     IconButton(
-                      tooltip: L10n.of(context).readingWorkspaceBook,
-                      onPressed: _showBookHub,
-                      icon: const Icon(Icons.library_books_outlined),
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.copy),
-                      tooltip: L10n.of(context).readingPageCopyChapterContent,
-                      onPressed: () async {
-                        try {
-                          var content = await epubPlayerKey.currentState
-                              ?.theChapterContent();
-                          var len = content?.length ?? 0;
-                          if (len > 0) {
-                            await Clipboard.setData(
-                              ClipboardData(text: content!),
-                            );
-                          }
-                          if (!context.mounted) return;
-                          AnxToast.show(
-                            L10n.of(context).readingPageCopiedCharacters(len),
-                          );
-                        } catch (e) {
-                          if (!context.mounted) return;
-                          AnxToast.show(
-                            L10n.of(context).readingPageErrorCopyingContent,
-                          );
-                        }
-                      },
-                    ),
-                    IconButton(
-                      tooltip: L10n.of(context).readingPageBookmark,
+                      tooltip: l10n.readingPageBookmark,
                       onPressed: () {
                         if (bookmarkExists) {
                           epubPlayerKey.currentState!.removeAnnotation(
@@ -3896,53 +4169,70 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                         }
                       },
                       icon: bookmarkExists
-                          ? const Icon(Icons.bookmark)
+                          ? Icon(
+                              Icons.bookmark,
+                              color: isEInk
+                                  ? Colors.black
+                                  : theme.colorScheme.primary,
+                            )
                           : const Icon(Icons.bookmark_border),
                     ),
-                    IconButton(
-                      tooltip: L10n.of(context).readingPageBookDetails,
+                    PopupMenuButton<String>(
+                      tooltip: l10n.contextMenuMore,
                       icon: const Icon(EvaIcons.more_vertical),
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          CupertinoPageRoute(
-                            builder: (context) => BookDetail(
-                              book: widget.book,
-                              onOrganizeStoryArchive: () async {
-                                final readerRoute = ModalRoute.of(context);
-                                if (readerRoute != null) {
-                                  Navigator.of(
-                                    context,
-                                  ).popUntil((route) => route == readerRoute);
-                                }
-                                final coverage = _readingCoverage;
-                                if (coverage != null) {
-                                  await _confirmAndBackfill(coverage);
-                                }
-                              },
-                              onOpenReadingLocation: (target) async {
-                                final readerRoute = ModalRoute.of(context);
-                                if (readerRoute != null) {
-                                  Navigator.of(
-                                    context,
-                                  ).popUntil((route) => route == readerRoute);
-                                }
-                                if (target.startsWith('epubcfi(')) {
-                                  ReaderCommandGateway.instance.navigateToCfi(
-                                    bookId: _book.id,
-                                    cfi: target,
-                                  );
-                                } else {
-                                  ReaderCommandGateway.instance.navigateToHref(
-                                    bookId: _book.id,
-                                    href: target,
-                                  );
-                                }
-                              },
-                            ),
-                          ),
-                        );
+                      onSelected: (value) {
+                        switch (value) {
+                          case 'book_hub':
+                            showOrHideAppBarAndBottomBar(false);
+                            _showBookHub();
+                          case 'copy_chapter':
+                            unawaited(_copyCurrentChapter());
+                          case 'book_details':
+                            showOrHideAppBarAndBottomBar(false);
+                            _openBookDetailsPage();
+                          case 'settings':
+                            showOrHideAppBarAndBottomBar(false);
+                            _showBookSettings();
+                        }
                       },
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          value: 'book_hub',
+                          child: ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.library_books_outlined),
+                            title: Text(l10n.readingWorkspaceBook),
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'copy_chapter',
+                          child: ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.copy_outlined),
+                            title: Text(l10n.readingPageCopyChapterContent),
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'book_details',
+                          child: ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.info_outline),
+                            title: Text(l10n.readingPageBookDetails),
+                          ),
+                        ),
+                        PopupMenuItem(
+                          value: 'settings',
+                          child: ListTile(
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            leading: const Icon(Icons.tune_outlined),
+                            title: Text(l10n.readingPageReading),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -3962,51 +4252,94 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                     child: _buildReadingAgentCapsule(),
                   ),
                 const Spacer(),
-                BottomSheet(
-                  onClosing: () {},
-                  enableDrag: false,
-                  builder: (context) => SafeArea(
+                Material(
+                  color: theme.colorScheme.surface,
+                  elevation: isEInk ? 0 : 8,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(isEInk ? 0 : 20),
+                    ),
+                    side: isEInk
+                        ? const BorderSide(color: Colors.black, width: 1.5)
+                        : BorderSide(
+                            color: theme.colorScheme.outlineVariant
+                                .withValues(alpha: 0.4),
+                          ),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: SafeArea(
                     top: false,
-                    child: Container(
-                      constraints: const BoxConstraints(maxWidth: 600),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 640),
                       child: StatefulBuilder(
-                        builder: (BuildContext context, StateSetter setState) {
+                        builder: (BuildContext context, StateSetter modalSetState) {
                           final hasContent = !identical(_currentPage, empty);
-                          return IntrinsicHeight(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                if (hasContent) Expanded(child: _currentPage),
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (hasContent) ...[
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxHeight:
+                                        MediaQuery.sizeOf(context).height * 0.46,
+                                  ),
+                                  child: SingleChildScrollView(
+                                    child: _currentPage,
+                                  ),
+                                ),
+                                Divider(
+                                  height: 1,
+                                  color: isEInk
+                                      ? Colors.black
+                                      : theme.colorScheme.outlineVariant
+                                          .withValues(alpha: 0.45),
+                                ),
+                              ],
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                child: Row(
                                   children: [
-                                    IconButton(
-                                      icon: const Icon(Icons.toc),
-                                      onPressed: tocHandler,
+                                    _buildBottomNavItem(
+                                      icon: Icons.menu_book_outlined,
+                                      label: l10n.readingBarContents,
+                                      selected: false,
+                                      onTap: tocHandler,
                                     ),
-                                    IconButton(
-                                      icon: const Icon(EvaIcons.edit),
-                                      onPressed: noteHandler,
+                                    _buildBottomNavItem(
+                                      icon: Icons.linear_scale_rounded,
+                                      label: l10n.readingBarProgress,
+                                      selected: _activeBottomTab ==
+                                          _ReaderBottomTab.progress,
+                                      onTap: progressHandler,
                                     ),
-                                    IconButton(
-                                      icon: const Icon(Icons.data_usage),
-                                      onPressed: progressHandler,
+                                    _buildBottomNavItem(
+                                      icon: Icons.wb_sunny_outlined,
+                                      label: l10n.readingBarTheme,
+                                      selected: _activeBottomTab ==
+                                          _ReaderBottomTab.theme,
+                                      onTap: () => themeHandler(modalSetState),
                                     ),
-                                    IconButton(
-                                      icon: const Icon(Icons.color_lens),
-                                      onPressed: () {
-                                        styleHandler(setState);
-                                      },
+                                    _buildBottomNavItem(
+                                      icon: Icons.text_fields_rounded,
+                                      label: l10n.readingBarLayout,
+                                      selected: _activeBottomTab ==
+                                          _ReaderBottomTab.layout,
+                                      onTap: () => styleHandler(modalSetState),
                                     ),
-                                    IconButton(
-                                      icon: const Icon(EvaIcons.headphones),
-                                      onPressed: ttsHandler,
+                                    _buildBottomNavItem(
+                                      icon: Icons.headphones_outlined,
+                                      label: l10n.readingBarListen,
+                                      selected: _activeBottomTab ==
+                                          _ReaderBottomTab.tts,
+                                      onTap: ttsHandler,
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           );
                         },
                       ),
@@ -4022,6 +4355,15 @@ class ReadingPageState extends ConsumerState<ReadingPage>
 
     final hasSelection = aiWorkspaceController.selection != null;
     final hasHelp = aiWorkspaceController.visible;
+    final canQueryBack = !_queryBackDismissed &&
+        bottomBarOffstage &&
+        !aiWorkspaceController.visible &&
+        ReaderCommandGateway.instance
+            .canReturnToPreviousLocation(bookId: _book.id);
+    final dimmerOpacity = isEInk
+        ? 0.0
+        : ((1.0 - _readingBrightness) * 0.625).clamp(0.0, 0.45);
+
     return PopScope<void>(
       canPop: !hasSelection && !hasHelp,
       onPopInvokedWithResult: (didPop, _) {
@@ -4041,23 +4383,6 @@ class ReadingPageState extends ConsumerState<ReadingPage>
               child: Scaffold(
                 key: _scaffoldKey,
                 resizeToAvoidBottomInset: false,
-                drawer: PointerInterceptor(
-                  child: Drawer(
-                    width: math.min(
-                      MediaQuery.of(context).size.width * 0.8,
-                      420,
-                    ),
-                    child: SafeArea(
-                      child: TocWidget(
-                        epubPlayerKey: epubPlayerKey,
-                        hideAppBarAndBottomBar: showOrHideAppBarAndBottomBar,
-                        closeDrawer: () {
-                          _scaffoldKey.currentState?.closeDrawer();
-                        },
-                      ),
-                    ),
-                  ),
-                ),
                 body: Stack(
                   children: [
                     ReadingWorkspaceHost(
@@ -4115,8 +4440,6 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                                   required totalProgress,
                                   required chapterProgress,
                                 }) {
-                                  // Invalidate synchronously on backtracking so a
-                                  // previously loaded directory cannot show later sources.
                                   if (_bookMaterials != null) {
                                     setState(() =>
                                         _bookMaterials = _loadBookMaterials());
@@ -4152,54 +4475,111 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                                   }
                                 },
                               ),
+                              if (dimmerOpacity > 0.005)
+                                Positioned.fill(
+                                  child: IgnorePointer(
+                                    child: ColoredBox(
+                                      color: Colors.black
+                                          .withValues(alpha: dimmerOpacity),
+                                    ),
+                                  ),
+                                ),
                             ],
                           ),
                         ),
                       ),
                     ),
                     controller,
+                    if (canQueryBack)
+                      Positioned(
+                        left: 0,
+                        right: 0,
+                        bottom: MediaQuery.paddingOf(context).bottom + 36,
+                        child: Center(
+                          child: PointerInterceptor(
+                            child: QueryBackCapsule(
+                              onReturn: () {
+                                ReaderCommandGateway.instance
+                                    .returnToPreviousLocation(bookId: _book.id);
+                                setState(() {});
+                              },
+                              onDismiss: () {
+                                setState(() => _queryBackDismissed = true);
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
                     if (aiWorkspaceController.selectionUndo != null)
                       Positioned(
-                          left: 16,
-                          right: 16,
-                          bottom: MediaQuery.paddingOf(context).bottom + 16,
-                          child: PointerInterceptor(
-                              child: Material(
-                            color: Prefs().eInkMode
+                        left: 16,
+                        right: 16,
+                        bottom: MediaQuery.paddingOf(context).bottom + 16,
+                        child: PointerInterceptor(
+                          child: Material(
+                            color: isEInk
                                 ? Colors.white
-                                : Theme.of(context).colorScheme.surface,
-                            shape: Border.all(
-                                color: Theme.of(context).colorScheme.onSurface),
+                                : theme.colorScheme.inverseSurface,
+                            elevation: isEInk ? 0 : 4,
+                            shape: RoundedRectangleBorder(
+                              borderRadius:
+                                  BorderRadius.circular(isEInk ? 0 : 12),
+                              side: isEInk
+                                  ? const BorderSide(color: Colors.black)
+                                  : BorderSide.none,
+                            ),
                             child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 4),
-                                child: Row(children: [
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 4,
+                              ),
+                              child: Row(
+                                children: [
                                   Expanded(
-                                      child: Text(aiWorkspaceController
-                                              .selectionUndoFailed
-                                          ? L10n.of(context)
-                                              .selectionUndoConflict
-                                          : L10n.of(context).selectionSaved)),
+                                    child: Text(
+                                      aiWorkspaceController.selectionUndoFailed
+                                          ? l10n.selectionUndoConflict
+                                          : l10n.selectionSaved,
+                                      style: TextStyle(
+                                        color: isEInk
+                                            ? Colors.black
+                                            : theme
+                                                .colorScheme.onInverseSurface,
+                                      ),
+                                    ),
+                                  ),
                                   TextButton(
-                                      onPressed: aiWorkspaceController
-                                                  .selectionBusy ||
-                                              aiWorkspaceController
-                                                  .selectionUndoFailed
-                                          ? null
-                                          : aiWorkspaceController.selectionUndo,
-                                      style: TextButton.styleFrom(
-                                          minimumSize: Size(
-                                              48, Prefs().eInkMode ? 56 : 48)),
-                                      child:
-                                          Text(L10n.of(context).selectionUndo)),
+                                    onPressed:
+                                        aiWorkspaceController.selectionBusy ||
+                                                aiWorkspaceController
+                                                    .selectionUndoFailed
+                                            ? null
+                                            : aiWorkspaceController
+                                                .selectionUndo,
+                                    style: TextButton.styleFrom(
+                                      minimumSize:
+                                          Size(48, isEInk ? 56 : 48),
+                                      foregroundColor: isEInk
+                                          ? Colors.black
+                                          : theme.colorScheme.inversePrimary,
+                                    ),
+                                    child: Text(l10n.selectionUndo),
+                                  ),
                                   IconButton(
-                                      tooltip: L10n.of(context)
-                                          .readingWorkspaceClose,
-                                      onPressed: aiWorkspaceController
-                                          .clearSelectionUndo,
-                                      icon: const Icon(Icons.close)),
-                                ])),
-                          ))),
+                                    tooltip: l10n.readingWorkspaceClose,
+                                    color: isEInk
+                                        ? Colors.black
+                                        : theme.colorScheme.onInverseSurface,
+                                    onPressed: aiWorkspaceController
+                                        .clearSelectionUndo,
+                                    icon: const Icon(Icons.close),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     // TTS floating action button: always in the tree when toolbar
                     // is hidden; TtsFab handles its own show/hide internally so
                     // its State (expanded flag) is never destroyed mid-session.
