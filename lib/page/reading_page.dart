@@ -3498,10 +3498,15 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                     (aiWorkspaceController.selection != null &&
                         !aiWorkspaceController.selectionDockVisible))
                   Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
                       child: TextButton.icon(
-                          onPressed: _returnToSelection,
-                          icon: const Icon(Icons.arrow_back),
-                          label: Text(l10n.selectionReturn)))
+                        onPressed: _returnToSelection,
+                        icon: const Icon(Icons.arrow_back),
+                        label: Text(l10n.selectionReturn),
+                      ),
+                    ),
+                  )
                 else
                   for (final surface in AiWorkspaceSurface.values)
                     TextButton(
