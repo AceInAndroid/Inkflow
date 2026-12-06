@@ -3,6 +3,8 @@ import 'package:anx_reader/models/book.dart';
 import 'package:anx_reader/service/reading_note/reading_note_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+enum ReadingNoteHomeMode { byBook, allNotes }
+
 enum ReadingNoteCollection {
   recent,
   allBooks,
@@ -18,7 +20,9 @@ enum ReadingNoteBookView { timeline, chapters, topics, outcomes }
 
 class ReadingNoteWorkspaceState {
   const ReadingNoteWorkspaceState({
+    this.homeMode = ReadingNoteHomeMode.byBook,
     this.items = const [],
+    this.bookSummaries = const [],
     this.books = const [],
     this.tags = const [],
     this.collection = ReadingNoteCollection.recent,
@@ -29,7 +33,9 @@ class ReadingNoteWorkspaceState {
     this.selectedIdentity,
   });
 
+  final ReadingNoteHomeMode homeMode;
   final List<ReadingNoteListItem> items;
+  final List<ReadingNoteBookSummary> bookSummaries;
   final List<Book> books;
   final List<ReadingNoteTag> tags;
   final ReadingNoteCollection collection;
@@ -43,7 +49,9 @@ class ReadingNoteWorkspaceState {
       items.where((item) => item.identity == selectedIdentity).firstOrNull;
 
   ReadingNoteWorkspaceState copyWith({
+    ReadingNoteHomeMode? homeMode,
     List<ReadingNoteListItem>? items,
+    List<ReadingNoteBookSummary>? bookSummaries,
     List<Book>? books,
     List<ReadingNoteTag>? tags,
     ReadingNoteCollection? collection,
@@ -57,7 +65,9 @@ class ReadingNoteWorkspaceState {
     bool clearSelection = false,
   }) =>
       ReadingNoteWorkspaceState(
+        homeMode: homeMode ?? this.homeMode,
         items: items ?? this.items,
+        bookSummaries: bookSummaries ?? this.bookSummaries,
         books: books ?? this.books,
         tags: tags ?? this.tags,
         collection: collection ?? this.collection,
@@ -76,6 +86,16 @@ final readingNoteRepositoryProvider =
 final readingNoteWorkspaceProvider = AsyncNotifierProvider<
     ReadingNoteWorkspaceController,
     ReadingNoteWorkspaceState>(ReadingNoteWorkspaceController.new);
+
+final bookReadingNotesProvider =
+    FutureProvider.autoDispose.family<List<ReadingNoteListItem>, int>(
+  (ref, bookId) async {
+    ref.watch(readingNoteWorkspaceProvider);
+    return ref
+        .read(readingNoteRepositoryProvider)
+        .list(ReadingNoteQuery(bookId: bookId));
+  },
+);
 
 class ReadingNoteWorkspaceController
     extends AsyncNotifier<ReadingNoteWorkspaceState> {
@@ -107,15 +127,20 @@ class ReadingNoteWorkspaceController
           current.collection == ReadingNoteCollection.activeReading,
       favoritesOnly: current.collection == ReadingNoteCollection.favorites,
     );
-    final values = await Future.wait(
-        [_repository.list(query), _repository.tags(), _repository.books()]);
+    final values = await Future.wait([
+      _repository.list(query),
+      _repository.bookSummaries(search: current.search),
+      _repository.tags(),
+      _repository.books(),
+    ]);
     final items = values[0] as List<ReadingNoteListItem>;
     final selectedStillExists =
         items.any((item) => item.identity == current.selectedIdentity);
     return current.copyWith(
       items: items,
-      tags: values[1] as List<ReadingNoteTag>,
-      books: values[2] as List<Book>,
+      bookSummaries: values[1] as List<ReadingNoteBookSummary>,
+      tags: values[2] as List<ReadingNoteTag>,
+      books: values[3] as List<Book>,
       clearSelection: !selectedStillExists,
     );
   }
@@ -123,6 +148,13 @@ class ReadingNoteWorkspaceController
   Future<void> refresh() async {
     final current = state.valueOrNull ?? const ReadingNoteWorkspaceState();
     state = AsyncValue.data(await _load(current));
+  }
+
+  void setHomeMode(ReadingNoteHomeMode mode) {
+    final current = state.valueOrNull;
+    if (current != null && current.homeMode != mode) {
+      state = AsyncValue.data(current.copyWith(homeMode: mode));
+    }
   }
 
   Future<void> setCollection(ReadingNoteCollection collection,
@@ -203,6 +235,24 @@ class ReadingNoteWorkspaceController
 
   Future<void> trash(ReadingNote note) async {
     await _repository.trash(note);
+    await refresh();
+  }
+
+  Future<ReadingNoteDocument> toggleFavorite(ReadingNoteListItem item) async {
+    final updated = await _repository.toggleFavorite(item);
+    await refresh();
+    return updated;
+  }
+
+  Future<void> trashItem(ReadingNoteListItem item) async {
+    await _repository.trashItem(item);
+    await refresh();
+  }
+
+  Future<void> batchTrash(List<ReadingNoteListItem> items) async {
+    for (final item in items) {
+      await _repository.trashItem(item);
+    }
     await refresh();
   }
 

@@ -241,6 +241,195 @@ String _formatMarkdownGroup(_ChapterGroup group) {
   return buffer.toString();
 }
 
+String formatReadingNotesMarkdown(
+  Book book,
+  List<ReadingNoteListItem> items, {
+  bool mergeChapterHeadings = true,
+}) {
+  if (items.isEmpty) return '';
+  final notes = items.map(_itemToExportBookNote).toList();
+  final groups = _groupNotesByChapter(notes, mergeChapterHeadings);
+  final buffer = StringBuffer('# ${book.title}\n\n');
+  if (book.author.trim().isNotEmpty) {
+    buffer.writeln('*${book.author.trim()}*\n');
+  }
+  for (final group in groups) {
+    buffer.write(_formatMarkdownGroup(group));
+  }
+  return buffer.toString().trimRight();
+}
+
+String formatReadingNotesPlain(
+  Book book,
+  List<ReadingNoteListItem> items, {
+  bool mergeChapterHeadings = true,
+}) {
+  if (items.isEmpty) return '';
+  final notes = items.map(_itemToExportBookNote).toList();
+  final groups = _groupNotesByChapter(notes, mergeChapterHeadings);
+  final header = book.author.trim().isNotEmpty
+      ? '${book.title}\n\t${book.author.trim()}\n\n'
+      : '${book.title}\n\n';
+  return '$header${groups.map(_formatPlainGroup).join('\n\n')}'.trimRight();
+}
+
+String formatReadingNotesCsv(Book book, List<ReadingNoteListItem> items) {
+  final notes = items.map(_itemToExportBookNote).toList();
+  final rows = <List<dynamic>>[
+    [
+      'Book',
+      'Author',
+      'Chapter',
+      'Content',
+      'Reader Note',
+      'Type',
+      'Color',
+      'Create Time',
+      'Update Time',
+    ],
+    ...notes.map(
+      (note) => [
+        book.title,
+        book.author,
+        note.chapter,
+        note.content,
+        note.readerNote ?? '',
+        note.type,
+        note.color.isEmpty ? '' : '#${note.color}',
+        (note.createTime ?? note.updateTime).toIso8601String(),
+        note.updateTime.toIso8601String(),
+      ],
+    ),
+  ];
+  return const ListToCsvConverter().convert(rows);
+}
+
+Future<void> exportReadingNoteItems(
+  Book book,
+  List<ReadingNoteListItem> items,
+  ExportType exportType, {
+  bool mergeChapterHeadings = true,
+}) async {
+  if (items.isEmpty) return;
+  final sanitizedTitle =
+      book.title.replaceAll(RegExp(r'[\r\n/\\:*?"<>|]+'), ' ').trim();
+  final baseName = sanitizedTitle.isEmpty ? 'notes' : sanitizedTitle;
+  switch (exportType) {
+    case ExportType.copy:
+      final text = formatReadingNotesPlain(
+        book,
+        items,
+        mergeChapterHeadings: mergeChapterHeadings,
+      );
+      await Clipboard.setData(ClipboardData(text: text));
+      AnxToast.show(L10n.of(navigatorKey.currentContext!).notesPageCopied);
+      break;
+    case ExportType.md:
+      final markdown = formatReadingNotesMarkdown(
+        book,
+        items,
+        mergeChapterHeadings: mergeChapterHeadings,
+      );
+      final filePath = await saveFileToDownload(
+        bytes: convertStringToUint8List(markdown),
+        fileName: '$baseName.md',
+        mimeType: 'text/markdown',
+      );
+      if (filePath != null) {
+        AnxToast.show(
+          '${L10n.of(navigatorKey.currentContext!).notesPageExportedTo} $filePath',
+        );
+      }
+      break;
+    case ExportType.txt:
+      final plain = formatReadingNotesPlain(
+        book,
+        items,
+        mergeChapterHeadings: mergeChapterHeadings,
+      );
+      final filePath = await saveFileToDownload(
+        bytes: convertStringToUint8List(plain),
+        fileName: '$baseName.txt',
+        mimeType: 'text/plain',
+      );
+      if (filePath != null) {
+        AnxToast.show(
+          '${L10n.of(navigatorKey.currentContext!).notesPageExportedTo} $filePath',
+        );
+      }
+      break;
+    case ExportType.csv:
+      final csv = formatReadingNotesCsv(book, items);
+      final filePath = await saveFileToDownload(
+        bytes: Uint8List.fromList(gbk.encode(csv)),
+        fileName: '$baseName.csv',
+        mimeType: 'text/csv',
+      );
+      if (filePath != null) {
+        AnxToast.show(
+          '${L10n.of(navigatorKey.currentContext!).notesPageExportedTo} $filePath',
+        );
+      }
+      break;
+  }
+}
+
+Future<void> exportSingleReadingNote(
+  ReadingNoteListItem item,
+  ExportType exportType,
+) =>
+    exportReadingNoteItems(
+      item.book,
+      [item],
+      exportType,
+      mergeChapterHeadings: false,
+    );
+
+BookNote _itemToExportBookNote(ReadingNoteListItem item) {
+  final doc = item.document;
+  final aiText = doc == null
+      ? ''
+      : doc.blocks
+          .where((block) => block.type == ReadingNoteBlockType.ai)
+          .map((block) {
+          final provenance = [
+            block.metadata['providerId']?.toString() ?? '',
+            block.metadata['model']?.toString() ?? '',
+          ].where((value) => value.isNotEmpty).join(' · ');
+          return '[AI organized${provenance.isEmpty ? '' : ' · $provenance'}]\n${block.content}';
+        }).join('\n\n');
+  final tagsLine = doc == null || doc.tags.isEmpty
+      ? ''
+      : doc.tags.map((tag) => '#${tag.name}').join(' ');
+  final titleLine = item.title.trim();
+  final bodyLine = item.body.trim();
+  final mergedNote = [
+    if (titleLine.isNotEmpty) titleLine,
+    if (bodyLine.isNotEmpty) bodyLine,
+    if (aiText.isNotEmpty) aiText,
+    if (tagsLine.isNotEmpty) tagsLine,
+  ].join('\n\n');
+  final createdAt = doc != null
+      ? DateTime.fromMillisecondsSinceEpoch(doc.note.createdAt)
+      : (item.legacyAnnotation?.createTime ?? DateTime.now());
+  final updatedAt = item.updatedAt > 0
+      ? DateTime.fromMillisecondsSinceEpoch(item.updatedAt)
+      : (item.legacyAnnotation?.updateTime ?? createdAt);
+  return BookNote(
+    id: item.legacyAnnotation?.id,
+    bookId: item.book.id,
+    content: item.quote,
+    cfi: item.cfi ?? '',
+    chapter: item.chapter,
+    type: item.legacyAnnotation?.type ??
+        (doc?.note.captureKind.name ?? 'readingNote'),
+    color: item.legacyAnnotation?.color ?? '',
+    readerNote: mergedNote,
+    createTime: createdAt,
+    updateTime: updatedAt,
+  );
+}
+
 extension _FirstOrNull<T> on Iterable<T> {
   T? get firstOrNull => isEmpty ? null : first;
 }

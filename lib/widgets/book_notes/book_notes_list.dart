@@ -11,6 +11,8 @@ import 'package:anx_reader/widgets/book_notes/book_note_tile.dart';
 import 'package:anx_reader/widgets/book_share/excerpt_share_service.dart';
 import 'package:anx_reader/widgets/delete_confirm.dart';
 import 'package:anx_reader/widgets/hint/hint_banner.dart';
+import 'package:anx_reader/widgets/reading_note/apple_notes_ui.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:anx_reader/widgets/tips/notes_tips.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -38,7 +40,7 @@ class BookNotesList extends ConsumerWidget {
       data: (state) => _buildContent(context, ref, state),
       loading: () => const Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
-        child: Center(child: CircularProgressIndicator()),
+        child: AppleNotesLoadingView(label: '正在加载笔记…'),
       ),
       error: (error, stack) => Padding(
         padding: const EdgeInsets.all(16),
@@ -136,22 +138,47 @@ class BookNotesList extends ConsumerWidget {
       );
     }
 
-    return Row(
-      children: [
-        const Spacer(),
-        IconButton(
-          onPressed: () => _showFilterSheet(context, ref),
-          icon: Icon(
-            state.showAllNotes ? EvaIcons.funnel_outline : EvaIcons.funnel,
+    final isEInk = isSettingsEInkMode(context);
+    final secondary = appleSecondaryLabelColor(context);
+    return Container(
+      color: isEInk ? Colors.white : Colors.transparent,
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          Text(
+            '共 ${state.visibleNotes.length} 条笔记',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+              color: secondary,
+            ),
           ),
-        ),
-      ],
+          const Spacer(),
+          AppleNotesFilterPill(
+            label: state.showAllNotes ? '筛选' : '已筛选',
+            icon: state.showAllNotes ? EvaIcons.funnel_outline : EvaIcons.funnel,
+            selected: !state.showAllNotes,
+            onTap: () => _showFilterSheet(context, ref),
+          ),
+        ],
+      ),
     );
   }
 
   void _showFilterSheet(BuildContext context, WidgetRef ref) {
+    final isEInk = isSettingsEInkMode(context);
     showModalBottomSheet(
       context: context,
+      backgroundColor:
+          isEInk ? Colors.white : appleGroupedBackgroundColor(context),
+      shape: isEInk
+          ? const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+              side: BorderSide(color: Colors.black, width: 1.5),
+            )
+          : const RoundedRectangleBorder(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+            ),
       builder: (context) {
         return Consumer(
           builder: (context, ref, _) {

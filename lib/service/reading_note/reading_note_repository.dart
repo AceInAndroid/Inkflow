@@ -27,6 +27,26 @@ class ReadingNoteQuery {
   final bool favoritesOnly;
 }
 
+class ReadingNoteBookSummary {
+  const ReadingNoteBookSummary({
+    required this.book,
+    required this.totalCount,
+    required this.thoughtCount,
+    required this.favoriteCount,
+    required this.latestUpdatedAt,
+    required this.latestPreview,
+    required this.latestChapter,
+  });
+
+  final Book book;
+  final int totalCount;
+  final int thoughtCount;
+  final int favoriteCount;
+  final int latestUpdatedAt;
+  final String latestPreview;
+  final String latestChapter;
+}
+
 class ReadingNoteRepository {
   ReadingNoteRepository({
     ReadingNoteDao? dao,
@@ -48,17 +68,12 @@ class ReadingNoteRepository {
     final bookMap = {for (final book in books) book.id: book};
     final notes = await _dao.notes(bookId: query.bookId, status: query.status);
     final documents = await Future.wait(notes.map(document));
-    final mappedIds = documents
-        .expand((item) => item.sources)
-        .where((source) => source.type == ReadingNoteSourceType.annotation)
-        .map((source) => int.tryParse(source.sourceRef))
-        .whereType<int>()
-        .toSet();
+    final mappedIds = await _dao.mappedAnnotationIds(bookId: query.bookId);
     final legacy = <BookNote>[];
     final targetBooks = query.bookId == null
         ? books
         : books.where((book) => book.id == query.bookId);
-    if (query.status == null || query.status != ReadingNoteStatus.trashed) {
+    if (query.status == null) {
       for (final book in targetBooks) {
         legacy.addAll((await _annotationDao.selectBookNotesByBookId(book.id))
             .where((note) => note.id != null && !mappedIds.contains(note.id)));
@@ -110,11 +125,70 @@ class ReadingNoteRepository {
         item.quote,
         item.chapter,
         item.book.title,
+        item.book.author,
         ...?doc?.tags.map((tag) => tag.name),
       ].any((value) => value.toLowerCase().contains(search));
     }).toList();
     filtered.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
     return filtered;
+  }
+
+  Future<List<ReadingNoteBookSummary>> bookSummaries({
+    String search = '',
+  }) async {
+    final items = await list(ReadingNoteQuery(search: search));
+    final grouped = <int, List<ReadingNoteListItem>>{};
+    for (final item in items) {
+      grouped.putIfAbsent(item.book.id, () => []).add(item);
+    }
+    final summaries = <ReadingNoteBookSummary>[];
+    for (final entries in grouped.values) {
+      entries.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+      final latest = entries.first;
+      String preview = '';
+      for (final entry in entries) {
+        final candidate = [entry.title, entry.body, entry.quote]
+            .map((value) => value.trim())
+            .firstWhere((value) => value.isNotEmpty, orElse: () => '');
+        if (candidate.isNotEmpty) {
+          preview = candidate;
+          break;
+        }
+      }
+      summaries.add(
+        ReadingNoteBookSummary(
+          book: latest.book,
+          totalCount: entries.length,
+          thoughtCount:
+              entries.where((item) => item.body.trim().isNotEmpty).length,
+          favoriteCount: entries
+              .where((item) => item.document?.note.isFavorite == true)
+              .length,
+          latestUpdatedAt: latest.updatedAt,
+          latestPreview: preview,
+          latestChapter: latest.chapter,
+        ),
+      );
+    }
+    summaries.sort((a, b) => b.latestUpdatedAt.compareTo(a.latestUpdatedAt));
+    return summaries;
+  }
+
+  Future<ReadingNoteDocument> toggleFavorite(ReadingNoteListItem item) async {
+    final doc = item.document ?? await mapLegacy(item.legacyAnnotation!);
+    return save(
+      currentDocument: doc,
+      title: doc.note.title,
+      body: doc.body,
+      status: doc.note.status,
+      favorite: !doc.note.isFavorite,
+      tagNames: doc.tags.map((tag) => tag.name).toList(),
+    );
+  }
+
+  Future<void> trashItem(ReadingNoteListItem item) async {
+    final doc = item.document ?? await mapLegacy(item.legacyAnnotation!);
+    await trash(doc.note);
   }
 
   Future<ReadingNoteDocument> document(ReadingNote note) async =>
