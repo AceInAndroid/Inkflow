@@ -63,7 +63,7 @@ class _AppearanceSettingState extends State<AppearanceSetting> {
           tiles: const [
             CustomSettingsTile(
               child: Padding(
-                padding: EdgeInsets.fromLTRB(20, 8, 20, 8),
+                padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
                 child: DeviceDisplayProfileCard(),
               ),
             ),
@@ -74,7 +74,7 @@ class _AppearanceSettingState extends State<AppearanceSetting> {
           tiles: [
             const CustomSettingsTile(
                 child: Padding(
-              padding: EdgeInsets.fromLTRB(20, 8, 20, 8),
+              padding: EdgeInsets.fromLTRB(12, 10, 12, 10),
               child: ChangeThemeMode(),
             )),
             SettingsTile.navigation(

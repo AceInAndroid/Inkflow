@@ -1,4 +1,5 @@
 import 'package:anx_reader/main.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:anx_reader/widgets/settings/settings_section.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -17,7 +18,7 @@ Widget settingsTitle({
   return ListTile(
     leading: icon,
     title: Text(title),
-    trailing: const Icon(Icons.chevron_right),
+    trailing: const Icon(CupertinoIcons.chevron_forward, size: 17),
     selected: !isMobile && selectedIndex == id,
     subtitle: Text(subtitle.join(' • ')),
     onTap: () {
@@ -35,12 +36,23 @@ Widget settingsTitle({
 
 Widget settingsSections({
   required List<AbstractSettingsSection> sections,
+  EdgeInsetsGeometry padding = const EdgeInsets.only(top: 4, bottom: 48),
 }) {
-  // return SettingsList(sections: sections);
-  return ListView.builder(
-    itemCount: sections.length,
-    itemBuilder: (context, index) {
-      return sections[index];
+  return Builder(
+    builder: (context) {
+      final isEInk = isSettingsEInkMode(context);
+      return ListView.builder(
+        padding: padding,
+        physics: isEInk
+            ? const ClampingScrollPhysics()
+            : const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+        itemCount: sections.length,
+        itemBuilder: (context, index) {
+          return sections[index];
+        },
+      );
     },
   );
 }

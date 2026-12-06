@@ -1,6 +1,7 @@
 import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/enums/lang_list.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
+import 'package:anx_reader/page/settings_page/dictionary.dart';
 import 'package:anx_reader/service/translate/index.dart';
 import 'package:anx_reader/utils/toast/common.dart';
 import 'package:anx_reader/widgets/settings/service_config_form.dart';
@@ -156,6 +157,7 @@ class _TranslateSettingState extends State<TranslateSetting> {
               CustomSettingsTile(child: TranslateSettingItem(service: service)),
           ],
         ),
+        const LocalDictionarySection(),
       ],
     );
   }

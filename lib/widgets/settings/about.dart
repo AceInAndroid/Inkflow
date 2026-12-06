@@ -6,8 +6,12 @@ import 'package:anx_reader/main.dart';
 import 'package:anx_reader/page/settings_page/developer/developer_options_page.dart';
 import 'package:anx_reader/utils/env_var.dart';
 import 'package:anx_reader/utils/toast/common.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:anx_reader/widgets/settings/link_icon.dart';
 import 'package:anx_reader/utils/check_update.dart';
+import 'package:anx_reader/widgets/settings/settings_section.dart';
+import 'package:anx_reader/widgets/settings/settings_tile.dart';
+import 'package:anx_reader/widgets/settings/settings_title.dart';
 import 'package:anx_reader/widgets/settings/show_donate_dialog.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -74,10 +78,276 @@ void _handleDeveloperUnlockTap(BuildContext context) {
   }
 
   final navigator = Navigator.of(context, rootNavigator: true);
-  if (navigator.canPop()) {
+  if (ModalRoute.of(context) is DialogRoute && navigator.canPop()) {
     navigator.pop();
   }
   Future.microtask(_openDeveloperOptionsPage);
+}
+
+/// Apple Inset Grouped About detail page (replaces the cramped AlertDialog in
+/// the unified Settings architecture while keeping 7-tap developer unlock).
+class AboutSettingsPage extends StatefulWidget {
+  const AboutSettingsPage({super.key});
+
+  @override
+  State<AboutSettingsPage> createState() => _AboutSettingsPageState();
+}
+
+class _AboutSettingsPageState extends State<AboutSettingsPage> {
+  String _version = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadVersion();
+  }
+
+  Future<void> _loadVersion() async {
+    try {
+      final pubspecContent = await rootBundle.loadString('pubspec.yaml');
+      final pubspec = Pubspec.parse(pubspecContent);
+      if (mounted) {
+        setState(() => _version = pubspec.version.toString());
+      }
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final theme = Theme.of(context);
+    final isEInk = isSettingsEInkMode(context);
+    final versionDisplay = _version.isEmpty
+        ? '…'
+        : '$_version${kDebugMode ? ' (debug)' : ''}';
+
+    return AnimatedBuilder(
+      animation: Prefs(),
+      builder: (context, _) {
+        return settingsSections(
+          sections: [
+            CustomSettingsSection(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+                child: Column(
+                  children: [
+                    Container(
+                      width: 68,
+                      height: 68,
+                      decoration: BoxDecoration(
+                        color: isEInk
+                            ? Colors.white
+                            : theme.colorScheme.primary,
+                        borderRadius: BorderRadius.circular(isEInk ? 0 : 16),
+                        border: isEInk
+                            ? Border.all(color: Colors.black, width: 1.5)
+                            : null,
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        'Anx',
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w800,
+                          color: isEInk ? Colors.black : Colors.white,
+                          letterSpacing: -0.5,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Anx Reader',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      versionDisplay,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        color: appleSecondaryLabelColor(context),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SettingsSection(
+              title: Text(l10n.settingsAboutSupport),
+              tiles: [
+                SettingsTile(
+                  key: const ValueKey('about-version-tile'),
+                  leading: const Icon(Icons.tag_outlined),
+                  title: Text(l10n.appVersion),
+                  value: Text(versionDisplay),
+                  onPressed: (ctx) {
+                    if (_version.isNotEmpty) {
+                      Clipboard.setData(ClipboardData(text: _version));
+                      AnxToast.show(l10n.notesPageCopied);
+                    }
+                    _handleDeveloperUnlockTap(ctx);
+                  },
+                ),
+                if (EnvVar.enableCheckUpdate)
+                  SettingsTile.navigation(
+                    leading: const Icon(Icons.system_update_outlined),
+                    title: Text(l10n.aboutCheckForUpdates),
+                    onPressed: (_) => checkUpdate(true),
+                  ),
+                if (EnvVar.enableDonation)
+                  SettingsTile.navigation(
+                    leading: const Icon(Icons.favorite_outline),
+                    title: Text(l10n.appDonate),
+                    onPressed: (ctx) => showDonateDialog(ctx),
+                  ),
+                if (Prefs().developerOptionsEnabled)
+                  SettingsTile.navigation(
+                    leading: const Icon(Icons.developer_mode_outlined),
+                    title: Text(l10n.developerOptions),
+                    description: Text(l10n.developerOptionsAboutTip),
+                    onPressed: (_) => _openDeveloperOptionsPage(),
+                  ),
+              ],
+            ),
+            SettingsSection(
+              title: Text(l10n.settingsAboutLegalAndDocs),
+              tiles: [
+                SettingsTile.navigation(
+                  leading: const Icon(Icons.help_outline),
+                  title: Text(l10n.aboutHelp),
+                  onPressed: (_) => launchUrl(
+                    Uri.parse('https://anx.anxcye.com/docs'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+                SettingsTile.navigation(
+                  leading: const Icon(Icons.description_outlined),
+                  title: Text(l10n.appLicense),
+                  onPressed: (ctx) => showLicensePage(
+                    context: ctx,
+                    applicationName: 'Anx',
+                    applicationVersion: _version,
+                  ),
+                ),
+                SettingsTile.navigation(
+                  leading: const Icon(Icons.people_outline),
+                  title: Text(l10n.appAuthor),
+                  onPressed: (_) => launchUrl(
+                    Uri.parse(
+                        'https://github.com/Anxcye/anx-reader/graphs/contributors'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+                SettingsTile.navigation(
+                  leading: const Icon(Icons.privacy_tip_outlined),
+                  title: Text(l10n.aboutPrivacyPolicy),
+                  onPressed: (_) => launchUrl(
+                    Uri.parse('https://anx.anxcye.com/privacy'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+                SettingsTile.navigation(
+                  leading: const Icon(Icons.gavel_outlined),
+                  title: Text(l10n.aboutTermsOfUse),
+                  onPressed: (_) => launchUrl(
+                    Uri.parse('https://anx.anxcye.com/terms'),
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+                if (EnvVar.showBeian)
+                  SettingsTile.navigation(
+                    leading: const Icon(Icons.verified_user_outlined),
+                    title: const Text('闽ICP备2025091402号-1A'),
+                    onPressed: (_) => launchUrl(
+                      Uri.parse('https://beian.miit.gov.cn/'),
+                      mode: LaunchMode.externalApplication,
+                    ),
+                  ),
+              ],
+            ),
+            SettingsSection(
+              title: Text(l10n.settingsAboutCommunity),
+              tiles: [
+                CustomSettingsTile(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 8,
+                    ),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          linkIcon(
+                            icon: Icon(
+                              IonIcons.earth,
+                              color: isEInk
+                                  ? Colors.black
+                                  : theme.colorScheme.secondary,
+                            ),
+                            url: 'https://anx.anxcye.com',
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          linkIcon(
+                            icon: Icon(
+                              IonIcons.logo_github,
+                              color: isEInk
+                                  ? Colors.black
+                                  : theme.colorScheme.secondary,
+                            ),
+                            url: 'https://github.com/Anxcye/anx-reader',
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          if (EnvVar.showTelegramLink)
+                            linkIcon(
+                              icon: Icon(
+                                Icons.telegram,
+                                color: isEInk
+                                    ? Colors.black
+                                    : theme.colorScheme.secondary,
+                              ),
+                              url: 'https://t.me/AnxReader',
+                              mode: LaunchMode.externalApplication,
+                            ),
+                          linkIcon(
+                            icon: Image.asset(
+                              'assets/images/xiaohongshu.png',
+                              color: isEInk
+                                  ? Colors.black
+                                  : theme.colorScheme.secondary,
+                            ),
+                            url:
+                                'https://www.xiaohongshu.com/user/profile/5d403f3e00000000100151ff',
+                            mode: LaunchMode.externalApplication,
+                          ),
+                          linkIcon(
+                            icon: Padding(
+                              padding: const EdgeInsets.all(4.0),
+                              child: Image.asset(
+                                'assets/images/qq.png',
+                                color: isEInk
+                                    ? Colors.black
+                                    : theme.colorScheme.secondary,
+                              ),
+                            ),
+                            url:
+                                'http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=8BYItJOMz4RCQJoHAAei7FV-nGB0iT8O&authKey=MD6a7gI%2FENiMr32rQRTLx2BpzTaa1wO9Qfmhx9ETcaLS%2FdcOFeptvVH9FWfvUpL2&noverify=0&group_code=1042905699',
+                            mode: LaunchMode.externalApplication,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
 }
 
 void _openDeveloperOptionsPage() {

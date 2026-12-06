@@ -226,18 +226,13 @@ class _AISettingsState extends ConsumerState<AISettings> {
       ),
       _tokenUsageSection(),
       SettingsSection(
-        title: Text(L10n.of(context).settingsAiChatDisplay),
+        title: Text(l10n.settingsAiSectionChatAndAgent),
         tiles: [
           aiChatDisplayModeTile(),
           if (Prefs().aiChatDisplayMode != AiChatDisplayMode.popup)
             aiPanelPositionTile(),
           if (Prefs().aiChatDisplayMode != AiChatDisplayMode.popup)
             aiPanelWidthRatioTile(),
-        ],
-      ),
-      SettingsSection(
-        title: const Text('阅读 Agent Beta'),
-        tiles: [
           SettingsTile.switchTile(
             initialValue: Prefs().readingAgentBetaEnabled,
             onToggle: (value) {
@@ -263,7 +258,7 @@ class _AISettingsState extends ConsumerState<AISettings> {
         ],
       ),
       SettingsSection(
-        title: const Text('阅读模式'),
+        title: Text(l10n.settingsAiSectionDeepAndWeb),
         tiles: [
           _readingModeTile(),
           SettingsTile.navigation(
@@ -276,17 +271,7 @@ class _AISettingsState extends ConsumerState<AISettings> {
               ),
             ),
           ),
-        ],
-      ),
-      SettingsSection(
-        title: const Text('深度阅读'),
-        tiles: [
           _deepReadingTile(),
-        ],
-      ),
-      SettingsSection(
-        title: const Text('专家'),
-        tiles: [
           SettingsTile.switchTile(
             initialValue: Prefs().readingMultiAgentEnabled,
             onToggle: (value) {
@@ -297,17 +282,7 @@ class _AISettingsState extends ConsumerState<AISettings> {
             description: const Text('复杂问题最多并行调用两个专家；简单问题直接回答'),
           ),
           _expertCatalogTile(),
-        ],
-      ),
-      SettingsSection(
-        title: const Text('网络检索'),
-        tiles: [
           _webSearchTile(),
-        ],
-      ),
-      SettingsSection(
-        title: const Text('可信来源'),
-        tiles: [
           SettingsTile.navigation(
             title: const Text('查看模式来源包'),
             description: const Text('联网结果必须匹配对应模式的可信域名'),
@@ -316,26 +291,11 @@ class _AISettingsState extends ConsumerState<AISettings> {
         ],
       ),
       SettingsSection(
-        title: Text(L10n.of(context).settingsAiPrompt),
+        title: Text(l10n.settingsAiSectionPromptsAndCache),
         tiles: [
           promptTile,
-        ],
-      ),
-      SettingsSection(
-        title: Text(L10n.of(context).settingsAiUserPrompts),
-        tiles: [
           userPromptsTile(),
-        ],
-      ),
-      SettingsSection(
-        title: Text(l10n.settingsAiTools),
-        tiles: [
           toolsTile,
-        ],
-      ),
-      SettingsSection(
-        title: Text(L10n.of(context).settingsAiCache),
-        tiles: [
           CustomSettingsTile(
             child: ListTile(
               title: Row(

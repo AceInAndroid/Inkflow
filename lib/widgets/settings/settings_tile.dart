@@ -1,3 +1,5 @@
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 abstract class AbstractSettingsTile extends StatelessWidget {
@@ -15,6 +17,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.description,
     this.onPressed,
     this.enabled = true,
+    this.selected = false,
     super.key,
   }) {
     onToggle = null;
@@ -31,6 +34,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.description,
     this.onPressed,
     this.enabled = true,
+    this.selected = false,
     super.key,
   }) {
     onToggle = null;
@@ -49,6 +53,7 @@ class SettingsTile extends AbstractSettingsTile {
     this.description,
     this.onPressed,
     this.enabled = true,
+    this.selected = false,
     super.key,
   }) {
     value = null;
@@ -76,6 +81,7 @@ class SettingsTile extends AbstractSettingsTile {
   late final SettingsTileType tileType;
   late final bool? initialValue;
   late final bool enabled;
+  final bool selected;
 
   @override
   Widget build(BuildContext context) {
@@ -88,6 +94,7 @@ class SettingsTile extends AbstractSettingsTile {
       leading: leading,
       title: title,
       enabled: enabled,
+      selected: selected,
       activeSwitchColor: activeSwitchColor,
       initialValue: initialValue ?? false,
       trailing: trailing,
@@ -108,6 +115,7 @@ class AndroidSettingsTile extends StatelessWidget {
     required this.activeSwitchColor,
     required this.enabled,
     required this.trailing,
+    this.selected = false,
     super.key,
   });
 
@@ -120,21 +128,70 @@ class AndroidSettingsTile extends StatelessWidget {
   final Widget? value;
   final bool initialValue;
   final bool enabled;
+  final bool selected;
   final Color? activeSwitchColor;
   final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
-    const scaleFactor = 0.6;
+    final theme = Theme.of(context);
+    final isEInk = isSettingsEInkMode(context);
+    final secondaryColor = appleSecondaryLabelColor(context);
+
+    final isInvertedEInkSelected = isEInk && selected;
+    final rowBg = selected
+        ? (isEInk
+            ? Colors.black
+            : theme.colorScheme.primary.withValues(alpha: 0.12))
+        : Colors.transparent;
+
+    final primaryTextColor = isInvertedEInkSelected
+        ? Colors.white
+        : enabled
+            ? (isEInk
+                ? Colors.black
+                : theme.textTheme.bodyLarge?.color ??
+                    theme.colorScheme.onSurface)
+            : theme.disabledColor;
+
+    final mutedTextColor = isInvertedEInkSelected
+        ? Colors.white
+        : enabled
+            ? secondaryColor
+            : theme.disabledColor;
+
+    final chevronColor = isInvertedEInkSelected
+        ? Colors.white
+        : isEInk
+            ? (enabled ? Colors.black : theme.disabledColor)
+            : (enabled
+                ? (theme.brightness == Brightness.dark
+                    ? const Color(0xFF636366)
+                    : const Color(0xFFC7C7CC))
+                : theme.disabledColor);
 
     final cantShowAnimation = tileType == SettingsTileType.switchTile
         ? onToggle == null && onPressed == null
         : onPressed == null;
 
+    Widget buildSwitch() {
+      if (isEInk) {
+        return Switch(
+          value: initialValue,
+          onChanged: enabled ? onToggle : null,
+        );
+      }
+      return CupertinoSwitch(
+        value: initialValue,
+        onChanged: enabled ? onToggle : null,
+        activeTrackColor: activeSwitchColor ?? const Color(0xFF34C759),
+      );
+    }
+
     return IgnorePointer(
       ignoring: !enabled,
       child: Material(
-        color: Colors.transparent,
+        color: rowBg,
         child: InkWell(
           onTap: cantShowAnimation
               ? null
@@ -145,120 +202,116 @@ class AndroidSettingsTile extends StatelessWidget {
                     onPressed?.call(context);
                   }
                 },
-          highlightColor: Theme.of(context).listTileTheme.selectedColor,
-          child: Row(
-            children: [
-              if (leading != null)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 8),
-                  child: IconTheme(
-                    data: IconTheme.of(context).copyWith(
-                      color: enabled
-                          ? Theme.of(context).iconTheme.color
-                          : Theme.of(context).disabledColor,
-                    ),
-                    child: leading!,
-                  ),
-                ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: 10,
-                    end: 8,
-                    bottom: 19 * scaleFactor,
-                    top: 19 * scaleFactor,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      DefaultTextStyle(
-                        style: TextStyle(
-                          color: enabled
-                              ? Theme.of(context).textTheme.bodyLarge!.color!
-                              : Theme.of(context).disabledColor,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        child: title ?? Container(),
-                      ),
-                      if (value != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: DefaultTextStyle(
-                            style: TextStyle(
-                              color: enabled
-                                  ? Theme.of(context)
-                                      .textTheme
-                                      .bodySmall!
-                                      .color!
-                                  : Theme.of(context).disabledColor,
-                            ),
-                            child: value!,
-                          ),
-                        )
-                      else if (description != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4.0),
-                          child: DefaultTextStyle(
-                            style: TextStyle(
-                              color: enabled
-                                  ? Theme.of(context)
-                                      .textTheme
-                                      .bodySmall!
-                                      .color!
-                                  : Theme.of(context).disabledColor,
-                            ),
-                            child: description!,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: isEInk ? 54 : 48),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: 16,
+                end: 14,
+                top: 10,
+                bottom: 10,
               ),
-              if (trailing != null && tileType == SettingsTileType.switchTile)
-                Row(
-                  children: [
-                    trailing!,
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: Switch(
-                        value: initialValue,
-                        onChanged: onToggle,
-                        activeThumbColor: enabled
-                            ? activeSwitchColor
-                            : Theme.of(context).disabledColor,
+              child: Row(
+                children: [
+                  if (leading != null) ...[
+                    SizedBox(
+                      width: 30,
+                      child: Center(
+                        child: IconTheme(
+                          data: IconTheme.of(context).copyWith(
+                            size: 21,
+                            color: isInvertedEInkSelected
+                                ? Colors.white
+                                : enabled
+                                    ? (isEInk
+                                        ? Colors.black
+                                        : theme.iconTheme.color)
+                                    : theme.disabledColor,
+                          ),
+                          child: leading!,
+                        ),
                       ),
+                    ),
+                    const SizedBox(width: 14),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        DefaultTextStyle(
+                          style: TextStyle(
+                            color: primaryTextColor,
+                            fontSize: 16,
+                            fontWeight: selected && isEInk
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            height: 1.25,
+                          ),
+                          child: title ?? const SizedBox.shrink(),
+                        ),
+                        if (description != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: DefaultTextStyle(
+                              style: TextStyle(
+                                color: mutedTextColor,
+                                fontSize: 12.5,
+                                height: 1.35,
+                              ),
+                              child: description!,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  if (value != null && tileType != SettingsTileType.switchTile)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 10),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 165),
+                        child: DefaultTextStyle(
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            color: mutedTextColor,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          child: value!,
+                        ),
+                      ),
+                    ),
+                  if (tileType == SettingsTileType.switchTile) ...[
+                    if (trailing != null)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(start: 8),
+                        child: trailing!,
+                      ),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 8),
+                      child: buildSwitch(),
+                    ),
+                  ] else if (tileType == SettingsTileType.navigationTile) ...[
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 6),
+                      child: trailing ??
+                          Icon(
+                            CupertinoIcons.chevron_forward,
+                            size: 17,
+                            color: chevronColor,
+                          ),
+                    ),
+                  ] else if (trailing != null) ...[
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 10),
+                      child: trailing!,
                     ),
                   ],
-                )
-              else if (tileType == SettingsTileType.switchTile)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 16, end: 8),
-                  child: Switch(
-                    value: initialValue,
-                    onChanged: onToggle,
-                    activeThumbColor: enabled
-                        ? activeSwitchColor
-                        : Theme.of(context).disabledColor,
-                  ),
-                )
-              else if (tileType == SettingsTileType.navigationTile)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 8),
-                  child: trailing ??
-                      Icon(
-                        Icons.chevron_right_sharp,
-                        color: enabled
-                            ? Theme.of(context).iconTheme.color
-                            : Theme.of(context).disabledColor,
-                      ),
-                )
-              else if (trailing != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: trailing!,
-                )
-            ],
+                ],
+              ),
+            ),
           ),
         ),
       ),
