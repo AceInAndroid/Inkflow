@@ -8,7 +8,6 @@ import 'package:anx_reader/page/device_desktop/device_desktop_settings_page.dart
 import 'package:anx_reader/page/device_desktop/device_desktop_shell.dart';
 import 'package:anx_reader/page/home_page/settings_page.dart';
 import 'package:anx_reader/page/settings_page/ai.dart';
-import 'package:anx_reader/page/settings_page/more_settings_page.dart';
 import 'package:anx_reader/page/settings_page/wireless_transfer.dart';
 import 'package:anx_reader/service/device_desktop/device_desktop_controller.dart';
 import 'package:anx_reader/service/device_desktop/device_platform.dart';
@@ -199,16 +198,20 @@ void main() {
     await tester.tap(find.text('Reading & sync settings'));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
-    await tester.tap(find.text('More Settings'));
+    final settings = tester.widget<SettingsPage>(find.byType(SettingsPage));
+    expect(settings.showTransferAndAi, isFalse);
+    final search = find.byKey(const ValueKey('settings-search-input'));
+    await tester.enterText(search, 'Wireless Transfer');
     await tester.pumpAndSettle();
-    expect(find.byType(SubMoreSettings), findsOneWidget);
-    expect(find.text('Wireless Transfer'), findsNothing);
-    expect(find.text('AI'), findsNothing);
+    expect(find.byKey(const ValueKey('settings-entry-wireless')), findsNothing);
+    await tester.enterText(search, 'AI & Reading Assistant');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('settings-entry-ai')), findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('ordinary More Settings keeps transfer and AI entries',
+  testWidgets('ordinary settings keeps transfer and AI entries',
       (tester) async {
     tester.view.physicalSize = const Size(500, 1000);
     tester.view.devicePixelRatio = 1;
@@ -222,13 +225,19 @@ void main() {
         navigatorKey: navigatorKey,
         localizationsDelegates: L10n.localizationsDelegates,
         supportedLocales: L10n.supportedLocales,
-        home: const SubMoreSettings(),
+        home: const SettingsPage(),
       ),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Wireless Transfer'), findsOneWidget);
-    expect(
-        find.text('AI'), EnvVar.enableAIFeature ? findsOneWidget : findsNothing);
+    final search = find.byKey(const ValueKey('settings-search-input'));
+    await tester.enterText(search, 'Wireless Transfer');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('settings-entry-wireless')).hitTestable(),
+        findsOneWidget);
+    await tester.enterText(search, 'AI & Reading Assistant');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('settings-entry-ai')).hitTestable(),
+        EnvVar.enableAIFeature ? findsOneWidget : findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

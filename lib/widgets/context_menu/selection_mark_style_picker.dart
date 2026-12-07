@@ -25,10 +25,14 @@ class SelectionMarkStylePicker extends StatelessWidget {
     final min = eink ? 56.0 : 48.0;
     final scheme = Theme.of(context).colorScheme;
     final actualType = controller.selectionMarkType;
-    final type = actualType.startsWith('underline.') &&
-            !notesType.any((option) => option.type == actualType)
-        ? 'underline'
-        : actualType;
+    final type = switch (actualType) {
+      'squiggly' => 'underline.wavy',
+      _
+          when actualType.startsWith('underline.') &&
+              !notesType.any((option) => option.type == actualType) =>
+        'underline',
+      _ => actualType,
+    };
     final color = controller.selectionStyleColor ??
         controller.selectionEditingAnnotation?.color ??
         Prefs().annotationColor;

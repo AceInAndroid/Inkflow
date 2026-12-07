@@ -10,6 +10,7 @@ import 'package:anx_reader/utils/get_path/storage_migration.dart';
 import 'package:anx_reader/utils/platform_utils.dart';
 import 'package:anx_reader/widgets/common/anx_button.dart';
 import 'package:anx_reader/widgets/delete_confirm.dart';
+import 'package:anx_reader/widgets/settings/md5_management_section.dart';
 import 'package:anx_reader/widgets/settings/settings_section.dart';
 import 'package:anx_reader/widgets/settings/settings_tile.dart';
 import 'package:anx_reader/widgets/settings/settings_title.dart';
@@ -348,6 +349,8 @@ class _StorageSettingsState extends ConsumerState<StorageSettings>
             ),
           ],
         ),
+
+      const Md5ManagementSection(),
 
       // Tab view for data files details
       SettingsSection(

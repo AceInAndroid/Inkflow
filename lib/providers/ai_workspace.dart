@@ -83,6 +83,18 @@ class AiWorkspaceController extends ChangeNotifier {
   SelectionSnapshot? selectionTarget;
   int? selectionTargetAnnotationId;
   String selectionNoteDraft = '';
+  final Map<String, String> _ideaDraftsByCfi = {};
+
+  String ideaDraftForCfi(String cfi) => _ideaDraftsByCfi[cfi] ?? '';
+
+  void saveIdeaDraft(String cfi, String text) {
+    if (text.isEmpty) {
+      _ideaDraftsByCfi.remove(cfi);
+    } else {
+      _ideaDraftsByCfi[cfi] = text;
+    }
+  }
+
   String? selectionStyleType;
   String? selectionStyleColor;
   String get selectionMarkType {
@@ -258,6 +270,9 @@ class AiWorkspaceController extends ChangeNotifier {
       selectionNoteDraft = '';
       selectionStyleType = null;
       selectionStyleColor = null;
+    }
+    if (page == SelectionPanelPage.note && selectionNoteDraft.isEmpty) {
+      selectionNoteDraft = ideaDraftForCfi(selectionTarget!.cfi);
     }
     selectionPanelPage = page;
     selectionDockVisible = false;

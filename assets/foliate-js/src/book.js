@@ -1580,6 +1580,7 @@ class Reader {
   }
 
   #onClickView({ detail: { x, y } }) {
+    if (globalThis.__anxReaderOverlayBlocked) return
     const selection = this.#doc?.getSelection?.()
     if (selection && getSelectionRange(selection)) {
       return
@@ -2178,6 +2179,11 @@ window.promoteSelectionToMark = (sessionId, revision) => {
   if (getSelectionRange(doc.getSelection())) doc.__anxPromotingMark = true
   window.clearSelection()
   return true
+}
+
+window.setReaderOverlayState = ({ blocked, reason } = {}) => {
+  // The selection controller already owns dismissal and handle gestures.
+  globalThis.__anxReaderOverlayBlocked = Boolean(blocked && reason !== 'selectionBubble')
 }
 
 window.configureSelection = config => {

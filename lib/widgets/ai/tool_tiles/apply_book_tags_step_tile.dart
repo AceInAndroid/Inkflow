@@ -128,11 +128,15 @@ class _ApplyBookTagsStepTileState extends State<ApplyBookTagsStepTile> {
                   ? _applyPlan
                   : null,
               child: _isApplying
-                  ? const SizedBox(
-                      height: 16,
-                      width: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
+                  ? ((MediaQuery.disableAnimationsOf(context) ||
+                          (theme.colorScheme.primary == Colors.black &&
+                              theme.colorScheme.surface == Colors.white))
+                      ? const Text('…')
+                      : const SizedBox(
+                          height: 16,
+                          width: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ))
                   : Text(_applied ? 'Applied' : 'Apply'),
             ),
           ],

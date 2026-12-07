@@ -16,11 +16,13 @@ class BookToc extends ConsumerStatefulWidget {
     required this.epubPlayerKey,
     required this.hideAppBarAndBottomBar,
     required this.closeDrawer,
+    this.showSearchBar = true,
   });
 
   final GlobalKey<EpubPlayerState> epubPlayerKey;
   final Function hideAppBarAndBottomBar;
   final VoidCallback closeDrawer;
+  final bool showSearchBar;
 
   @override
   ConsumerState<BookToc> createState() => _BookTocState();
@@ -371,16 +373,22 @@ class _BookTocState extends ConsumerState<BookToc> {
       ],
     ));
     final columnChildren = <Widget>[
-      Row(
-        children: [
-          Expanded(child: searchBox),
-          if (!isSearchActive) locatingButton,
-        ],
-      ),
+      if (widget.showSearchBar)
+        Row(
+          children: [
+            Expanded(child: searchBox),
+            if (!isSearchActive) locatingButton,
+          ],
+        )
+      else
+        Align(
+          alignment: Alignment.centerRight,
+          child: locatingButton,
+        ),
     ];
 
     columnChildren.add(
-      isSearchActive
+      (widget.showSearchBar && isSearchActive)
           ? searchResult
           : Expanded(
               child: ScrollablePositionedList.builder(

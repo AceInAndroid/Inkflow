@@ -84,6 +84,23 @@ class ReadingNoteDao extends BaseDao {
     return row;
   }
 
+  Future<Set<int>> mappedAnnotationIds({int? bookId}) async {
+    final sql = bookId == null
+        ? '''SELECT DISTINCT s.source_ref
+             FROM tb_reading_note_sources s
+             WHERE s.source_type = 'annotation' '''
+        : '''SELECT DISTINCT s.source_ref
+             FROM tb_reading_note_sources s
+             JOIN tb_reading_notes n ON n.id = s.note_id
+             WHERE s.source_type = 'annotation' AND n.book_id = ? ''';
+    final refs = await rawQueryList(
+      sql,
+      arguments: bookId == null ? const [] : [bookId],
+      mapper: (row) => int.tryParse(row['source_ref']?.toString() ?? ''),
+    );
+    return refs.whereType<int>().toSet();
+  }
+
   Future<void> createDocument(ReadingNoteDocument document) =>
       transaction((txn) async {
         await txn.insert('tb_reading_notes', document.note.toDb(),

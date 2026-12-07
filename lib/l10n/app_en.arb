@@ -189,7 +189,7 @@
   "selectionPreviousCharacter": "Previous character",
   "selectionNextCharacter": "Next character",
   "selectionMenuSettingsTitle": "Selection menu",
-  "selectionMenuSettingsTips": "Choose actions and order them. The first three available actions appear directly; the rest are under More.",
+  "selectionMenuSettingsTips": "Choose actions and order them. The first five available actions appear directly in the floating bar; the rest are under More.",
   "selectionMenuLookupOrTranslate": "Look up / Translate",
   "selectionMenuSaveDifficulty": "Save difficulty",
   "selectionMenuMoveUp": "Move up",
@@ -330,53 +330,6 @@
   "importFailed": "Import failed: {error}",
   "settingsSyncCompletedToast": "Show toast when sync completed",
   "settingsSyncAutoSync": "Auto sync",
-  "anxCloudQuotaPolicy": "Each account has up to 100 MB storage and 100 MB of progress sync data upload/download per UTC calendar month (1 MB = 1,000,000 bytes). Reaching the limit pauses sync, not local reading. Account security and usage requests have separate rate limits.",
-  "anxCloudTransferQuotaExceeded": "This month’s transfer allowance is exhausted. Progress remains on this device; sync can resume when the allowance resets next month.",
-  "anxCloudStorageQuotaExceeded": "Cloud storage is full. Reading progress remains on this device.",
-  "anxCloudRecoveryCode": "Account recovery code",
-  "anxCloudRecoveryWarning": "This code is shown once. Store it safely: anyone with it can reset your password. Do not share it. The app does not save the code.",
-  "anxCloudCopyRecovery": "Copy recovery code",
-  "anxCloudRecoverySaved": "Saved safely; hide code",
-  "anxCloudRefreshUsage": "Check cloud usage",
-  "anxCloudAccountSecurity": "Account security",
-  "anxCloudCurrentPassword": "Current password",
-  "anxCloudNewPassword": "New password",
-  "anxCloudPasswordRevokesSessions": "Changing your password signs out other devices.",
-  "anxCloudChangePassword": "Change password",
-  "anxCloudPasswordChanged": "Password changed. Other devices are signed out.",
-  "anxCloudEnterCurrentPassword": "Enter your current password first.",
-  "anxCloudRotateRecovery": "Generate a new recovery code",
-  "anxCloudRecoveryRotated": "New recovery code generated. The previous code is invalid.",
-  "anxCloudLogoutAll": "Sign out all devices",
-  "anxCloudAllLoggedOut": "All devices are signed out. Sign in again to continue.",
-  "anxCloudForgotPassword": "Forgot password",
-  "anxCloudRecoverHelp": "Reset your password using the recovery code saved at registration. The old code and all signed-in sessions will be revoked.",
-  "anxCloudResetPassword": "Reset password and sign in",
-  "anxCloudUsageSummary": "Storage {storage} / {storageLimit} MB\nMonthly transfer {transfer} / {transferLimit} MB\nTransfer resets: {resetDate} (UTC)",
-  "@anxCloudUsageSummary": {"description": "Cloud account storage and monthly transfer usage", "placeholders": {"storage": {"type": "String"}, "storageLimit": {"type": "String"}, "transfer": {"type": "String"}, "transferLimit": {"type": "String"}, "resetDate": {"type": "String"}}},
-  "anxCloudInvalidRecovery": "Invalid username or recovery code. Check both and retry.",
-  "anxCloudService": "Anx Cloud",
-  "anxCloudAccount": "Cloud account",
-  "anxCloudScope": "Only reading progress and positions are synced. Books, text, notes and AI materials are never uploaded. Reading works without an account.",
-  "anxCloudEnableSync": "Enable reading progress sync",
-  "anxCloudSyncNow": "Sync reading progress now",
-  "anxCloudSyncComplete": "Reading progress synced",
-  "anxCloudSyncFailed": "Cloud sync did not finish. Check your connection or sign in again in Settings.",
-  "anxCloudSignedIn": "Signed in. Cloud sync is enabled.",
-  "anxCloudLoggedOut": "Signed out of the cloud account.",
-  "anxCloudLogoutLocal": "Signed out on this device. The remote session could not be revoked and will expire automatically.",
-  "anxCloudAccountUnavailable": "This username is unavailable. Choose another.",
-  "anxCloudInvalidCredentials": "Incorrect username or password.",
-  "anxCloudSessionExpired": "Your session has expired. Sign in again.",
-  "anxCloudRateLimited": "Too many attempts. Please try again later.",
-  "anxCloudRequestFailed": "The request did not finish. Check your connection and service URL, then retry.",
-  "anxCloudUsernameHelp": "Use 2–48 letters, numbers, dots, underscores or hyphens; begin with a letter or number.",
-  "anxCloudPasswordHelp": "Registration requires a password of 12–128 characters.",
-  "anxCloudPasswordMismatch": "The passwords do not match.",
-  "anxCloudServerAddress": "Service URL",
-  "anxCloudHttpsRequired": "Enter a valid HTTPS service URL.",
-  "anxCloudWorking": "Working…",
-  "anxCloudIndependentAccounts": "Anx Cloud syncs progress only. CloudBase and self-hosted sync retain independent accounts and data; existing accounts are not migrated automatically.",
   "cloudBaseReadingSync": "CloudBase Reading Sync",
   "cloudBaseReadingSyncEnable": "Enable CloudBase Reading Sync",
   "cloudBaseReadingSyncScopeDescription": "Syncs Reading Agent progress, goals, coverage and artifacts only. Books and the full database remain in WebDAV.",
@@ -384,7 +337,13 @@
   "cloudBaseReadingSyncNow": "Sync Reading Agent now",
   "cloudBaseReadingSyncComplete": "CloudBase Reading Sync complete",
   "cloudBaseReadingSyncFailed": "CloudBase Reading Sync failed: {error}",
-  "@cloudBaseReadingSyncFailed": {"placeholders": {"error": {"type": "Object"}}},
+  "@cloudBaseReadingSyncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
   "cloudBaseReadingSyncCredentialHint": "Register or sign in to sync. Devices using the same account share reading progress. Other features work without signing in.",
   "cloudBaseReadingSyncUsername": "Username",
   "cloudBaseReadingSyncPasswordHint": "Password (at least 8 characters)",
@@ -413,7 +372,13 @@
   "selfHostedProgressSyncNow": "Sync progress now",
   "selfHostedProgressSyncComplete": "Reading progress sync complete",
   "selfHostedProgressSyncFailed": "Reading progress sync failed: {error}",
-  "@selfHostedProgressSyncFailed": {"placeholders": {"error": {"type": "Object"}}},
+  "@selfHostedProgressSyncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
   "settingsTranslate": "Translate",
   "settingsTranslateCurrentService": "Current Service",
   "settingsTranslateAuto": "Auto",
@@ -575,7 +540,16 @@
   "developerLogEmpty": "No logs recorded",
   "developerLogNoMatches": "No matching logs",
   "developerLogCount": "Showing {visible} of {total}",
-  "@developerLogCount": {"placeholders": {"visible": {"type": "int"}, "total": {"type": "int"}}},
+  "@developerLogCount": {
+    "placeholders": {
+      "visible": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "settingsAdvancedClearLogWhenStart": "Clear log when start",
   "settingsAdvancedUseOriginalCoverRatio": "Use original cover aspect ratio",
   "aboutCheckForUpdates": "Check for updates",
@@ -1129,15 +1103,36 @@
   "readingMemoryReviewSubtitle": "Reveal knowledge-card answers before rating; chapter quizzes keep their existing flow",
   "readingMemoryCardsLoading": "Loading knowledge cards...",
   "readingMemoryCardsLoadFailed": "Failed to load knowledge cards: {error}",
-  "@readingMemoryCardsLoadFailed": {"placeholders": {"error": {"type": "Object"}}},
+  "@readingMemoryCardsLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
   "readingMemoryKnowledgeCards": "Knowledge cards",
   "readingMemoryNoDueCards": "No cards are due",
   "readingMemoryReviewHistory": "Review history",
   "readingMemoryReviewCount": "{count} reviews",
-  "@readingMemoryReviewCount": {"placeholders": {"count": {"type": "int"}}},
+  "@readingMemoryReviewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "readingMemoryUndoLatest": "Undo latest review",
   "readingMemoryStageChange": "Stage {previousStage} to {nextStage}",
-  "@readingMemoryStageChange": {"placeholders": {"previousStage": {"type": "int"}, "nextStage": {"type": "int"}}},
+  "@readingMemoryStageChange": {
+    "placeholders": {
+      "previousStage": {
+        "type": "int"
+      },
+      "nextStage": {
+        "type": "int"
+      }
+    }
+  },
   "readingMemoryViewSources": "View sources",
   "readingMemoryHard": "Hard",
   "readingMemoryRemembered": "Remembered",
@@ -1147,7 +1142,13 @@
   "readingMemoryOrganizerSubtitle": "Turn difficulties and annotations into topics, then confirm them before creating cards",
   "readingMemoryLoading": "Loading...",
   "readingMemoryLoadFailed": "Failed to load: {error}",
-  "@readingMemoryLoadFailed": {"placeholders": {"error": {"type": "Object"}}},
+  "@readingMemoryLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
   "readingMemoryOrganizeNew": "Organize new content",
   "readingMemoryMore": "More",
   "readingMemoryReanalyzeAll": "Reanalyze all",
@@ -1185,31 +1186,76 @@
   "readingNoteAiFieldTags": "Merge tags",
   "readingNoteAiFieldTopics": "Link knowledge topics",
   "readingNoteAiStartNext": "Start next batch ({count})",
-  "@readingNoteAiStartNext": {"placeholders": {"count": {"type": "int"}}},
+  "@readingNoteAiStartNext": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "readingNoteAiRemaining": "{count} items remain for the next batch",
-  "@readingNoteAiRemaining": {"placeholders": {"count": {"type": "int"}}},
+  "@readingNoteAiRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "bookLoadOpeningTitle": "Opening book",
   "bookLoadSlowTitle": "Loading is taking longer than expected",
   "bookLoadSlowMessage": "The device is still processing the book. You can keep waiting or retry.",
   "bookLoadFailedTitle": "Unable to open this book",
   "bookLoadCurrentStage": "Current stage: {stage}",
-  "@bookLoadCurrentStage": {"placeholders": {"stage": {"type": "String"}}},
+  "@bookLoadCurrentStage": {
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
   "bookLoadBackToShelf": "Back to shelf",
   "bookLoadExportLog": "Export logs",
   "bookLargeFileTitle": "Large book file",
   "bookLargeFileMessage": "This book is {sizeMiB} MiB and may require substantial memory while parsing. You can continue or return to the shelf.",
-  "@bookLargeFileMessage": {"placeholders": {"sizeMiB": {"type": "String"}}},
+  "@bookLargeFileMessage": {
+    "placeholders": {
+      "sizeMiB": {
+        "type": "String"
+      }
+    }
+  },
   "bookLargeFileContinue": "Continue opening",
   "readingRemoteProgressTitle": "Progress found on another device",
   "readingRemoteProgressMessage": "Another device has reached {remotePercent}%. You are currently at {localPercent}%.",
-  "@readingRemoteProgressMessage": {"placeholders": {"remotePercent": {"type": "int"}, "localPercent": {"type": "int"}}},
+  "@readingRemoteProgressMessage": {
+    "placeholders": {
+      "remotePercent": {
+        "type": "int"
+      },
+      "localPercent": {
+        "type": "int"
+      }
+    }
+  },
   "readingRemoteProgressStay": "Continue here",
   "readingRemoteProgressJump": "Jump to {percent}%",
-  "@readingRemoteProgressJump": {"placeholders": {"percent": {"type": "int"}}},
+  "@readingRemoteProgressJump": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "readingRemoteProgressSyncTooltip": "Sync reading progress from other devices",
   "readingRemoteProgressSyncDisabled": "Enable a reading progress synchronization service in Sync settings first",
   "readingRemoteProgressSyncFailed": "Could not sync reading progress: {error}",
-  "@readingRemoteProgressSyncFailed": {"placeholders": {"error": {"type": "String"}}},
+  "@readingRemoteProgressSyncFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "readingRemoteProgressNotFound": "No farther progress was found on another device",
   "readingAssistantTitle": "Reading help",
   "readingAssistantScope": "Current reading position",
@@ -1471,13 +1517,6 @@
   "selectionContinue": "Continue reading",
   "selectionStyle": "Mark style",
   "selectionDelete": "Delete mark",
-  "selectionDeleteMark": "Delete underline",
-  "selectionMarkDeleted": "Underline deleted",
-  "selectionEditThought": "Edit thought",
-  "selectionDeleteKeepThought": "Delete only the underline? Your thought stays under This book → My notes & questions.",
-  "selectionLoadingMark": "Loading mark…",
-  "selectionMarkConflict": "This mark has changed. Reopen it to edit.",
-  "selectionThoughtUnverified": "The thought could not be preserved under This book → My notes & questions. The underline was not deleted.",
   "selectionSaved": "Mark saved",
   "selectionUndo": "Undo",
   "selectionUndoConflict": "This content has changed. This action cannot be undone.",
@@ -1503,7 +1542,137 @@
   "selectionColorPurple": "Purple",
   "selectionColorYellow": "Yellow",
   "readingPageSwipeToTurnPage": "Swipe to turn pages",
-  "readingPageSwipeToTurnPageHint": "Off by default: drag across text to select it. Tap or use volume keys to turn pages. In continuous scrolling, vertical swipes still scroll. Enabling this restores swipe page turning.",
+  "readingPageSwipeToTurnPageHint": "Turn this off to drag across text to select a sentence. Tap to turn pages, or use the volume keys if enabled. In continuous scrolling, vertical swipes still scroll.",
+  "selectionRemoveHighlight": "Remove",
+  "selectionSquigglyStyle": "Squiggly",
+  "selectionHighlighterStyle": "Highlighter",
+  "selectionStraightUnderline": "Line",
+  "selectionEditIdea": "Edit idea",
+  "selectionWriteIdea": "Idea",
+  "selectionAskAi": "Ask AI",
+  "selectionAdjustShort": "Adjust",
+  "selectionIdeaPreviewLabel": "My idea",
+  "selectionSearchInBook": "Search in book",
+  "selectionQuickTagTitle": "Quick tag (optional)",
+  "selectionDeleteIdeaOnly": "Clear idea",
+  "selectionDeleteHighlightAndIdea": "Delete highlight",
+  "readingBarContents": "Contents",
+  "readingBarProgress": "Progress",
+  "readingBarTheme": "Theme",
+  "readingBarLayout": "Layout",
+  "readingBarListen": "Listen",
+  "readingCatalogSearchTab": "Search",
+  "readingCatalogNotesTab": "Notes",
+  "readingCatalogFilterAll": "All",
+  "readingCatalogFilterIdeas": "Ideas",
+  "readingCatalogFilterHighlights": "Highlights",
+  "readingCatalogFilterBookmarks": "Bookmarks",
+  "readingBrightnessLabel": "Reading dimmer",
+  "readingThemeNightQuick": "Night",
+  "readingThemeDayQuick": "Day",
+  "readingQueryBackReturn": "Return",
+  "readingQuickAiExplain": "Explain",
+  "readingQuickAiContext": "Context",
+  "readingQuickAiFactCheck": "Fact check",
+  "readingQuickAiToIdea": "Save as idea",
+  "settingsSearchPlaceholder": "Search Settings",
+  "settingsSearchNoResults": "No matching settings",
+  "settingsGroupVisualAndReading": "Display & Reading",
+  "settingsGroupAiAndLanguage": "AI & Language",
+  "settingsGroupSyncAndData": "Sync & Data",
+  "settingsGroupSystemAndAbout": "System & About",
+  "settingsDisplayAndAppearance": "Display & Appearance",
+  "settingsReadingAndLayout": "Reading & Layout",
+  "settingsNarrateAndListen": "Audio & Read Aloud",
+  "settingsAiAssistant": "AI & Reading Assistant",
+  "settingsTranslateAndDictionary": "Translate & Dictionary",
+  "settingsSyncAndBackup": "Sync & Backup",
+  "settingsStorageAndFiles": "Storage & Files",
+  "settingsGeneralAndAdvanced": "General & Advanced",
+  "settingsStatusEnabled": "On",
+  "settingsStatusDisabled": "Off",
+  "settingsStatusRunning": "Running",
+  "settingsAiSectionChatAndAgent": "Chat & Reading Agent",
+  "settingsAiSectionDeepAndWeb": "Deep Reading & Web Sources",
+  "settingsAiSectionPromptsAndCache": "Prompts, Tools & Cache",
+  "settingsAdvancedNetworkAndRuntime": "Network & Runtime",
+  "settingsAdvancedHelpAndReset": "Help & Reset",
+  "settingsAboutSupport": "Updates & Support",
+  "settingsAboutLegalAndDocs": "Docs & Legal",
+  "settingsAboutCommunity": "Community",
+  "anxCloudQuotaPolicy": "Each account has up to 100 MB storage and 100 MB of progress sync data upload/download per UTC calendar month (1 MB = 1,000,000 bytes). Reaching the limit pauses sync, not local reading. Account security and usage requests have separate rate limits.",
+  "anxCloudTransferQuotaExceeded": "This month’s transfer allowance is exhausted. Progress remains on this device; sync can resume when the allowance resets next month.",
+  "anxCloudStorageQuotaExceeded": "Cloud storage is full. Reading progress remains on this device.",
+  "anxCloudRecoveryCode": "Account recovery code",
+  "anxCloudRecoveryWarning": "This code is shown once. Store it safely: anyone with it can reset your password. Do not share it. The app does not save the code.",
+  "anxCloudCopyRecovery": "Copy recovery code",
+  "anxCloudRecoverySaved": "Saved safely; hide code",
+  "anxCloudRefreshUsage": "Check cloud usage",
+  "anxCloudAccountSecurity": "Account security",
+  "anxCloudCurrentPassword": "Current password",
+  "anxCloudNewPassword": "New password",
+  "anxCloudPasswordRevokesSessions": "Changing your password signs out other devices.",
+  "anxCloudChangePassword": "Change password",
+  "anxCloudPasswordChanged": "Password changed. Other devices are signed out.",
+  "anxCloudEnterCurrentPassword": "Enter your current password first.",
+  "anxCloudRotateRecovery": "Generate a new recovery code",
+  "anxCloudRecoveryRotated": "New recovery code generated. The previous code is invalid.",
+  "anxCloudLogoutAll": "Sign out all devices",
+  "anxCloudAllLoggedOut": "All devices are signed out. Sign in again to continue.",
+  "anxCloudForgotPassword": "Forgot password",
+  "anxCloudRecoverHelp": "Reset your password using the recovery code saved at registration. The old code and all signed-in sessions will be revoked.",
+  "anxCloudResetPassword": "Reset password and sign in",
+  "anxCloudUsageSummary": "Storage {storage} / {storageLimit} MB\nMonthly transfer {transfer} / {transferLimit} MB\nTransfer resets: {resetDate} (UTC)",
+  "@anxCloudUsageSummary": {
+    "description": "Cloud account storage and monthly transfer usage",
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      },
+      "storageLimit": {
+        "type": "String"
+      },
+      "transfer": {
+        "type": "String"
+      },
+      "transferLimit": {
+        "type": "String"
+      },
+      "resetDate": {
+        "type": "String"
+      }
+    }
+  },
+  "anxCloudInvalidRecovery": "Invalid username or recovery code. Check both and retry.",
+  "anxCloudService": "Anx Cloud",
+  "anxCloudAccount": "Cloud account",
+  "anxCloudScope": "Only reading progress and positions are synced. Books, text, notes and AI materials are never uploaded. Reading works without an account.",
+  "anxCloudEnableSync": "Enable reading progress sync",
+  "anxCloudSyncNow": "Sync reading progress now",
+  "anxCloudSyncComplete": "Reading progress synced",
+  "anxCloudSyncFailed": "Cloud sync did not finish. Check your connection or sign in again in Settings.",
+  "anxCloudSignedIn": "Signed in. Cloud sync is enabled.",
+  "anxCloudLoggedOut": "Signed out of the cloud account.",
+  "anxCloudLogoutLocal": "Signed out on this device. The remote session could not be revoked and will expire automatically.",
+  "anxCloudAccountUnavailable": "This username is unavailable. Choose another.",
+  "anxCloudInvalidCredentials": "Incorrect username or password.",
+  "anxCloudSessionExpired": "Your session has expired. Sign in again.",
+  "anxCloudRateLimited": "Too many attempts. Please try again later.",
+  "anxCloudRequestFailed": "The request did not finish. Check your connection and service URL, then retry.",
+  "anxCloudUsernameHelp": "Use 2–48 letters, numbers, dots, underscores or hyphens; begin with a letter or number.",
+  "anxCloudPasswordHelp": "Registration requires a password of 12–128 characters.",
+  "anxCloudPasswordMismatch": "The passwords do not match.",
+  "anxCloudServerAddress": "Service URL",
+  "anxCloudHttpsRequired": "Enter a valid HTTPS service URL.",
+  "anxCloudWorking": "Working…",
+  "anxCloudIndependentAccounts": "Anx Cloud syncs progress only. CloudBase and self-hosted sync retain independent accounts and data; existing accounts are not migrated automatically.",
+  "selectionDeleteMark": "Delete underline",
+  "selectionMarkDeleted": "Underline deleted",
+  "selectionEditThought": "Edit thought",
+  "selectionDeleteKeepThought": "Delete only the underline? Your thought stays under This book → My notes & questions.",
+  "selectionLoadingMark": "Loading mark…",
+  "selectionMarkConflict": "This mark has changed. Reopen it to edit.",
+  "selectionThoughtUnverified": "The thought could not be preserved under This book → My notes & questions. The underline was not deleted.",
   "selectionQuickCharacter": "Char",
   "selectionQuickWord": "Word",
   "selectionQuickSentence": "Sentence",

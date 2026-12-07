@@ -166,8 +166,28 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
   }
 
   Widget _loadingPlaceholder({bool centered = false}) {
-    final child = Prefs().reduceMotion
-        ? const Padding(padding: EdgeInsets.all(16), child: Text('Loading...'))
+    final isEInk = Prefs().isEInkMode;
+    final child = (Prefs().reduceMotion || isEInk)
+        ? Padding(
+            padding: const EdgeInsets.all(16),
+            child: isEInk
+                ? Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(color: Colors.black, width: 1.2),
+                    ),
+                    child: const Text(
+                      'Loading...',
+                      style: TextStyle(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  )
+                : const Text('Loading...'),
+          )
         : Skeletonizer.zone(child: Bone.multiText());
     return centered ? Center(child: child) : child;
   }
@@ -286,8 +306,11 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
   Widget _buildHistoryTile(BuildContext context, AiChatHistoryEntry entry) {
     final allProviders = ref.watch(aiProvidersProvider);
     final provider = _providerById(allProviders, entry.serviceId);
-    final statusColor =
-        entry.completed ? Colors.green : Theme.of(context).colorScheme.tertiary;
+    final statusColor = Prefs().isEInkMode
+        ? Colors.black
+        : (entry.completed
+            ? Colors.green
+            : Theme.of(context).colorScheme.tertiary);
     final title = _deriveTitle(entry);
     final subtitle = _buildHistorySubtitle(provider, entry);
 
@@ -845,12 +868,28 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: _isStreaming
-                      ? L10n.of(context).readingAssistantStop
-                      : L10n.of(context).readingAssistantSend,
-                  icon: Icon(_isStreaming ? Icons.stop : Icons.send, size: 18),
-                  onPressed: _isStreaming ? _cancelStreaming : _sendMessage,
+                Builder(
+                  builder: (context) {
+                    final isEInk = Prefs().isEInkMode;
+                    return IconButton(
+                      tooltip: _isStreaming
+                          ? L10n.of(context).readingAssistantStop
+                          : L10n.of(context).readingAssistantSend,
+                      style: isEInk
+                          ? IconButton.styleFrom(
+                              backgroundColor: Colors.black,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(48, 48),
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.zero,
+                              ),
+                            )
+                          : null,
+                      icon: Icon(_isStreaming ? Icons.stop : Icons.send,
+                          size: 18),
+                      onPressed: _isStreaming ? _cancelStreaming : _sendMessage,
+                    );
+                  },
                 ),
               ],
             ),
@@ -878,8 +917,16 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                     padding: const EdgeInsets.only(bottom: 8),
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 48),
+                        minimumSize: Size(0, Prefs().isEInkMode ? 52 : 48),
                         alignment: Alignment.centerLeft,
+                        shape: Prefs().isEInkMode
+                            ? const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.zero,
+                              )
+                            : null,
+                        side: Prefs().isEInkMode
+                            ? const BorderSide(color: Colors.black, width: 1.2)
+                            : null,
                       ),
                       icon: Icon(chip.icon, size: 20),
                       label: Text(chip.label),
@@ -970,6 +1017,16 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
       appBar: widget.readingCompanion
           ? AppBar(
               automaticallyImplyLeading: false,
+              bottom: Prefs().isEInkMode
+                  ? const PreferredSize(
+                      preferredSize: Size.fromHeight(1.2),
+                      child: Divider(
+                        height: 1.2,
+                        thickness: 1.2,
+                        color: Colors.black,
+                      ),
+                    )
+                  : null,
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1072,27 +1129,34 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
       body: EnvVar.isAppStore &&
               Prefs().shouldShowHint(HintKey.aiDataSharingConsent)
           ? _buildDataSharingConsent(context)
-          : Column(
-              children: [
-                if (widget.onReturnToQuestion != null)
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: widget.onReturnToQuestion,
-                      icon: const Icon(Icons.undo, size: 18),
-                      label: Text(L10n.of(context).readingAssistantReturn),
-                    ),
-                  ),
-                if (widget.pendingContext != null)
-                  Flexible(
-                    flex: 0,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                          maxHeight: MediaQuery.sizeOf(context).height * .32),
-                      child:
-                          SingleChildScrollView(child: widget.pendingContext),
-                    ),
-                  ),
+          : LayoutBuilder(
+              builder: (context, bodyConstraints) {
+                final maxPendingHeight = (bodyConstraints.maxHeight - 140.0)
+                    .clamp(72.0, MediaQuery.sizeOf(context).height * .32)
+                    .toDouble();
+                return Column(
+                  children: [
+                    if (widget.onReturnToQuestion != null)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: widget.onReturnToQuestion,
+                          icon: const Icon(Icons.undo, size: 18),
+                          label: Text(L10n.of(context).readingAssistantReturn),
+                        ),
+                      ),
+                    if (widget.pendingContext != null)
+                      Flexible(
+                        flex: 0,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: maxPendingHeight,
+                          ),
+                          child: SingleChildScrollView(
+                            child: widget.pendingContext,
+                          ),
+                        ),
+                      ),
                 Expanded(
                   child: _messageStream != null
                       ? StreamBuilder<List<ChatMessage>>(
@@ -1150,8 +1214,10 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                       ],
                     ),
                   ),
-                inputBox,
-              ],
+                    inputBox,
+                  ],
+                );
+              },
             ),
     );
   }
@@ -1251,9 +1317,23 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
     String? generatedTitle,
   ) {
     final isUser = message is HumanChatMessage;
+    final isEInk = Prefs().isEInkMode;
     final content = chatMessageDisplayContent(message);
     final parsed = parseReasoningContent(content);
     final lastAssistantMessage = _getLastAssistantMessage();
+
+    final eInkActionStyle = isEInk
+        ? TextButton.styleFrom(
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.white,
+            minimumSize: const Size(48, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            side: const BorderSide(color: Colors.black, width: 1),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+          )
+        : null;
 
     return Padding(
       padding: EdgeInsets.only(
@@ -1270,17 +1350,38 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
           Flexible(
             child: Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: isUser
-                    ? Theme.of(context).colorScheme.surfaceContainer
-                    : Theme.of(context).colorScheme.surface,
-                borderRadius: BorderRadius.only(
-                  topLeft: isUser ? const Radius.circular(12) : Radius.zero,
-                  topRight: isUser ? Radius.zero : const Radius.circular(12),
-                  bottomLeft: isUser ? Radius.zero : const Radius.circular(12),
-                  bottomRight: isUser ? const Radius.circular(12) : Radius.zero,
-                ),
-              ),
+              decoration: isEInk
+                  ? BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.zero,
+                      border: isUser
+                          ? const Border(
+                              left: BorderSide(color: Colors.black, width: 4),
+                              top: BorderSide(color: Colors.black, width: 1.2),
+                              right:
+                                  BorderSide(color: Colors.black, width: 1.2),
+                              bottom:
+                                  BorderSide(color: Colors.black, width: 1.2),
+                            )
+                          : const Border(
+                              bottom: BorderSide(color: Colors.black, width: 1),
+                            ),
+                    )
+                  : BoxDecoration(
+                      color: isUser
+                          ? Theme.of(context).colorScheme.surfaceContainer
+                          : Theme.of(context).colorScheme.surface,
+                      borderRadius: BorderRadius.only(
+                        topLeft:
+                            isUser ? const Radius.circular(12) : Radius.zero,
+                        topRight:
+                            isUser ? Radius.zero : const Radius.circular(12),
+                        bottomLeft:
+                            isUser ? Radius.zero : const Radius.circular(12),
+                        bottomRight:
+                            isUser ? const Radius.circular(12) : Radius.zero,
+                      ),
+                    ),
               child: _HistoricalMessageRecord(
                 key: ValueKey(index),
                 preview: generatedTitle ?? _fallbackTurnTitle(content),
@@ -1289,6 +1390,26 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (isEInk && !isUser) ...[
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          border: Border.all(color: Colors.black, width: 1),
+                        ),
+                        child: const Text(
+                          'AI',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
+                            letterSpacing: 0.6,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                    ],
                     isUser
                         ? SelectableText(
                             content,
@@ -1301,16 +1422,21 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                         !isStreaming &&
                         widget.answerSources != null)
                       widget.answerSources!,
-                    if (!isUser)
+                    if (!isUser) ...[
+                      if (isEInk) const SizedBox(height: 8),
                       Wrap(
                         alignment: WrapAlignment.end,
+                        spacing: isEInk ? 6 : 0,
+                        runSpacing: isEInk ? 6 : 0,
                         children: [
                           if (identical(message, lastAssistantMessage))
                             TextButton(
+                              style: eInkActionStyle,
                               onPressed: _regenerateLastMessage,
                               child: Text(L10n.of(context).aiRegenerate),
                             ),
                           TextButton(
+                            style: eInkActionStyle,
                             onPressed: () => _copyMessageContent(content),
                             child: Text(L10n.of(context).commonCopy),
                           ),
@@ -1319,6 +1445,7 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                                   identical(message, lastAssistantMessage)) &&
                               !isStreaming)
                             TextButton(
+                              style: eInkActionStyle,
                               onPressed: () => widget.onSaveAnswer!(content),
                               child: Text(
                                   L10n.of(context).readingAssistantSaveNote),
@@ -1327,12 +1454,14 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
                               identical(message, lastAssistantMessage) &&
                               !isStreaming)
                             TextButton(
+                              style: eInkActionStyle,
                               onPressed: () => widget.onSaveQuestion!(content),
                               child: Text(L10n.of(context)
                                   .readingAssistantSaveQuestion),
                             ),
                         ],
                       ),
+                    ],
                   ],
                 ),
               ),
@@ -1468,16 +1597,22 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
 
   Widget _buildThinkingPanel(List<Widget> children) {
     final theme = Theme.of(context);
-    final accentColor = theme.colorScheme.secondary.withValues(alpha: 0.82);
-    final subtleColor = theme.colorScheme.secondary.withValues(alpha: 0.68);
-    return Theme(
+    final isEInk = Prefs().isEInkMode;
+    final accentColor = isEInk
+        ? Colors.black
+        : theme.colorScheme.secondary.withValues(alpha: 0.82);
+    final subtleColor = isEInk
+        ? Colors.black
+        : theme.colorScheme.secondary.withValues(alpha: 0.68);
+    final tile = Theme(
       data: theme.copyWith(dividerColor: Colors.transparent),
       child: ExpansionTile(
         initiallyExpanded: false,
         dense: true,
         visualDensity: VisualDensity.compact,
-        tilePadding: EdgeInsets.zero,
-        childrenPadding: const EdgeInsets.fromLTRB(28, 2, 0, 8),
+        tilePadding:
+            isEInk ? const EdgeInsets.symmetric(horizontal: 8) : EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.fromLTRB(28, 2, 8, 8),
         shape: const Border(),
         collapsedShape: const Border(),
         iconColor: subtleColor,
@@ -1492,6 +1627,7 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
           style: theme.textTheme.bodySmall?.copyWith(
             color: accentColor,
             fontSize: 12,
+            fontWeight: isEInk ? FontWeight.w600 : null,
           ),
         ),
         children: [
@@ -1501,13 +1637,15 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
             decoration: BoxDecoration(
               border: Border(
                 left: BorderSide(
-                  color: subtleColor.withValues(alpha: 0.55),
-                  width: 1,
+                  color: isEInk
+                      ? Colors.black
+                      : subtleColor.withValues(alpha: 0.55),
+                  width: isEInk ? 1.5 : 1,
                 ),
               ),
             ),
             child: Opacity(
-              opacity: 0.9,
+              opacity: isEInk ? 1.0 : 0.9,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: children,
@@ -1516,6 +1654,14 @@ class AiChatStreamState extends ConsumerState<AiChatStream> {
           ),
         ],
       ),
+    );
+    if (!isEInk) return tile;
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.black, width: 1),
+      ),
+      child: tile,
     );
   }
 
@@ -1594,7 +1740,7 @@ class _HistoricalMessageRecordState extends State<_HistoricalMessageRecord> {
 
     return InkWell(
       onTap: () => setState(() => _isExpanded = true),
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(Prefs().isEInkMode ? 0 : 8),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(

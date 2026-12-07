@@ -1,15 +1,15 @@
 enum SelectionMenuAction {
+  copy,
   highlight,
+  note,
   lookupOrTranslate,
   ai,
-  addToVocabulary,
-  copy,
-  webSearch,
-  paragraphTranslate,
   narrate,
-  saveDifficulty,
-  note,
   share,
+  addToVocabulary,
+  paragraphTranslate,
+  saveDifficulty,
+  webSearch,
   bringToQuestion;
 
   static List<SelectionMenuAction> decodeOrder(List<String>? values) {

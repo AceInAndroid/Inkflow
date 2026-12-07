@@ -1,4 +1,6 @@
 import 'package:anx_reader/models/reading_note.dart';
+import 'package:anx_reader/widgets/reading_note/apple_notes_ui.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:flutter/material.dart';
 
 class ReadingNoteCaptureChoice {
@@ -8,10 +10,22 @@ class ReadingNoteCaptureChoice {
 }
 
 Future<ReadingNoteCaptureChoice?> showReadingNoteQuickCaptureSheet(
-    BuildContext context) async {
+  BuildContext context,
+) async {
+  final isEInk = isSettingsEInkMode(context);
   return showModalBottomSheet<ReadingNoteCaptureChoice>(
     context: context,
     isScrollControlled: true,
+    backgroundColor:
+        isEInk ? Colors.white : appleGroupedBackgroundColor(context),
+    shape: isEInk
+        ? const RoundedRectangleBorder(
+            borderRadius: BorderRadius.zero,
+            side: BorderSide(color: Colors.black, width: 1.5),
+          )
+        : const RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
     builder: (sheetContext) => const _QuickCaptureSheet(),
   );
 }
@@ -35,82 +49,118 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final isEInk = isSettingsEInkMode(context);
     final bottom = MediaQuery.viewInsetsOf(context).bottom;
+    final secondary = appleSecondaryLabelColor(context);
     return SafeArea(
       child: Padding(
-        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text('记笔记', style: Theme.of(context).textTheme.titleLarge),
-          ),
-          const SizedBox(height: 6),
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Text('选择一个动作即可保存，不需要输入'),
-          ),
-          const SizedBox(height: 14),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              _choice(Icons.format_quote, '只保存划线',
-                  ReadingNoteCaptureKind.highlight),
-              _choice(
-                  Icons.priority_high, '这是重点', ReadingNoteCaptureKind.keyPoint),
-              _choice(
-                  Icons.help_outline, '我有疑问', ReadingNoteCaptureKind.question),
-              _choice(Icons.balance_outlined, '我不同意',
-                  ReadingNoteCaptureKind.disagree),
-              _choice(
-                  Icons.task_alt, '可以实践', ReadingNoteCaptureKind.actionable),
-              _choice(
-                  Icons.inbox_outlined, '稍后整理', ReadingNoteCaptureKind.later),
-              ActionChip(
-                avatar: const Icon(Icons.edit_note, size: 18),
-                label: const Text('补充文字'),
-                onPressed: () => setState(() => _showInput = true),
-              ),
-            ],
-          ),
-          if (_showInput) ...[
-            const SizedBox(height: 14),
-            TextField(
-              controller: _controller,
-              autofocus: true,
-              minLines: 3,
-              maxLines: 6,
-              decoration: const InputDecoration(
-                hintText: '记录你的想法…',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              height: 48,
-              child: FilledButton(
-                onPressed: () => Navigator.pop(
-                  context,
-                  ReadingNoteCaptureChoice(
-                    ReadingNoteCaptureKind.manual,
-                    body: _controller.text.trim(),
+        padding: EdgeInsets.fromLTRB(16, 14, 16, 16 + bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (!isEInk)
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  decoration: BoxDecoration(
+                    color: appleGroupedDividerColor(context),
+                    borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                child: const Text('保存笔记'),
+              ),
+            Text(
+              '记笔记',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: isEInk
+                    ? Colors.black
+                    : Theme.of(context).colorScheme.onSurface,
               ),
             ),
+            const SizedBox(height: 4),
+            Text(
+              '点选动作即可快速保存，或补充你的文字想法',
+              style: TextStyle(fontSize: 13, color: secondary),
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _choice(Icons.format_quote_rounded, '只保存划线',
+                    ReadingNoteCaptureKind.highlight),
+                _choice(Icons.bolt_rounded, '这是重点',
+                    ReadingNoteCaptureKind.keyPoint),
+                _choice(Icons.help_outline_rounded, '我有疑问',
+                    ReadingNoteCaptureKind.question),
+                _choice(Icons.balance_outlined, '我不同意',
+                    ReadingNoteCaptureKind.disagree),
+                _choice(Icons.task_alt_rounded, '可以实践',
+                    ReadingNoteCaptureKind.actionable),
+                _choice(Icons.inbox_outlined, '稍后整理',
+                    ReadingNoteCaptureKind.later),
+                AppleNotesFilterPill(
+                  icon: Icons.edit_note_rounded,
+                  label: '补充文字',
+                  selected: _showInput,
+                  onTap: () => setState(() => _showInput = true),
+                ),
+              ],
+            ),
+            if (_showInput) ...[
+              const SizedBox(height: 14),
+              AppleNoteSurfaceCard(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: TextField(
+                  controller: _controller,
+                  autofocus: true,
+                  minLines: 3,
+                  maxLines: 6,
+                  decoration: const InputDecoration(
+                    hintText: '记录你的想法…',
+                    border: InputBorder.none,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                width: double.infinity,
+                height: isEInk ? 50 : 46,
+                child: FilledButton(
+                  style: isEInk
+                      ? FilledButton.styleFrom(
+                          backgroundColor: Colors.black,
+                          foregroundColor: Colors.white,
+                          shape: const RoundedRectangleBorder(),
+                        )
+                      : null,
+                  onPressed: () => Navigator.pop(
+                    context,
+                    ReadingNoteCaptureChoice(
+                      ReadingNoteCaptureKind.manual,
+                      body: _controller.text.trim(),
+                    ),
+                  ),
+                  child: const Text('保存笔记'),
+                ),
+              ),
+            ],
           ],
-        ]),
+        ),
       ),
     );
   }
 
   Widget _choice(IconData icon, String label, ReadingNoteCaptureKind kind) =>
-      ActionChip(
-        avatar: Icon(icon, size: 18),
-        label: Text(label),
-        onPressed: () => Navigator.pop(
+      AppleNotesFilterPill(
+        icon: icon,
+        label: label,
+        selected: false,
+        onTap: () => Navigator.pop(
           context,
           ReadingNoteCaptureChoice(kind),
         ),

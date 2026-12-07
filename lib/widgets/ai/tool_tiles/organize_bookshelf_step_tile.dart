@@ -179,16 +179,20 @@ class _OrganizeBookshelfStepTileState
             FilledButton(
               onPressed: _canApplyPlan ? _applyPlan : null,
               child: _isApplying
-                  ? SizedBox(
-                      height: 16,
-                      width: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          theme.colorScheme.onPrimary,
-                        ),
-                      ),
-                    )
+                  ? ((MediaQuery.disableAnimationsOf(context) ||
+                          (theme.colorScheme.primary == Colors.black &&
+                              theme.colorScheme.surface == Colors.white))
+                      ? const Text('…')
+                      : SizedBox(
+                          height: 16,
+                          width: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              theme.colorScheme.onPrimary,
+                            ),
+                          ),
+                        ))
                   : Text(
                       _applied
                           ? L10n.of(context).completed
@@ -328,11 +332,14 @@ class _OrganizeBookshelfStepTileState
   }
 
   Widget _buildChip(ThemeData theme, String text) {
+    final isEInk = theme.colorScheme.primary == Colors.black &&
+        theme.colorScheme.surface == Colors.white;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
-        color: theme.colorScheme.secondaryContainer,
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
+        color: isEInk ? Colors.white : theme.colorScheme.secondaryContainer,
+        border: isEInk ? Border.all(color: Colors.black, width: 1) : null,
       ),
       child: Text(
         text,

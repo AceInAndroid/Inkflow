@@ -120,7 +120,7 @@ export class Overlayer {
         if (type === 'highlight') return Overlayer.highlight
         if (type === 'underline.dashed' ||
             (type === 'underline' && note === 'reading-difficulty')) return Overlayer.dashedUnderline
-        if (type === 'underline.wavy') return Overlayer.squiggly
+        if (type === 'underline.wavy' || type === 'squiggly') return Overlayer.squiggly
         if (type === 'underline' || (typeof type === 'string' && type.startsWith('underline.')))
             return Overlayer.underline
         return null

@@ -54,7 +54,7 @@ void main() {
     }
   });
 
-  test('word selection prioritizes explicit mark, lookup, and explanation', () {
+  test('word selection shows five actions in default order', () {
     final policy = SelectionActionPolicy.forSelection(
       'reading',
       aiEnabled: true,
@@ -64,16 +64,18 @@ void main() {
 
     expect(policy.isDictionaryLookup, isTrue);
     expect(policy.primaryActions, [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);
-    expect(policy.moreActions, contains(SelectionMenuAction.copy));
+    expect(policy.moreActions, contains(SelectionMenuAction.addToVocabulary));
     expect(policy.moreActions, contains(SelectionMenuAction.saveDifficulty));
   });
 
   test(
-      'passage selection prioritizes explicit mark, translation, and explanation',
+      'passage selection shows five actions in default order',
       () {
     final policy = SelectionActionPolicy.forSelection(
       'A selected sentence with several words.',
@@ -84,7 +86,9 @@ void main() {
 
     expect(policy.isDictionaryLookup, isFalse);
     expect(policy.primaryActions, [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);
@@ -140,6 +144,8 @@ void main() {
       SelectionMenuAction.copy,
       SelectionMenuAction.note,
       SelectionMenuAction.ai,
+      SelectionMenuAction.lookupOrTranslate,
+      SelectionMenuAction.narrate,
     ]);
     expect(policy.moreActions, isNot(contains(SelectionMenuAction.webSearch)));
     expect(

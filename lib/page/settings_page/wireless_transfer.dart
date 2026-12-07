@@ -10,7 +10,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:anx_reader/widgets/common/container/filled_container.dart';
 
 class WirelessTransferPage extends ConsumerStatefulWidget {
-  const WirelessTransferPage({super.key});
+  const WirelessTransferPage({super.key, this.embedded = true});
+
+  final bool embedded;
 
   @override
   ConsumerState<WirelessTransferPage> createState() =>
@@ -122,13 +124,9 @@ class _WirelessTransferPageState extends ConsumerState<WirelessTransferPage> {
         : <String>[];
     final primaryAddress = addresses.isNotEmpty ? addresses.first : '';
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.settingsWirelessTransfer),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
+    final content = SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Server toggle card
@@ -371,7 +369,13 @@ class _WirelessTransferPageState extends ConsumerState<WirelessTransferPage> {
             ),
           ],
         ),
+    );
+    if (widget.embedded) return content;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.settingsWirelessTransfer),
       ),
+      body: content,
     );
   }
 

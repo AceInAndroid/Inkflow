@@ -8,21 +8,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('default gestures separate sentence selection from page animation',
+  test('default gestures enable swipe page turn and allow opting into sentence swipe',
       () async {
     SharedPreferences.setMockInitialValues({});
     Prefs().prefs = await SharedPreferences.getInstance();
-    expect(Prefs().swipeToTurnPage, isFalse);
+    expect(Prefs().swipeToTurnPage, isTrue);
     expect(Prefs().volumeKeyTurnPage, isTrue);
 
-    Prefs().swipeToTurnPage = true;
+    Prefs().swipeToTurnPage = false;
     Prefs().volumeKeyTurnPage = false;
     Prefs().prefs = await SharedPreferences.getInstance();
-    expect(Prefs().swipeToTurnPage, isTrue);
+    expect(Prefs().swipeToTurnPage, isFalse);
     expect(Prefs().volumeKeyTurnPage, isFalse);
   });
 
-  test('legacy volume choice is retained without enabling swipe page turns',
+  test('legacy volume choice is retained with swipe page turning enabled by default',
       () async {
     SharedPreferences.setMockInitialValues({
       'volumeKeyTurnPage': false,
@@ -31,7 +31,7 @@ void main() {
     });
     Prefs().prefs = await SharedPreferences.getInstance();
     expect(Prefs().volumeKeyTurnPage, isFalse);
-    expect(Prefs().swipeToTurnPage, isFalse);
+    expect(Prefs().swipeToTurnPage, isTrue);
     expect(Prefs().pageTurnStyle.name, 'slide');
     expect(Prefs().longPressSelectionMode, LongPressSelectionMode.sentence);
   });
@@ -76,7 +76,7 @@ void main() {
     );
   });
 
-  test('legacy custom menu keeps its order and puts new actions in more',
+  test('legacy custom menu keeps its order when new actions are enabled',
       () async {
     SharedPreferences.setMockInitialValues({
       'selectionMenuActionOrder': [
@@ -103,11 +103,10 @@ void main() {
       SelectionMenuAction.copy,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
-    ]);
-    expect(policy.moreActions, [
       SelectionMenuAction.highlight,
       SelectionMenuAction.bringToQuestion,
     ]);
+    expect(policy.moreActions, isEmpty);
     expect(enabled, isNot(contains(SelectionMenuAction.note)));
     expect(enabled, isNot(contains(SelectionMenuAction.narrate)));
     expect(Prefs().prefs.getStringList('selectionMenuActionOrder'),
@@ -129,8 +128,10 @@ void main() {
     expect(Prefs().prefs.containsKey('selectionMenuKnownActions'), isFalse);
     expect(Prefs().enabledSelectionMenuActions,
         SelectionMenuAction.values.toSet());
-    expect(Prefs().selectionMenuActionOrder.take(3), [
+    expect(Prefs().selectionMenuActionOrder.take(5), [
+      SelectionMenuAction.copy,
       SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
       SelectionMenuAction.lookupOrTranslate,
       SelectionMenuAction.ai,
     ]);

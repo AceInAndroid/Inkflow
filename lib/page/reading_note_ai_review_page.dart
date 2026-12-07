@@ -1,9 +1,10 @@
-import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/models/book.dart';
 import 'package:anx_reader/models/reading_note_ai.dart';
 import 'package:anx_reader/providers/reading_note_ai_organizer.dart';
 import 'package:anx_reader/utils/toast/common.dart';
+import 'package:anx_reader/widgets/reading_note/apple_notes_ui.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,8 +15,13 @@ class ReadingNoteAiReviewPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final organizer = ref.watch(readingNoteAiOrganizerProvider(book.id));
+    final bg = appleGroupedBackgroundColor(context);
     return Scaffold(
+      backgroundColor: bg,
       appBar: AppBar(
+        backgroundColor: bg,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
         title: Text(L10n.of(context).readingNoteAiReviewTitle),
         actions: [
           TextButton(
@@ -26,8 +32,12 @@ class ReadingNoteAiReviewPage extends ConsumerWidget {
       ),
       body: SafeArea(
         child: organizer.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(child: Text('加载失败：$error')),
+          loading: () => const AppleNotesLoadingView(label: '正在加载整理建议…'),
+          error: (error, _) => AppleNotesEmptyState(
+            icon: Icons.error_outline_rounded,
+            title: '加载失败',
+            subtitle: error.toString(),
+          ),
           data: (state) => _body(context, ref, state),
         ),
       ),
@@ -36,17 +46,19 @@ class ReadingNoteAiReviewPage extends ConsumerWidget {
 
   Widget _body(
       BuildContext context, WidgetRef ref, ReadingNoteAiOrganizerState state) {
+    final isEInk = isSettingsEInkMode(context);
     final batch = state.activeBatch;
     if (batch == null) {
-      return Center(child: Text(L10n.of(context).readingNoteAiEmpty));
+      return AppleNotesEmptyState(
+        icon: Icons.auto_awesome_outlined,
+        title: L10n.of(context).readingNoteAiEmpty,
+      );
     }
     if (state.isGenerating ||
         batch.status == ReadingNoteAiBatchStatus.running) {
       return Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const CircularProgressIndicator(),
-          const SizedBox(height: 16),
-          Text(L10n.of(context).readingNoteAiRunning),
+          AppleNotesLoadingView(label: L10n.of(context).readingNoteAiRunning),
           const SizedBox(height: 16),
           SizedBox(
             height: 48,
@@ -62,25 +74,26 @@ class ReadingNoteAiReviewPage extends ConsumerWidget {
       );
     }
     if (batch.status == ReadingNoteAiBatchStatus.failed) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.error_outline, size: 42),
-            const SizedBox(height: 12),
-            Text(batch.error ?? 'AI 整理失败', textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            SizedBox(
-              height: 48,
-              child: FilledButton.icon(
-                onPressed: () => ref
-                    .read(readingNoteAiOrganizerProvider(book.id).notifier)
-                    .retry(book),
-                icon: const Icon(Icons.refresh),
-                label: Text(L10n.of(context).readingNoteAiRetry),
-              ),
-            ),
-          ]),
+      return AppleNotesEmptyState(
+        icon: Icons.error_outline_rounded,
+        title: 'AI 整理失败',
+        subtitle: batch.error ?? '请稍后重试',
+        action: SizedBox(
+          height: 48,
+          child: FilledButton.icon(
+            style: isEInk
+                ? FilledButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    shape: const RoundedRectangleBorder(),
+                  )
+                : null,
+            onPressed: () => ref
+                .read(readingNoteAiOrganizerProvider(book.id).notifier)
+                .retry(book),
+            icon: const Icon(Icons.refresh),
+            label: Text(L10n.of(context).readingNoteAiRetry),
+          ),
         ),
       );
     }
@@ -210,18 +223,10 @@ class _SuggestionCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(readingNoteAiOrganizerProvider(book.id).notifier);
     final pending = suggestion.status == ReadingNoteAiSuggestionStatus.pending;
-    return Card(
-      elevation: 0,
-      shape: RoundedRectangleBorder(
-        side: BorderSide(
-          width: Prefs().isEInkMode ? 1.5 : 1,
-          color: Theme.of(context).dividerColor,
-        ),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return AppleNoteSurfaceCard(
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             const Icon(Icons.auto_awesome, size: 18),
             const SizedBox(width: 8),
@@ -300,8 +305,7 @@ class _SuggestionCard extends ConsumerWidget {
               ),
             ),
         ]),
-      ),
-    );
+      );
   }
 
   Widget _field(

@@ -635,7 +635,7 @@ void main() {
     expect(controller.selectionTarget, same(original));
     expect(controller.selectionTargetAnnotationId, 41);
     expect(controller.selectionNoteDraft, 'My source note');
-    expect(find.text(original.text), findsOneWidget);
+    expect(find.text(original.text), findsNWidgets(2));
     expect(find.text('New passage.'), findsNothing);
     expect(
         find.text('Selection changed. This result refers to the source above.'),

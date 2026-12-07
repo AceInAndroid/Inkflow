@@ -55,10 +55,15 @@ class _ToolTileBaseState extends State<ToolTileBase> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isEInk = theme.colorScheme.primary == Colors.black &&
+        theme.colorScheme.secondary == Colors.black &&
+        theme.colorScheme.surface == Colors.white;
+    final effectiveStatusColor = isEInk ? Colors.black : widget.statusColor;
 
     return OutlinedContainer(
       padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 12),
-      radius: 14,
+      radius: isEInk ? 0 : 14,
+      outlineColor: isEInk ? Colors.black : null,
       child: InkWell(
         onTap: widget.expandable ? _toggle : null,
         child: Column(
@@ -78,8 +83,8 @@ class _ToolTileBaseState extends State<ToolTileBase> {
                   width: 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: widget.statusColor,
-                    shape: BoxShape.circle,
+                    color: effectiveStatusColor,
+                    shape: isEInk ? BoxShape.rectangle : BoxShape.circle,
                   ),
                 ),
               ],

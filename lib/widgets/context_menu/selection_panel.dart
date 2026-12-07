@@ -1,3 +1,4 @@
+import 'package:anx_reader/widgets/context_menu/selection_idea_editor.dart';
 import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/enums/selection_menu_action.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
@@ -26,6 +27,7 @@ class SelectionPanel extends StatelessWidget {
       required this.onDelete,
       required this.onStyle,
       required this.onSearch,
+      this.onSearchInBook,
       this.generating = false});
 
   final AiWorkspaceController controller;
@@ -38,6 +40,7 @@ class SelectionPanel extends StatelessWidget {
   final VoidCallback onDelete;
   final VoidCallback onStyle;
   final ValueChanged<WebSearchEngine> onSearch;
+  final VoidCallback? onSearchInBook;
   final bool generating;
 
   @override
@@ -129,28 +132,14 @@ class SelectionPanel extends StatelessWidget {
                   title: Text(l.selectionDelete),
                   onTap: controller.selectionBusy ? null : onDelete),
           ]),
-        SelectionPanelPage.note => controller.selectionBusy
-            ? Center(child: Text(l.selectionSaving))
-            : ListView(padding: const EdgeInsets.all(16), children: [
-                TextFormField(
-                    key: ValueKey(
-                        'selection-note-${target.sessionId}-${target.revision}'),
-                    initialValue: controller.selectionNoteDraft,
-                    autofocus: false,
-                    minLines: 4,
-                    maxLines: null,
-                    onTap: () => controller.setSheetExpanded(true),
-                    onChanged: (value) => controller.selectionNoteDraft = value,
-                    decoration: InputDecoration(
-                        labelText: l.contextMenuWriteIdea,
-                        hintText: l.selectionNoteHint,
-                        border: const OutlineInputBorder())),
-                const SizedBox(height: 16),
-                FilledButton(
-                    onPressed: editorUnavailable ? null : onSave,
-                    style: FilledButton.styleFrom(minimumSize: Size(48, min)),
-                    child: Text(l.commonSave)),
-              ]),
+        SelectionPanelPage.note => SelectionIdeaEditor(
+            key: ValueKey('idea-${target.sessionId}-${target.revision}'),
+            controller: controller,
+            target: target,
+            chapterTitle: chapterTitle,
+            editorUnavailable: editorUnavailable,
+            onSave: onSave,
+          ),
         SelectionPanelPage.style => controller.selectionBusy
             ? Center(child: Text(l.selectionSaving))
             : ListView(padding: const EdgeInsets.all(16), children: [
@@ -162,6 +151,13 @@ class SelectionPanel extends StatelessWidget {
                     child: Text(l.commonSave)),
               ]),
         SelectionPanelPage.search => ListView(children: [
+            if (onSearchInBook != null)
+              ListTile(
+                minTileHeight: min,
+                leading: const Icon(Icons.search),
+                title: Text(l.selectionSearchInBook),
+                onTap: onSearchInBook,
+              ),
             for (final engine in WebSearchEngine.values)
               ListTile(
                   minTileHeight: min,

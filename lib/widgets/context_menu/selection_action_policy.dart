@@ -55,8 +55,9 @@ class SelectionActionPolicy {
             ...eligible.where((action) => !annotationActions.contains(action)),
           ]
         : eligible;
-    final primary = ranked.take(3);
-    final more = ranked.skip(3);
+    final primaryCount = prioritizeMarkAndNote ? 3 : 5;
+    final primary = ranked.take(primaryCount);
+    final more = ranked.skip(primaryCount);
     return SelectionActionPolicy._(
       isDictionaryLookup: isDictionaryLookup,
       primaryActions: List.unmodifiable(primary),

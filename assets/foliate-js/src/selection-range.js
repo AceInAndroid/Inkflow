@@ -491,6 +491,10 @@ export class SelectionRangeController {
       if (event.cancelable) event.preventDefault()
     }
     doc.addEventListener('touchstart', event => {
+      if (globalThis.__anxReaderOverlayBlocked) {
+        stopGesture(event)
+        return
+      }
       const previousHold = this.hold
       this.cancelHold()
       if (interruptedHandle || this.handles.active || previousHold?.completed) {

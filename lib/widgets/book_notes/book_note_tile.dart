@@ -1,7 +1,8 @@
 import 'package:anx_reader/constants/note_annotations.dart';
 import 'package:anx_reader/models/book_note.dart';
 import 'package:anx_reader/utils/time_to_human.dart';
-import 'package:anx_reader/widgets/common/container/filled_container.dart';
+import 'package:anx_reader/widgets/reading_note/apple_notes_ui.dart';
+import 'package:anx_reader/widgets/settings/apple_settings_widgets.dart';
 import 'package:flutter/material.dart';
 
 class BookNoteTile extends StatelessWidget {
@@ -12,7 +13,7 @@ class BookNoteTile extends StatelessWidget {
     this.onLongPress,
     this.trailing,
     this.backgroundColor,
-    this.margin = const EdgeInsets.only(bottom: 8),
+    this.margin = const EdgeInsets.only(bottom: 10),
   });
 
   final BookNote note;
@@ -22,99 +23,128 @@ class BookNoteTile extends StatelessWidget {
   final Color? backgroundColor;
   final EdgeInsetsGeometry margin;
 
-  Icon _buildIcon(Color color) {
+  IconData _resolveIcon() {
     final match = notesType.where((option) => option.type == note.type);
     if (match.isNotEmpty) {
-      return Icon(match.first.icon, color: color);
+      return match.first.icon;
     }
-    return Icon(Icons.bookmark, color: color);
+    return Icons.format_quote_rounded;
+  }
+
+  Color _resolveRailColor(BuildContext context, bool isEInk) {
+    if (isEInk) return Colors.black;
+    final parsed = int.tryParse('0xFF${note.color}');
+    if (parsed != null) {
+      final raw = Color(parsed);
+      final hsl = HSLColor.fromColor(raw);
+      if (hsl.lightness > 0.72) {
+        return hsl.withLightness(0.54).toColor();
+      }
+      return raw;
+    }
+    return Theme.of(context).colorScheme.primary;
   }
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = Color(int.tryParse('0xaa${note.color}') ?? 0xaa555555);
-    final infoStyle = const TextStyle(
-      fontSize: 14,
-      color: Colors.grey,
-    );
+    final isEInk = isSettingsEInkMode(context);
+    final theme = Theme.of(context);
+    final secondary = appleSecondaryLabelColor(context);
+    final railColor = _resolveRailColor(context, isEInk);
+    final hasIdea = note.readerNote != null && note.readerNote!.trim().isNotEmpty;
 
     return GestureDetector(
-      onTap: onTap,
-      onLongPress: onLongPress,
       onSecondaryTap: onLongPress,
-      behavior: HitTestBehavior.opaque,
-      child: FilledContainer(
-        color: backgroundColor,
-        padding: const EdgeInsets.all(8.0),
+      child: AppleNoteSurfaceCard(
         margin: margin,
-        child: Row(
+        padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+        selected: backgroundColor != null,
+        onTap: onTap,
+        onLongPress: onLongPress,
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Padding(
-              padding: const EdgeInsets.only(left: 10, right: 10, top: 10),
-              child: _buildIcon(iconColor),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    note.content,
-                    style: const TextStyle(
-                      fontSize: 16,
+            Row(
+              children: [
+                Icon(_resolveIcon(), size: 15, color: railColor),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    note.chapter.trim().isEmpty ? '阅读批注' : note.chapter.trim(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w500,
+                      color: secondary,
                     ),
                   ),
-                  if (note.readerNote != null && note.readerNote!.isNotEmpty)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const SizedBox(height: 4),
-                        IntrinsicHeight(
-                          child: Row(
-                            children: [
-                              const VerticalDivider(
-                                thickness: 3,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  note.readerNote!,
-                                  style: infoStyle.copyWith(
-                                    color: Colors.grey.shade600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                      ],
-                    ),
-                  Divider(
-                    indent: 4,
-                    height: 3,
-                    color: Colors.grey.shade300,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          note.chapter,
-                          style: infoStyle,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                      Text(
-                        timeToHuman(note.createTime),
-                        style: infoStyle,
-                      ),
-                    ],
-                  ),
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  timeToHuman(note.createTime),
+                  style: TextStyle(fontSize: 11.5, color: secondary),
+                ),
+                if (trailing != null) ...[
+                  const SizedBox(width: 6),
+                  trailing!,
                 ],
-              ),
+              ],
             ),
-            if (trailing != null) trailing!,
+            if (note.content.trim().isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.only(left: 10, top: 1, bottom: 1),
+                decoration: BoxDecoration(
+                  border: Border(
+                    left: BorderSide(
+                      color: railColor,
+                      width: isEInk ? 2.5 : 3,
+                    ),
+                  ),
+                ),
+                child: Text(
+                  note.content.trim(),
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    height: 1.5,
+                    color: isEInk
+                        ? Colors.black
+                        : theme.colorScheme.onSurface.withValues(alpha: 0.92),
+                  ),
+                ),
+              ),
+            ],
+            if (hasIdea) ...[
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: isEInk
+                      ? Colors.white
+                      : (theme.brightness == Brightness.dark
+                          ? const Color(0xFF2C2C2E)
+                          : const Color(0xFFF5F5F7)),
+                  borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
+                  border: isEInk
+                      ? Border.all(color: Colors.black, width: 1)
+                      : null,
+                ),
+                child: Text(
+                  note.readerNote!.trim(),
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    height: 1.45,
+                    color: isEInk
+                        ? Colors.black
+                        : theme.colorScheme.onSurface.withValues(alpha: 0.85),
+                  ),
+                ),
+              ),
+            ],
           ],
         ),
       ),

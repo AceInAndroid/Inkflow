@@ -148,7 +148,8 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
               leading: const Icon(Icons.wifi_tethering),
               title: Text(L10n.of(context).settingsWirelessTransfer),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => _openSettings(context, const WirelessTransferPage()),
+              onTap: () => _openSettings(
+                  context, const WirelessTransferPage(embedded: false)),
             ),
             if (EnvVar.enableAIFeature)
               ListTile(
@@ -169,7 +170,9 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
                   desktopText(context, '阅读与同步设置', 'Reading & sync settings')),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _openSettings(
-                  context, const SettingsPage(showTransferAndAi: false)),
+                  context,
+                  const SettingsPage(
+                      showBackButton: true, showTransferAndAi: false)),
             ),
             const Divider(),
             _heading(context, '壁纸与屏保', 'Wallpapers & screensaver'),

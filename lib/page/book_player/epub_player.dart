@@ -55,12 +55,15 @@ import 'package:anx_reader/widgets/bookshelf/book_cover.dart';
 import 'package:anx_reader/widgets/context_menu/context_menu.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/diagram.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/page_turning/types_and_icons.dart';
+import 'package:anx_reader/widgets/reading_page/query_back_capsule.dart';
+import 'package:anx_reader/widgets/reading_page/reading_workspace_host.dart';
 import 'package:anx_reader/widgets/reading_page/style_widget.dart';
 import 'package:battery_plus/battery_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
@@ -187,9 +190,27 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   bool _webViewReady = false;
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
   String? _lastSelectionPreferences;
+  bool _lastOverlayBlocked = false;
+  String _lastOverlayReason = 'none';
 
   String get _selectionPreferences =>
       '${Prefs().longPressSelectionMode.name}:${Prefs().swipeToTurnPage}:${Prefs().eInkMode}';
+
+  Future<void> setReaderOverlayState({
+    required bool blocked,
+    required String reason,
+  }) async {
+    if (_lastOverlayBlocked == blocked && _lastOverlayReason == reason) return;
+    _lastOverlayBlocked = blocked;
+    _lastOverlayReason = reason;
+    if (!_webViewReady) return;
+    await webViewController.evaluateJavascript(source: '''
+      window.setReaderOverlayState && window.setReaderOverlayState({
+        blocked: $blocked,
+        reason: ${jsonEncode(reason)}
+      });
+    ''');
+  }
 
   Future<void> configureSelection() async {
     if (!_webViewReady) return;
@@ -202,6 +223,10 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
         swipeToTurnPage: ${Prefs().swipeToTurnPage},
         eInkMode: ${Prefs().eInkMode},
         platform: ${jsonEncode(AnxPlatform.type.name)}
+      });
+      window.setReaderOverlayState && window.setReaderOverlayState({
+        blocked: $_lastOverlayBlocked,
+        reason: ${jsonEncode(_lastOverlayReason)}
       });
     ''');
   }
@@ -294,8 +319,19 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       ModalRoute.of(context)?.isCurrent ?? false;
 
   bool _consumeSelectionPageTurn() {
-    final workspace = readingPageKey.currentState?.aiWorkspaceController;
+    final page = readingPageKey.currentState;
+    final workspace = page?.aiWorkspaceController;
+    if (page != null && !page.bottomBarOffstage) {
+      widget.showOrHideAppBarAndBottomBar(false);
+      return true;
+    }
     if (workspace?.selectionPanelPage != null) return true;
+    if (workspace != null &&
+        workspace.visible &&
+        !ReadingWorkspaceHost.usesSplit(MediaQuery.sizeOf(context).width)) {
+      workspace.hide();
+      return true;
+    }
     if (workspace?.selectionDockVisible == true) {
       clearReaderSelection();
       return true;
@@ -611,12 +647,15 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       webViewController.evaluateJavascript(source: "goToCfi('$cfi')");
 
   void addAnnotation(BookNote bookNote) {
+    final idea = bookNote.readerNote?.trim() ?? '';
     final annotation = jsonEncode({
       'id': bookNote.id,
       'type': bookNote.type,
       'value': bookNote.cfi,
       'color': '#${bookNote.color}',
       'note': bookNote.content,
+      'readerNote': idea,
+      'hasIdea': idea.isNotEmpty,
     });
     webViewController.evaluateJavascript(source: 'addAnnotation($annotation)');
   }
@@ -1992,81 +2031,17 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   }
 
   Widget _buildHistoryCapsule() {
-    final l10n = L10n.of(context);
-    final buttonColor = Color(int.parse('0x$textColor')).withAlpha(200);
-
-    // Common button style for all history navigation buttons
-    final buttonStyle = TextButton.styleFrom(
-      minimumSize: const Size(0, 32),
-      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(32),
-      ),
-    );
-
-    // Helper method to create history navigation buttons
-    Widget createHistoryButton(
-        IconData icon, String label, VoidCallback onPressed) {
-      return TextButton.icon(
-        icon: Icon(icon, size: 18, color: buttonColor),
-        label: Text(label, style: TextStyle(color: buttonColor, fontSize: 14)),
-        onPressed: onPressed,
-        style: buttonStyle,
-      );
-    }
-
-    // Build buttons list
-    final List<Widget> buttons = [];
-
-    if (canGoBack) {
-      buttons.add(createHistoryButton(
-        Icons.arrow_back,
-        l10n.historyBack,
-        backHistory,
-      ));
-    }
-
-    buttons.add(createHistoryButton(
-      Icons.close,
-      l10n.historyClose,
-      () => setState(() => showHistory = false),
-    ));
-
-    if (canGoForward) {
-      buttons.add(createHistoryButton(
-        Icons.arrow_forward,
-        l10n.historyForward,
-        forwardHistory,
-      ));
-    }
+    if (!canGoBack && !canGoForward) return const SizedBox.shrink();
     return Align(
       alignment: Alignment.bottomCenter,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 40),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(32),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
-            child: Container(
-              height: 32,
-              decoration: BoxDecoration(
-                color: Theme.of(context)
-                    .colorScheme
-                    .surfaceContainer
-                    .withAlpha(123),
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline,
-                  width: 0.5,
-                ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: buttons,
-              ),
-            ),
-          ),
+        padding: const EdgeInsets.only(bottom: 36),
+        child: QueryBackCapsule(
+          onReturn: canGoBack
+              ? backHistory
+              : () => setState(() => showHistory = false),
+          onForward: canGoForward ? forwardHistory : null,
+          onDismiss: () => setState(() => showHistory = false),
         ),
       ),
     );
@@ -2520,7 +2495,9 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
             readingInfoWidget(),
             translationProgressWidget(),
             if (showHistory) _buildHistoryCapsule(),
-            if (Prefs().openBookAnimation && !Prefs().reduceMotion)
+            if (Prefs().openBookAnimation &&
+                !Prefs().reduceMotion &&
+                _animation != null)
               SizedBox.expand(
                   child: IgnorePointer(
                 ignoring: true,

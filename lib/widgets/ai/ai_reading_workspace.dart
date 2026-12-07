@@ -802,7 +802,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
       ),
       body: coach.when(
         loading: () => Center(
-          child: Prefs().reduceMotion
+          child: (Prefs().reduceMotion || Prefs().isEInkMode)
               ? const Text('Loading...')
               : const CircularProgressIndicator(),
         ),
@@ -886,11 +886,16 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
     required String subtitle,
     required Widget child,
   }) {
+    final isEInk = Prefs().isEInkMode;
     return Card(
       elevation: 0,
+      color: isEInk ? Colors.white : null,
       shape: RoundedRectangleBorder(
-        side: BorderSide(color: Theme.of(context).dividerColor),
-        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(
+          color: isEInk ? Colors.black : Theme.of(context).dividerColor,
+          width: isEInk ? 1.2 : 1,
+        ),
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -1576,21 +1581,26 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
     bool multiple = false,
   }) {
     final scheme = Theme.of(context).colorScheme;
+    final isEInk = Prefs().isEInkMode;
+    final contentColor = selected ? scheme.onPrimaryContainer : scheme.onSurface;
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Material(
         color: selected ? scheme.primaryContainer : Colors.transparent,
         shape: RoundedRectangleBorder(
           side: BorderSide(
-            color: selected ? scheme.primary : scheme.outlineVariant,
+            color: isEInk
+                ? Colors.black
+                : (selected ? scheme.primary : scheme.outlineVariant),
+            width: isEInk ? (selected ? 1.5 : 1.0) : 1.0,
           ),
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
         ),
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(isEInk ? 0 : 8),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
+            constraints: BoxConstraints(minHeight: isEInk ? 52 : 48),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               child: Row(
@@ -1604,6 +1614,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
                             ? Icons.check_box_outline_blank
                             : Icons.radio_button_unchecked),
                     size: 20,
+                    color: contentColor,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
@@ -1612,6 +1623,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
+                        color: contentColor,
                         fontWeight:
                             selected ? FontWeight.w700 : FontWeight.w400,
                       ),
@@ -2081,12 +2093,49 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
   }
 
   Widget _buildSelectionCard(ReadingContextSnapshot snapshot) {
+    final l10n = L10n.of(context);
+    final isEInk = Prefs().eInkMode;
+    final theme = Theme.of(context);
+    final closureSpecs = _currentClosurePolicy()
+        .selectionPrompts
+        .where((spec) => spec.selectionAction != null)
+        .take(2)
+        .toList(growable: false);
+    final usedActions = {
+      for (final spec in closureSpecs) spec.selectionAction!,
+    };
+
+    Widget quickPill({
+      required String label,
+      required IconData icon,
+      required VoidCallback onPressed,
+    }) =>
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            minimumSize: Size(0, isEInk ? 56 : 44),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(isEInk ? 0 : 999),
+            ),
+          ),
+          onPressed: onPressed,
+          icon: Icon(icon, size: 16),
+          label: Text(label),
+        );
+
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).dividerColor),
-        borderRadius: BorderRadius.circular(12),
+        color: isEInk
+            ? Colors.white
+            : theme.colorScheme.surfaceContainerLow,
+        border: Border.all(
+          color: isEInk
+              ? Colors.black
+              : theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+        ),
+        borderRadius: BorderRadius.circular(isEInk ? 0 : 12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2094,37 +2143,94 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.format_quote, size: 20),
-              const SizedBox(width: 8),
+              Container(
+                width: 3,
+                height: 36,
+                margin: const EdgeInsets.only(top: 2),
+                decoration: BoxDecoration(
+                  color: isEInk ? Colors.black : theme.colorScheme.primary,
+                  borderRadius: BorderRadius.circular(isEInk ? 0 : 2),
+                ),
+              ),
+              const SizedBox(width: 10),
               Expanded(
-                  child: Text(snapshot.selectedText ?? '',
-                      maxLines: 3, overflow: TextOverflow.ellipsis)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (snapshot.chapterTitle?.isNotEmpty == true) ...[
+                      Text(
+                        '${snapshot.chapterTitle}${snapshot.progress == null ? '' : ' · ${(snapshot.progress! * 100).round()}%'}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: isEInk
+                              ? Colors.black
+                              : theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                    ],
+                    Text(
+                      snapshot.selectedText ?? '',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
+                    ),
+                  ],
+                ),
+              ),
               IconButton(
-                tooltip: L10n.of(context).readingAssistantRemoveQuote,
+                tooltip: l10n.readingAssistantRemoveQuote,
                 onPressed: widget.controller.clearPendingSelection,
-                icon: const Icon(Icons.close, size: 20),
+                icon: const Icon(Icons.close, size: 18),
               ),
             ],
           ),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              for (final spec in _currentClosurePolicy()
-                  .selectionPrompts
-                  .where((spec) => spec.selectionAction != null)
-                  .take(2))
-                OutlinedButton(
-                  style:
-                      OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+              for (final spec in closureSpecs)
+                quickPill(
+                  icon: Icons.auto_awesome_outlined,
+                  label: _contextPromptLabel(spec),
                   onPressed: () =>
                       _runSelectionAction(snapshot, spec.selectionAction!),
-                  child: Text(_contextPromptLabel(spec)),
+                ),
+              if (!usedActions.contains(SelectionAiAction.contextualize))
+                quickPill(
+                  icon: Icons.menu_book_outlined,
+                  label: l10n.readingQuickAiContext,
+                  onPressed: () => _runSelectionAction(
+                    snapshot,
+                    SelectionAiAction.contextualize,
+                  ),
+                ),
+              if (!usedActions.contains(SelectionAiAction.factCheck))
+                quickPill(
+                  icon: Icons.fact_check_outlined,
+                  label: l10n.readingQuickAiFactCheck,
+                  onPressed: () => _runSelectionAction(
+                    snapshot,
+                    SelectionAiAction.factCheck,
+                  ),
+                ),
+              if (!usedActions.contains(SelectionAiAction.addNote))
+                quickPill(
+                  icon: Icons.edit_note_outlined,
+                  label: l10n.readingQuickAiToIdea,
+                  onPressed: () => _runSelectionAction(
+                    snapshot,
+                    SelectionAiAction.addNote,
+                  ),
                 ),
               TextButton(
-                style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
+                style: TextButton.styleFrom(
+                  minimumSize: Size(0, isEInk ? 56 : 44),
+                ),
                 onPressed: _showMoreActions,
-                child: Text(L10n.of(context).readingAssistantMore),
+                child: Text(l10n.readingAssistantMore),
               ),
             ],
           ),
@@ -2366,7 +2472,7 @@ class _AiReadingWorkspaceState extends ConsumerState<AiReadingWorkspace> {
       ),
       body: state.when(
         loading: () => Center(
-          child: Prefs().reduceMotion
+          child: (Prefs().reduceMotion || Prefs().isEInkMode)
               ? const Text('Loading...')
               : const CircularProgressIndicator(),
         ),

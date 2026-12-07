@@ -410,16 +410,16 @@ class _BookNotesPageState extends ConsumerState<BookNotesPage> {
       appBar: widget.isMobile
           ? AppBar(
               title: Text(widget.book.title),
+              surfaceTintColor: Colors.transparent,
             )
           : null,
-      extendBodyBehindAppBar: true,
       body: SafeArea(
         bottom: false,
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           children: [
             bookInfo(context, widget.book, widget.numberOfNotes),
-            const SizedBox(height: 170),
+            const SizedBox(height: 16),
             BookNotesList(
                 book: widget.book,
                 reading: false,

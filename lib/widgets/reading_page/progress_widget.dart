@@ -1,8 +1,8 @@
 import 'dart:async';
 
+import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/page/book_player/epub_player.dart';
-import 'package:anx_reader/page/reading_page.dart';
 import 'package:flutter/material.dart';
 
 class ProgressWidget extends StatefulWidget {
@@ -26,41 +26,86 @@ class _ProgressWidgetState extends State<ProgressWidget> {
   @override
   void initState() {
     super.initState();
-    _readProgress = epubPlayerKey.currentState!.percentage;
+    _readProgress =
+        (widget.epubPlayerKey.currentState?.percentage ?? 0.0).clamp(0.0, 1.0);
+  }
+
+  @override
+  void dispose() {
+    _sliderTimer?.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-      child: Column(
-        children: [
-          const SizedBox(height: 10),
-          Text(
-            widget.epubPlayerKey.currentState!.chapterTitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 20,
-              fontFamily: 'SourceHanSerif',
-              fontWeight: FontWeight.bold,
+    final player = widget.epubPlayerKey.currentState;
+    final theme = Theme.of(context);
+    final isEInk = Prefs().isEInkMode;
+    final chapterTitle = player?.chapterTitle ?? '';
+    final currentPage = player?.chapterCurrentPage ?? 0;
+    final totalPages = player?.chapterTotalPages ?? 0;
+    final navBtnStyle = isEInk
+        ? IconButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            foregroundColor: Colors.black,
+            backgroundColor: Colors.white,
+            side: const BorderSide(color: Colors.black, width: 1.2),
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
             ),
-          ),
-          const Divider(),
+          )
+        : null;
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Expanded(
+                child: Text(
+                  chapterTitle.isNotEmpty
+                      ? chapterTitle
+                      : L10n.of(context).readingBarProgress,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: isEInk ? Colors.black : null,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                '${(_readProgress * 100).toStringAsFixed(1)}%',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: isEInk ? Colors.black : theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
             children: [
               IconButton(
-                icon: const Icon(Icons.arrow_back),
+                style: navBtnStyle,
+                icon: const Icon(Icons.chevron_left_rounded),
                 onPressed: () {
-                  setState(() {
-                    widget.epubPlayerKey.currentState!.prevChapter();
+                  player?.prevChapter();
+                  Future.delayed(const Duration(milliseconds: 220), () {
+                    if (!mounted) return;
+                    setState(() {
+                      _readProgress = (player?.percentage ?? _readProgress)
+                          .clamp(0.0, 1.0);
+                    });
                   });
                 },
               ),
               Expanded(
                 child: Slider(
-                  inactiveColor: Colors.grey.shade300,
-                  value: _readProgress,
+                  value: _readProgress.clamp(0.0, 1.0),
                   onChanged: (value) {
                     setState(() {
                       _readProgress = value;
@@ -69,10 +114,10 @@ class _ProgressWidgetState extends State<ProgressWidget> {
                     _sliderTimer = Timer(
                       const Duration(milliseconds: 100),
                       () async {
-                        await widget.epubPlayerKey.currentState!
-                            .goToPercentage(value);
-                        Timer(const Duration(milliseconds: 300), () {
-                          setState(() {});
+                        await player?.goToPercentage(value);
+                        if (!mounted) return;
+                        Future.delayed(const Duration(milliseconds: 250), () {
+                          if (mounted) setState(() {});
                         });
                       },
                     );
@@ -80,35 +125,48 @@ class _ProgressWidgetState extends State<ProgressWidget> {
                 ),
               ),
               IconButton(
-                icon: const Icon(Icons.arrow_forward),
+                style: navBtnStyle,
+                icon: const Icon(Icons.chevron_right_rounded),
                 onPressed: () {
-                  setState(() {
-                    widget.epubPlayerKey.currentState!.nextChapter();
+                  player?.nextChapter();
+                  Future.delayed(const Duration(milliseconds: 220), () {
+                    if (!mounted) return;
+                    setState(() {
+                      _readProgress = (player?.percentage ?? _readProgress)
+                          .clamp(0.0, 1.0);
+                    });
                   });
                 },
               ),
             ],
           ),
-          Row(
-            children: [
-              ProgressDisplay(
-                mainText: widget.epubPlayerKey.currentState!.chapterCurrentPage
-                    .toString(),
-                subText: L10n.of(context).readingPageCurrentPage,
-              ),
-              ProgressDisplay(
-                mainText: widget.epubPlayerKey.currentState!.chapterTotalPages
-                    .toString(),
-                subText: L10n.of(context).readingPageChapterPages,
-              ),
-              ProgressDisplay(
-                mainText: (widget.epubPlayerKey.currentState!.percentage * 100)
-                    .toStringAsFixed(2),
-                subText: '%',
-              ),
-            ],
+          SizedBox(height: isEInk ? 10 : 4),
+          Container(
+            padding: isEInk ? const EdgeInsets.only(top: 10) : EdgeInsets.zero,
+            decoration: isEInk
+                ? const BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: Colors.black, width: 1),
+                    ),
+                  )
+                : null,
+            child: Row(
+              children: [
+                ProgressDisplay(
+                  mainText: currentPage.toString(),
+                  subText: L10n.of(context).readingPageCurrentPage,
+                ),
+                ProgressDisplay(
+                  mainText: totalPages.toString(),
+                  subText: L10n.of(context).readingPageChapterPages,
+                ),
+                ProgressDisplay(
+                  mainText: '${(_readProgress * 100).toStringAsFixed(1)}%',
+                  subText: L10n.of(context).readingBarProgress,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 10),
         ],
       ),
     );
@@ -127,27 +185,25 @@ class ProgressDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Expanded(
       child: Column(
         children: [
           Text(
             mainText,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 20,
-              fontFamily: 'SourceHanSerif',
-              fontWeight: FontWeight.bold,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w600,
             ),
           ),
+          const SizedBox(height: 2),
           Text(
             subText,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontSize: 10,
-              fontFamily: 'SourceHanSerif',
-              fontWeight: FontWeight.w300,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
             ),
-          )
+          ),
         ],
       ),
     );
