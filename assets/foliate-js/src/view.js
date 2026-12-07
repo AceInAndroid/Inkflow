@@ -76,6 +76,7 @@ export class View extends HTMLElement {
   history = new History()
   #lastCfi = null
   #translator = new Translator()
+  #readingLinesConfig = null
   constructor() {
     super()
     this.history.addEventListener('popstate', ({ detail }) => {
@@ -400,8 +401,18 @@ export class View extends HTMLElement {
     return this.renderer.getContents()
       .find(x => x.index === index && x.overlayer)
   }
+  setReadingLines(config, { visualOnly = false } = {}) {
+    this.#readingLinesConfig = config
+    if (!this.renderer?.getContents) return
+    for (const content of this.renderer.getContents()) {
+      content?.overlayer?.setReadingLines?.(config, { visualOnly })
+    }
+  }
   #createOverlayer({ doc, index }) {
     const overlayer = new Overlayer(doc)
+    if (this.#readingLinesConfig) {
+      overlayer.setReadingLines(this.#readingLinesConfig)
+    }
     doc.addEventListener('click', e => {
       const [annotationKey, range] = overlayer.hitTest(e)
       if (annotationKey && !annotationKey.startsWith(SEARCH_PREFIX)) {

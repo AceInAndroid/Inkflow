@@ -6,6 +6,7 @@ import 'package:anx_reader/models/book_style.dart';
 import 'package:anx_reader/page/reading_page.dart';
 import 'package:anx_reader/widgets/icon_and_text.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/custom_css_editor.dart';
+import 'package:anx_reader/widgets/reading_page/reading_line_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 
@@ -328,6 +329,21 @@ class _StyleSettingsState extends State<StyleSettings> {
             letterSpacingSlider(bookStyle, setState),
             fontWeightSlider(bookStyle, setState),
             headingFontSizeSlider(bookStyle, setState),
+            const SizedBox(height: 12),
+            const Divider(),
+            ReadingLineSettingsSection(
+              initialBookStyle: bookStyle,
+              onStyleChanged: (updated) {
+                bookStyle
+                  ..readingLineStyle = updated.readingLineStyle
+                  ..readingLineOpacity = updated.readingLineOpacity
+                  ..readingLineThickness = updated.readingLineThickness
+                  ..readingLineSize = updated.readingLineSize
+                  ..readingLineOffset = updated.readingLineOffset;
+                Prefs().saveBookStyleToPrefs(bookStyle);
+                epubPlayerKey.currentState?.updateReadingLines(bookStyle);
+              },
+            ),
           ],
         ),
       );
@@ -340,7 +356,7 @@ class _StyleSettingsState extends State<StyleSettings> {
           useBookStylesSwitch(),
           const Divider(),
           sliders(),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           const Divider(),
           textAlignment(),
           CustomCSSEditor(),

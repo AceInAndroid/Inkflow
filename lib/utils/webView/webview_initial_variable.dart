@@ -53,6 +53,11 @@ Future<void> webviewInitialVariable(
           hyphenate: true,
           pageTurnStyle: '${Prefs().effectivePageTurnStyle.name}',
           maxColumnCount: ${bookStyle.maxColumnCount},
+          readingLineStyle: '${bookStyle.readingLineStyleEnum.code}',
+          readingLineOpacity: ${bookStyle.readingLineOpacity},
+          readingLineThickness: ${bookStyle.readingLineThickness},
+          readingLineSize: ${bookStyle.readingLineSize},
+          readingLineOffset: ${bookStyle.readingLineOffset},
       }
       let readingRules = {
         convertChineseMode: '${Prefs().readingRules.convertChineseMode.name}',

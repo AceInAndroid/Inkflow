@@ -1990,6 +1990,16 @@ window.addEventListener('flutterInAppWebViewPlatformReady', () => {
   }
 })
 
+const getReadingLineConfig = () => ({
+  style: style.readingLineStyle || 'none',
+  opacity: style.readingLineOpacity ?? 0.35,
+  thickness: style.readingLineThickness ?? 1.0,
+  size: style.readingLineSize ?? 6.0,
+  offset: style.readingLineOffset ?? 2.0,
+  color: style.fontColor || '#000000',
+  eInkMode: Boolean(style.eInkMode),
+})
+
 const setStyle = (oldStyle) => {
   const turn = {
     scroll: false,
@@ -2050,6 +2060,7 @@ const setStyle = (oldStyle) => {
     eInkMode: style.eInkMode
   }
   reader.view.renderer.setStyles?.(getCSS(newStyle))
+  reader.view.setReadingLines?.(getReadingLineConfig())
 
   if (!style.useBookStyles && style.fontColor) {
     fixHeadingColor(style.fontColor)
@@ -2142,6 +2153,17 @@ window.changeStyle = (newStyle) => {
   if (newStyle.codeHighlightTheme !== undefined) {
     changeCodeHighlightTheme(newStyle.codeHighlightTheme)
   }
+}
+
+window.updateReadingLines = (opts = {}) => {
+  if (opts.readingLineStyle !== undefined) style.readingLineStyle = opts.readingLineStyle
+  if (opts.readingLineOpacity !== undefined) style.readingLineOpacity = opts.readingLineOpacity
+  if (opts.readingLineThickness !== undefined) style.readingLineThickness = opts.readingLineThickness
+  if (opts.readingLineSize !== undefined) style.readingLineSize = opts.readingLineSize
+  if (opts.readingLineOffset !== undefined) style.readingLineOffset = opts.readingLineOffset
+  if (opts.eInkMode !== undefined) style.eInkMode = opts.eInkMode
+  if (opts.fontColor !== undefined) style.fontColor = opts.fontColor
+  reader.view?.setReadingLines?.(getReadingLineConfig(), { visualOnly: true })
 }
 
 window.goToHref = href => reader.view.goTo(href)

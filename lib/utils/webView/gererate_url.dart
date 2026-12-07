@@ -98,6 +98,11 @@ String generateUrl(
     'headingFontSize': bookStyle.headingFontSize,
     'codeHighlightTheme': Prefs().effectiveCodeHighlightTheme.code,
     'eInkMode': Prefs().isEInkMode,
+    'readingLineStyle': bookStyle.readingLineStyleEnum.code,
+    'readingLineOpacity': bookStyle.readingLineOpacity,
+    'readingLineThickness': bookStyle.readingLineThickness,
+    'readingLineSize': bookStyle.readingLineSize,
+    'readingLineOffset': bookStyle.readingLineOffset,
   };
 
   Map<String, dynamic> readingRules = {

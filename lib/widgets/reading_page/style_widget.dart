@@ -12,6 +12,7 @@ import 'package:anx_reader/utils/font_parser.dart';
 import 'package:anx_reader/utils/get_path/get_base_path.dart';
 import 'package:anx_reader/widgets/icon_and_text.dart';
 import 'package:anx_reader/widgets/reading_page/more_settings/more_settings.dart';
+import 'package:anx_reader/widgets/reading_page/reading_line_settings.dart';
 import 'package:anx_reader/widgets/reading_page/widget_title.dart';
 import 'package:anx_reader/dao/theme.dart';
 import 'package:anx_reader/main.dart';
@@ -71,6 +72,42 @@ class StyleWidgetState extends State<StyleWidget> {
           sliders(),
           const SizedBox(height: 10),
           pageTurnSegmented(),
+          const SizedBox(height: 10),
+          ReadingLineQuickRow(
+            bookStyle: bookStyle,
+            onSelectStyle: (style) {
+              setState(() {
+                bookStyle = bookStyle.copyWith(readingLineStyle: style.code);
+              });
+              Prefs().saveBookStyleToPrefs(bookStyle);
+              widget.epubPlayerKey.currentState?.updateReadingLines(bookStyle);
+            },
+            onOpenDetail: () {
+              BookStyle initial = Prefs().bookStyle;
+              if (initial.readingLineStyleEnum == ReadingLineStyle.none) {
+                initial = initial.copyWith(
+                  readingLineStyle: ReadingLineStyle.dotted.code,
+                );
+                Prefs().saveBookStyleToPrefs(initial);
+                widget.epubPlayerKey.currentState?.updateReadingLines(initial);
+              }
+              widget.setCurrentPage(
+                ReadingLineSettingsPanel(
+                  initialBookStyle: initial,
+                  onBack: () {
+                    widget.setCurrentPage(
+                      StyleWidget(
+                        themes: widget.themes,
+                        epubPlayerKey: widget.epubPlayerKey,
+                        setCurrentPage: widget.setCurrentPage,
+                        hideAppBarAndBottomBar: widget.hideAppBarAndBottomBar,
+                      ),
+                    );
+                  },
+                ),
+              );
+            },
+          ),
           const SizedBox(height: 10),
           fontSelectorRow(),
         ],

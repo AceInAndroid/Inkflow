@@ -1,10 +1,30 @@
 const createSVGElement = tag =>
     document.createElementNS('http://www.w3.org/2000/svg', tag)
 
+const READING_LINE_SKIP_SELECTOR = [
+    'script', 'style', 'noscript', 'svg', 'math',
+    'pre', 'code', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'td', 'th',
+    'img', 'video', 'audio', 'canvas', 'iframe', 'rt', 'rp',
+    'h1', 'h2',
+    '[aria-hidden="true"]',
+    '.anx-image-container',
+    '.anx-image-page-wrapper',
+].join(',')
+
+const BLOCK_CONTAINER_SELECTOR =
+    'p, li, blockquote, dd, dt, div, figcaption, section, article, aside, h3, h4, h5, h6'
+
+const round1 = n => Math.round(n * 10) / 10
+
 export class Overlayer {
     #svg = createSVGElement('svg')
     #map = new Map()
     #doc = null
+    #guideGroup = null
+    #guidePath = null
+    #guideConfig = null
+    #guideSegments = null
+    #guideVertical = false
     constructor(doc) {
         this.#doc = doc
         Object.assign(this.#svg.style, {
@@ -69,6 +89,7 @@ export class Overlayer {
         this.#map.delete(key)
     }
     redraw() {
+        this.#renderReadingLines(true)
         for (const obj of this.#map.values()) {
             const { range, draw, options, element } = obj
             this.#svg.removeChild(element)
@@ -90,6 +111,233 @@ export class Overlayer {
             obj.element = el
             obj.rects = rects
         }
+    }
+    setReadingLines(config, { visualOnly = false } = {}) {
+        const normalized = config && config.style && config.style !== 'none'
+            ? {
+                style: config.style,
+                opacity: Math.min(1, Math.max(0.05, Number(config.opacity ?? 0.35))),
+                thickness: Math.min(3, Math.max(0.5, Number(config.thickness ?? 1.0))),
+                size: Math.min(16, Math.max(2, Number(config.size ?? 6.0))),
+                offset: Math.min(8, Math.max(0, Number(config.offset ?? 2.0))),
+                color: config.color || '#000000',
+                eInkMode: Boolean(config.eInkMode),
+            }
+            : null
+        this.#guideConfig = normalized
+        if (!normalized) {
+            this.#clearReadingLines()
+            return
+        }
+        if (visualOnly && this.#guideSegments !== null && this.#guidePath && this.#guideGroup) {
+            this.#applyReadingLineAttributes()
+            return
+        }
+        this.#renderReadingLines(true)
+    }
+    #clearReadingLines() {
+        if (this.#guideGroup && this.#guideGroup.parentNode === this.#svg) {
+            this.#svg.removeChild(this.#guideGroup)
+        }
+        this.#guideGroup = null
+        this.#guidePath = null
+        this.#guideSegments = null
+    }
+    #collectReadingLineSegments() {
+        const doc = this.#doc
+        if (!doc || !doc.body) return { segments: [], isVertical: false }
+        const win = doc.defaultView
+        const rootStyle = win?.getComputedStyle?.(doc.documentElement)
+        const bodyStyle = win?.getComputedStyle?.(doc.body)
+        const wm = bodyStyle?.writingMode || rootStyle?.writingMode || 'horizontal-tb'
+        const isVertical = wm.startsWith('vertical')
+        const zoom = this.#zoom
+
+        const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                const val = node.nodeValue
+                if (!val || !/\S/.test(val)) return NodeFilter.FILTER_REJECT
+                const parent = node.parentElement
+                if (!parent) return NodeFilter.FILTER_REJECT
+                if (parent.closest(READING_LINE_SKIP_SELECTOR)) {
+                    return NodeFilter.FILTER_REJECT
+                }
+                return NodeFilter.FILTER_ACCEPT
+            },
+        })
+
+        const visibilityCache = new WeakMap()
+        const isVisible = (el) => {
+            if (visibilityCache.has(el)) return visibilityCache.get(el)
+            let visible = true
+            if (win?.getComputedStyle) {
+                const cs = win.getComputedStyle(el)
+                if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) {
+                    visible = false
+                }
+            }
+            visibilityCache.set(el, visible)
+            return visible
+        }
+
+        const range = doc.createRange()
+        const segments = []
+        let cur = null
+        let curBlock = null
+
+        const flushCurrent = () => {
+            if (!cur) return
+            if (isVertical) {
+                if (cur.bottom - cur.top >= 1) segments.push(cur)
+            } else {
+                if (cur.right - cur.left >= 1) segments.push(cur)
+            }
+            cur = null
+        }
+
+        let node
+        while ((node = walker.nextNode())) {
+            const parent = node.parentElement
+            if (!parent || !isVisible(parent)) continue
+            const text = node.nodeValue
+            const start = text.search(/\S/)
+            if (start < 0) continue
+            let end = text.length
+            while (end > start && /\s/.test(text[end - 1])) end--
+            if (end <= start) continue
+
+            const block = parent.closest(BLOCK_CONTAINER_SELECTOR) || doc.body
+            if (block !== curBlock) {
+                flushCurrent()
+                curBlock = block
+            }
+
+            range.setStart(node, start)
+            range.setEnd(node, end)
+            const rects = range.getClientRects()
+
+            for (let i = 0; i < rects.length; i++) {
+                const r = rects[i]
+                if (r.width < 0.8 || r.height < 0.8) continue
+                const left = r.left * zoom
+                const right = r.right * zoom
+                const top = r.top * zoom
+                const bottom = r.bottom * zoom
+                const width = r.width * zoom
+                const height = r.height * zoom
+
+                if (!cur) {
+                    cur = { left, right, top, bottom, width, height }
+                    continue
+                }
+
+                if (isVertical) {
+                    const horizOverlap = Math.min(right, cur.right) - Math.max(left, cur.left)
+                    const minW = Math.min(width, cur.width)
+                    const sameCol = horizOverlap > 0 || Math.abs(right - cur.right) <= Math.max(4, minW * 0.55)
+                    const gap = Math.max(top - cur.bottom, cur.top - bottom)
+                    const maxGap = Math.max(12, Math.max(width, cur.width) * 1.4)
+                    if (sameCol && gap <= maxGap) {
+                        cur.top = Math.min(cur.top, top)
+                        cur.bottom = Math.max(cur.bottom, bottom)
+                        if (width >= cur.width * 0.65) {
+                            cur.right = Math.max(cur.right, right)
+                            cur.left = Math.min(cur.left, left)
+                            cur.width = Math.max(cur.width, width)
+                        }
+                    } else {
+                        flushCurrent()
+                        cur = { left, right, top, bottom, width, height }
+                    }
+                } else {
+                    const vertOverlap = Math.min(bottom, cur.bottom) - Math.max(top, cur.top)
+                    const minH = Math.min(height, cur.height)
+                    const sameLine = vertOverlap > 0 &&
+                        Math.abs(bottom - cur.bottom) <= Math.max(5, Math.max(height, cur.height) * 0.65)
+                    const gap = Math.max(left - cur.right, cur.left - right)
+                    const maxGap = Math.max(12, Math.max(height, cur.height) * 1.4)
+                    if (sameLine && gap <= maxGap) {
+                        cur.left = Math.min(cur.left, left)
+                        cur.right = Math.max(cur.right, right)
+                        if (height >= cur.height * 0.65) {
+                            cur.bottom = Math.max(cur.bottom, bottom)
+                            cur.top = Math.min(cur.top, top)
+                            cur.height = Math.max(cur.height, height)
+                        } else if (minH > 0) {
+                            // Keep main text baseline when encountering superscript/subscript
+                            cur.top = Math.min(cur.top, top)
+                        }
+                    } else {
+                        flushCurrent()
+                        cur = { left, right, top, bottom, width, height }
+                    }
+                }
+            }
+        }
+        flushCurrent()
+        return { segments, isVertical }
+    }
+    #renderReadingLines(remeasure = false) {
+        if (!this.#guideConfig) {
+            this.#clearReadingLines()
+            return
+        }
+        if (remeasure || this.#guideSegments === null) {
+            const { segments, isVertical } = this.#collectReadingLineSegments()
+            this.#guideSegments = segments
+            this.#guideVertical = isVertical
+        }
+
+        if (!this.#guideGroup) {
+            this.#guideGroup = createSVGElement('g')
+            this.#guideGroup.setAttribute('data-layer', 'reading-guide-lines')
+            this.#guideGroup.setAttribute('pointer-events', 'none')
+            this.#guidePath = createSVGElement('path')
+            this.#guidePath.setAttribute('fill', 'none')
+            this.#guideGroup.append(this.#guidePath)
+        }
+        if (this.#guideGroup.parentNode !== this.#svg || this.#svg.firstChild !== this.#guideGroup) {
+            this.#svg.prepend(this.#guideGroup)
+        }
+
+        const parts = []
+        if (this.#guideVertical) {
+            for (const s of this.#guideSegments) {
+                parts.push(`M${round1(s.right)} ${round1(s.top)}V${round1(s.bottom)}`)
+            }
+        } else {
+            for (const s of this.#guideSegments) {
+                parts.push(`M${round1(s.left)} ${round1(s.bottom)}H${round1(s.right)}`)
+            }
+        }
+        this.#guidePath.setAttribute('d', parts.join(''))
+        this.#applyReadingLineAttributes()
+    }
+    #applyReadingLineAttributes() {
+        if (!this.#guideConfig || !this.#guidePath || !this.#guideGroup) return
+        const { style, opacity, thickness, size, offset, color, eInkMode } = this.#guideConfig
+        const strokeColor = eInkMode ? '#000000' : color
+        this.#guidePath.setAttribute('stroke', strokeColor)
+        this.#guidePath.setAttribute('stroke-opacity', String(opacity))
+        this.#guidePath.setAttribute('stroke-width', String(thickness))
+
+        if (style === 'dotted') {
+            const pitch = Math.max(thickness + 1.8, size)
+            this.#guidePath.setAttribute('stroke-linecap', 'round')
+            this.#guidePath.setAttribute('stroke-dasharray', `0.01 ${pitch.toFixed(2)}`)
+        } else if (style === 'dashed') {
+            const gap = Math.max(2.5, size * 0.65)
+            this.#guidePath.setAttribute('stroke-linecap', eInkMode ? 'butt' : 'round')
+            this.#guidePath.setAttribute('stroke-dasharray', `${size.toFixed(2)} ${gap.toFixed(2)}`)
+        } else {
+            this.#guidePath.setAttribute('stroke-linecap', 'butt')
+            this.#guidePath.removeAttribute('stroke-dasharray')
+        }
+
+        const translate = this.#guideVertical
+            ? `translate(${offset.toFixed(2)}, 0)`
+            : `translate(0, ${offset.toFixed(2)})`
+        this.#guideGroup.setAttribute('transform', translate)
     }
     hitTest({ x, y }) {
         const arr = Array.from(this.#map.entries())

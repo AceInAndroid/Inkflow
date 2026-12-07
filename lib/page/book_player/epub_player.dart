@@ -168,6 +168,7 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   String? backgroundColor;
   String? textColor;
   Timer? styleTimer;
+  Timer? _readingLineTimer;
   String bookmarkCfi = '';
   bool bookmarkExists = false;
   WritingModeEnum writingMode = WritingModeEnum.horizontalTb;
@@ -578,7 +579,32 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
         headingFontSize: ${style.headingFontSize},
         codeHighlightTheme: '${Prefs().effectiveCodeHighlightTheme.code}',
         eInkMode: ${Prefs().isEInkMode},
+        readingLineStyle: '${style.readingLineStyleEnum.code}',
+        readingLineOpacity: ${style.readingLineOpacity},
+        readingLineThickness: ${style.readingLineThickness},
+        readingLineSize: ${style.readingLineSize},
+        readingLineOffset: ${style.readingLineOffset},
       })
+      ''');
+    });
+  }
+
+  void updateReadingLines(BookStyle? bookStyle) {
+    _readingLineTimer?.cancel();
+    _readingLineTimer = Timer(const Duration(milliseconds: 16), () {
+      if (!mounted || !_webViewReady) return;
+      final BookStyle style = bookStyle ?? Prefs().bookStyle;
+      webViewController.evaluateJavascript(source: '''
+      if (window.updateReadingLines) {
+        window.updateReadingLines({
+          readingLineStyle: '${style.readingLineStyleEnum.code}',
+          readingLineOpacity: ${style.readingLineOpacity},
+          readingLineThickness: ${style.readingLineThickness},
+          readingLineSize: ${style.readingLineSize},
+          readingLineOffset: ${style.readingLineOffset},
+          eInkMode: ${Prefs().isEInkMode},
+        });
+      }
       ''');
     });
   }
@@ -2098,6 +2124,8 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     _scrollDebounceTimer?.cancel();
     _slowLoadTimer?.cancel();
     _loadTimeoutTimer?.cancel();
+    styleTimer?.cancel();
+    _readingLineTimer?.cancel();
     if (_webViewReady) {
       unawaited(webViewController.evaluateJavascript(
         source: 'window.disposeReader && window.disposeReader()',
