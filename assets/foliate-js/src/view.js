@@ -202,9 +202,21 @@ export class View extends HTMLElement {
       total: totalPages
     }
 
-    this.lastLocation = { ...progress, tocItem, pageItem, cfi, range, chapterLocation }
+    this.lastLocation = { ...progress, tocItem, pageItem, cfi, range, chapterLocation, reason }
     if (reason === 'snap' || reason === 'page' || reason === 'scroll')
       this.history.replaceState(cfi)
+
+    const isUserPageTurn =
+      reason === 'page' || reason === 'scroll' || reason === 'snap'
+    const isUserChapterJump =
+      reason === 'anchor' &&
+      this.#ttsCurrentSection != null &&
+      index !== this.#ttsCurrentSection
+    if (this.#ttsActive && this.#ttsAutoFollow && this.#ttsNavigating === 0
+        && reason !== 'tts' && (isUserPageTurn || isUserChapterJump)) {
+      this.#ttsAutoFollow = false
+      this.#emit('tts-user-browsed-away', { cfi, reason, index })
+    }
 
     if (cfi && (!this.#lastCfi || cfi !== this.#lastCfi)) {
       this.#lastCfi = cfi
@@ -574,32 +586,265 @@ export class View extends HTMLElement {
     this.#searchResults.clear()
   }
   oldValue = null
-  initTTS(stop) {
-    if (stop)
-      return this.#getOverlayer(this.#index)?.overlayer.remove(this.oldValue)
+  #ttsActive = false
+  #ttsAutoFollow = true
+  #ttsNavigating = 0
+  #ttsCurrentSection = null
+  #ttsCurrentRange = null
+  #ttsCurrentCfi = null
+  #ttsHighlightedSections = new Set()
+  #ttsOptions = {
+    color: '#2F6FED',
+    style: 'background',
+    eInkMode: false,
+    isDark: false,
+    wordHighlight: true,
+  }
 
-    const doc = this.renderer.getContents()[0].doc;
-    if (this.tts && this.tts.doc === doc) return;
+  static #TTS_SENTENCE_KEY = '__anx_tts_sentence__'
+  static #TTS_WORD_KEY = '__anx_tts_word__'
+
+  isTtsActive() {
+    return this.#ttsActive
+  }
+
+  isTtsOnDifferentSection() {
+    return this.#ttsCurrentSection != null && this.#ttsCurrentSection !== this.#index
+  }
+
+  getTtsAutoFollow() {
+    return this.#ttsAutoFollow
+  }
+
+  setTtsAutoFollow(follow) {
+    this.#ttsAutoFollow = Boolean(follow)
+  }
+
+  setTtsOptions(opts = {}) {
+    this.#ttsOptions = {
+      ...this.#ttsOptions,
+      ...opts,
+    }
+    if (this.#ttsActive && this.#ttsCurrentRange && this.#ttsCurrentSection === this.#index) {
+      this.#applyTtsSentenceHighlight(this.#ttsCurrentRange, { scroll: false })
+    }
+  }
+
+  async runWithTtsNav(fn) {
+    return this.#withTtsNav(fn)
+  }
+
+  async #withTtsNav(fn) {
+    this.#ttsNavigating += 1
+    try {
+      return await fn()
+    } finally {
+      setTimeout(() => {
+        this.#ttsNavigating = Math.max(0, this.#ttsNavigating - 1)
+      }, 250)
+    }
+  }
+
+  #clearAllTtsHighlights() {
+    for (const idx of this.#ttsHighlightedSections) {
+      const obj = this.#getOverlayer(idx)
+      if (obj?.overlayer) {
+        obj.overlayer.remove(View.#TTS_SENTENCE_KEY)
+        obj.overlayer.remove(View.#TTS_WORD_KEY)
+        if (this.oldValue) obj.overlayer.remove(this.oldValue)
+      }
+    }
+    const current = this.#getOverlayer(this.#index)
+    if (current?.overlayer) {
+      current.overlayer.remove(View.#TTS_SENTENCE_KEY)
+      current.overlayer.remove(View.#TTS_WORD_KEY)
+      if (this.oldValue) current.overlayer.remove(this.oldValue)
+    }
+    this.#ttsHighlightedSections.clear()
+    this.oldValue = null
+  }
+
+  #getDocWritingMode(doc) {
+    try {
+      return doc?.defaultView?.getComputedStyle?.(doc.documentElement)?.writingMode ?? 'horizontal-tb'
+    } catch (_) {
+      return 'horizontal-tb'
+    }
+  }
+
+  #applyTtsSentenceHighlight(range, { scroll = true } = {}) {
+    if (!range) return null
+    const sectionIndex = this.#ttsCurrentSection ?? this.#index
+    const activeDoc = this.renderer.getContents()[0]?.doc
+    const sameVisibleSection =
+      sectionIndex === this.#index && (!this.tts?.doc || this.tts.doc === activeDoc)
+
+    this.#clearAllTtsHighlights()
+    const value = this.getCFI(sectionIndex, range)
+    if (sameVisibleSection) {
+      const obj = this.#getOverlayer(sectionIndex)
+      if (obj?.overlayer) {
+        const writingMode = this.#getDocWritingMode(activeDoc)
+        obj.overlayer.add(
+          View.#TTS_SENTENCE_KEY,
+          range,
+          Overlayer.ttsSentence,
+          {
+            color: this.#ttsOptions.color,
+            style: this.#ttsOptions.style,
+            eInkMode: this.#ttsOptions.eInkMode,
+            isDark: this.#ttsOptions.isDark,
+            writingMode,
+          },
+        )
+        this.#ttsHighlightedSections.add(sectionIndex)
+      }
+    }
+    this.#ttsCurrentSection = sectionIndex
+    this.#ttsCurrentRange = range.cloneRange ? range.cloneRange() : range
+    this.#ttsCurrentCfi = value
+    this.oldValue = View.#TTS_SENTENCE_KEY
+
+    if (scroll && this.#ttsAutoFollow && sameVisibleSection) {
+      const smooth = !this.#ttsOptions.eInkMode
+      this.#withTtsNav(async () => {
+        if (this.renderer?.ensureRangeVisible) {
+          await this.renderer.ensureRangeVisible(range, { smooth })
+        } else {
+          await this.renderer?.scrollToAnchor?.(range)
+        }
+      })
+    }
+    return value
+  }
+
+  #applyTtsWordHighlight(subRange) {
+    if (!subRange || this.#ttsOptions.eInkMode || !this.#ttsOptions.wordHighlight) {
+      return
+    }
+    const sectionIndex = this.#ttsCurrentSection ?? this.#index
+    const activeDoc = this.renderer.getContents()[0]?.doc
+    if (sectionIndex !== this.#index || (this.tts?.doc && this.tts.doc !== activeDoc)) {
+      return
+    }
+    const obj = this.#getOverlayer(sectionIndex)
+    if (obj?.overlayer) {
+      obj.overlayer.add(
+        View.#TTS_WORD_KEY,
+        subRange,
+        Overlayer.ttsWord,
+        {
+          color: this.#ttsOptions.color,
+          eInkMode: this.#ttsOptions.eInkMode,
+          isDark: this.#ttsOptions.isDark,
+        },
+      )
+      this.#ttsHighlightedSections.add(sectionIndex)
+    }
+    // Cross-page long sentence handling: when the active spoken word crosses
+    // onto the next page/column, turn the page smoothly if auto-follow is on.
+    if (this.#ttsAutoFollow && sectionIndex === this.#index) {
+      this.#withTtsNav(async () => {
+        if (this.renderer?.ensureRangeVisible) {
+          await this.renderer.ensureRangeVisible(subRange, { smooth: true })
+        }
+      })
+    }
+  }
+
+  highlightTtsWord(startOffset, endOffset) {
+    if (!this.#ttsActive || !this.tts) return false
+    if (this.#ttsOptions.eInkMode || !this.#ttsOptions.wordHighlight) return false
+    return this.tts.highlightWord(startOffset, endOffset)
+  }
+
+  async snapToTtsCurrent() {
+    this.#ttsAutoFollow = true
+    if (this.#ttsCurrentCfi) {
+      await this.#withTtsNav(async () => {
+        if (this.#ttsCurrentSection != null && this.#ttsCurrentSection !== this.#index) {
+          await this.goTo(this.#ttsCurrentCfi)
+        } else if (this.#ttsCurrentRange) {
+          const smooth = !this.#ttsOptions.eInkMode
+          if (this.renderer?.ensureRangeVisible) {
+            await this.renderer.ensureRangeVisible(this.#ttsCurrentRange, { smooth })
+          } else {
+            await this.renderer?.scrollToAnchor?.(this.#ttsCurrentRange)
+          }
+        }
+      })
+      if (this.#ttsCurrentRange && this.#ttsCurrentSection === this.#index) {
+        this.#applyTtsSentenceHighlight(this.#ttsCurrentRange, { scroll: false })
+      }
+      return true
+    }
+    return false
+  }
+
+  resolveTtsSentenceAtPoint(clientX, clientY) {
+    const content = this.renderer?.getContents?.()?.[0]
+    const doc = content?.doc
+    if (!doc) return null
+    let range = null
+    try {
+      const iframe = doc.defaultView?.frameElement
+      let localX = clientX
+      let localY = clientY
+      if (iframe) {
+        const rect = iframe.getBoundingClientRect()
+        localX = clientX - rect.left
+        localY = clientY - rect.top
+      }
+      if (doc.caretRangeFromPoint) {
+        range = doc.caretRangeFromPoint(localX, localY)
+      } else if (doc.caretPositionFromPoint) {
+        const pos = doc.caretPositionFromPoint(localX, localY)
+        if (pos?.offsetNode) {
+          range = doc.createRange()
+          range.setStart(pos.offsetNode, pos.offset)
+          range.setEnd(pos.offsetNode, pos.offset)
+        }
+      }
+    } catch (_) {
+      return null
+    }
+    if (!range) return null
+    this.initTTS()
+    return this.tts?.findCfiAtRange(range) ?? null
+  }
+
+  initTTS(stop, { force = false } = {}) {
+    if (stop) {
+      this.#ttsActive = false
+      this.#ttsAutoFollow = true
+      this.#ttsCurrentRange = null
+      this.#ttsCurrentCfi = null
+      this.#ttsCurrentSection = null
+      this.#clearAllTtsHighlights()
+      return
+    }
+
+    // While in free-browse mode on another chapter, keep speaking from the
+    // original chapter's TTS iterator instead of silently hijacking playback
+    // to the newly browsed chapter.
+    if (this.#ttsActive && !this.#ttsAutoFollow && this.tts && !force) {
+      return
+    }
+
+    this.#ttsActive = true
+    const content = this.renderer.getContents()[0]
+    const doc = content?.doc
+    if (!doc) return
+    if (this.tts && this.tts.doc === doc && !force) return
+    const boundSection = this.#index
+    this.#ttsCurrentSection = boundSection
     this.tts = new TTS(
       doc,
       textWalker,
-      (range) => {
-        const obj = this.#getOverlayer(this.#index);
-        let value = null;
-        if (obj) {
-          const { overlayer } = obj;
-          if (this.oldValue) {
-            overlayer.remove(this.oldValue);
-          }
-          value = this.getCFI(this.#index, range);
-          overlayer.add(value, range, Overlayer.highlight, { color: '#39c5bc83' });
-          this.oldValue = value;
-        }
-        this.renderer.scrollToAnchor(range);
-        return value;
-      },
-      (range) => this.getCFI(this.#index, range),
-    );
+      (range) => this.#applyTtsSentenceHighlight(range, { scroll: true }),
+      (range) => this.getCFI(boundSection, range),
+      (subRange) => this.#applyTtsWordHighlight(subRange),
+    )
   }
   startMediaOverlay() {
     const { index } = this.renderer.getContents()[0]

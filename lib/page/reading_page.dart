@@ -27,6 +27,7 @@ import 'package:anx_reader/service/ai/book_wiki_service.dart';
 import 'package:anx_reader/page/book_wiki_entry_page.dart';
 import 'package:anx_reader/page/home_page/notes_page.dart'
     show ReadingNoteDetail;
+import 'package:anx_reader/page/tts_immersive_page.dart';
 import 'package:anx_reader/page/fiction_character_graph_page.dart';
 import 'package:anx_reader/page/fiction_story_timeline_page.dart';
 import 'package:anx_reader/widgets/reading_page/reading_workspace_host.dart';
@@ -883,8 +884,41 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         return;
       }
       _activeBottomTab = _ReaderBottomTab.tts;
-      _currentPage = TtsWidget(epubPlayerKey: epubPlayerKey);
+      _currentPage = TtsWidget(
+        epubPlayerKey: epubPlayerKey,
+        onClosePanel: _closeTtsPanel,
+      );
     });
+  }
+
+  void _closeTtsPanel() {
+    if (!mounted) return;
+    setState(() {
+      _activeBottomTab = _ReaderBottomTab.none;
+      _currentPage = empty;
+      bottomBarOffstage = true;
+    });
+  }
+
+  void _openTtsPanelFromMiniBar() {
+    if (!mounted) return;
+    setState(() {
+      bottomBarOffstage = false;
+      _activeBottomTab = _ReaderBottomTab.tts;
+      _currentPage = TtsWidget(
+        epubPlayerKey: epubPlayerKey,
+        onClosePanel: _closeTtsPanel,
+      );
+    });
+  }
+
+  void _openTtsImmersivePage() {
+    if (!mounted) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => TtsImmersivePage(book: _book),
+      ),
+    );
   }
 
   double _aiChatMaxWidth(BuildContext context) => math.max(
@@ -1551,9 +1585,9 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         if (player == null) return;
         try {
           await audioHandler.stop();
-          await TtsHandler().init(() => player.initTts(fromCfi: source.cfi),
-              player.ttsNext, player.ttsPrev);
-          await audioHandler.play();
+          await TtsHandler().init(
+              player.initTts, player.ttsNext, player.ttsPrev);
+          await TtsHandler().startFromCfi(source.cfi);
           if (mounted) finishSelection();
         } catch (_) {
           if (mounted) {
@@ -4680,11 +4714,20 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                           ),
                         ),
                       ),
-                    // TTS floating action button: always in the tree when toolbar
-                    // is hidden; TtsFab handles its own show/hide internally so
-                    // its State (expanded flag) is never destroyed mid-session.
+                    // Floating TTS mini-player capsule + free-browse return bar
+                    // when the bottom reader toolbar is hidden.
                     if (bottomBarOffstage)
-                      const Positioned(right: 16, bottom: 24, child: TtsFab()),
+                      Positioned(
+                        left: 16,
+                        right: 16,
+                        bottom: 20,
+                        child: Center(
+                          child: TtsFab(
+                            onOpenPanel: _openTtsPanelFromMiniBar,
+                            onOpenImmersive: _openTtsImmersivePage,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),
