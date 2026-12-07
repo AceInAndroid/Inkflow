@@ -1,4 +1,4 @@
-enum WallpaperTemplate { badge, calligraphy, poster }
+enum WallpaperTemplate { badge, calligraphy, poster, photo }
 
 /// Installation-local artwork. It deliberately has no book or sync identity.
 class WallpaperDocument {
@@ -38,6 +38,7 @@ class WallpaperDocument {
   int get height => landscape ? 1440 : 1920;
 
   WallpaperDocument copyWith({
+    String? id,
     WallpaperTemplate? template,
     String? title,
     String? subtitle,
@@ -63,7 +64,7 @@ class WallpaperDocument {
     double? imageOffsetY,
   }) =>
       WallpaperDocument(
-        id: id,
+        id: id ?? this.id,
         template: template ?? this.template,
         title: title ?? this.title,
         subtitle: subtitle ?? this.subtitle,

@@ -136,51 +136,47 @@ class _WirelessTransferPageState extends ConsumerState<WirelessTransferPage> {
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          width: 34,
-                          height: 34,
-                          decoration: BoxDecoration(
-                            color: _isRunning
-                                ? Colors.green.withValues(alpha: 0.14)
-                                : theme.colorScheme.secondary
-                                    .withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Icon(
-                            Icons.wifi_tethering,
-                            size: 18,
-                            color: _isRunning
-                                ? Colors.green
-                                : theme.colorScheme.secondary,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l10n.settingsWirelessTransferStatus,
-                              style: theme.textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w600,
-                              ),
+                    Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: _isRunning
+                            ? Colors.green.withValues(alpha: 0.14)
+                            : theme.colorScheme.secondary.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(
+                        Icons.wifi_tethering,
+                        size: 18,
+                        color: _isRunning
+                            ? Colors.green
+                            : theme.colorScheme.secondary,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.settingsWirelessTransferStatus,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
                             ),
-                            Text(
-                              _isRunning
-                                  ? l10n.settingsWirelessTransferRunning
-                                  : l10n.settingsWirelessTransferStopped,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: _isRunning
-                                    ? Colors.green
-                                    : theme.colorScheme.onSurfaceVariant,
-                              ),
+                          ),
+                          Text(
+                            _isRunning
+                                ? l10n.settingsWirelessTransferRunning
+                                : l10n.settingsWirelessTransferStopped,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: _isRunning
+                                  ? Colors.green
+                                  : theme.colorScheme.onSurfaceVariant,
                             ),
-                          ],
-                        ),
-                      ],
+                          ),
+                        ],
+                      ),
                     ),
                     Switch(
                       value: _isRunning,

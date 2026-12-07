@@ -9,7 +9,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 const until = async (predicate, message) => {
   const deadline = Date.now() + 12000
   while (Date.now() < deadline) {
-    const result = predicate()
+    const result = await predicate()
     if (result) return result
     await wait(25)
   }
@@ -21,6 +21,7 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
   document.body.style.height = '100vh'
   window.__calls = []
   window.__externalRequests = []
+  window.addEventListener('error', event => { window.__frameError = event.error?.stack || event.message })
   const originalFetch = window.fetch.bind(window)
   window.fetch = (input, options) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href)
@@ -48,6 +49,7 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
     if (actual !== expected) throw Error(`Expected ${expected}, got ${actual}`)
   }
   const test = async (name, run) => {
+    document.querySelector('#results').dataset.test = name
     try { await run(); results.push({ name, passed: true }) }
     catch (error) { results.push({ name, passed: false, error: String(error.stack || error) }) }
   }
@@ -69,6 +71,7 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
   }
   for (const [key, value] of Object.entries(configuration)) params.set(key, JSON.stringify(value))
   const frame = document.createElement('iframe')
+  frame.id = 'reader-frame'
   frame.src = location.pathname + '?' + params
   document.body.append(frame)
   let win, doc, content, target
@@ -114,6 +117,44 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
       await until(() => content.overlayer.element.querySelector(expectedTag), `${type} did not draw`)
       equal(win.reader.annotationsByValue.get(cfi).type, type)
     }
+    win.reader.removeAnnotation(cfi)
+  })
+  await test('a text drag in the shipped bundle opens one menu with the exact range', async () => {
+    doc.getSelection().removeAllRanges()
+    await wait(50)
+    win.__calls.length = 0
+    const point = offset => {
+      const range = doc.createRange()
+      range.setStart(target, offset)
+      range.setEnd(target, offset + 1)
+      const rect = range.getBoundingClientRect()
+      return { clientX: rect.left + rect.width * .5, clientY: rect.top + rect.height * .5 }
+    }
+    const touch = (type, finger) => {
+      const event = new win.Event(type, { bubbles: true, cancelable: true })
+      Object.defineProperties(event, {
+        touches: { value: type === 'touchend' ? [] : [finger] },
+        changedTouches: { value: [finger] },
+      })
+      target.parentElement.dispatchEvent(event)
+      return event
+    }
+    const start = target.textContent.indexOf('喜欢')
+    const end = start + '喜欢认真阅读'.length - 1
+    equal(touch('touchstart', point(start)).defaultPrevented, false)
+    equal(touch('touchmove', point(end)).defaultPrevented, true)
+    equal(doc.getSelection().toString(), '喜欢认真阅读')
+    // Even a native callback while the finger is held must not open a menu.
+    win.showContextMenu()
+    await wait(750)
+    equal(win.__calls.filter(call => call.name === 'onSelectionEnd').length, 0)
+    equal(touch('touchend', point(end)).defaultPrevented, true)
+    await wait(750)
+    const menus = win.__calls.filter(call => call.name === 'onSelectionEnd')
+    equal(menus.length, 1)
+    equal(menus[0].data.text, '喜欢认真阅读')
+    equal(menus[0].data.trigger, 'swipe')
+    equal(menus[0].data.cfi, win.reader.view.getCFI(content.index, doc.getSelection().getRangeAt(0)))
   })
   await test('selection and marking never call a model or remote service', () => {
     equal(win.__externalRequests.length, 0)
@@ -121,6 +162,409 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
     equal(forbidden.length, 0)
     equal(win.performance.getEntriesByType('resource').filter(entry => /^https?:/.test(entry.name) && new URL(entry.name).origin !== location.origin).length, 0)
   })
+  await test('Android E-ink handles preview both endpoints and commit only on release', async () => {
+    const renderer = win.reader.view.renderer
+    win.clearSelection()
+    await renderer.scrollToAnchor(0)
+    await wait(50)
+    win.__calls.length = 0
+    win.configureSelection({ platform: 'android', eInkMode: true, swipeToTurnPage: true, longPressMode: 'word' })
+    const glyph = (node, offset) => {
+      const range = doc.createRange()
+      range.setStart(node, offset)
+      range.setEnd(node, offset + 1)
+      return range.getBoundingClientRect()
+    }
+    const english = target.parentElement.nextElementSibling.nextElementSibling.firstChild
+    // Give the hit test a real paragraph gap beyond the 3px stroke tolerance.
+    english.parentElement.style.setProperty('margin-block-end', '20px', 'important')
+    await wait(50)
+    const rect = glyph(english, 2)
+    const finger = { clientX: (rect.left + rect.right) / 2, clientY: (rect.top + rect.bottom) / 2,
+      screenX: (rect.left + rect.right) / 2, screenY: (rect.top + rect.bottom) / 2 }
+    for (const type of ['touchstart', 'touchend']) {
+      const event = new win.Event(type, { bubbles: true, cancelable: true })
+      Object.defineProperties(event, { touches: { value: type === 'touchstart' ? [finger] : [] },
+        changedTouches: { value: [finger] } })
+      english.parentElement.dispatchEvent(event)
+      if (type === 'touchstart') await wait(560)
+    }
+    const root = win.document.querySelector('[data-anx-selection-handles]')?.shadowRoot
+    if (!root) throw Error(`Missing managed handles; DOM selection: ${doc.getSelection()}`)
+    const overlay = root.host.getBoundingClientRect()
+    equal(overlay.top, 0)
+    equal(overlay.left, 0)
+    if (Math.abs(overlay.height - win.innerHeight) > 1 || Math.abs(overlay.width - win.innerWidth) > 1)
+      throw Error('Selection overlay does not fill the viewport')
+    const [start, end] = root.querySelectorAll('button')
+    const preview = root.querySelector('#preview')
+    equal(start.hidden, false)
+    equal(end.hidden, false)
+    const selectionCalls = () => win.__calls.filter(call => call.name === 'onSelectionEnd')
+    const original = selectionCalls().at(-1).data
+    if (!original.text) throw Error('Managed long press reported empty text')
+    const frameRect = doc.defaultView.frameElement.getBoundingClientRect()
+    const pointer = (element, type, x, y, pointerType = 'touch') => element.dispatchEvent(new win.PointerEvent(type, {
+      bubbles: true, cancelable: true, pointerType, pointerId: 23, isPrimary: true,
+      clientX: x, clientY: y,
+    }))
+    const adjust = async (button, destination, cancel, pointerType = 'touch') => {
+      const b = button.getBoundingClientRect()
+      const x = b.left + b.width / 2, y = b.top + b.height / 2
+      const currentRects = Array.from(doc.getSelection().getRangeAt(0).getClientRects())
+      const from = button === start ? currentRects[0] : currentRects.at(-1)
+      const dx = frameRect.left + (destination.left + destination.right) / 2
+      const dy = y + (destination.top + destination.bottom - from.top - from.bottom) / 2
+      const count = selectionCalls().length
+      pointer(button, 'pointerdown', x, y, pointerType)
+      equal(preview.hidden, false)
+      const text = preview.textContent
+      pointer(button, 'pointermove', dx, dy)
+      await new Promise(resolve => win.requestAnimationFrame(resolve))
+      if (preview.textContent === text) throw Error('Endpoint preview did not update')
+      equal(selectionCalls().length, count)
+      pointer(button, 'pointermove', dx, dy + 200)
+      equal(selectionCalls().length, count)
+      if (cancel === 'second touch') {
+        for (const type of ['touchstart', 'touchend']) {
+          const event = new win.Event(type, { bubbles: true, cancelable: true })
+          Object.defineProperty(event, 'touches', { value: type === 'touchstart' ? [finger] : [] })
+          target.parentElement.dispatchEvent(event)
+          equal(event.defaultPrevented, true)
+        }
+        pointer(button, 'pointerup', dx, dy)
+      } else if (cancel === 'resize') {
+        win.dispatchEvent(new win.Event('resize'))
+        pointer(button, 'pointerup', dx, dy)
+      } else pointer(button, cancel ? 'pointercancel' : 'pointerup', dx, dy)
+      equal(preview.hidden, true)
+      equal(selectionCalls().length, count + (cancel ? 0 : 1))
+    }
+    equal(original.text, 'window')
+    for (const reason of ['pointercancel', 'second touch', 'resize']) {
+      await adjust(start, glyph(target, 0), reason)
+      equal(doc.getSelection().getRangeAt(0).toString(), original.text)
+    }
+    await adjust(start, glyph(target, 0))
+    const next = english.parentElement.nextElementSibling.firstChild
+    await adjust(end, glyph(next, 3), undefined, '')
+    const settled = selectionCalls().at(-1).data
+    equal(settled.text, target.textContent + target.parentElement.nextElementSibling.textContent +
+      english.textContent + next.textContent.slice(0, 4))
+    equal(settled.sessionId, original.sessionId)
+    equal(settled.cfi, win.reader.view.getCFI(content.index, doc.getSelection().getRangeAt(0)))
+    equal(win.__calls.filter(call => call.name === 'onSelectionHandleDrag')
+      .map(call => call.data.phase).join(','), Array(5).fill('start,finish').join(','))
+    equal(win.promoteSelectionToMark(settled.sessionId, settled.revision - 1), false)
+    equal(doc.getSelection().getRangeAt(0).toString(), settled.text)
+    const clears = () => win.__calls.filter(call => call.name === 'onSelectionCleared').length
+    const clearCount = clears()
+    win.addAnnotation({ id: 42, value: settled.cfi, type: 'underline.wavy', color: '#000000', note: settled.text })
+    equal(win.promoteSelectionToMark(settled.sessionId, settled.revision), true)
+    await wait(80)
+    equal(doc.getSelection().rangeCount, 0)
+    equal(clears(), clearCount)
+    equal(win.document.querySelector('[data-anx-selection-handles]'), null)
+    const hits = () => win.__calls.filter(call => call.name === 'onAnnotationClick')
+    const line = glyph(english, 2)
+    const book = doc.defaultView.frameElement.getBoundingClientRect()
+    const x = (line.left + line.right) / 2
+    const y = (line.top + line.bottom) / 2
+    const drawn = win.reader.view.renderer.getContents().find(item => item.doc === doc)?.overlayer
+    equal(drawn?.hitTest({ x, y })[0], settled.cfi)
+    win.__calls.length = 0
+    const outer = frame.getBoundingClientRect()
+    for (const type of ['touchStart', 'touchEnd']) {
+      window.__testTouch = { type, touchPoints: type === 'touchStart'
+        ? [{ id: 1, x: outer.left + book.left + x, y: outer.top + book.top + y }] : [] }
+      await until(() => !window.__testTouch, 'Browser did not send the tap')
+    }
+    await until(() => hits().length, 'A fresh tap did not open the saved mark')
+    equal(hits().length, 1)
+    equal(hits()[0].data.annotation.id, 42)
+    equal(hits()[0].data.inlineMarkEditing, true)
+    const pos = hits()[0].data.pos
+    if (Math.abs(pos.top * win.innerHeight - (book.top + line.top)) > 1 ||
+        Math.abs(pos.bottom * win.innerHeight - (book.top + line.bottom)) > 1)
+      throw Error('Mark editor anchor extends beyond the tapped line')
+    equal(win.__calls.filter(call => call.name === 'onClick' || call.name === 'onSelectionEnd').length, 0)
+    // Some WebViews don't synthesize a click after a short touch. The actual
+    // touch sequence must still hit a mark even with search decoration above it.
+    await win.reader.view.addAnnotation({ value: 'foliate-search:' + settled.cfi })
+    const withoutClick = event => event.stopImmediatePropagation()
+    doc.defaultView.addEventListener('click', withoutClick, true)
+    for (const type of ['touchStart', 'touchEnd']) {
+      window.__testTouch = { type, touchPoints: type === 'touchStart'
+        ? [{ id: 1, x: outer.left + book.left + x, y: outer.top + book.top + y }] : [] }
+      await until(() => !window.__testTouch, 'Browser did not send the repeat tap')
+    }
+    await wait(150)
+    doc.defaultView.removeEventListener('click', withoutClick, true)
+    equal(hits().length, 2)
+    await win.reader.view.deleteAnnotation({ value: 'foliate-search:' + settled.cfi })
+    pointer(english.parentElement, 'click', x, line.bottom + 2)
+    equal(hits().length, 3)
+    const nextTop = glyph(next, 2).top
+    if (nextTop <= line.bottom + 3) throw Error('Fixture needs a gap beyond the underline hit area')
+    pointer(english.parentElement, 'click', x, (line.bottom + 3 + nextTop) / 2)
+    equal(hits().length, 3)
+    pointer(english.parentElement, 'click', x, y, 'mouse')
+    equal(hits().length, 4)
+    equal(hits().at(-1).data.inlineMarkEditing, false)
+    win.reader.removeAnnotation(settled.cfi)
+    english.parentElement.style.removeProperty('margin-block-end')
+    win.configureSelection({ eInkMode: false, swipeToTurnPage: false })
+  })
+  await test('a held touch extends the initial word down and up without lifting', async () => {
+    const renderer = win.reader.view.renderer
+    win.clearSelection()
+    await renderer.scrollToAnchor(0)
+    await wait(50)
+    const english = target.parentElement.nextElementSibling.nextElementSibling.firstChild
+    const previous = english.parentElement.previousElementSibling.firstChild
+    const next = english.parentElement.nextElementSibling.firstChild
+    const point = (node, offset) => {
+      const range = doc.createRange()
+      range.setStart(node, offset)
+      range.setEnd(node, offset + 1)
+      const glyph = range.getBoundingClientRect()
+      const book = doc.defaultView.frameElement.getBoundingClientRect()
+      const outer = frame.getBoundingClientRect()
+      return { id: 1, x: outer.left + book.left + (glyph.left + glyph.right) / 2,
+        y: outer.top + book.top + (glyph.top + glyph.bottom) / 2 }
+    }
+    let touchActive = false
+    const sendTouch = async (type, ...touchPoints) => {
+      window.__testTouch = { type, touchPoints }
+      await until(() => !window.__testTouch, 'Browser did not send the touch')
+      touchActive = touchPoints.length > 0
+    }
+    const selectionCalls = () => win.__calls.filter(call => call.name === 'onSelectionEnd')
+    const dragCalls = () => win.__calls.filter(call => call.name === 'onSelectionHandleDrag')
+    const begin = async swipeToTurnPage => {
+      win.configureSelection({ platform: 'android', eInkMode: true, swipeToTurnPage, longPressMode: 'word' })
+      win.__calls.length = 0
+      await sendTouch('touchStart', point(english, 2))
+      await until(() => selectionCalls().length === 1, 'Trusted long press did not select the word')
+      equal(selectionCalls()[0].data.text, 'window')
+      const preview = win.document.querySelector('[data-anx-selection-handles]').shadowRoot.querySelector('#preview')
+      equal(preview.hidden, true)
+      return preview
+    }
+    try {
+      const preview = await begin(true)
+      await sendTouch('touchMove', point(next, 3))
+      await until(() => !preview.hidden, 'The same touch did not start drag preview')
+      await until(() => preview.textContent.includes('下一段检'), 'Preview did not extend down a paragraph')
+      await sendTouch('touchMove', point(previous, 4))
+      await until(() => preview.textContent.includes('这是用于验'), 'Preview did not reverse toward the start')
+      equal(selectionCalls().length, 1)
+      equal(doc.getSelection().getRangeAt(0).toString(), 'window')
+      await sendTouch('touchEnd')
+      const [initial, settled] = selectionCalls().map(call => call.data)
+      equal(selectionCalls().length, 2)
+      equal(settled.text, previous.textContent.slice(4) + 'window')
+      equal(settled.sessionId, initial.sessionId)
+      equal(settled.cfi, win.reader.view.getCFI(content.index, doc.getSelection().getRangeAt(0)))
+      equal(preview.hidden, true)
+      equal(dragCalls().map(call => call.data.phase).join(','), 'start,finish')
+      win.clearSelection()
+      // Cancel a real touch after motion with the flip gesture disabled.
+      const cancelledPreview = await begin(false)
+      await sendTouch('touchMove', point(next, 3))
+      await until(() => !cancelledPreview.hidden, 'No drag preview with swipe-to-turn disabled')
+      await sendTouch('touchCancel')
+      equal(cancelledPreview.hidden, true)
+      equal(doc.getSelection().getRangeAt(0).toString(), 'window')
+      equal(selectionCalls().length, 1)
+      equal(dragCalls().map(call => call.data.phase).join(','), 'start,finish')
+    } finally {
+      // Release a contact even if an assertion failed before the normal end.
+      if (touchActive) await sendTouch('touchCancel')
+      win.clearSelection()
+      win.configureSelection({ eInkMode: false, swipeToTurnPage: false })
+    }
+  })
+  await test('native horizontal panning follows the live swipe preference', async () => {
+    const renderer = win.reader.view.renderer
+    const container = renderer.shadowRoot.getElementById('container')
+    win.clearSelection()
+    await wait(50)
+    const rect = frame.getBoundingClientRect()
+    const pan = async () => {
+      // A trusted wheel event exercises the native scroll path without touchmove.
+      window.__testWheel = { x: rect.left + 500, y: rect.top + 300, deltaX: 240, deltaY: 0 }
+      await until(() => !window.__testWheel, 'Browser did not send the pan')
+      await wait(150)
+    }
+    for (const enabled of [true, false, true]) {
+      win.configureSelection({ swipeToTurnPage: enabled })
+      equal(renderer.getAttribute('swipe-to-turn-page'), String(enabled))
+      await renderer.scrollToAnchor(0)
+      const start = container.scrollLeft
+      await pan()
+      if (enabled) {
+        if (container.scrollLeft <= start) throw Error('Native panning was not restored')
+      } else equal(container.scrollLeft, start)
+    }
+  })
+  await test('four saved styles paint the same multiline range and reopen after changing chapters', verifySavedStyles)
+  await test('a blank-area drag is blocked while a tap still reaches page navigation', async () => {
+    const renderer = win.reader.view.renderer
+    const container = renderer.shadowRoot.getElementById('container')
+    win.configureSelection({ swipeToTurnPage: false })
+    await renderer.scrollToAnchor(0)
+    const start = container.scrollLeft
+    const touch = (type, x) => {
+      const finger = { screenX: x, screenY: 300, clientX: x, clientY: 300 }
+      const event = new win.Event(type, { bubbles: true, cancelable: true })
+      Object.defineProperties(event, {
+        touches: { value: type === 'touchend' ? [] : [finger] },
+        changedTouches: { value: [finger] },
+      })
+      doc.body.dispatchEvent(event)
+      return event
+    }
+    touch('touchstart', 620)
+    equal(touch('touchmove', 420).defaultPrevented, true)
+    touch('touchend', 420)
+    await wait(50)
+    equal(container.scrollLeft, start)
+
+    // The Flutter host maps the click bridge to a page turn in this zone.
+    win.__calls.length = 0
+    doc.body.dispatchEvent(new win.MouseEvent('click', { bubbles: true, clientX: 620, clientY: 300 }))
+    equal(win.__calls.filter(call => call.name === 'onClick').length, 1)
+    await win.nextPage()
+    await until(() => renderer.getContents().some(item => item.doc.body.textContent.includes('下一章')), 'Explicit next-page navigation did not reach the next chapter')
+  })
+  await test('continuous reading still permits native vertical scrolling with swipes off', () => {
+    const renderer = win.reader.view.renderer
+    win.changeStyle({ pageTurnStyle: 'scroll' })
+    equal(renderer.getAttribute('flow'), 'scrolled')
+    equal(win.getComputedStyle(renderer.shadowRoot.getElementById('container')).overflowY, 'auto')
+  })
+  await test('reflow publishes updated reading progress at the same CFI exactly once', async () => {
+    const view = win.reader.view
+    const renderer = view.renderer
+    const { range, section } = view.lastLocation
+    const relocate = size => renderer.dispatchEvent(new win.CustomEvent('relocate', {
+      detail: { reason: 'resize', range, index: section.current, fraction: .2, size },
+    }))
+    const reports = () => win.__calls.filter(call => call.name === 'onRelocated')
+    await wait(100)
+    relocate(.1)
+    const previous = reports().at(-1).data
+    const count = reports().length
+    relocate(.2)
+    equal(reports().length, count + 1)
+    const updated = reports().at(-1).data
+    equal(updated.cfi, previous.cfi)
+    equal(updated.percentage, view.lastLocation.fraction)
+    if (!(updated.percentage > previous.percentage)) throw Error('Visible progress did not advance after reflow')
+    relocate(.2)
+    equal(reports().length, count + 1)
+  })
+  async function verifySavedStyles() {
+    const step = phase => { document.querySelector('#results').dataset.phase = phase }
+    const { view } = win.reader
+    const renderer = view.renderer
+    const current = () => renderer.getContents()[0]
+    win.changeStyle({ pageTurnStyle: 'noAnimation', eInkMode: true })
+    win.configureSelection({ platform: 'android', eInkMode: true, swipeToTurnPage: true, longPressMode: 'character' })
+    await renderer.scrollToAnchor(0)
+    const initial = current()
+    const first = initial.doc.querySelector('p').firstChild
+    const last = first.parentElement.nextElementSibling.firstChild
+    const range = initial.doc.createRange()
+    range.setStart(first, 2)
+    range.setEnd(last, 9)
+    const cfi = view.getCFI(initial.index, range)
+    const note = range.toString()
+    const annotation = { id: 43, value: cfi, color: '#66CCFF', note }
+    const glyph = node => {
+      const glyphRange = node.ownerDocument.createRange()
+      glyphRange.setStart(node, 4)
+      glyphRange.setEnd(node, 5)
+      return glyphRange.getBoundingClientRect()
+    }
+    for (const [type, shape, attribute, value] of [
+      ['underline', 'rect', 'fill', '#000000'],
+      ['underline.dashed', 'line', 'stroke-dasharray', '5 3.75'],
+      ['underline.wavy', 'path', 'stroke', '#000000'],
+      ['highlight', 'rect', 'fill', '#000000'],
+    ]) {
+      step(`paint ${type}`)
+      win.addAnnotation({ ...annotation, type })
+      const svg = initial.overlayer.element
+      const group = await until(() => svg.children.length === 1 &&
+        svg.firstChild?.firstChild?.localName === shape && svg.firstChild?.getAttribute(attribute) === value &&
+        (type !== 'highlight' || Boolean(svg.firstChild.style.opacity)), `Missing painted ${type}`)
+      equal(group, true)
+      if (svg.firstChild.children.length < 2) throw Error('Mark did not span both lines')
+      const firstShape = svg.firstChild.firstChild
+      if (type === 'highlight' && Number(firstShape.getAttribute('height')) <= 2.5)
+        throw Error('Highlight rendered as a stroke instead of a text-sized background')
+      if (type === 'underline.wavy' && !firstShape.getAttribute('d').includes('Q'))
+        throw Error('Missing wave geometry')
+    }
+    step('turn to next chapter')
+    await renderer.goTo({ index: initial.index + 1 })
+    equal(current().index, initial.index + 1)
+    step('reload first chapter')
+    await renderer.goTo({ index: initial.index })
+    step('tap restored annotation')
+    const restored = current()
+    if (initial.doc === restored.doc) throw Error('Expected a newly loaded chapter document')
+    await until(() => restored.overlayer.element.querySelector('g rect'), 'Lost mark on returning to chapter')
+    const firstRestored = restored.doc.querySelector('p').firstChild
+    const lastRestored = firstRestored.parentElement.nextElementSibling.firstChild
+    content = restored
+    doc = restored.doc
+    target = firstRestored
+    const sendTouch = async (type, ...touchPoints) => {
+      window.__testTouch = { type, touchPoints }
+      await until(() => !window.__testTouch, `Browser did not send ${type}`)
+    }
+    const at = node => {
+      const line = glyph(node)
+      const book = restored.doc.defaultView.frameElement.getBoundingClientRect()
+      const outer = frame.getBoundingClientRect()
+      return { id: 1, x: outer.left + book.left + (line.left + line.right) / 2,
+        y: outer.top + book.top + (line.top + line.bottom) / 2 }
+    }
+    const hits = () => win.__calls.filter(call => call.name === 'onAnnotationClick')
+    win.__calls.length = 0
+    for (const [i, node] of [firstRestored, lastRestored].entries()) {
+      await sendTouch('touchStart', at(node))
+      await sendTouch('touchEnd')
+      await until(() => hits().length === i + 1, 'Restored marked line did not reopen')
+      const hit = hits().at(-1).data
+      equal(hit.annotation.id, annotation.id)
+      equal(hit.annotation.type, 'highlight')
+      equal(hit.inlineMarkEditing, true)
+    }
+    await sendTouch('touchStart', at(firstRestored))
+    try {
+      await until(() => win.__calls.some(call => call.name === 'onSelectionEnd'),
+        'Marked text did not respond to long press selection')
+    } finally {
+      await sendTouch('touchEnd')
+    }
+    await wait(100)
+    if (hits().length !== 2) throw Error('A long press opened the mark editor')
+    win.clearSelection()
+    await wait(100)
+    const point = at(firstRestored)
+    await sendTouch('touchStart', point)
+    await sendTouch('touchMove', { ...point, y: point.y + 30 })
+    await sendTouch('touchEnd')
+    await wait(100)
+    if (hits().length !== 2) throw Error('A swipe opened the mark editor')
+    win.reader.removeAnnotation(cfi)
+    win.changeStyle({ eInkMode: false })
+    win.configureSelection({ eInkMode: false })
+  }
   win?.disposeReader?.()
   frame.remove()
   document.querySelector('#results').textContent = JSON.stringify({

@@ -1,10 +1,14 @@
+import 'package:anx_reader/l10n/generated/L10n.dart';
 import 'package:anx_reader/page/device_desktop/desktop_strings.dart';
 import 'package:anx_reader/page/device_desktop/device_eink_page.dart';
 import 'package:anx_reader/page/device_desktop/device_wifi_sleep_page.dart';
 import 'package:anx_reader/page/home_page/settings_page.dart';
+import 'package:anx_reader/page/settings_page/ai.dart';
+import 'package:anx_reader/page/settings_page/wireless_transfer.dart';
 import 'package:anx_reader/page/wallpaper/wallpaper_workshop_page.dart';
 import 'package:anx_reader/service/device_desktop/device_desktop_controller.dart';
 import 'package:anx_reader/service/device_desktop/device_platform.dart';
+import 'package:anx_reader/utils/env_var.dart';
 import 'package:flutter/material.dart';
 
 class DeviceDesktopSettingsPage extends StatefulWidget {
@@ -74,6 +78,13 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
         builder: (_) => const WallpaperWorkshopPage(),
       ));
 
+  void _openSettings(BuildContext context, Widget page) {
+    final themedPage = InheritedTheme.captureAll(context, page);
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => themedPage,
+    ));
+  }
+
   Future<void> _toggleDesktop(bool value) async {
     if (!value) {
       final confirmed = await showDialog<bool>(
@@ -131,6 +142,35 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
                         context, '点击选择 Anx Reader', 'Choose Anx Reader')),
                 onTap: _busy ? null : () => _run(platform.requestDefaultHome),
               ),
+            const Divider(),
+            _heading(context, '传书与阅读', 'Transfer & reading'),
+            ListTile(
+              leading: const Icon(Icons.wifi_tethering),
+              title: Text(L10n.of(context).settingsWirelessTransfer),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _openSettings(context, const WirelessTransferPage()),
+            ),
+            if (EnvVar.enableAIFeature)
+              ListTile(
+                leading: const Icon(Icons.auto_awesome),
+                title: Text(L10n.of(context).settingsAi),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openSettings(
+                  context,
+                  Scaffold(
+                    appBar: AppBar(title: Text(L10n.of(context).settingsAi)),
+                    body: const SafeArea(top: false, child: AISettings()),
+                  ),
+                ),
+              ),
+            ListTile(
+              leading: const Icon(Icons.menu_book_outlined),
+              title: Text(
+                  desktopText(context, '阅读与同步设置', 'Reading & sync settings')),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _openSettings(
+                  context, const SettingsPage(showTransferAndAi: false)),
+            ),
             const Divider(),
             _heading(context, '壁纸与屏保', 'Wallpapers & screensaver'),
             ListTile(
@@ -282,15 +322,6 @@ class _DeviceDesktopSettingsPageState extends State<DeviceDesktopSettingsPage>
                     : () =>
                         _run(() => platform.openSystemSettings(destination)),
               ),
-            const Divider(),
-            ListTile(
-              leading: const Icon(Icons.menu_book_outlined),
-              title: Text(
-                  desktopText(context, '阅读与同步设置', 'Reading & sync settings')),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(
-                  builder: (_) => const SettingsPage())),
-            ),
             if (_error != null)
               Padding(
                   padding: const EdgeInsets.all(12),

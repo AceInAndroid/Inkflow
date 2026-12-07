@@ -469,6 +469,8 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     final action = readingAgentRuntime.state.lastAgentAction;
     if (action == null || action.id == _lastReadingAgentSnackActionId) return;
     _lastReadingAgentSnackActionId = action.id;
+    // Manual annotations already have a dedicated selection undo bar.
+    if (action.isManualAnnotation) return;
     if (aiWorkspaceController.visible &&
         aiWorkspaceController.surface == AiWorkspaceSurface.assistant) {
       return;
@@ -1271,7 +1273,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         aiWorkspaceController.selectionBusy) {
       return;
     }
-    final operationFailed = L10n.of(context).selectionOperationFailed;
+    final l = L10n.of(context);
     final revision = aiWorkspaceController.selectionPanelRevision;
     aiWorkspaceController.setSelectionFeedback(busy: true);
     bool current() =>
@@ -1286,13 +1288,19 @@ class ReadingPageState extends ConsumerState<ReadingPage>
       if (!current()) return;
       final note = await AgentActionService().readAnnotation(id);
       if (!current()) return;
-      if (note == null) throw StateError('Annotation unavailable');
+      if (note == null || note.bookId != _book.id) throw AnnotationConflict();
       aiWorkspaceController.selectionEditingAnnotation = note;
       aiWorkspaceController.selectionNoteDraft = note.readerNote ?? '';
       aiWorkspaceController.setSelectionFeedback();
+    } on AnnotationConflict {
+      if (current()) {
+        aiWorkspaceController.setSelectionFeedback(
+            error: l.selectionMarkConflict);
+      }
     } catch (_) {
       if (current()) {
-        aiWorkspaceController.setSelectionFeedback(error: operationFailed);
+        aiWorkspaceController.setSelectionFeedback(
+            error: l.selectionOperationFailed);
       }
     }
   }
@@ -1456,7 +1464,9 @@ class ReadingPageState extends ConsumerState<ReadingPage>
   Future<void> _saveSelectionAnnotation(
       {SelectionSnapshot? source,
       int? annotationId,
-      bool delete = false}) async {
+      bool delete = false,
+      String? markType,
+      String? markColor}) async {
     source ??= aiWorkspaceController.selectionTarget ??
         aiWorkspaceController.selection;
     if (source == null ||
@@ -1466,11 +1476,19 @@ class ReadingPageState extends ConsumerState<ReadingPage>
       return;
     }
     final snapshot = source;
+    final revision = aiWorkspaceController.selectionPanelRevision;
+    final panel = aiWorkspaceController.selectionPanelPage;
+    bool current() =>
+        mounted &&
+        aiWorkspaceController.selectionPanelRevision == revision &&
+        (aiWorkspaceController.selectionTarget ??
+                aiWorkspaceController.selection) ==
+            snapshot;
     final id = annotationId ??
         aiWorkspaceController.selectionTargetAnnotationId ??
         aiWorkspaceController.selectionAnnotationId;
     final editor = aiWorkspaceController.selectionEditingAnnotation;
-    if (id != null && editor == null) {
+    if ((delete && id == null) || (id != null && editor?.id != id)) {
       aiWorkspaceController.setSelectionFeedback(
           error: L10n.of(context).selectionOperationFailed);
       return;
@@ -1481,28 +1499,33 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     final href = aiWorkspaceController.selectionTarget == snapshot
         ? aiWorkspaceController.selectionTargetChapterHref
         : epubPlayerKey.currentState?.chapterHref;
-    final type = aiWorkspaceController.selectionStyleType ??
-        editor?.type ??
-        Prefs().annotationType;
+    final type = markType ?? aiWorkspaceController.selectionMarkType;
     final color = Prefs().eInkMode
         ? editor?.color ?? '000000'
-        : aiWorkspaceController.selectionStyleColor ??
+        : markColor ??
+            aiWorkspaceController.selectionStyleColor ??
             editor?.color ??
             Prefs().annotationColor;
     final body =
         aiWorkspaceController.selectionPanelPage == SelectionPanelPage.note
             ? aiWorkspaceController.selectionNoteDraft
             : null;
+    final inline =
+        aiWorkspaceController.selectionSupportsMarkEditing && panel == null;
+    final editingInline = aiWorkspaceController.selectionEditsMark;
+    final l = L10n.of(context);
     aiWorkspaceController.setSelectionFeedback(busy: true);
     try {
       await _ensureReadingSession();
-      if (!mounted) return;
+      if (!current()) return;
       final service = AgentActionService();
       final mutation = delete && id != null
           ? await service.deleteManualAnnotation(
               bookId: _book.id,
               annotationId: id,
-              expectedUpdatedAt: editor?.updateTime)
+              expectedUpdatedAt: editor?.updateTime,
+              thoughtProgress: snapshot.visibleFromProgress,
+              requireVerifiedThought: editingInline)
           : await service.saveManualAnnotation(
               bookId: _book.id,
               text: snapshot.text,
@@ -1513,6 +1536,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
               type: type,
               readerNote: body,
               annotationId: id,
+              styleOnly: editingInline && panel == null,
               preserveExistingColor: Prefs().eInkMode,
               sourceProgress:
                   snapshot.sourceProgress ?? _visibleReadingProgress,
@@ -1520,15 +1544,22 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                   snapshot.visibleFromProgress ?? _visibleReadingProgress,
               expectedUpdatedAt: editor?.updateTime);
       if (!mounted) return;
-      if (!delete) {
+      if (!delete && !editingInline) {
         Prefs().annotationType = type;
         if (!Prefs().eInkMode) Prefs().annotationColor = color;
       }
-      if (aiWorkspaceController.selection?.sessionId == snapshot.sessionId &&
-          aiWorkspaceController.selection?.revision == snapshot.revision) {
-        finishSelection();
+      _bookMaterials = _loadBookMaterials();
+      if (!current()) return;
+      if (!delete &&
+          inline &&
+          aiWorkspaceController.applySavedMark(snapshot, mutation.value)) {
+        if (id == null) {
+          epubPlayerKey.currentState?.promoteSelectionToMark(snapshot);
+        }
+      } else {
+        if (aiWorkspaceController.selection == snapshot) finishSelection();
+        aiWorkspaceController.setSelectionFeedback();
       }
-      aiWorkspaceController.setSelectionFeedback();
       aiWorkspaceController.setSelectionUndo(() async {
         if (aiWorkspaceController.selectionBusy) return;
         aiWorkspaceController.setSelectionFeedback(busy: true);
@@ -1537,6 +1568,23 @@ class ReadingPageState extends ConsumerState<ReadingPage>
           if (!mounted) return;
           if (result == UndoResult.undone ||
               result == UndoResult.alreadyUndone) {
+            if (aiWorkspaceController.selection == snapshot &&
+                aiWorkspaceController.selectionAnnotationId ==
+                    mutation.value.id) {
+              final restored =
+                  mutation.action.beforeSnapshot?['annotation'] == null ||
+                          mutation.value.id == null
+                      ? null
+                      : await service.readAnnotation(mutation.value.id!);
+              if (!mounted) return;
+              if (aiWorkspaceController.selection == snapshot) {
+                if (restored == null) {
+                  finishSelection();
+                } else {
+                  aiWorkspaceController.applySavedMark(snapshot, restored);
+                }
+              }
+            }
             aiWorkspaceController.clearSelectionUndo();
           } else {
             aiWorkspaceController.selectionUndoFailed = true;
@@ -1547,14 +1595,72 @@ class ReadingPageState extends ConsumerState<ReadingPage>
         } finally {
           if (mounted) aiWorkspaceController.setSelectionFeedback();
         }
-      });
-      _bookMaterials = _loadBookMaterials();
+      }, deleted: delete && editingInline);
+    } on AnnotationConflict {
+      if (current()) {
+        aiWorkspaceController.selectionEditingAnnotation = null;
+        aiWorkspaceController.setSelectionFeedback(
+            error: l.selectionMarkConflict);
+      }
+    } on AnnotationThoughtUnverified {
+      if (current()) {
+        aiWorkspaceController.setSelectionFeedback(
+            error: l.selectionThoughtUnverified);
+      }
     } catch (_) {
-      if (mounted) {
+      if (current()) {
         aiWorkspaceController.setSelectionFeedback(
             error: L10n.of(context).selectionOperationFailed);
       }
     }
+  }
+
+  Future<void> changeInlineMarkStyle(String? type, [String? color]) async {
+    final editor = aiWorkspaceController.selectionEditingAnnotation;
+    if (!aiWorkspaceController.selectionEditsMark ||
+        editor == null ||
+        aiWorkspaceController.selectionPanelPage != null ||
+        (color != null && Prefs().eInkMode) ||
+        ((type == null || editor.type == type) &&
+            (color == null ||
+                editor.color.toUpperCase() == color.toUpperCase()))) {
+      return;
+    }
+    await _saveSelectionAnnotation(markType: type, markColor: color);
+  }
+
+  Future<void> deleteSelectedMark() async {
+    final workspace = aiWorkspaceController;
+    if (!workspace.selectionEditsMark) {
+      await _saveSelectionAnnotation(delete: true);
+      return;
+    }
+    final editor = workspace.selectionEditingAnnotation;
+    if (editor == null || workspace.selectionBusy) return;
+    if (editor.readerNote?.trim().isNotEmpty == true) {
+      final revision = workspace.selectionPanelRevision;
+      final l = L10n.of(context);
+      workspace.setSelectionFeedback(busy: true);
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l.selectionDeleteMark),
+          content: Text(l.selectionDeleteKeepThought),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(l.commonCancel)),
+            TextButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(l.selectionDeleteMark)),
+          ],
+        ),
+      );
+      if (!mounted || workspace.selectionPanelRevision != revision) return;
+      workspace.setSelectionFeedback();
+      if (confirmed != true) return;
+    }
+    await _saveSelectionAnnotation(delete: true);
   }
 
   void _returnToSelection() {
@@ -1565,7 +1671,11 @@ class ReadingPageState extends ConsumerState<ReadingPage>
     if (selection != null) {
       final id = aiWorkspaceController.selectionAnnotationId;
       if (id != null) loadSelectionAnnotation(selection, id);
-      epubPlayerKey.currentState?.restoreSelection(selection.cfi);
+      if (aiWorkspaceController.selectionEditsMark) {
+        epubPlayerKey.currentState?.setSelectionClearLocked(false);
+      } else {
+        epubPlayerKey.currentState?.restoreSelection(selection.cfi);
+      }
     }
   }
 
@@ -3450,7 +3560,7 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                     offline: aiWorkspaceController.selectionOffline,
                     onAction: handleSelectionAction,
                     onSave: () => _saveSelectionAnnotation(),
-                    onDelete: () => _saveSelectionAnnotation(delete: true),
+                    onDelete: deleteSelectedMark,
                     onStyle: () => openSelectionPanel(SelectionPanelPage.style),
                     onSearch: (engine) async {
                       final target = aiWorkspaceController.selectionTarget;
@@ -4234,7 +4344,12 @@ class ReadingPageState extends ConsumerState<ReadingPage>
                                               .selectionUndoFailed
                                           ? L10n.of(context)
                                               .selectionUndoConflict
-                                          : L10n.of(context).selectionSaved)),
+                                          : aiWorkspaceController
+                                                  .selectionUndoDeleted
+                                              ? L10n.of(context)
+                                                  .selectionMarkDeleted
+                                              : L10n.of(context)
+                                                  .selectionSaved)),
                                   TextButton(
                                       onPressed: aiWorkspaceController
                                                   .selectionBusy ||

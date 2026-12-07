@@ -1,7 +1,13 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:anx_reader/models/wallpaper_document.dart';
+import 'package:anx_reader/page/wallpaper/online_wallpapers_page.dart';
+import 'package:anx_reader/page/wallpaper/standby_rotation_page.dart';
+import 'package:anx_reader/page/wallpaper/workshop_ui.dart';
 import 'package:anx_reader/service/device_desktop/device_platform.dart';
+import 'package:anx_reader/service/wallpaper/builtin_wallpapers.dart';
+import 'package:anx_reader/service/wallpaper/online_wallpapers.dart';
 import 'package:anx_reader/service/wallpaper/wallpaper_renderer.dart';
 import 'package:anx_reader/service/wallpaper/wallpaper_store.dart';
 import 'package:file_picker/file_picker.dart';
@@ -10,10 +16,13 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:share_plus/share_plus.dart';
 
+String _newDocumentId() => DateTime.now().microsecondsSinceEpoch.toString();
+
 String _templateName(WallpaperTemplate template) => switch (template) {
       WallpaperTemplate.badge => '工牌',
       WallpaperTemplate.calligraphy => '毛笔书法',
       WallpaperTemplate.poster => '开机海报',
+      WallpaperTemplate.photo => '全屏图片',
     };
 
 class WallpaperWorkshopPage extends StatefulWidget {
@@ -23,16 +32,45 @@ class WallpaperWorkshopPage extends StatefulWidget {
   State<WallpaperWorkshopPage> createState() => _WallpaperWorkshopPageState();
 }
 
-class _WallpaperWorkshopPageState extends State<WallpaperWorkshopPage> {
+class _WallpaperWorkshopPageState extends State<WallpaperWorkshopPage>
+    with WidgetsBindingObserver {
+  final _device = DevicePlatform.instance;
+  late final StreamSubscription<void> _rotationChanges;
   WallpaperStore? _store;
   List<WallpaperDocument> _drafts = [];
   List<WallpaperArtwork> _gallery = [];
   String? _error;
+  bool _rotationSupported = false;
+  StandbyRotationStatus? _rotation;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _rotationChanges =
+        _device.standbyRotationChanges.listen((_) => _loadRotation());
     _load();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _rotationChanges.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _loadRotation();
+  }
+
+  Future<void> _loadRotation() async {
+    if (!_rotationSupported) return;
+    StandbyRotationStatus? rotation;
+    try {
+      rotation = await _device.getStandbyRotation();
+    } on PlatformException {/* The settings page exposes the error. */}
+    if (mounted) setState(() => _rotation = rotation);
   }
 
   Future<void> _load() async {
@@ -47,142 +85,382 @@ class _WallpaperWorkshopPageState extends State<WallpaperWorkshopPage> {
         _gallery = gallery;
         _error = null;
       });
+      if (!_rotationSupported) {
+        try {
+          final capabilities = await _device.getCapabilities();
+          if (!mounted) return;
+          setState(() => _rotationSupported =
+              capabilities['standbyRotationSupported'] == true);
+        } on PlatformException {/* Do not block the offline gallery. */}
+      }
+      await _loadRotation();
     } catch (error) {
       if (mounted) setState(() => _error = '无法读取本机作品：$error');
     }
   }
 
   Future<void> _edit(WallpaperDocument document) async {
-    await Navigator.of(context).push(MaterialPageRoute<void>(
-        builder: (_) =>
-            _WallpaperEditorPage(document: document, store: _store!)));
+    await _open(
+        (_) => _WallpaperEditorPage(document: document, store: _store!));
+  }
+
+  Future<void> _open(WidgetBuilder builder) async {
+    await Navigator.of(context).push(workshopRoute(builder));
     await _load();
   }
 
-  @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('壁纸工坊'), actions: [
-          IconButton(
-              tooltip: '字体许可',
-              icon: const Icon(Icons.info_outline),
-              onPressed: () async {
-                final license = await rootBundle
-                    .loadString('assets/fonts/MaShanZheng-OFL.txt');
-                if (!context.mounted) return;
-                showDialog<void>(
-                    context: context,
-                    builder: (context) => AlertDialog(
-                          title: const Text('马善政字体 · SIL OFL 1.1'),
-                          content: SingleChildScrollView(
-                              child: SelectableText(license)),
-                          actions: [
-                            TextButton(
-                                onPressed: () => Navigator.pop(context),
-                                child: const Text('关闭'))
-                          ],
-                        ));
-              }),
-        ]),
-        body: _error != null
-            ? Center(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(_error!),
-                TextButton(onPressed: _load, child: const Text('重试')),
-              ]))
-            : _store == null
-                ? const Center(child: CircularProgressIndicator())
-                : ListView(padding: const EdgeInsets.all(24), children: [
-                    const Text('制作一张属于自己的屏保',
-                        style: TextStyle(
-                            fontSize: 26, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    const Text('文字、照片和字体都保存在本机，断网也可以制作。'),
-                    const SizedBox(height: 24),
-                    ...WallpaperTemplate.values.map((template) => Card(
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                              side: const BorderSide(),
-                              borderRadius: BorderRadius.circular(8)),
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                                horizontal: 20, vertical: 12),
-                            leading: Icon(switch (template) {
-                              WallpaperTemplate.badge => Icons.badge_outlined,
-                              WallpaperTemplate.calligraphy =>
-                                Icons.brush_outlined,
-                              WallpaperTemplate.poster => Icons.image_outlined,
-                            }),
-                            title: Text(_templateName(template)),
-                            subtitle: Text(switch (template) {
-                              WallpaperTemplate.badge => '姓名、照片与单位，作为桌上的电子工牌',
-                              WallpaperTemplate.calligraphy => '横书或竖排，配上落款与印章',
-                              WallpaperTemplate.poster => '标题、图片与留白，导出开机画面素材',
-                            }),
-                            trailing: const Icon(Icons.chevron_right),
-                            onTap: () => _edit(WallpaperDocument(
-                              id: DateTime.now()
-                                  .microsecondsSinceEpoch
-                                  .toString(),
-                              template: template,
-                              title: template == WallpaperTemplate.calligraphy
-                                  ? '宁静致远'
-                                  : '读书，遇见更大的世界',
-                              name: '你的名字',
-                              company: '你的单位',
-                              role: '职位',
-                            )),
-                          ),
-                        )),
-                    const SizedBox(height: 24),
-                    const Text('本机草稿',
-                        style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold)),
-                    if (_drafts.isEmpty)
-                      const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16),
-                          child: Text('保存的草稿会显示在这里。')),
-                    ..._drafts.map((document) => ListTile(
-                          title: Text(
-                              document.template == WallpaperTemplate.badge
-                                  ? document.name
-                                  : document.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
-                          subtitle: Text(_templateName(document.template)),
-                          trailing: const Icon(Icons.edit_outlined),
-                          onTap: () => _edit(document),
-                        )),
-                    const Divider(height: 40),
-                    const Text('已生成作品',
-                        style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold)),
-                    if (_gallery.isEmpty)
-                      const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16),
-                          child: Text('生成预览后，作品会保存在这里。')),
-                    ..._gallery.map((artwork) => ListTile(
-                          leading: Image.file(File(artwork.path),
-                              width: 48,
-                              height: 64,
-                              fit: BoxFit.contain,
-                              errorBuilder: (_, __, ___) =>
-                                  const Icon(Icons.broken_image_outlined)),
-                          title: Text(
-                              artwork.document.template ==
-                                      WallpaperTemplate.badge
-                                  ? artwork.document.name
-                                  : artwork.document.title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis),
-                          subtitle: Text(
-                              '${artwork.document.width} × ${artwork.document.height} · ${artwork.createdAt.toLocal().toString().substring(0, 16)}'),
-                          onTap: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                  builder: (_) =>
-                                      _WallpaperPreviewPage(artwork: artwork))),
-                        )),
-                  ]),
+  Widget _preview(WallpaperArtwork artwork,
+          [WorkshopPreviewControls? controls]) =>
+      _WallpaperPreviewPage(
+          artwork: artwork, store: _store!, controls: controls);
+
+  Future<void> _importPortraits() async {
+    try {
+      final selected = await FilePicker.platform.pickFiles(
+          allowMultiple: true,
+          type: FileType.custom,
+          allowedExtensions: ['png']);
+      if (!mounted || selected == null) return;
+      final result = await _store!
+          .importPortraits(selected.paths.whereType<String>().toList());
+      await _load();
+      if (!mounted) return;
+      final skipped = selected.files.length - result.imported;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(
+              '已导入 ${result.imported} 张${skipped == 0 ? '' : '，跳过 $skipped 张（限 1440 × 1920 PNG）'}')));
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('导入失败：$error')));
+      }
+    }
+  }
+
+  ListTile _row(IconData icon, String title, VoidCallback onTap,
+          {String? detail, Widget? leading}) =>
+      ListTile(
+        leading: leading ?? Icon(icon),
+        title: Text(title),
+        subtitle: detail == null ? null : Text(detail),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
       );
+
+  void _new() => _open((_) => WorkshopSurface(
+        child: Scaffold(
+          appBar: AppBar(title: const Text('新建壁纸')),
+          body: ListView(padding: const EdgeInsets.all(16), children: [
+            WorkshopSection(title: '模板', rows: [
+              for (final template in WallpaperTemplate.values)
+                _row(
+                    switch (template) {
+                      WallpaperTemplate.badge => Icons.badge_outlined,
+                      WallpaperTemplate.calligraphy => Icons.brush_outlined,
+                      WallpaperTemplate.poster => Icons.image_outlined,
+                      WallpaperTemplate.photo => Icons.crop_portrait_outlined,
+                    },
+                    _templateName(template),
+                    () => _edit(WallpaperDocument(
+                          id: _newDocumentId(),
+                          template: template,
+                          title: switch (template) {
+                            WallpaperTemplate.calligraphy => '宁静致远',
+                            WallpaperTemplate.photo => '我的壁纸',
+                            _ => '读书，遇见更大的世界',
+                          },
+                          border: template != WallpaperTemplate.photo,
+                          name: '你的名字',
+                          company: '你的单位',
+                          role: '职位',
+                        ))),
+            ]),
+          ]),
+        ),
+      ));
+
+  void _license(BuildContext context) async {
+    final license =
+        await rootBundle.loadString('assets/fonts/MaShanZheng-OFL.txt');
+    if (!context.mounted) return;
+    showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+              title: const Text('马善政字体 · SIL OFL 1.1'),
+              content: SingleChildScrollView(child: SelectableText(license)),
+              actions: [
+                TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('关闭'))
+              ],
+            ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rotation = _rotation;
+    final current = rotation?.current;
+    return WorkshopSurface(
+        child: Builder(
+            builder: (context) => Scaffold(
+                  appBar: AppBar(title: const Text('壁纸工坊'), actions: [
+                    IconButton(
+                        tooltip: '字体许可',
+                        icon: const Icon(Icons.info_outline),
+                        onPressed: () => _license(context)),
+                  ]),
+                  body: _error != null
+                      ? Center(
+                          child:
+                              Column(mainAxisSize: MainAxisSize.min, children: [
+                          Text(_error!),
+                          TextButton(onPressed: _load, child: const Text('重试')),
+                        ]))
+                      : _store == null
+                          ? const Center(child: Text('正在读取…'))
+                          : ListView(
+                              padding: const EdgeInsets.all(16),
+                              children: [
+                                  if (_rotationSupported)
+                                    WorkshopSection(title: '待机壁纸', rows: [
+                                      _row(
+                                          Icons.wallpaper_outlined,
+                                          '随机待机壁纸',
+                                          () => _open((_) =>
+                                              StandbyRotationPage(
+                                                  store: _store!)),
+                                          leading: SizedBox(
+                                              width: 36,
+                                              child: WorkshopThumbnail(
+                                                  current?.path)),
+                                          detail: rotation == null
+                                              ? '状态未读取'
+                                              : '${rotation.uncertain ? '当前壁纸未核实' : rotation.enabled ? (rotation.error == null ? '随机轮换' : '轮换已暂停') : '固定壁纸'} · ${rotation.images.length} 张'
+                                                  '${current == null ? '' : '\n${current.title}'}'),
+                                    ]),
+                                  WorkshopSection(title: '图库', rows: [
+                                    _row(
+                                        Icons.photo_library_outlined,
+                                        '本机作品',
+                                        () =>
+                                            _open((_) => LocalWallpaperGallery(
+                                                  store: _store!,
+                                                  rotationSupported:
+                                                      _rotationSupported,
+                                                  preview: _preview,
+                                                  onImport: _importPortraits,
+                                                )),
+                                        detail: '${_gallery.length} 张'),
+                                    _row(
+                                        Icons.collections_outlined,
+                                        '内置墨水屏壁纸',
+                                        () => _open((_) =>
+                                            _BuiltinWallpapersPage(
+                                                store: _store!))),
+                                    _row(
+                                        Icons.cloud_download_outlined,
+                                        '在线壁纸',
+                                        () => _open((_) => OnlineWallpapersPage(
+                                            store: _store!,
+                                            library: OnlineWallpapers(),
+                                            buildLocalPreview: _preview))),
+                                  ]),
+                                  WorkshopSection(title: '创作', rows: [
+                                    _row(Icons.add, '新建壁纸', _new),
+                                    _row(
+                                        Icons.edit_outlined,
+                                        '本机草稿',
+                                        () => _open(
+                                            (_) => _DraftsPage(store: _store!)),
+                                        detail: '${_drafts.length} 份'),
+                                  ]),
+                                ]),
+                )));
+  }
+}
+
+class _DraftsPage extends StatefulWidget {
+  const _DraftsPage({required this.store});
+  final WallpaperStore store;
+
+  @override
+  State<_DraftsPage> createState() => _DraftsPageState();
+}
+
+class _DraftsPageState extends State<_DraftsPage> {
+  late var _drafts = widget.store.drafts();
+
+  @override
+  Widget build(BuildContext context) => WorkshopSurface(
+          child: Scaffold(
+        appBar: AppBar(title: const Text('本机草稿')),
+        body: FutureBuilder<List<WallpaperDocument>>(
+            future: _drafts,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return Center(
+                    child: TextButton(
+                        onPressed: () =>
+                            setState(() => _drafts = widget.store.drafts()),
+                        child: const Text('无法读取草稿 · 重试')));
+              }
+              final items = snapshot.data;
+              if (items == null) return const Center(child: Text('正在读取…'));
+              if (items.isEmpty) return const Center(child: Text('暂无草稿'));
+              return ListView.separated(
+                padding: const EdgeInsets.all(16),
+                itemCount: items.length,
+                separatorBuilder: (_, __) => const Divider(height: 1),
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  return ListTile(
+                    title: Text(item.template == WallpaperTemplate.badge
+                        ? item.name
+                        : item.title),
+                    subtitle: Text(_templateName(item.template)),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () async {
+                      await Navigator.of(context).push(workshopRoute((_) =>
+                          _WallpaperEditorPage(
+                              document: item, store: widget.store)));
+                      if (mounted) {
+                        setState(() => _drafts = widget.store.drafts());
+                      }
+                    },
+                  );
+                },
+              );
+            }),
+      ));
+}
+
+class _BuiltinWallpapersPage extends StatefulWidget {
+  const _BuiltinWallpapersPage({required this.store});
+  final WallpaperStore store;
+
+  @override
+  State<_BuiltinWallpapersPage> createState() => _BuiltinWallpapersPageState();
+}
+
+class _BuiltinWallpapersPageState extends State<_BuiltinWallpapersPage> {
+  late final _catalog = BuiltinWallpaper.load();
+  String? _category;
+  bool _opening = false;
+
+  Future<void> _open(List<BuiltinWallpaper> items, int index) async {
+    if (_opening) return;
+    setState(() => _opening = true);
+    try {
+      final store = widget.store;
+      final staged = <int, WallpaperArtwork>{
+        index: await store.stageBuiltin(items[index]),
+      };
+      if (!mounted) return;
+      Future<bool> stage(int next) async {
+        staged[next] = await store.stageBuiltin(items[next]);
+        return true;
+      }
+
+      await Navigator.of(context)
+          .push(workshopRoute((_) => WorkshopPreviewPager(
+                initialIndex: index,
+                count: items.length,
+                prepare: (next) =>
+                    staged.containsKey(next) ? null : stage(next),
+                builder: (current, controls, switching) =>
+                    _WallpaperPreviewPage(
+                  artwork: staged[current]!,
+                  store: store,
+                  controls: controls,
+                  switching: switching,
+                ),
+              )));
+    } catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('无法打开壁纸：$error')));
+      }
+    } finally {
+      if (mounted) setState(() => _opening = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => WorkshopSurface(
+          child: Scaffold(
+        appBar: AppBar(title: const Text('内置墨水屏壁纸')),
+        body: FutureBuilder<List<BuiltinWallpaper>>(
+          future: _catalog,
+          builder: (context, snapshot) {
+            final items = snapshot.data;
+            if (snapshot.hasError) return const Center(child: Text('无法读取内置壁纸'));
+            if (items == null) {
+              return const Center(child: Text('正在读取…'));
+            }
+            final filtered = items
+                .where(
+                    (item) => _category == null || item.category == _category)
+                .toList();
+            return Column(children: [
+              Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                  child: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final category in <String?>{
+                        null,
+                        ...items.map((item) => item.category)
+                      })
+                        ChoiceChip(
+                            label: Text(category ?? '全部'),
+                            selected: category == _category,
+                            onSelected: (_) =>
+                                setState(() => _category = category)),
+                    ],
+                  )),
+              Expanded(
+                  child: GridView.builder(
+                padding: const EdgeInsets.all(16),
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 240,
+                    childAspectRatio: .64,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12),
+                itemCount: filtered.length,
+                itemBuilder: (context, index) {
+                  final item = filtered[index];
+                  return Card(
+                    margin: EdgeInsets.zero,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(6),
+                        side: BorderSide(
+                            color: Theme.of(context).colorScheme.outline)),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: _opening ? null : () => _open(filtered, index),
+                      child: Column(children: [
+                        Flexible(
+                            child: AspectRatio(
+                                aspectRatio: 3 / 4,
+                                child: Image.asset(item.asset,
+                                    fit: BoxFit.contain,
+                                    cacheWidth: 360,
+                                    errorBuilder: (_, __, ___) => const Icon(
+                                        Icons.broken_image_outlined)))),
+                        Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Text(item.title,
+                                maxLines: 1, overflow: TextOverflow.ellipsis)),
+                      ]),
+                    ),
+                  );
+                },
+              )),
+            ]);
+          },
+        ),
+      ));
 }
 
 class _WallpaperEditorPage extends StatefulWidget {
@@ -240,12 +518,16 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
       });
 
   Future<void> _preview() => _run(() async {
+        if (_document.template == WallpaperTemplate.photo &&
+            _document.imagePath == null) {
+          throw const FormatException('请先导入图片');
+        }
         await widget.store.saveDraft(_document);
         final png = await WallpaperRenderer.render(_document);
         final artwork = await widget.store.saveArtwork(_document, png);
         if (!mounted) return;
-        await Navigator.of(context).push(MaterialPageRoute<void>(
-            builder: (_) => _WallpaperPreviewPage(artwork: artwork)));
+        await Navigator.of(context).push(workshopRoute((_) =>
+            _WallpaperPreviewPage(artwork: artwork, store: widget.store)));
       });
 
   Widget _field(String label, String value, ValueChanged<String> update,
@@ -278,7 +560,8 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
   @override
   Widget build(BuildContext context) {
     final document = _document;
-    return Scaffold(
+    return WorkshopSurface(
+        child: Scaffold(
       appBar: AppBar(
           title: Text('制作${_templateName(document.template)}'),
           actions: [
@@ -306,9 +589,11 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
                   (value) => _document = _document.copyWith(footer: value)),
             ] else ...[
               _field(
-                  document.template == WallpaperTemplate.calligraphy
-                      ? '书法文字'
-                      : '标题',
+                  switch (document.template) {
+                    WallpaperTemplate.calligraphy => '书法文字',
+                    WallpaperTemplate.photo => '作品名称',
+                    _ => '标题',
+                  },
                   document.title,
                   (value) => _document = _document.copyWith(title: value),
                   lines: 3),
@@ -333,7 +618,8 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
               _slider('字间距', document.spacing, 0, 60,
                   (value) => _document = _document.copyWith(spacing: value)),
             ],
-            if (document.template != WallpaperTemplate.badge)
+            if (document.template == WallpaperTemplate.calligraphy ||
+                document.template == WallpaperTemplate.poster)
               _slider('字号', document.fontSize, 36, 260,
                   (value) => _document = _document.copyWith(fontSize: value)),
             if (document.template != WallpaperTemplate.calligraphy) ...[
@@ -375,22 +661,24 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
                         _document = _document.copyWith(imageOffsetY: value)),
               ],
             ],
-            const Divider(height: 32),
-            OutlinedButton.icon(
-                onPressed: () => _import(true),
-                icon: const Icon(Icons.font_download_outlined),
-                label: Text(document.fontPath == null
-                    ? '导入本地字体（TTF / OTF）'
-                    : '已使用本地字体 · 更换')),
-            if (document.fontPath == null)
-              Text(document.template == WallpaperTemplate.calligraphy
-                  ? '内置字体：马善政毛笔楷书（OFL）'
-                  : '内置字体：思源宋体'),
-            if (document.fontPath != null)
-              TextButton(
-                  onPressed: () => setState(
-                      () => _document = _document.copyWith(clearFont: true)),
-                  child: const Text('恢复内置字体')),
+            if (document.template != WallpaperTemplate.photo) ...[
+              const Divider(height: 32),
+              OutlinedButton.icon(
+                  onPressed: () => _import(true),
+                  icon: const Icon(Icons.font_download_outlined),
+                  label: Text(document.fontPath == null
+                      ? '导入本地字体（TTF / OTF）'
+                      : '已使用本地字体 · 更换')),
+              if (document.fontPath == null)
+                Text(document.template == WallpaperTemplate.calligraphy
+                    ? '内置字体：马善政毛笔楷书（OFL）'
+                    : '内置字体：思源宋体'),
+              if (document.fontPath != null)
+                TextButton(
+                    onPressed: () => setState(
+                        () => _document = _document.copyWith(clearFont: true)),
+                    child: const Text('恢复内置字体')),
+            ],
             SwitchListTile(
                 contentPadding: EdgeInsets.zero,
                 title: const Text('横版画布'),
@@ -421,34 +709,44 @@ class _WallpaperEditorPageState extends State<_WallpaperEditorPage> {
                     ? '正在制作…'
                     : '生成预览 · ${document.width} × ${document.height}')),
             if (_busy)
-              const Padding(
-                  padding: EdgeInsets.all(12),
-                  child: LinearProgressIndicator()),
+              const Padding(padding: EdgeInsets.all(12), child: Text('正在处理…')),
           ])),
-    );
+    ));
   }
 }
 
 class _WallpaperPreviewPage extends StatefulWidget {
-  const _WallpaperPreviewPage({required this.artwork});
+  const _WallpaperPreviewPage({
+    required this.artwork,
+    required this.store,
+    this.controls,
+    this.switching = false,
+  });
   final WallpaperArtwork artwork;
+  final WallpaperStore store;
+  final WorkshopPreviewControls? controls;
+  final bool switching;
   @override
   State<_WallpaperPreviewPage> createState() => _WallpaperPreviewPageState();
 }
 
 class _WallpaperPreviewPageState extends State<_WallpaperPreviewPage> {
-  bool _aoc = false, _busy = false;
-  @override
-  void initState() {
-    super.initState();
-    _capabilities();
+  late Future<bool> _standbySupported = _checkStandbySupport();
+  bool _busy = false;
+  bool _rotationAvailable = false;
+  bool get _actionsDisabled => _busy || widget.switching;
+
+  Future<bool> _checkStandbySupport() async {
+    final result = await DevicePlatform.instance.getCapabilities();
+    _rotationAvailable = result['standbyRotationSupported'] == true;
+    return result['isAoc8r1'] == true;
   }
 
-  Future<void> _capabilities() async {
-    try {
-      final result = await DevicePlatform.instance.getCapabilities();
-      if (mounted) setState(() => _aoc = result['isAoc8r1'] == true);
-    } catch (_) {/* Export remains available without an Android bridge. */}
+  void _editCopy({required bool portrait}) {
+    final document = widget.artwork.document
+        .copyWith(id: _newDocumentId(), landscape: portrait ? false : null);
+    Navigator.of(context).push(workshopRoute(
+        (_) => _WallpaperEditorPage(document: document, store: widget.store)));
   }
 
   Future<void> _action(Future<void> Function() action) async {
@@ -492,67 +790,145 @@ class _WallpaperPreviewPageState extends State<_WallpaperPreviewPage> {
         ));
       });
 
-  Future<void> _apply() async {
-    final confirm = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-              title: const Text('设为待机锁屏图？'),
-              content: const Text(
-                  '将通过 root 修改本机待机图片，并备份原图。充电、低电量版本保留状态提示。此固件接口尚待实机验证，可在设备设置中恢复原图。'),
-              actions: [
+  Future<void> _apply() => _action(() async {
+        final rotating = _rotationAvailable &&
+            (await DevicePlatform.instance.getStandbyRotation()).enabled;
+        if (!mounted) return;
+        final confirm = await showDialog<bool>(
+            context: context,
+            builder: (context) => AlertDialog(
+                  title: const Text('设为待机壁纸？'),
+                  content: Text(rotating
+                      ? '设为固定壁纸后将停止随机轮换。此操作需要 Root。'
+                      : '此操作需要 Root，并会备份原来的待机图片。可在设备设置中恢复原图。'),
+                  actions: [
+                    TextButton(
+                        onPressed: () => Navigator.pop(context, false),
+                        child: const Text('取消')),
+                    TextButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: const Text('应用'))
+                  ],
+                ));
+        if (confirm != true || !mounted) return;
+        await DevicePlatform.instance.applyStandbyWallpaper(widget.artwork.path,
+            title: _rotationAvailable ? artworkTitle(widget.artwork) : null);
+        if (mounted) _message('待机图片已写入，请在设备上关屏检查效果');
+      });
+
+  Future<void> _addToRotation() => _action(() async {
+        final result = await addRotationWorks([widget.artwork]);
+        if (mounted) {
+          _message(result.invalid > 0
+              ? '图片无法加入轮换'
+              : result.added == 0
+                  ? '图片已在轮换列表中'
+                  : '已加入轮换列表');
+        }
+      });
+
+  Widget _standbyAction() => FutureBuilder<bool>(
+        future: _standbySupported,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Text('正在检测待机壁纸支持…');
+          }
+          if (snapshot.hasError) {
+            return Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              alignment: WrapAlignment.center,
+              spacing: 8,
+              children: [
+                const Text('无法检测待机壁纸支持'),
                 TextButton(
-                    onPressed: () => Navigator.pop(context, false),
-                    child: const Text('取消')),
-                TextButton(
-                    onPressed: () => Navigator.pop(context, true),
-                    child: const Text('应用'))
+                  onPressed: _actionsDisabled
+                      ? null
+                      : () => setState(() {
+                            _standbySupported = _checkStandbySupport();
+                          }),
+                  child: const Text('重试'),
+                ),
               ],
-            ));
-    if (confirm != true || !mounted) return;
-    await _action(() async {
-      await DevicePlatform.instance.applyStandbyWallpaper(widget.artwork.path);
-      if (mounted) _message('待机图片已写入，请在设备上关屏检查效果');
-    });
-  }
+            );
+          }
+          if (snapshot.data != true) {
+            return const Text('此设备不支持从工坊设置待机壁纸', textAlign: TextAlign.center);
+          }
+          final landscape = widget.artwork.document.landscape;
+          return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FilledButton.icon(
+                  onPressed: _actionsDisabled
+                      ? null
+                      : (landscape ? () => _editCopy(portrait: true) : _apply),
+                  icon: const Icon(Icons.wallpaper_outlined),
+                  label: Text(landscape ? '制作竖版待机壁纸' : '设为待机壁纸'),
+                ),
+                if (_rotationAvailable && !landscape)
+                  OutlinedButton.icon(
+                      onPressed: _actionsDisabled ? null : _addToRotation,
+                      icon: const Icon(Icons.playlist_add),
+                      label: const Text('加入轮换')),
+              ]);
+        },
+      );
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('壁纸预览')),
-        body: Column(children: [
-          Expanded(
-              child: InteractiveViewer(
-                  child: Image.file(File(widget.artwork.path),
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) =>
-                          const Center(child: Text('作品文件已丢失，请从草稿重新生成'))))),
-          Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(children: [
-                const Text('真正的开机品牌图需要转换为固件格式；当前可制作并导出 PNG，暂不在应用内写入开机分区。'),
-                const SizedBox(height: 12),
-                Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.center,
-                    children: [
+  Widget build(BuildContext context) => WorkshopSurface(
+          child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+              widget.controls == null ? '壁纸预览' : artworkTitle(widget.artwork),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis),
+          bottom: widget.controls?.call(!_busy),
+        ),
+        body: SafeArea(
+            child: InteractiveViewer(
+                child: Image.file(File(widget.artwork.path),
+                    fit: BoxFit.contain,
+                    errorBuilder: (_, __, ___) =>
+                        const Center(child: Text('作品文件已丢失，请从草稿重新生成'))))),
+        bottomNavigationBar: SafeArea(
+            top: false,
+            minimum: const EdgeInsets.all(16),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              _standbyAction(),
+              const SizedBox(height: 8),
+              if (widget.artwork.document.landscape)
+                Text(
+                  widget.artwork.document.template == WallpaperTemplate.poster
+                      ? '横版开机海报仅供导出和分享，不会更换开机画面。'
+                      : '横版作品不能直接设为待机壁纸。',
+                  textAlign: TextAlign.center,
+                ),
+              Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    OutlinedButton.icon(
+                        onPressed: _actionsDisabled ? null : _export,
+                        icon: const Icon(Icons.download_outlined),
+                        label: const Text('导出 PNG')),
+                    OutlinedButton.icon(
+                        onPressed: _actionsDisabled ? null : _share,
+                        icon: const Icon(Icons.share_outlined),
+                        label: const Text('分享图片')),
+                    if (widget.artwork.document.template ==
+                            WallpaperTemplate.photo &&
+                        !widget.artwork.document.landscape)
                       OutlinedButton.icon(
-                          onPressed: _busy ? null : _export,
-                          icon: const Icon(Icons.download_outlined),
-                          label: const Text('导出 PNG')),
-                      OutlinedButton.icon(
-                          onPressed: _busy ? null : _share,
-                          icon: const Icon(Icons.share_outlined),
-                          label: const Text('分享图片')),
-                      if (_aoc && !widget.artwork.document.landscape)
-                        FilledButton(
-                            onPressed: _busy ? null : _apply,
-                            child: const Text('设为待机锁屏')),
-                    ]),
-                if (_busy)
-                  const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: LinearProgressIndicator()),
-              ])),
-        ]),
-      );
+                          onPressed: _actionsDisabled
+                              ? null
+                              : () => _editCopy(portrait: false),
+                          icon: const Icon(Icons.tune_outlined),
+                          label: const Text('调整图片')),
+                  ]),
+              if (_busy)
+                const Padding(
+                    padding: EdgeInsets.only(top: 8), child: Text('正在处理…')),
+            ])),
+      ));
 }

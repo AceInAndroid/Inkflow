@@ -989,6 +989,9 @@ class AgentAction {
   final int expiresAt;
   final int? undoneAt;
 
+  bool get isManualAnnotation =>
+      type == AgentActionType.note && afterSnapshot?['annotationId'] is int;
+
   Map<String, Object?> toDb() => {
         'id': id,
         'action_type': type.name,

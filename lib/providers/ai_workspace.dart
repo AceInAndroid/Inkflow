@@ -1,3 +1,5 @@
+import 'dart:ui' show Rect;
+
 import 'package:anx_reader/config/feature_flags.dart';
 import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/service/ai/ai_history.dart';
@@ -63,10 +65,18 @@ class AiWorkspaceController extends ChangeNotifier {
 
   SelectionSnapshot? selection;
   int? selectionAnnotationId;
+  bool selectionSupportsMarkEditing = false;
+  bool get selectionEditsMark =>
+      selectionSupportsMarkEditing && selectionAnnotationId != null;
   bool selectionFootnote = false;
   bool selectionDockAtTop = false;
   bool selectionUsesMouse = false;
+  Rect? selectionBounds;
+  Rect? _selectionMarkAnchor;
   bool selectionDockVisible = false;
+  int? _selectionHandleDragId;
+  int _lastSelectionHandleDragId = 0;
+  bool get selectionHandleDragging => _selectionHandleDragId != null;
   SelectionToolPage selectionToolPage = SelectionToolPage.actions;
   SelectionPanelPage? selectionPanelPage;
   int selectionPanelRevision = 0;
@@ -75,6 +85,15 @@ class AiWorkspaceController extends ChangeNotifier {
   String selectionNoteDraft = '';
   String? selectionStyleType;
   String? selectionStyleColor;
+  String get selectionMarkType {
+    final preferred = Prefs().annotationType;
+    return selectionStyleType ??
+        selectionEditingAnnotation?.type ??
+        (!selectionUsesMouse && !preferred.startsWith('underline')
+            ? 'underline'
+            : preferred);
+  }
+
   String selectionTargetChapterTitle = '';
   String selectionTargetChapterHref = '';
   bool selectionOffline = false;
@@ -84,6 +103,7 @@ class AiWorkspaceController extends ChangeNotifier {
   String selectionEndpoint = 'end';
   String selectionUnit = 'character';
   VoidCallback? selectionUndo;
+  bool selectionUndoDeleted = false;
   bool selectionUndoFailed = false;
   SelectionAiAction? _requestedSelectionAction;
   bool _selectionPreviousVisibility = false;
@@ -97,6 +117,9 @@ class AiWorkspaceController extends ChangeNotifier {
     bool footnote = false,
     bool dockAtTop = false,
     bool nearbyMenu = false,
+    bool supportsMarkEditing = false,
+    Rect? bounds,
+    Rect? markAnchor,
   }) {
     final previous = selection;
     if (previous?.sessionId == value.sessionId &&
@@ -111,9 +134,14 @@ class AiWorkspaceController extends ChangeNotifier {
     selection = value;
     selectionAnnotationId =
         fresh ? annotationId : annotationId ?? selectionAnnotationId;
+    selectionSupportsMarkEditing = supportsMarkEditing;
     selectionFootnote = footnote;
+    selectionBounds = bounds;
+    _selectionMarkAnchor = markAnchor;
     selectionDockVisible = selectionPanelPage == null;
     if (fresh) {
+      _selectionHandleDragId = null;
+      _lastSelectionHandleDragId = 0;
       selectionUsesMouse = nearbyMenu;
       selectionDockAtTop = dockAtTop;
       selectionToolPage = SelectionToolPage.actions;
@@ -135,14 +163,63 @@ class AiWorkspaceController extends ChangeNotifier {
   void clearReaderSelection() {
     selectionPanelRevision++;
     selection = null;
+    selectionBounds = null;
+    _selectionMarkAnchor = null;
     selectionAnnotationId = null;
+    selectionSupportsMarkEditing = false;
+    selectionBusy = false;
     selectionDockVisible = false;
+    _selectionHandleDragId = null;
     selectionToolPage = SelectionToolPage.actions;
     if (selectionPanelPage == null) {
       selectionEditingAnnotation = null;
       selectionStyleType = null;
       selectionStyleColor = null;
       selectionNoteDraft = '';
+    }
+    notifyListeners();
+  }
+
+  bool applySavedMark(SelectionSnapshot source, BookNote mark) {
+    if (selection != source ||
+        !selectionSupportsMarkEditing ||
+        selectionPanelPage != null ||
+        mark.bookId != bookId ||
+        mark.cfi != source.cfi ||
+        mark.id == null) {
+      return false;
+    }
+    selectionAnnotationId = mark.id;
+    selectionEditingAnnotation = mark;
+    selectionBounds = _selectionMarkAnchor ?? selectionBounds;
+    selectionStyleType = null;
+    selectionStyleColor = null;
+    selectionToolPage = SelectionToolPage.actions;
+    selectionNoteDraft = mark.readerNote ?? '';
+    setSelectionFeedback();
+    return true;
+  }
+
+  void updateSelectionHandleDrag({
+    required bool starting,
+    required int sessionId,
+    required int revision,
+    required int dragId,
+  }) {
+    final selected = selection;
+    if (selected == null || selected.sessionId != sessionId) return;
+    if (starting) {
+      if (!selectionDockVisible ||
+          selected.revision != revision ||
+          dragId <= _lastSelectionHandleDragId) {
+        return;
+      }
+      _lastSelectionHandleDragId = dragId;
+      _selectionHandleDragId = dragId;
+    } else {
+      // The settled range may already have advanced the revision.
+      if (_selectionHandleDragId != dragId) return;
+      _selectionHandleDragId = null;
     }
     notifyListeners();
   }
@@ -240,14 +317,16 @@ class AiWorkspaceController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setSelectionUndo(VoidCallback action) {
+  void setSelectionUndo(VoidCallback action, {bool deleted = false}) {
     selectionUndo = action;
+    selectionUndoDeleted = deleted;
     selectionUndoFailed = false;
     notifyListeners();
   }
 
   void clearSelectionUndo({bool notify = true}) {
     selectionUndo = null;
+    selectionUndoDeleted = false;
     selectionUndoFailed = false;
     if (notify) notifyListeners();
   }

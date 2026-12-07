@@ -3,6 +3,57 @@ import 'package:anx_reader/enums/selection_menu_action.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('touch restores mark and note ahead of a stored action order', () {
+    final order = SelectionMenuAction.decodeOrder([
+      'lookupOrTranslate',
+      'ai',
+      'copy',
+      'highlight',
+      'note',
+    ]);
+    final policy = SelectionActionPolicy.forSelection(
+      'A passage with several words.',
+      aiEnabled: true,
+      vocabularyEnabled: true,
+      footnote: false,
+      prioritizeMarkAndNote: true,
+      actionOrder: order,
+    );
+    expect(policy.primaryActions, [
+      SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
+      SelectionMenuAction.lookupOrTranslate,
+    ]);
+    expect(policy.moreActions.take(2), [
+      SelectionMenuAction.ai,
+      SelectionMenuAction.copy,
+    ]);
+    expect(policy.moreActions, isNot(contains(SelectionMenuAction.highlight)));
+    expect(policy.moreActions, isNot(contains(SelectionMenuAction.note)));
+  });
+
+  test('touch priority respects disabled actions and footnote eligibility', () {
+    SelectionActionPolicy policy({required bool footnote}) =>
+        SelectionActionPolicy.forSelection(
+          'A passage with several words.',
+          aiEnabled: true,
+          vocabularyEnabled: true,
+          footnote: footnote,
+          prioritizeMarkAndNote: true,
+          enabledActions: SelectionMenuAction.values.toSet()
+            ..remove(SelectionMenuAction.note),
+        );
+    final text = policy(footnote: false);
+    final footnote = policy(footnote: true);
+    expect(text.primaryActions.first, SelectionMenuAction.highlight);
+    expect(footnote.primaryActions,
+        isNot(contains(SelectionMenuAction.highlight)));
+    for (final result in [text, footnote]) {
+      expect([...result.primaryActions, ...result.moreActions],
+          isNot(contains(SelectionMenuAction.note)));
+    }
+  });
+
   test('word selection prioritizes explicit mark, lookup, and explanation', () {
     final policy = SelectionActionPolicy.forSelection(
       'reading',

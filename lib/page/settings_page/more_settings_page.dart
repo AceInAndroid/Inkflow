@@ -20,7 +20,9 @@ import 'package:flutter/material.dart';
 import 'package:iconsx_plus/iconsx_plus.dart';
 
 class MoreSettings extends StatelessWidget {
-  const MoreSettings({super.key});
+  const MoreSettings({super.key, this.showTransferAndAi = true});
+
+  final bool showTransferAndAi;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,8 @@ class MoreSettings extends StatelessWidget {
           context,
           CupertinoPageRoute(
               fullscreenDialog: false,
-              builder: (context) => const SubMoreSettings()),
+              builder: (context) =>
+                  SubMoreSettings(showTransferAndAi: showTransferAndAi)),
         );
       },
     );
@@ -41,7 +44,9 @@ class MoreSettings extends StatelessWidget {
 }
 
 class SubMoreSettings extends StatefulWidget {
-  const SubMoreSettings({super.key});
+  const SubMoreSettings({super.key, this.showTransferAndAi = true});
+
+  final bool showTransferAndAi;
 
   @override
   State<SubMoreSettings> createState() => _SubMoreSettingsState();
@@ -105,15 +110,16 @@ class _SubMoreSettingsState extends State<SubMoreSettings> {
                   L10n.of(context).exportAndImport,
                 ],
               },
-              {
-                "title": L10n.of(context).settingsWirelessTransfer,
-                "icon": Icons.wifi_outlined,
-                "sections": const WirelessTransferPage(),
-                "subtitles": [
-                  L10n.of(context).settingsWirelessTransferStatus,
-                  L10n.of(context).settingsWirelessTransferAddress,
-                ],
-              },
+              if (widget.showTransferAndAi)
+                {
+                  "title": L10n.of(context).settingsWirelessTransfer,
+                  "icon": Icons.wifi_outlined,
+                  "sections": const WirelessTransferPage(),
+                  "subtitles": [
+                    L10n.of(context).settingsWirelessTransferStatus,
+                    L10n.of(context).settingsWirelessTransferAddress,
+                  ],
+                },
               {
                 "title": L10n.of(context).settingsNarrate,
                 "icon": EvaIcons.headphones,
@@ -146,7 +152,7 @@ class _SubMoreSettingsState extends State<SubMoreSettings> {
                     L10n.of(context).vocabularySubtitle,
                   ],
                 },
-              if (EnvVar.enableAIFeature)
+              if (widget.showTransferAndAi && EnvVar.enableAIFeature)
                 {
                   "title": L10n.of(context).settingsAi,
                   "icon": Icons.auto_awesome,

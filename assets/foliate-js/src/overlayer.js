@@ -91,16 +91,28 @@ export class Overlayer {
             obj.rects = rects
         }
     }
-    hitTest({ x, y }) {
+    hitTest({ x, y }, { includeLine = false, accept } = {}) {
         const arr = Array.from(this.#map.entries())
+        let strokeHit
         // loop in reverse to hit more recently added items first
         for (let i = arr.length - 1; i >= 0; i--) {
             const [key, obj] = arr[i]
-            for (const { left, top, right, bottom } of obj.rects)
-                if (top <= y && left <= x && bottom > y && right > x)
-                    return [key, obj.range]
+            if (accept && !accept(key)) continue
+            const isLine = includeLine && [Overlayer.underline,
+                Overlayer.dashedUnderline, Overlayer.squiggly].includes(obj.draw)
+            const vertical = obj.options?.writingMode?.startsWith('vertical-')
+            const width = obj.options?.width ?? 2
+            const padding = obj.options?.padding ?? (obj.draw === Overlayer.squiggly ? 0 : 1)
+            const reach = padding + (obj.draw === Overlayer.squiggly ? 1.5 : .5) * width + 1
+            for (const rect of obj.rects) {
+                const { left, top, right, bottom } = rect
+                if (right <= left || bottom <= top || y < top || x < left) continue
+                if (y < bottom && x < right) return [key, obj.range, rect]
+                if (!strokeHit && isLine && (vertical ? y < bottom && x <= right + reach
+                    : x < right && y <= bottom + reach)) strokeHit = [key, obj.range, rect]
+            }
         }
-        return []
+        return strokeHit ?? []
     }
     // Unknown synchronized underline variants retain their identity while
     // remaining readable as a plain underline on this client.
@@ -142,7 +154,7 @@ export class Overlayer {
         g.setAttribute('fill', 'none')
         g.setAttribute('stroke', color)
         g.setAttribute('stroke-width', strokeWidth)
-        g.setAttribute('stroke-dasharray', '4 3')
+        g.setAttribute('stroke-dasharray', `${2 * strokeWidth} ${1.5 * strokeWidth}`)
         if (writingMode === 'vertical-rl' || writingMode === 'vertical-lr')
             for (const { right, top, bottom } of rects) {
                 const el = createSVGElement('line')
@@ -197,7 +209,7 @@ export class Overlayer {
             const step = length / n
             let path = vertical ? `M${baseline} ${start}` : `M${start} ${baseline}`
             for (let i = 0; i < n; i++) {
-                const control = baseline + (i % 2 ? -strokeWidth : strokeWidth)
+                const control = baseline + (i % 2 ? -2 : 2) * strokeWidth
                 const middle = start + step * (i + .5)
                 const end = start + step * (i + 1)
                 path += vertical ? `Q${control} ${middle} ${baseline} ${end}`

@@ -8,6 +8,7 @@ import 'package:anx_reader/providers/tb_groups.dart';
 import 'package:anx_reader/providers/book_filters.dart';
 import 'package:anx_reader/providers/tags.dart'
     show kNoTagFilterId, tagSelectionProvider;
+import 'package:anx_reader/service/wireless_transfer_server.dart';
 import 'package:lpinyin/lpinyin.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -138,6 +139,10 @@ class BookList extends _$BookList {
 
   @override
   Future<List<List<Book>>> build() async {
+    final imports = WirelessTransferServer().bookImports.listen((_) {
+      ref.invalidateSelf();
+    });
+    ref.onDispose(imports.cancel);
     return _buildWithFilters();
   }
 

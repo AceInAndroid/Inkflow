@@ -72,26 +72,33 @@ API Key、工具执行或自动写库权限，并沿用摘要/完整两级渐进
 ### 阅读选区、手势与就地帮助（2026-11）
 
 主路径为长按选中 → 明确操作 → 就地查看 → 继续阅读。触屏和 E-INK 使用固定
-屏幕边缘的操作栏，首次避开选区后在同一会话保持位置；鼠标使用初始就近位置。
+  操作栏就近避开选区；触屏使用紧凑浮条，优先放在选区上方、放不下则在下方。
 选区变更只更新同一个操作栏，不触发模型、联网查词、发音预取或自动标记。
 旧 autoMarkSelection / autoTranslateSelection 值继续兼容读取，设置入口移除；
 这些值不再驱动新选区流程。用户自定义顺序/开关保留，新动作追加到旧菜单的更多。
 
 - 默认关闭滑动翻页，点击与音量键翻页；已有明确关闭音量翻页的偏好仍保留。
-  分页阅读中手指滑动文字直接选中触及的句子并显示同一操作栏，长按继续沿用选词/
-  选句偏好。连续滚动模式保留纵向滚动，横向滑动文字选句。滑动翻页可在阅读设置中
-  明确开启，开启后恢复原翻页手势，避免同次滑动既选句又翻页。翻页动画单独保留。
-- 主栏直接提供“字 / 词 / 句 / 段”，全部以本次首次长按触及的 DOM 字素为固定
+  分页阅读中拖动文字实时预览起点到终点的范围，松手才提交选区；长按继续沿用选词/
+  选句偏好。连续滚动模式保留纵向起手滚动，横向起手则选字。滑动翻页可在阅读设置中
+  明确开启，开启后恢复原翻页手势，避免同次滑动既选字又翻页。翻页动画单独保留。
+- 触屏「精调」内提供“字 / 词 / 句 / 段”，以本次首次触及的 DOM 字素为固定
   参考，切到段落后再选词/句也不改参考点；原生手柄精调不替代该参考点。长按
   word 偏好优先完整离线词语，sentence 偏好保留；无法识别词时明确保留单字。
   本地分词等待显示静态文字，最多 2 秒；切换范围、会话、书籍或关闭后拒绝迟到结果。
-- 主操作为最近成功保存的“标重点 / 下划线”、样式、查词/翻译、AI解释及更多；
-  保留原自定义动作顺序和开关。样式和精调在同一操作栏原位展开，常用选择与保存
+- 触屏首层优先显示已启用的「划线」「想法」，余下动作沿用用户排序，鼠标菜单保持原样。
+  触屏新标记默认实线，沿用最近保存的线型，也可明确选择高亮。样式和精调原位展开，常用选择与保存
   继续可见。按钮至少 48dp，E-INK 至少 56dp；大字体自然换行，不依赖横向滑动。
 - 精调提供起点/终点，按字、词或句前后移动；旧上一句/下一句仍是替换选区，
   不伪装成扩展。字素边界不拆分组合字符。
-- 样式提供高亮及实线、虚线、波浪线下划线；选择样式/颜色只更新待保存值，保存
-  成功才更新最近偏好。彩屏复用原颜色，E-INK 隐藏颜色、新建使用黑色，已有颜色
+- Android 墨水屏模式下的横排、从左向右可重排正文，选中即显示可拖起止手柄。
+  长按选中后不抬手即可向前后跨行、跨段拖选，保留最初选中的字词或句子；
+  在起始选区两侧来回拖动时切换调整的端点，不需要再按手柄。
+  拖动时只在 WebView 预览范围，工具条隐藏；远离手指的一侧固定显示至多九个字素的
+  黑白字窗。松手提交一次同会话的范围及 CFI，取消恢复原范围。不交换端点、不自动翻页；
+  PDF、固定版式、脚注、竖排、从右向左正文及鼠标选择沿用原路径。
+- 样式提供高亮及实线、虚线、波浪线下划线。新建标记前，样式/颜色只更新待保存值，保存
+  成功才更新最近偏好。编辑已保存标记时，点样式或颜色即保存，不改变新建偏好。
+  彩屏复用原颜色，E-INK 隐藏颜色、新建使用黑色，已有颜色
   原值保留，仅显示时用黑色。既有标记先读取原值，再允许修改或保存。
   `underline` 兼容实线，`underline.dashed` / `underline.wavy` 复用现有 type 字符串，
   不新增表或同步字段；未知 underline.* 保留原值并按实线显示。
@@ -100,9 +107,14 @@ API Key、工具执行或自动写库权限，并沿用摘要/完整两级渐进
   跨页时显示明确原因，不跨章。显示选区末尾是单独的本地导航动作。
 - 选区期间首次点正文、滑动或翻页键只退出选区；整次触摸、尾随点击和按键重复
   都消费，下一次手势才执行普通阅读。原生手柄与 Shift+方向键继续调整范围。
-- 标重点使用最近样式，一次保存回正文，静态“已保存标记/撤销”持续到下一次明确
-  阅读操作。修改/删除同样可撤销，冲突时保留后来修改。删除标记不能删除独立想法、
-  多来源笔记或修订；相同书籍与 CFI 更新原始批注身份，不新增重复渲染键。
+- Android 可重排正文触屏划线保存后，移除选区和手柄，原浮条切为标记编辑。
+  编辑首层显示带名称的四种样式图例，选中态不改变布局；删除、想法及已启用的复制可直接操作。
+  轻点已有线条或对应文字直接编辑，即使 WebView 没派发兼容点击，浮条也避开命中行。
+  搜索描边不阻挡标记命中，长按和滑动不打开编辑；鼠标、PDF、固定版式沿用原路径。
+  删除在首层，带想法先确认并在同一事务内保证内容留在「本书 → 我的记录」；无法验证则不删线。
+  手动标记只显示专用保存/删除撤销条，不重复显示 AI 笔记提示。撤销冲突时保留后来修改，
+  不删除独立想法、多来源笔记或修订。
+  相同书籍与 CFI 更新原始批注身份，不新增重复渲染键。
 - 字典、更多和笔记是共享工作台的临时子页；旧样式子页复用同一控件，保留 AI/本书的草稿、滚动及导航。
   结果冻结点击时的书籍/章节/CFI/选区修订；新选区不重查、不覆盖旧结果。
   查词先本地，显式联网才查询网络；音频和翻译均需明确操作。离线不缩短选区。
@@ -794,7 +806,9 @@ merge rules; the server only isolates and returns packages.
   status text uses full opacity. These are rendering choices, not a firmware
   refresh mode or a claim about panel ghosting or battery life.
 - Device settings keep Wi-Fi/Bluetooth in Android settings and reading/sync in
-  the existing Anx settings. EINK center and Light & color temperature use
+  the existing Anx settings. Wireless transfer and AI settings open directly
+  from the desktop settings, using the same pages as ordinary mode.
+  EINK center and Light & color temperature use
   `AocEinkControls` through the existing bridge worker. EINK edits only Anx's
   stock SystemUI profile, using the firmware activation provider, never another
   app's profile. Four refresh choices preserve the stock mode/HD pairing.
@@ -822,18 +836,54 @@ merge rules; the server only isolates and returns packages.
   This state is excluded from reading/cloud preferences. Changes apply to the
   next sleep cycle; plugging/unplugging during sleep does not reschedule the
   firmware timer. Long-term battery improvement requires a separate comparison.
-- Wallpaper creation is deterministic and offline: badge, brush calligraphy,
-  and boot poster templates, imported image/font, local drafts/gallery, PNG
-  export. Bundled Ma Shan Zheng provides Chinese brush lettering with its OFL
-  license. This is not an AI generation pipeline and never invokes a model.
+- Wallpaper tools run offline: badge, brush calligraphy, boot poster and
+  full-screen photo templates, imported image/font, local drafts/gallery and
+  PNG export. Ma Shan Zheng provides brush lettering under OFL. The built-in
+  nature, cats and minimal gallery is pre-rendered from original prompts using
+  ComfyUI at development time. Browsing never calls models or uploads data.
+  Prepared local portrait PNGs can be imported in batches into the existing
+  gallery. Third-party downloads without confirmed redistribution rights do
+  not ship as bundled assets.
+- Online wallpapers are optional and loaded only after entering their gallery.
+  A versioned first-party HTTPS catalog carries display metadata and content
+  hashes, never arbitrary URLs. The v2 category index points to immutable 32-item
+  pages rather than embedding every wallpaper; scrolling loads the next page,
+  and only laid out tiles fetch thumbnails. Browse a thumbnail, then explicitly download
+  the validated portrait into the existing local gallery. Local editing and
+  exports stay offline; a download is not a standby wallpaper change.
 - Portrait 1440×1920 standby application is a separate explicit operation,
   backed by native backup/restore and preserved charge/low-power indicators.
   This firmware's vendor standby images use 1920×1440 panel coordinates with
   portrait content rotated 90° counterclockwise. The native staging adapter
   applies that rotation after composing state labels; editor/export stay portrait.
-  Landscape remains export-only. The RKEL boot logo has offline tools only:
+  New and saved works share the preview's primary standby action. Landscape
+  artwork cannot be applied directly, but on AOC-8R1 its preview can open a new
+  portrait draft without changing the original artwork or draft. Preview only
+  reads capabilities; root is requested after confirmation. The RKEL boot
+  logo has offline tools only:
   no device writer until entry mapping, nibble order, polarity and orientation
   are verified on hardware.
+- The workshop home groups Standby / Gallery / Create as monochrome inset
+  lists. Galleries use contained portrait thumbnails; preview anchors the
+  standby command in the bottom action bar. Previous/next stays in the current
+  gallery order and category. At an online page boundary, preview reuses the
+  grid's page loader and fetches only a thumbnail for the selected wallpaper.
+  Online downloads open a local preview; Back returns to the same online item.
+  Static loading states, high-contrast checkmarks and zero-duration gallery
+  routes do not trigger a firmware full refresh.
+- Standby rotation is opt-in on the inspected AOC firmware with Magisk 31.1.
+  The user can add saved portraits or import the direct children of a chosen
+  Android document tree once. The workshop deduplicates by content and uses
+  app-private copies, without persisting tree access. Two valid images are
+  required. Native state records the current image and a shuffled round in
+  noBackupFilesDir. First application is immediate; a dynamic screen receiver
+  prepares one image per observed wake while the bridge lives. No timer,
+  service, wake lock, catch-up or network work is involved.
+- Manual and automatic writes share the standby transaction and worker. Stop
+  keeps the current image; restore-before-rotation uses its own verified
+  snapshot, distinct from the existing original-image restore. Interrupted or
+  failed writes pause automatic rotation and do not consume the candidate.
+  Fixed wallpaper applies exit rotation only after verified success.
 - Hardware facts, implementation boundaries and remaining acceptance checks
   live in [`docs/devices/aoc8r1.md`](docs/devices/aoc8r1.md). No hardware behavior
   is certified by widget tests or a successful APK build.

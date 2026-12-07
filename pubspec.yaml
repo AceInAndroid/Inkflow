@@ -177,6 +177,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/MaShanZheng-OFL.txt
+    - assets/wallpapers/
     - assets/fonts/SourceHanSerifSC-Regular.otf
     - pubspec.yaml
     - assets/foliate-js/index.html

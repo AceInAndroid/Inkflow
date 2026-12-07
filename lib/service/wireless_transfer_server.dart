@@ -28,6 +28,7 @@ class WirelessTransferServer {
   HttpServer? _server;
   Timer? _inactivityTimer;
   final List<Map<String, dynamic>> _uploadHistory = [];
+  final _bookImports = StreamController<void>.broadcast();
 
   static const List<String> _supportedExtensions = [
     'epub',
@@ -48,6 +49,8 @@ class WirelessTransferServer {
 
   List<Map<String, dynamic>> get uploadHistory =>
       List.unmodifiable(_uploadHistory);
+
+  Stream<void> get bookImports => _bookImports.stream;
 
   Future<bool> start({int? portOverride}) async {
     if (_server != null) {
@@ -597,6 +600,7 @@ class WirelessTransferServer {
     );
 
     await book_dao.bookDao.insertBook(book);
+    _bookImports.add(null);
   }
 }
 

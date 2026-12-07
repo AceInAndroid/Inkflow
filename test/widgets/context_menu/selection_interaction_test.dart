@@ -9,6 +9,7 @@ import 'package:anx_reader/models/selection_snapshot.dart';
 import 'package:anx_reader/providers/ai_workspace.dart';
 import 'package:anx_reader/service/ai/reading_ai_models.dart';
 import 'package:anx_reader/widgets/context_menu/excerpt_menu.dart';
+import 'package:anx_reader/widgets/context_menu/context_menu.dart';
 import 'package:anx_reader/widgets/context_menu/selection_panel.dart';
 import 'package:anx_reader/widgets/reading_page/reading_workspace_host.dart';
 import 'package:flutter/material.dart';
@@ -77,23 +78,29 @@ Widget app(Widget child,
     );
 
 Widget toolbar(AiWorkspaceController controller,
-        {ValueChanged<SelectionMenuAction>? onAction,
+        {bool compact = false,
+        List<SelectionMenuAction>? actions,
+        ValueChanged<SelectionMenuAction>? onAction,
         VoidCallback? onMore,
         VoidCallback? onClose,
         ValueChanged<SelectionRangeType>? onRange,
         void Function(String, int, String)? onAdjust,
         VoidCallback? onExtend,
         VoidCallback? onUndo,
-        VoidCallback? onShowEnd}) =>
+        VoidCallback? onShowEnd,
+        ValueChanged<String>? onMarkStyle,
+        VoidCallback? onDeleteMark}) =>
     AnimatedBuilder(
       animation: controller,
       builder: (context, _) => ExcerptMenu(
         controller: controller,
-        actions: const [
-          SelectionMenuAction.highlight,
-          SelectionMenuAction.lookupOrTranslate,
-          SelectionMenuAction.ai,
-        ],
+        compact: compact,
+        actions: actions ??
+            const [
+              SelectionMenuAction.highlight,
+              SelectionMenuAction.lookupOrTranslate,
+              SelectionMenuAction.ai,
+            ],
         dictionary: false,
         onAction: onAction ?? (_) {},
         onMore: onMore ?? () {},
@@ -103,6 +110,8 @@ Widget toolbar(AiWorkspaceController controller,
         onExtend: onExtend ?? () {},
         onUndoExtension: onUndo ?? () {},
         onShowEnd: onShowEnd ?? () {},
+        onMarkStyle: onMarkStyle,
+        onDeleteMark: onDeleteMark,
       ),
     );
 
@@ -130,6 +139,143 @@ void main() {
     await Prefs().initPrefs();
     await L10n.delegate.load(const Locale('en'));
     await L10n.delegate.load(const Locale('zh'));
+  });
+
+  test('selection popover stays within safe bounds and flips below near top',
+      () {
+    const viewport = Rect.fromLTRB(8, 20, 312, 480);
+    const childSize = Size(304, 56);
+    const screenSize = Size(320, 500);
+    const high = SelectionPopoverLayout(
+        viewport: viewport, anchor: 44, anchorBottom: 64, anchorCenter: 80);
+    expect(
+        high.getPositionForChild(screenSize, childSize), const Offset(8, 80));
+    const low = SelectionPopoverLayout(
+        viewport: viewport, anchor: 380, anchorBottom: 400, anchorCenter: 250);
+    expect(
+        low.getPositionForChild(screenSize, childSize), const Offset(8, 308));
+  });
+
+  test('handle drag hides only the matching selection and survives a commit',
+      () {
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection());
+    void phase(bool starting, int sessionId, int revision, int dragId) =>
+        controller.updateSelectionHandleDrag(
+          starting: starting,
+          sessionId: sessionId,
+          revision: revision,
+          dragId: dragId,
+        );
+    phase(true, 1, 1, 5);
+    expect(controller.selectionHandleDragging, isTrue);
+    expect(controller.selectionDockVisible, isTrue);
+    controller.updateSelection(selection(revision: 2));
+    phase(false, 1, 1, 4);
+    expect(controller.selectionHandleDragging, isTrue);
+    phase(false, 1, 1, 5);
+    expect(controller.selectionHandleDragging, isFalse);
+    phase(true, 1, 2, 6);
+    controller.updateSelection(selection(session: 2));
+    phase(false, 1, 2, 6);
+    phase(true, 1, 2, 7);
+    expect(controller.selectionHandleDragging, isFalse);
+    phase(true, 2, 1, 8);
+    controller.clearReaderSelection();
+    expect(controller.selectionHandleDragging, isFalse);
+  });
+
+  testWidgets('compact E-ink menu keeps marking and exact ranges accessible',
+      (tester) async {
+    Prefs().eInkMode = true;
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection());
+    final actions = <SelectionMenuAction>[];
+    final ranges = <SelectionRangeType>[];
+    await tester.pumpWidget(app(
+        Center(
+            child: SizedBox(
+                width: 304,
+                child: toolbar(controller,
+                    compact: true,
+                    onAction: actions.add,
+                    onRange: ranges.add))),
+        zh: true,
+        eink: true));
+    await tester.pumpAndSettle();
+    final mark = find.byKey(const ValueKey('selection-action-highlight'));
+    final tune = find.byKey(const ValueKey('selection-fine-tune'));
+    final word = find.byKey(const ValueKey('selection-range-word'));
+    expect(find.text(selection().text), findsNothing);
+    expect(word, findsNothing);
+    expect(tester.getSize(mark).height, greaterThanOrEqualTo(56));
+    await tester.tap(tune);
+    await tester.pump();
+    await tester.tap(word);
+    expect(ranges, [SelectionRangeType.word]);
+    expect(actions, isEmpty);
+    await tester.tap(mark);
+    expect(actions, [SelectionMenuAction.highlight]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('touch shows 划线 and 想法 on the first row at large text sizes',
+      (tester) async {
+    Prefs().eInkMode = true;
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection(text: '阅读不是被动接受。'));
+    final invoked = <SelectionMenuAction>[];
+    await tester.pumpWidget(app(
+        Center(
+            child: SizedBox(
+                width: 304,
+                child: toolbar(controller, compact: true, actions: const [
+                  SelectionMenuAction.highlight,
+                  SelectionMenuAction.note,
+                  SelectionMenuAction.lookupOrTranslate,
+                ], onAction: (action) {
+                  invoked.add(action);
+                  if (action == SelectionMenuAction.note) {
+                    controller.openSelectionPanel(SelectionPanelPage.note);
+                  }
+                }))),
+        zh: true,
+        scale: 1.5,
+        eink: true));
+    await tester.pumpAndSettle();
+    final mark = find.byKey(const ValueKey('selection-action-highlight'));
+    final note = find.byKey(const ValueKey('selection-action-note'));
+    expect(
+        find.descendant(of: mark, matching: find.text('划线')), findsOneWidget);
+    expect(
+        find.descendant(of: note, matching: find.text('想法')), findsOneWidget);
+    expect(tester.getTopLeft(mark).dy, tester.getTopLeft(note).dy);
+    expect(tester.getSize(note).height, greaterThanOrEqualTo(56));
+    expect(controller.selectionMarkType, 'underline');
+    expect(Prefs().annotationType, 'highlight');
+    expect(invoked, isEmpty);
+    await tester.tap(mark);
+    await tester.tap(note);
+    expect(invoked, [SelectionMenuAction.highlight, SelectionMenuAction.note]);
+    expect(controller.selectionPanelPage, SelectionPanelPage.note);
+    expect(controller.selectionTarget?.text, '阅读不是被动接受。');
+    expect(tester.takeException(), isNull);
+  });
+
+  test('mark style keeps explicit edits, saved line styles, and mouse defaults',
+      () {
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    controller.updateSelection(selection(), nearbyMenu: true);
+    expect(controller.selectionMarkType, 'highlight');
+    controller.updateSelection(selection(session: 2));
+    Prefs().annotationType = 'underline.dashed';
+    expect(controller.selectionMarkType, 'underline.dashed');
+    controller.selectionStyleType = 'highlight';
+    expect(controller.selectionMarkType, 'highlight');
   });
 
   testWidgets(
@@ -271,6 +417,139 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('mark-style-underline.dashed')));
     expect(Prefs().annotationColor, 'FF0000');
     expect(controller.selectionStyleColor, isNull);
+  });
+
+  testWidgets('saved mark replaces the touch selection toolbar in place',
+      (tester) async {
+    Prefs().eInkMode = true;
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    final source = selection();
+    const anchor = Rect.fromLTRB(.2, .3, .4, .35);
+    controller.updateSelection(source,
+        supportsMarkEditing: true, markAnchor: anchor);
+    BookNote mark(String type) => BookNote(
+        id: 42,
+        bookId: 7,
+        content: source.text,
+        cfi: source.cfi,
+        chapter: 'Chapter',
+        type: type,
+        color: 'FF0000',
+        readerNote: 'My thought',
+        createTime: DateTime(2026),
+        updateTime: DateTime(2026));
+    final edits = <String>[];
+    final actions = <SelectionMenuAction>[];
+    var deleted = 0;
+    await tester.pumpWidget(app(
+        Center(
+          child: SizedBox(
+            width: 360,
+            child: toolbar(controller,
+                compact: true,
+                onMarkStyle: edits.add,
+                onAction: actions.add,
+                onDeleteMark: () => deleted++),
+          ),
+        ),
+        eink: true));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('selection-action-highlight')));
+    expect(actions, [SelectionMenuAction.highlight]);
+    expect(controller.applySavedMark(source, mark('underline')), isTrue);
+    await tester.pumpAndSettle();
+    expect(controller.selection, same(source));
+    expect(controller.selectionBounds, anchor);
+    expect(controller.selectionDockVisible, isTrue);
+    expect(
+        find.byKey(const ValueKey('selection-action-highlight')), findsNothing);
+    expect(find.byKey(const ValueKey('selection-fine-tune')), findsNothing);
+    expect(find.byKey(const ValueKey('mark-color-FF0000')), findsNothing);
+    expect(find.text('Edit thought'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('mark-style-underline')));
+    expect(edits, isEmpty);
+    await tester.tap(find.byKey(const ValueKey('mark-style-underline.wavy')));
+    expect(edits, ['underline.wavy']);
+    // Persistence owns the selected state; failure doesn't change the mark.
+    expect(controller.selectionMarkType, 'underline');
+    controller.setSelectionFeedback(busy: true);
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('selection-delete-mark')));
+    expect(deleted, 0);
+    expect(controller.applySavedMark(source, mark('underline.wavy')), isTrue);
+    await tester.pumpAndSettle();
+    expect(controller.selectionMarkType, 'underline.wavy');
+    expect(controller.selectionEditingAnnotation?.color, 'FF0000');
+    await tester.tap(find.byKey(const ValueKey('selection-delete-mark')));
+    expect(deleted, 1);
+    controller.updateSelection(selection(session: 2));
+    expect(controller.applySavedMark(source, mark('highlight')), isFalse);
+    expect(controller.selectionEditsMark, isFalse);
+  });
+
+  testWidgets('all four styles are legible and stable on a narrow E-ink menu',
+      (tester) async {
+    Prefs().eInkMode = true;
+    final controller = AiWorkspaceController(bookId: 7);
+    addTearDown(controller.dispose);
+    final source = selection(text: '不必重新选择已划线的文字。');
+    controller.updateSelection(source, supportsMarkEditing: true);
+    BookNote mark(String type) => BookNote(
+        id: 42,
+        bookId: 7,
+        content: source.text,
+        cfi: source.cfi,
+        chapter: 'Chapter',
+        type: type,
+        color: '000000',
+        createTime: DateTime(2026),
+        updateTime: DateTime(2026));
+    controller.applySavedMark(source, mark('underline'));
+    final actions = <SelectionMenuAction>[];
+    await tester.pumpWidget(app(
+        Center(
+          child: SizedBox(
+            width: 304,
+            child: toolbar(controller,
+                compact: true,
+                actions: const [SelectionMenuAction.copy],
+                onAction: actions.add,
+                onClose: controller.clearReaderSelection,
+                onMarkStyle: (type) =>
+                    controller.applySavedMark(source, mark(type))),
+          ),
+        ),
+        zh: true,
+        scale: 1.6,
+        eink: true));
+    await tester.pumpAndSettle();
+    for (final label in ['高亮', '实线', '虚线', '波浪线']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    final types = [
+      'underline',
+      'underline.dashed',
+      'underline.wavy',
+      'highlight'
+    ];
+    Finder button(String type) => find.byKey(ValueKey('mark-style-$type'));
+    final positions =
+        types.map((type) => tester.getRect(button(type))).toList();
+    for (final type in types.skip(1)) {
+      expect(tester.getSize(button(type)).height, greaterThanOrEqualTo(56));
+      await tester.tap(button(type));
+      await tester.pumpAndSettle();
+      expect(controller.selectionMarkType, type);
+      expect(types.map((type) => tester.getRect(button(type))).toList(),
+          positions);
+    }
+    await tester.tap(find.byKey(const ValueKey('selection-copy-mark')));
+    expect(actions, [SelectionMenuAction.copy]);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('selection-delete-mark')), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

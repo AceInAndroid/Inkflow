@@ -12,9 +12,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class SettingsPage extends ConsumerStatefulWidget {
-  const SettingsPage({super.key, this.controller});
+  const SettingsPage({super.key, this.controller, this.showTransferAndAi = true});
 
   final ScrollController? controller;
+  final bool showTransferAndAi;
 
   @override
   ConsumerState<SettingsPage> createState() => _SettingsPageState();
@@ -64,7 +65,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
               ),
               const Divider(),
               const DeviceDesktopEntryTile(),
-              const MoreSettings(),
+              MoreSettings(showTransferAndAi: widget.showTransferAndAi),
               if (EnvVar.enableInAppPurchase)
                 ListTile(
                   title: Text(L10n.of(context).iapPageTitle),

@@ -270,6 +270,18 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     }
   }
 
+  void promoteSelectionToMark(SelectionSnapshot source) {
+    if (!_webViewReady) return;
+    _selectionMenuGeneration++;
+    _selectionClearPending = false;
+    unawaited(webViewController.evaluateJavascript(source: '''
+      window.promoteSelectionToMark?.(${source.sessionId}, ${source.revision});
+    ''').catchError((Object error) {
+      AnxLog.warning('Could not clear saved selection: $error');
+      return null;
+    }));
+  }
+
   late bool _lastEInkMode;
 
   // Scroll wheel debounce
@@ -599,17 +611,14 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
       webViewController.evaluateJavascript(source: "goToCfi('$cfi')");
 
   void addAnnotation(BookNote bookNote) {
-    final noteContent =
-        (bookNote.content).replaceAll('\n', ' ').replaceAll("'", "\\'");
-    webViewController.evaluateJavascript(source: '''
-      addAnnotation({
-        id: ${bookNote.id},
-        type: '${bookNote.type}',
-        value: '${bookNote.cfi}',
-        color: '#${bookNote.color}',
-        note: '$noteContent',
-      })
-      ''');
+    final annotation = jsonEncode({
+      'id': bookNote.id,
+      'type': bookNote.type,
+      'value': bookNote.cfi,
+      'color': '#${bookNote.color}',
+      'note': bookNote.content,
+    });
+    webViewController.evaluateJavascript(source: 'addAnnotation($annotation)');
   }
 
   void addBookmark(BookmarkModel bookmark) {
@@ -980,13 +989,10 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
   Future<void> renderAnnotations(InAppWebViewController controller) async {
     List<BookNote> annotationList =
         await bookNoteDao.selectBookNotesByBookId(widget.book.id);
-    String allAnnotations =
-        jsonEncode(annotationList.map((e) => e.toJson()).toList())
-            .replaceAll('\'', '\\\'');
-    controller.evaluateJavascript(source: '''
-     const allAnnotations = $allAnnotations
-     renderAnnotations()
-    ''');
+    final annotations =
+        jsonEncode(annotationList.map((e) => e.toJson()).toList());
+    await controller.evaluateJavascript(
+        source: 'renderAnnotations($annotations)');
   }
 
   void getThemeColor() {
@@ -1014,6 +1020,7 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
         callback: (args) async {
           _completeBookLoad();
           widget.onLoadEnd();
+          await configureSelection();
           final savedMode = Prefs().getBookTranslationMode(widget.book.id);
           if (savedMode != TranslationModeEnum.off) {
             await setTranslationMode(savedMode, restoreProgress: false);
@@ -1081,13 +1088,21 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
               nextCfi != widget.cfi) {
             _hasMovedFromInitialTarget = true;
           }
-          if (nextCfi.isNotEmpty && cfi == nextCfi && chapterHref == nextHref) {
-            return;
-          }
           final nextCurrentPage =
               (location['chapterCurrentPage'] as num?)?.toInt() ?? 0;
           final nextTotalPages =
               (location['chapterTotalPages'] as num?)?.toInt() ?? 0;
+          final nextPercentage =
+              double.tryParse(location['percentage'].toString()) ?? 0.0;
+          final positionChanged =
+              nextCfi.isEmpty || nextCfi != cfi || nextHref != chapterHref;
+          if (!positionChanged &&
+              nextTitle == chapterTitle &&
+              nextPercentage == percentage &&
+              nextCurrentPage == chapterCurrentPage &&
+              nextTotalPages == chapterTotalPages) {
+            return;
+          }
           final nextProgress = nextTotalPages <= 0
               ? 0.0
               : (nextCurrentPage / nextTotalPages).clamp(0.0, 1.0);
@@ -1114,10 +1129,9 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
           // }
           setState(() {
             cfi = nextCfi;
-            percentage =
-                double.tryParse(location['percentage'].toString()) ?? 0.0;
-            chapterTitle = location['chapterTitle'] ?? '';
-            chapterHref = location['chapterHref'] ?? '';
+            percentage = nextPercentage;
+            chapterTitle = nextTitle;
+            chapterHref = nextHref;
             chapterCurrentPage = nextCurrentPage;
             chapterTotalPages = nextTotalPages;
             bookmarkExists = location['bookmark']['exists'] ?? false;
@@ -1146,7 +1160,7 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
 
           // Auto-translate visible elements on page/chapter change if translation mode is enabled
           final currentMode = Prefs().getBookTranslationMode(widget.book.id);
-          if (currentMode != TranslationModeEnum.off) {
+          if (positionChanged && currentMode != TranslationModeEnum.off) {
             _scheduleCurrentPageTranslation(expectedCfi: cfi);
           }
         });
@@ -1170,6 +1184,30 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
           final toc = t.map((i) => TocItem.fromJson(i)).toList();
           ref.read(bookTocProvider.notifier).setToc(toc);
         });
+    controller.addJavaScriptHandler(
+      handlerName: 'onSelectionHandleDrag',
+      callback: (args) {
+        if (!mounted || args.isEmpty || args.first is! Map) return;
+        final data = args.first as Map;
+        final phase = data['phase'];
+        final sessionId = data['sessionId'];
+        final revision = data['revision'];
+        final dragId = data['dragId'];
+        if ((phase != 'start' && phase != 'finish') ||
+            sessionId is! int ||
+            revision is! int ||
+            dragId is! int) {
+          return;
+        }
+        readingPageKey.currentState?.aiWorkspaceController
+            .updateSelectionHandleDrag(
+          starting: phase == 'start',
+          sessionId: sessionId,
+          revision: revision,
+          dragId: dragId,
+        );
+      },
+    );
     controller.addJavaScriptHandler(
         handlerName: 'onSelectionEnd',
         callback: (args) async {
@@ -1216,6 +1254,8 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
               writingMode.isVertical ? Axis.vertical : Axis.horizontal,
               contextText: _lastSelectionContextText,
               selectionSnapshot: snapshot,
+              inlineMarkEditing: location['inlineMarkEditing'] == true,
+              markAnchor: location['markAnchor'],
               isCurrentRequest: () =>
                   mounted && menuGeneration == _selectionMenuGeneration,
             ).catchError((Object error, StackTrace stack) {
@@ -1282,6 +1322,12 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
           final menuGeneration = ++_selectionMenuGeneration;
           Map<String, dynamic> annotation = args[0];
 
+          if (readingPageKey
+                  .currentState?.aiWorkspaceController.selectionBusy ==
+              true) {
+            return;
+          }
+
           if (annotation['annotation'] == null) {
             // Check if TTS is active and the click is on the currently read text
             final currentTtsState = TtsHandler().ttsStateNotifier.value;
@@ -1325,6 +1371,8 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
             false,
             writingMode.isVertical ? Axis.vertical : Axis.horizontal,
             contextText: _lastSelectionContextText,
+            inlineMarkEditing: annotation['inlineMarkEditing'] == true,
+            markProgress: (annotation['thoughtProgress'] as num?)?.toDouble(),
             isCurrentRequest: () =>
                 mounted && menuGeneration == _selectionMenuGeneration,
           );
@@ -1732,7 +1780,6 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
         restoreProgress: false,
       );
       _activeTranslationDomCacheNamespace = _translationDomCacheStorageKey();
-      await configureSelection();
     });
   }
 

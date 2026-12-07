@@ -28,7 +28,17 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
   读取/普通阅读不请求 root，失败提示与回退不以界面值冒充生效。
 - `lib/page/wallpaper/wallpaper_workshop_page.dart` 通过 `WallpaperDocument`、
   `WallpaperRenderer`、`WallpaperStore` 实现离线工牌、毛笔字、开机海报、图片/
-  字体导入、本地草稿和 PNG 导出；不调用模型、不新增阅读同步类型。
+  字体导入、本地草稿和 PNG 导出；支持全屏图片、按主题浏览内置墨水屏壁纸，
+  以及批量导入 1440×1920 PNG。内置作品是开发时预生成素材；设备不调用模型、
+  不上传图片、不新增阅读同步类型。
+- 「在线壁纸」由 `OnlineWallpapers` 明确打开时获取首方 HTTPS JSON、缩略图和下载原图。
+  v2 按全部/分类各自分页，滚动时逐页获取元数据，缩略图按视口加载；索引不存在则回退 v1。
+  校验大小、格式、尺寸和 SHA-256；`WallpaperStore` 保存在现有设备本地作品库，
+  下载不应用待机图、不写阅读库、不进入同步。
+- 工坊按「待机壁纸 / 图库 / 创作」分组。已检查固件可从本机作品多选，或通过
+  Android 文件夹选择器一次导入竖版 PNG，加入本机随机队列；开启时先备份并设置
+  第一张，之后只在 Anx 收到亮屏事件时准备下次待机图。未添加常驻服务或定时唤醒，
+  使用独立的轮换前快照和现有待机图事务，实际面板表现仍待实机验收。
 - `device_wifi_sleep_page.dart` 在设备设置中提供系统 Wi-Fi 休眠策略；
   `AocWifiSleepControls.kt` 限定已检查固件，复用系统 `WifiSleepController`，
   提供 5/10/15/30/60 分钟与联网待机。仅明确读取/应用/恢复请求 Root；首次原值
@@ -52,11 +62,14 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 ## 阅读选区交互更新（2026-11）
 
 - `Prefs.swipeToTurnPage` 默认 false，与翻页动画分离；配置经 `configureSelection`
-  传入 renderer，由既有 `SelectionRangeController` 仲裁滑动选句/翻页。连续滚动的
+  传入 renderer，由既有 `SelectionRangeController` 仲裁拖动选区/翻页。拖动中只更新
+  DOM 预览，松手发布一次选区快照；取消不打开菜单。连续滚动的
   纵向滚动及原长按偏好保留；音量键默认翻页，用户明确禁用仍生效。
 - `SelectionRangeController` 是 DOM 范围权威；快照包含 session/revision、端点/跨页能力
   与可验证的当前可见页进度。显式命令调整端点、延伸/撤回、显示末尾和 CFI 恢复。
   原生折叠、迟到词边界和跨页回调不得覆盖更新的会话。普通阅读输入零模型调用。
+- Android 墨水屏可重排正文使用 WebView 双手柄和静态黑白端点预览；仅拖动开始、结束和
+  已提交范围经既有桥同步，Flutter 在同一操作栏就地隐藏和恢复。
 - `AiWorkspaceController` 持有选区工具和临时结果子页；同一 Overlay 就地更新，
   `ReadingWorkspaceHost` 保留原 AI/本书子树。`SelectionPanel` 只渲染冻结来源。
 - `ReadingLookupRouter` 先 offlineOnly；网络/翻译/发音由明确动作授权。选区范围
@@ -71,13 +84,17 @@ namespaced string ID（`story.*`、`stage.*`、`relation.*`）；旧短 ID 在�
 
 ### 长按快捷范围与线型（2026-11-12）
 
-- 主操作栏直接切换字/词/句/段，均基于首次长按的 DOM 参考字素；精调和样式原位展开，
+- 触屏操作栏就近浮动，精调可切换字/词/句/段，均基于首次触及的 DOM 参考字素；精调和样式原位展开，
   不创建新选区会话、弹窗或助手。`AiWorkspaceController` 保留待保存样式与既有批注原值。
 - 离线分词优先 Intl.Segmenter，旧 WebView 复用本地中文字典；2 秒超时明确退回字素，
   book/session/revision/request 标识拒绝迟到回复。操作只产生本地事件，不联网或调用模型。
 - 批注实线/虚线/波浪线复用现有 type、动作事务、撤销和同步格式；旧 underline 为实线，
   新 underline.dashed / underline.wavy 及未知 underline.* 均进入批注查询，未知线型按实线显示。
   E-INK 隐藏颜色，显示黑色但保留已有存储颜色。
+- Android 可重排正文的触屏划线保存后，原浮条由选区切为标记编辑，桥接按 session/revision
+  清除 DOM 选区和手柄，不发出普通清选区通知。再次点线条或文字时以命中行为锚点。
+  既有标记改样式即时保存且不改变新建偏好；带想法删线前确认并验证本书笔记投影可见，
+  可用已验证的选区末尾进度补全旧想法。删除与撤销沿用同一事务边界。
 - 回归包含真实 DOM 参考点和异步桥接、批注 SVG 线型、DAO/动作撤销、Widget 与离线视觉。
 
 ## 阅读内 AI 交互收敛（2026-11）

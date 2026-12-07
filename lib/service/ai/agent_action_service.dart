@@ -118,6 +118,7 @@ class AgentActionService {
     required String color,
     required String type,
     int? annotationId,
+    bool styleOnly = false,
     bool preserveExistingColor = false,
     String? readerNote,
     String? chapterHref,
@@ -126,6 +127,9 @@ class AgentActionService {
     DateTime? expectedUpdatedAt,
   }) async {
     _requireCurrentBook(bookId);
+    if (styleOnly && (annotationId == null || readerNote != null)) {
+      throw ArgumentError('Style updates require an existing annotation');
+    }
     final sessionId = _sessionId;
     final existing = annotationId == null
         ? await _repository.annotationAt(bookId, cfi)
@@ -137,7 +141,7 @@ class AgentActionService {
             existing.bookId != bookId ||
             (expectedUpdatedAt != null &&
                 existing.updateTime != expectedUpdatedAt))) {
-      throw StateError('Annotation is unavailable or changed');
+      throw AnnotationConflict();
     }
     final progress = sourceProgress ?? _runtime.state.totalProgress;
     final visible = visibleFromProgress ?? progress;
@@ -178,6 +182,7 @@ class AgentActionService {
           chapterHref: chapterHref,
           sourceProgress: progress,
           visibleFromProgress: visible,
+          styleOnly: styleOnly,
           updateReaderNote: readerNote != null),
     );
     if (_runtime.state.bookId == bookId &&
@@ -192,6 +197,8 @@ class AgentActionService {
     required int bookId,
     required int annotationId,
     DateTime? expectedUpdatedAt,
+    double? thoughtProgress,
+    bool requireVerifiedThought = false,
   }) async {
     _requireCurrentBook(bookId);
     final sessionId = _sessionId;
@@ -202,8 +209,16 @@ class AgentActionService {
         annotation.bookId != bookId ||
         (expectedUpdatedAt != null &&
             annotation.updateTime != expectedUpdatedAt)) {
-      throw StateError('Annotation is unavailable or changed');
+      throw AnnotationConflict();
     }
+    final boundary = _runtime.state.totalProgress;
+    final verifiedProgress = thoughtProgress != null &&
+            thoughtProgress.isFinite &&
+            thoughtProgress >= 0 &&
+            thoughtProgress <= 1 &&
+            thoughtProgress <= boundary + .000001
+        ? thoughtProgress
+        : null;
     final mutation = await applyValidated(
       ValidatedAiMutation<BookNote>(
           actionType: 'annotation_delete',
@@ -213,8 +228,10 @@ class AgentActionService {
           value: annotation,
           authorization: AiMutationAuthorization.explicitUserRequest,
           visibleProgress: _runtime.state.totalProgress),
-      () =>
-          _repository.deleteManualAnnotation(annotation, sessionId: sessionId),
+      () => _repository.deleteManualAnnotation(annotation,
+          sessionId: sessionId,
+          thoughtProgress: verifiedProgress,
+          thoughtVisibilityBoundary: requireVerifiedThought ? boundary : null),
     );
     if (_runtime.state.bookId == bookId &&
         _runtime.state.sessionId == sessionId) {

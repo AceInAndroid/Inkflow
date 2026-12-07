@@ -16,6 +16,7 @@ const equal = (actual, expected) => {
 }
 const truthy = value => { if (!value) throw Error('Expected truthy value') }
 const frame = document.createElement('iframe')
+frame.style.height = '320px'
 frame.srcdoc = '<p id="first">第一句。第二句！<em>第三句。</em></p><p id="second">Dr. Smith reads 3.14 books. Next sentence.</p><p id="unicode">A👩🏽‍💻é🇨🇳Z</p>'
 document.body.append(frame)
 await new Promise(resolve => frame.onload = resolve)
@@ -236,50 +237,74 @@ await test('Page adapter blocks chapter traversal and unknown source progress', 
 controller.installGestureGuard()
 const touchEvent = (type, x, y) => {
   const event = new Event(type, { bubbles: true, cancelable: true })
-  Object.defineProperty(event, 'touches', { value: type === 'touchend' ? [] : [{ clientX: x, clientY: y }] })
+  const touch = [{ clientX: x, clientY: y }]
+  Object.defineProperty(event, 'touches', { value: ['touchend', 'touchcancel'].includes(type) ? [] : touch })
+  Object.defineProperty(event, 'changedTouches', { value: touch })
   return event
 }
-await test('Default swipe selects one sentence and consumes the entire gesture', () => {
+const glyphPoint = (node, start, end = start + 1) => {
+  const range = doc.createRange()
+  range.setStart(node, start)
+  range.setEnd(node, end)
+  const rect = range.getBoundingClientRect()
+  return [rect.left + rect.width * .8, rect.top + rect.height / 2]
+}
+await test('Dragging previews the exact range across lines and reports only on release', () => {
   controller.consumeNavigation()
-  const previousCaret = doc.caretRangeFromPoint
   const previousEmit = controller.emitSelection
   let reports = 0, pageMoves = 0
   const node = first.parentElement
   const count = () => { pageMoves++ }
-  doc.caretRangeFromPoint = () => {
-    const caret = doc.createRange()
-    caret.setStart(first, 5)
-    caret.collapse(true)
-    return caret
-  }
   controller.emitSelection = () => { reports++ }
   for (const type of ['touchmove', 'touchend', 'click']) node.addEventListener(type, count)
   try {
     controller.configure({ swipeToTurnPage: false })
-    node.dispatchEvent(touchEvent('touchstart', 20, 20))
-    const move = touchEvent('touchmove', 90, 22)
+    const start = glyphPoint(first, 5)
+    const end = glyphPoint(second, 8)
+    node.dispatchEvent(touchEvent('touchstart', ...start))
+    const move = touchEvent('touchmove', ...end)
     node.dispatchEvent(move)
     truthy(move.defaultPrevented)
-    node.dispatchEvent(touchEvent('touchend', 90, 22))
+    const expected = doc.createRange()
+    expected.setStart(first, 5)
+    expected.setEnd(second, 9)
+    equal(doc.getSelection().getRangeAt(0).toString(), expected.toString())
+    equal(reports, 0)
+    node.dispatchEvent(touchEvent('touchend', ...end))
     node.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
-    equal(text(), '第二句！')
-    equal(controller.rangeType, 'sentence')
+    equal(doc.getSelection().getRangeAt(0).toString(), expected.toString())
+    equal(controller.rangeType, 'custom')
     equal(controller.trigger, 'swipe')
     equal(reports, 1)
     equal(pageMoves, 0)
   } finally {
     controller.consumeNavigation()
-    doc.caretRangeFromPoint = previousCaret
     controller.emitSelection = previousEmit
     for (const type of ['touchmove', 'touchend', 'click']) node.removeEventListener(type, count)
   }
 })
+await test('Reverse drag shrinks back toward its original grapheme and cancellation clears the preview', () => {
+  const node = unicode.parentElement
+  const start = glyphPoint(unicode, 10, 14)
+  const end = glyphPoint(unicode, 1, 8)
+  const revision = controller.revision
+  node.dispatchEvent(touchEvent('touchstart', ...start))
+  node.dispatchEvent(touchEvent('touchmove', ...end))
+  equal(text(), '👩🏽‍💻é🇨🇳')
+  node.dispatchEvent(touchEvent('touchmove', ...start))
+  equal(text(), '🇨🇳')
+  node.dispatchEvent(touchEvent('touchcancel', ...start))
+  truthy(doc.getSelection().isCollapsed)
+  equal(controller.lastReportedSelection, null)
+  equal(controller.revision, revision + 1)
+})
 await test('Default short text drag consumes its click without selecting or paging', () => {
   controller.consumeNavigation()
   const node = first.parentElement
-  node.dispatchEvent(touchEvent('touchstart', 20, 20))
-  node.dispatchEvent(touchEvent('touchmove', 30, 20))
-  const end = touchEvent('touchend', 30, 20)
+  const [x, y] = glyphPoint(first, 0)
+  node.dispatchEvent(touchEvent('touchstart', x, y))
+  node.dispatchEvent(touchEvent('touchmove', x + 8, y))
+  const end = touchEvent('touchend', x + 8, y)
   node.dispatchEvent(end)
   truthy(end.defaultPrevented)
   truthy(doc.getSelection().isCollapsed)
@@ -303,11 +328,12 @@ await test('Continuous vertical scroll remains available while horizontal swipes
   controller.pageAdapter.state = () => ({ ...state(), flow: 'scrolled' })
   try {
     const node = first.parentElement
-    node.dispatchEvent(touchEvent('touchstart', 20, 20))
-    const move = touchEvent('touchmove', 22, 90)
+    const [x, y] = glyphPoint(first, 0)
+    node.dispatchEvent(touchEvent('touchstart', x, y))
+    const move = touchEvent('touchmove', x + 2, y + 70)
     node.dispatchEvent(move)
     equal(move.defaultPrevented, false)
-    node.dispatchEvent(touchEvent('touchend', 22, 90))
+    node.dispatchEvent(touchEvent('touchend', x + 2, y + 70))
     truthy(doc.getSelection().isCollapsed)
   } finally { controller.pageAdapter.state = state }
 })
@@ -804,13 +830,13 @@ await test('Production CFI restoration transfers the original touch across repla
   const restoreStart = bookSource.indexOf('window.restoreSelection = async cfi => {')
   const restoreEnd = bookSource.indexOf('window.applyResolvedWord =', restoreStart)
   const production = new Function('selectionControllers', 'getSelectionRange', 'getPosition',
-    'buildRangeContextText', 'onSelectionEnd', 'reader', `
+    'buildRangeContextText', 'onSelectionEnd', 'reader', 'supportsInlineMarkEditing', `
       let activeSelectionController = null
       ${bookSource.slice(helperStart, helperEnd)}
       ${bookSource.slice(restoreStart, restoreEnd).replace('window.restoreSelection =', 'const restoreSelection =')}
       return { handleSelection, restoreSelection, resolveSelectionReference }
     `)(controllers, selection => selection?.rangeCount && !selection.isCollapsed ? selection.getRangeAt(0) : null,
-      () => ({}), () => '', () => {}, { view })
+      () => ({}), () => '', () => {}, { view }, () => false)
   const source = new SelectionRangeController({ doc, index: 2,
     emitSelection: () => production.handleSelection(view, doc, 2, source),
     resolveReference: cfi => production.resolveSelectionReference(view, doc, cfi) })

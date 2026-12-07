@@ -1,10 +1,19 @@
 import 'package:anx_reader/config/shared_preference_provider.dart';
+import 'package:anx_reader/l10n/generated/L10n.dart';
+import 'package:anx_reader/main.dart' show navigatorKey;
 import 'package:anx_reader/models/book.dart';
 import 'package:anx_reader/models/sync_status.dart';
 import 'package:anx_reader/page/device_desktop/device_apps_page.dart';
+import 'package:anx_reader/page/device_desktop/device_desktop_settings_page.dart';
 import 'package:anx_reader/page/device_desktop/device_desktop_shell.dart';
+import 'package:anx_reader/page/home_page/settings_page.dart';
+import 'package:anx_reader/page/settings_page/ai.dart';
+import 'package:anx_reader/page/settings_page/more_settings_page.dart';
+import 'package:anx_reader/page/settings_page/wireless_transfer.dart';
+import 'package:anx_reader/service/device_desktop/device_desktop_controller.dart';
 import 'package:anx_reader/service/device_desktop/device_platform.dart';
 import 'package:anx_reader/providers/sync_status.dart';
+import 'package:anx_reader/utils/env_var.dart';
 import 'package:anx_reader/widgets/bookshelf/book_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +34,16 @@ class _LocalSyncStatus extends SyncStatus {
 class _Platform extends DevicePlatform {
   final launches = <String>[];
   int appLoads = 0;
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<Map<String, dynamic>> getCapabilities() async => {
+        'isAoc8r1': true,
+        'homeEnabled': true,
+        'isDefaultHome': true,
+      };
+  @override
+  Future<int> getSleepTimeout() async => 600000;
   @override
   Future<Map<String, dynamic>> getDeviceStatus() async =>
       {'batteryPercent': 78, 'wifiConnected': true};
@@ -125,6 +144,91 @@ void main() {
     await tester.tap(find.text('Reader'));
     await tester.pumpAndSettle();
     expect(platform.launches, ['one.app/Reader']);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('desktop settings move transfer and AI to direct themed routes',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 700);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    await Prefs().initPrefs();
+    final platform = _Platform();
+    final controller = DeviceDesktopController(platform: platform);
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        locale: const Locale('en'),
+        navigatorKey: navigatorKey,
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: DeviceDesktopShell(
+          platform: platform,
+          bookshelf: const SizedBox(),
+          settings: DeviceDesktopSettingsPage(controller: controller),
+        ),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Wireless Transfer'));
+    await tester.pumpAndSettle();
+    final transfer = find.byType(WirelessTransferPage);
+    expect(transfer, findsOneWidget);
+    expect(Theme.of(tester.element(transfer)).colorScheme.primary, Colors.black);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    if (EnvVar.enableAIFeature) {
+      await tester.tap(find.text('AI'));
+      await tester.pumpAndSettle();
+      final ai = find.byType(AISettings);
+      expect(ai, findsOneWidget);
+      expect(Theme.of(tester.element(ai)).colorScheme.primary, Colors.black);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+    } else {
+      expect(find.text('AI'), findsNothing);
+    }
+
+    await tester.tap(find.text('Reading & sync settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+    await tester.tap(find.text('More Settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SubMoreSettings), findsOneWidget);
+    expect(find.text('Wireless Transfer'), findsNothing);
+    expect(find.text('AI'), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('ordinary More Settings keeps transfer and AI entries',
+      (tester) async {
+    tester.view.physicalSize = const Size(500, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    await Prefs().initPrefs();
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        locale: const Locale('en'),
+        navigatorKey: navigatorKey,
+        localizationsDelegates: L10n.localizationsDelegates,
+        supportedLocales: L10n.supportedLocales,
+        home: const SubMoreSettings(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Wireless Transfer'), findsOneWidget);
+    expect(
+        find.text('AI'), EnvVar.enableAIFeature ? findsOneWidget : findsNothing);
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });

@@ -28,7 +28,8 @@ void main() {
 
   test('all templates render exact portrait dimensions and visible content',
       () async {
-    for (final template in WallpaperTemplate.values) {
+    for (final template in WallpaperTemplate.values
+        .where((t) => t != WallpaperTemplate.photo)) {
       final png = await WallpaperRenderer.render(WallpaperDocument(
         id: template.name,
         template: template,
@@ -54,6 +55,31 @@ void main() {
       }
       expect(dark, greaterThan(30), reason: template.name);
     }
+  });
+
+  test('full-screen photo fills the portrait with no title or default framing',
+      () async {
+    final directory =
+        await Directory.systemTemp.createTemp('anx_wallpaper_fill_');
+    addTearDown(() => directory.delete(recursive: true));
+    final source = image.Image(width: 12, height: 12);
+    for (final pixel in source) {
+      pixel.setRgb(50, 50, 50);
+    }
+    final file = File('${directory.path}/photo.png');
+    await file.writeAsBytes(image.encodePng(source));
+    final png = await WallpaperRenderer.render(WallpaperDocument(
+      id: 'portrait-photo',
+      template: WallpaperTemplate.photo,
+      title: 'not painted',
+      imagePath: file.path,
+      border: false,
+    ));
+    final raster = image.decodePng(png)!;
+    expect((raster.width, raster.height), (1440, 1920));
+    expect(raster.getPixel(0, 0).r, 50);
+    expect(raster.getPixel(720, 960).r, 50);
+    expect(raster.getPixel(1439, 1919).r, 50);
   });
 
   test('long vertical Unicode text and landscape output remain renderable',

@@ -18,6 +18,11 @@ class MainActivity : AudioServiceActivity() {
         deviceDesktopBridge?.onIntent(intent)
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        deviceDesktopBridge?.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         deviceDesktopBridge = DeviceDesktopBridge(this, flutterEngine.dartExecutor.binaryMessenger)

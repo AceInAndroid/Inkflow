@@ -109,6 +109,7 @@ class WallpaperPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawColor(Colors.white, BlendMode.src);
     final frame = Offset.zero & size;
+    if (document.template == WallpaperTemplate.photo) _photo(canvas, frame);
     if (document.border) {
       canvas.drawRect(
           frame.deflate(48),
@@ -124,6 +125,8 @@ class WallpaperPainter extends CustomPainter {
         _calligraphy(canvas, size);
       case WallpaperTemplate.poster:
         _poster(canvas, size);
+      case WallpaperTemplate.photo:
+        break;
     }
   }
 

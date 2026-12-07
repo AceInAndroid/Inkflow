@@ -55,6 +55,7 @@ class SelectionPanel extends StatelessWidget {
         aiEnabled: EnvVar.enableAIFeature,
         vocabularyEnabled: Prefs().bottomNavigatorShowVocabulary,
         footnote: controller.selectionFootnote,
+        prioritizeMarkAndNote: !controller.selectionUsesMouse,
         actionOrder: Prefs().selectionMenuActionOrder,
         enabledActions: Prefs().enabledSelectionMenuActions,
         candidate: candidate);
@@ -100,7 +101,12 @@ class SelectionPanel extends StatelessWidget {
             onExplainWithAi: () => onAction(SelectionMenuAction.ai)),
         SelectionPanelPage.more =>
           ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [
-            for (final action in policy.moreActions)
+            for (final action in controller.selectionEditsMark
+                ? [...policy.primaryActions, ...policy.moreActions].where(
+                    (action) =>
+                        action != SelectionMenuAction.highlight &&
+                        action != SelectionMenuAction.note)
+                : policy.moreActions)
               ListTile(
                   minTileHeight: min,
                   leading: Icon(selectionActionIcon(action)),
@@ -109,13 +115,14 @@ class SelectionPanel extends StatelessWidget {
                       generating: generating)),
                   onTap:
                       controller.selectionBusy ? null : () => onAction(action)),
-            if (!controller.selectionFootnote)
+            if (!controller.selectionFootnote && !controller.selectionEditsMark)
               ListTile(
                   minTileHeight: min,
                   leading: const Icon(Icons.palette_outlined),
                   title: Text(l.selectionStyle),
                   onTap: onStyle),
-            if (controller.selectionTargetAnnotationId != null)
+            if (controller.selectionTargetAnnotationId != null &&
+                !controller.selectionEditsMark)
               ListTile(
                   minTileHeight: min,
                   leading: const Icon(Icons.delete_outline),

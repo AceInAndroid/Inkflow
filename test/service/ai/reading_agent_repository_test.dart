@@ -29,6 +29,7 @@ class _SwitchingAnnotationRepository extends ReadingAgentRepository {
       String? chapterHref,
       double? sourceProgress,
       double? visibleFromProgress,
+      bool styleOnly = false,
       bool updateReaderNote = false}) async {
     final mutation = await super.saveManualAnnotation(annotation,
         sessionId: sessionId,
@@ -36,6 +37,7 @@ class _SwitchingAnnotationRepository extends ReadingAgentRepository {
         chapterHref: chapterHref,
         sourceProgress: sourceProgress,
         visibleFromProgress: visibleFromProgress,
+        styleOnly: styleOnly,
         updateReaderNote: updateReaderNote);
     await afterSave?.call();
     return mutation;
@@ -43,9 +45,13 @@ class _SwitchingAnnotationRepository extends ReadingAgentRepository {
 
   @override
   Future<AgentMutation<BookNote>> deleteManualAnnotation(BookNote annotation,
-      {required String sessionId}) async {
-    final mutation =
-        await super.deleteManualAnnotation(annotation, sessionId: sessionId);
+      {required String sessionId,
+      double? thoughtProgress,
+      double? thoughtVisibilityBoundary}) async {
+    final mutation = await super.deleteManualAnnotation(annotation,
+        sessionId: sessionId,
+        thoughtProgress: thoughtProgress,
+        thoughtVisibilityBoundary: thoughtVisibilityBoundary);
     await afterDelete?.call();
     return mutation;
   }
@@ -582,6 +588,7 @@ void main() {
         sourceProgress: .4,
         visibleFromProgress: .4);
     expect(saved.value.id, isNot(unrelated));
+    expect(saved.action.isManualAnnotation, isTrue);
     final source = (await db.query('tb_reading_note_sources')).single;
     expect(source['source_type'], 'annotation');
     expect(source['source_ref'], saved.value.id.toString());
@@ -941,10 +948,26 @@ void main() {
     expect(await db.query('tb_reading_notes'), isEmpty);
   });
 
+  test('styling a legacy mark leaves its unverified thought untouched',
+      () async {
+    final legacy = manualAnnotation(body: 'Legacy thought');
+    legacy.id = await db.insert('tb_notes', legacy.toMap());
+    final updated =
+        BookNote.fromDb({...legacy.toMap(), 'type': 'underline.wavy'});
+    final edited = await repository.saveManualAnnotation(updated,
+        sessionId: 'session', expected: legacy, styleOnly: true);
+    expect(edited.value.type, 'underline.wavy');
+    expect(edited.value.readerNote, 'Legacy thought');
+    expect(await db.query('tb_reading_notes'), isEmpty);
+    expect(await repository.undo(edited.action.id), UndoResult.undone);
+    expect((await repository.readAnnotation(legacy.id!))?.type, legacy.type);
+  });
+
   test('AI source note undo protects a later edit to its owned annotation',
       () async {
     final saved = await repository.createNote(sourcedDocument('ai-source-note'),
         sessionId: 'session', ownedAnnotation: manualAnnotation());
+    expect(saved.action.isManualAnnotation, isFalse);
     final annotationId = saved.action.afterSnapshot!['ownedAnnotationId'];
     await db.update('tb_notes', {'reader_note': 'A later user thought'},
         where: 'id = ?', whereArgs: [annotationId]);
@@ -997,6 +1020,35 @@ void main() {
     expect(await repository.undo(deleted.action.id), UndoResult.conflict);
     expect((await db.query('tb_reading_notes')).single['title'],
         'Later independent edit');
+  });
+
+  test('legacy thought is preserved atomically before deleting its mark',
+      () async {
+    final legacy = manualAnnotation(body: 'Legacy thought');
+    legacy.id = await db.insert('tb_notes', legacy.toMap());
+    await expectLater(
+        repository.deleteManualAnnotation(legacy,
+            sessionId: 'session', thoughtVisibilityBoundary: .5),
+        throwsA(isA<AnnotationThoughtUnverified>()));
+    expect(await repository.readAnnotation(legacy.id!), isNotNull);
+    expect(await db.query('tb_reading_notes'), isEmpty);
+    final result = await repository.deleteManualAnnotation(legacy,
+        sessionId: 'session',
+        thoughtVisibilityBoundary: .5,
+        thoughtProgress: .4);
+    expect(result.action.isManualAnnotation, isTrue);
+    expect(await repository.readAnnotation(legacy.id!), isNull);
+    expect(
+        (await db.query('tb_reading_note_blocks', where: "origin = 'user'"))
+            .single['content'],
+        'Legacy thought');
+    final source = (await db.query('tb_reading_note_sources')).single;
+    expect(source['cfi'], legacy.cfi);
+    expect(source['metadata'], contains('"visibleFromProgress":0.4'));
+    expect(await repository.undo(result.action.id), UndoResult.undone);
+    expect((await repository.readAnnotation(legacy.id!))?.readerNote,
+        'Legacy thought');
+    expect(await db.query('tb_reading_notes'), isEmpty);
   });
 
   test(

@@ -78,18 +78,36 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
     })
     await send('Runtime.enable')
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/tests/${fixture}` })
-    let result
-    while (Date.now() < deadline) {
+    let result, activeTest
+    const fixtureDeadline = Date.now() + 60000
+    while (Date.now() < fixtureDeadline) {
       if (errors.length) throw Error(errors.join('\n'))
       const evaluated = await send('Runtime.evaluate', {
-        expression: "document.querySelector('#results')?.textContent || ''",
+        expression: `({
+          content: document.querySelector('#results')?.textContent || '',
+          activeTest: document.querySelector('#results')?.dataset.test,
+          phase: document.querySelector('#results')?.dataset.phase,
+          frameError: document.querySelector('#reader-frame')?.contentWindow?.__frameError,
+          wheel: window.__testWheel,
+          touch: window.__testTouch,
+        })`,
         returnByValue: true,
       })
-      const content = evaluated.result?.value || ''
+      const { content = '', wheel, touch, activeTest: name, phase, frameError } = evaluated.result?.value || {}
+      if (frameError) throw Error(frameError)
+      activeTest = [name, phase].filter(Boolean).join(' / ')
       if (content.startsWith('{')) { result = JSON.parse(content); break }
+      if (wheel) {
+        await send('Input.dispatchMouseEvent', { type: 'mouseWheel', ...wheel })
+        await send('Runtime.evaluate', { expression: 'delete window.__testWheel' })
+      }
+      if (touch) {
+        await send('Input.dispatchTouchEvent', touch)
+        await send('Runtime.evaluate', { expression: 'delete window.__testTouch' })
+      }
       await wait(50)
     }
-    if (!result) throw Error(`Timed out waiting for ${fixture} to complete${errors.length ? ': ' + errors.join('\n') : ''}`)
+    if (!result) throw Error(`Timed out waiting for ${fixture}${activeTest ? ` (${activeTest})` : ''}`)
     for (const item of result.results) if (!item.passed) console.error(`${item.name}: ${item.error}`)
     console.log(`${fixture}: ${result.passed} passed, ${result.failed} failed`)
     if (result.failed) process.exitCode = 1

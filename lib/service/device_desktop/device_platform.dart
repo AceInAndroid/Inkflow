@@ -11,14 +11,17 @@ class DevicePlatform {
   static final instance = DevicePlatform();
   final MethodChannel _channel;
   final _homeRequests = StreamController<void>.broadcast(sync: true);
+  final _rotationChanges = StreamController<void>.broadcast(sync: true);
   bool _initialized = false;
 
   Stream<void> get homeRequests => _homeRequests.stream;
+  Stream<void> get standbyRotationChanges => _rotationChanges.stream;
 
   Future<void> initialize() async {
     if (_initialized) return;
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'homeRequested') _homeRequests.add(null);
+      if (call.method == 'standbyRotationChanged') _rotationChanges.add(null);
     });
     try {
       final pending = await _channel.invokeMethod<bool>('initialize');
@@ -105,10 +108,80 @@ class DevicePlatform {
           .toList(growable: false);
   Future<void> setFrontlight(String name, int value) =>
       _channel.invokeMethod('setFrontlight', {'name': name, 'value': value});
-  Future<void> applyStandbyWallpaper(String pngPath) =>
-      _channel.invokeMethod('applyStandbyWallpaper', {'pngPath': pngPath});
+  Future<void> applyStandbyWallpaper(String pngPath, {String? title}) =>
+      _channel.invokeMethod('applyStandbyWallpaper', {
+        'pngPath': pngPath,
+        if (title != null) 'title': title,
+      });
   Future<void> restoreStandbyWallpaper() =>
       _channel.invokeMethod('restoreStandbyWallpaper');
+
+  Future<StandbyRotationStatus> getStandbyRotation() =>
+      _rotation('getStandbyRotation');
+  Future<StandbyRotationStatus> startStandbyRotation() =>
+      _rotation('startStandbyRotation');
+  Future<StandbyRotationStatus> stopStandbyRotation() =>
+      _rotation('stopStandbyRotation');
+  Future<StandbyRotationStatus> nextStandbyRotation() =>
+      _rotation('nextStandbyRotation');
+  Future<StandbyRotationStatus> restoreBeforeStandbyRotation() =>
+      _rotation('restoreBeforeStandbyRotation');
+  Future<StandbyRotationStatus> removeStandbyRotationImage(String hash) =>
+      _rotation('removeStandbyRotationImage', {'hash': hash});
+
+  Future<StandbyRotationStatus> addStandbyRotationImages(
+          Iterable<({String path, String title})> images) =>
+      _rotation('addStandbyRotationImages', {
+        'images': [
+          for (final image in images) {'path': image.path, 'title': image.title}
+        ],
+      });
+
+  Future<StandbyRotationStatus> _rotation(String method,
+          [Map<String, Object?>? args]) async =>
+      StandbyRotationStatus.fromMap(
+          await _channel.invokeMapMethod<String, dynamic>(method, args) ?? {});
+
+  Future<List<({String id, String name})>?> pickStandbyFolder() async =>
+      (await _channel.invokeListMethod<Map>('pickStandbyFolder'))
+          ?.map((entry) =>
+              (id: entry['id'] as String, name: entry['name'] as String))
+          .toList();
+  Future<Uint8List?> readStandbyFolderImage(String id) =>
+      _channel.invokeMethod('readStandbyFolderImage', {'id': id});
+  Future<void> closeStandbyFolder() =>
+      _channel.invokeMethod('closeStandbyFolder');
+}
+
+class StandbyRotationStatus {
+  StandbyRotationStatus.fromMap(Map<String, dynamic> map)
+      : images = (map['images'] as List? ?? [])
+            .map((value) => StandbyRotationImage.fromMap(value as Map))
+            .toList(growable: false),
+        current = map['current'] is Map
+            ? StandbyRotationImage.fromMap(map['current'] as Map)
+            : null,
+        enabled = map['enabled'] == true,
+        hasBaseline = map['hasBaseline'] == true,
+        uncertain = map['uncertain'] == true,
+        error = map['error'] as String?,
+        added = map['added'] as int? ?? 0,
+        invalid = map['invalid'] as int? ?? 0;
+
+  final List<StandbyRotationImage> images;
+  final StandbyRotationImage? current;
+  final bool enabled, hasBaseline, uncertain;
+  final String? error;
+  final int added, invalid;
+}
+
+class StandbyRotationImage {
+  StandbyRotationImage.fromMap(Map map)
+      : path = map['path'] as String,
+        title = map['title'] as String,
+        hash = map['hash'] as String;
+
+  final String path, title, hash;
 }
 
 class DeviceApp {

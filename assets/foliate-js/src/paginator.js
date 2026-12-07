@@ -544,6 +544,10 @@ export class Paginator extends HTMLElement {
         #container::-webkit-scrollbar {
             display: none;  /* Safari and Chrome */
         }
+        /* Disable native panning, but keep scrollLeft/scrollTop for explicit turns. */
+        :host(:not([flow="scrolled"]):not([swipe-to-turn-page="true"])) #container {
+            overflow: hidden !important;
+        }
         :host([flow="scrolled"]) #container {
             grid-column: 1 / -1;
             grid-row: 2;
@@ -764,7 +768,8 @@ export class Paginator extends HTMLElement {
     return { height, width, margin, gap, columnWidth, topMargin, bottomMargin }
   }
   render() {
-    if (!this.#view) return
+    // ResizeObserver can fire between creating the chapter iframe and load.
+    if (!this.#view?.document?.body) return
     this.#view.render(this.#beforeRender({
       vertical: this.#vertical,
       rtl: this.#rtl,
@@ -1007,6 +1012,11 @@ export class Paginator extends HTMLElement {
   }
   #onTouchEnd(e) {
     const state = this.#touchState
+    if (e.defaultPrevented || !state) {
+      this.#touchScrolled = false
+      this.#touchState = null
+      return
+    }
     this.dispatchEvent(new CustomEvent('doctouchend', {
       detail: {
         touch: e.changedTouches[0],
@@ -1047,7 +1057,8 @@ export class Paginator extends HTMLElement {
     // at this point I'm basically throwing `requestAnimationFrame` at
     // anything that doesn't work
     requestAnimationFrame(() => {
-      if (globalThis.visualViewport.scale === 1 && state)
+      if (this.getAttribute('swipe-to-turn-page') === 'true' &&
+          globalThis.visualViewport.scale === 1 && state)
         Promise.resolve(this.snap(state.vx, state.vy, state))
           .finally(() => { this.#touchState = null })
       else this.#touchState = null

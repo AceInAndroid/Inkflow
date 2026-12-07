@@ -18,6 +18,7 @@ class SelectionActionPolicy {
     required bool aiEnabled,
     required bool vocabularyEnabled,
     required bool footnote,
+    bool prioritizeMarkAndNote = false,
     List<SelectionMenuAction>? actionOrder,
     Set<SelectionMenuAction>? enabledActions,
     ReadingLookupCandidate? candidate,
@@ -44,8 +45,18 @@ class SelectionActionPolicy {
       }
       return true;
     }).toList(growable: false);
-    final primary = eligible.take(3).toList(growable: false);
-    final more = eligible.skip(3).toList(growable: false);
+    const annotationActions = [
+      SelectionMenuAction.highlight,
+      SelectionMenuAction.note,
+    ];
+    final ranked = prioritizeMarkAndNote
+        ? [
+            ...annotationActions.where(eligible.contains),
+            ...eligible.where((action) => !annotationActions.contains(action)),
+          ]
+        : eligible;
+    final primary = ranked.take(3);
+    final more = ranked.skip(3);
     return SelectionActionPolicy._(
       isDictionaryLookup: isDictionaryLookup,
       primaryActions: List.unmodifiable(primary),

@@ -52,14 +52,14 @@ import './view.js'
 import { FootnoteHandler } from './footnotes.js'
 import { Overlayer } from './overlayer.js'
 import { collapse, compare, fromRange, toRange } from './epubcfi.js'
-import { SelectionRangeController, createSelectionPageAdapter } from './selection-range.js'
+import { SelectionRangeController, createSelectionPageAdapter, visibleRangeProgress } from './selection-range.js'
 const { configure, ZipReader, BlobReader, TextWriter, BlobWriter } =
   await import('./vendor/zip.js')
 const { EPUB } = await import('./epub.js')
 
 var isPdf = false;
 
-const getPosition = (target) => {
+const getPosition = (target, measuredRects) => {
   const clamp01 = value => Math.min(Math.max(value, 0), 1);
 
   const frameRect = (framePos, elementRect, scaleX = 1, scaleY = 1) => {
@@ -84,7 +84,7 @@ const getPosition = (target) => {
 
   const frame = frameElement?.getBoundingClientRect() ?? { top: 0, left: 0 };
 
-  const rects = Array.from(target.getClientRects());
+  const rects = measuredRects ?? Array.from(target.getClientRects());
   if (!rects.length) {
     return {
       left: 0,
@@ -118,6 +118,9 @@ const getSelectionRange = (selection) => {
   const range = selection.getRangeAt(0);
   return range.collapsed ? null : range;
 };
+
+const supportsInlineMarkEditing = (view) =>
+  selectionConfiguration.platform === 'android' && !isPdf && view?.isFixedLayout === false
 
 const CONTEXT_WINDOW_CHARS = 120;
 const MAX_CONTEXT_CHARS = 600;
@@ -162,6 +165,7 @@ const resolveSelectionReference = (view, doc, cfi) => {
 }
 
 const handleSelection = (view, doc, index, controller = selectionControllers.get(doc)) => {
+  if (controller?.dragSelectionActive || controller?.handles.active) return true;
   const selection = doc.getSelection();
   const range = getSelectionRange(selection);
 
@@ -186,8 +190,11 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
   }
   const lang = 'en-US'
 
-  let text = selection.toString();
-  if (!text) {
+  // The managed touch path disables native selection rendering/handles.
+  // Blink may omit user-select:none text from Selection.toString(), but the
+  // DOM Range remains the exact source for text and CFI.
+  let text = controller?.managedTouch ? range.toString() : selection.toString();
+  if (!text && !controller?.managedTouch) {
     const newSelection = range.startContainer.ownerDocument.getSelection();
     newSelection.removeAllRanges();
     newSelection.addRange(range);
@@ -197,6 +204,10 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
   const contextText = buildRangeContextText(range);
 
   controller?.recordSelectionReport(range)
+  if (controller?.managedTouch && controller.supportsManagedTouch()) {
+    if (controller.resolvingRange) controller.handles.hide()
+    else controller.handles.show(range, controller.sessionId, controller.revision)
+  }
   const selectionMeta = controller ? controller.snapshot() : {
     sessionId: 0,
     rangeType: 'custom',
@@ -206,6 +217,7 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
     supportsRangeSelection: false,
   }
   activeSelectionController = controller || null
+  const inlineMarkEditing = !doc.__isFootNote && doc.__anxSelectionPointerType !== 'mouse' && supportsInlineMarkEditing(view)
 
   onSelectionEnd({
     index,
@@ -216,6 +228,10 @@ const handleSelection = (view, doc, index, controller = selectionControllers.get
     text,
     contextText,
     pointerType: doc.__anxSelectionPointerType || 'unknown',
+    inlineMarkEditing,
+    markAnchor: inlineMarkEditing ? Array.from(range.getClientRects()).filter(rect => rect.width && rect.height)
+      .map(rect => getPosition(range, [rect]))
+      .find(rect => rect.bottom > rect.top && rect.right > rect.left) : undefined,
     ...selectionMeta,
     supportsRangeSelection: selectionMeta.supportsRangeSelection && !doc.__isFootNote,
   });
@@ -240,6 +256,7 @@ const setSelectionHandler = (view, doc, index) => {
     pageAdapter: createSelectionPageAdapter(view, doc, index),
     resolveReference: cfi => resolveSelectionReference(view, doc, cfi),
     emitSelection: () => handleSelection(view, doc, index, rangeController),
+    onHandleDrag: event => callFlutter('onSelectionHandleDrag', event),
     requestWordBoundary: payload => {
       activeSelectionController = rangeController
       callFlutter('onWordBoundaryRequest', payload)
@@ -265,6 +282,7 @@ const setSelectionHandler = (view, doc, index) => {
 
   // Notify Flutter when the selection collapses so it can hide the context menu.
   const handleSelectionStateChange = () => {
+    if (rangeController.dragSelectionActive) return;
     const selectionRange = getSelectionRange(doc.getSelection());
     if (selectionRange) {
       rangeController.markManual()
@@ -280,13 +298,15 @@ const setSelectionHandler = (view, doc, index) => {
     if (rangeController.extending && rangeController.restoreReportedSelection()) return;
     if (!hasActiveSelection) return;
     hasActiveSelection = false;
+    rangeController.resetManagedTouch();
     lastPointerUpRange = null;
     doc.__anxSelectionClearedAt = Date.now();
     doc.__anxSuppressClick = true;
     rangeController.lastReportedSelection = null;
     rangeController.extensionHistory = [];
     rangeController.revision += 1;
-    callFlutter('onSelectionCleared');
+    if (!doc.__anxPromotingMark) callFlutter('onSelectionCleared');
+    doc.__anxPromotingMark = false;
   };
 
   doc.addEventListener('selectionchange', handleSelectionStateChange);
@@ -402,11 +422,13 @@ const setSelectionHandler = (view, doc, index) => {
     var androidDebounceTimerId = undefined;
 
     const scheduleAndroidSelection = (delay = 600) => {
+      clearTimeout(androidDebounceTimerId);
+      if (rangeController.managedTouch) return;
       const selRange = getSelectionRange(doc.getSelection());
       if (!selRange || selRange.toString().trim().length === 0) return;
 
-      clearTimeout(androidDebounceTimerId);
       androidDebounceTimerId = setTimeout(() => {
+        if (rangeController.managedTouch) return;
         const currentRange = getSelectionRange(doc.getSelection());
         if (currentRange && currentRange.toString().trim().length > 0) {
           if (hasNativeSelectionStarted && rangeController.expandLongPressSelection()) {
@@ -425,6 +447,7 @@ const setSelectionHandler = (view, doc, index) => {
     // When the native selection handles appear, the browser loses control of the pointer
     // This event signals that the user has started dragging handles
     doc.addEventListener('pointercancel', () => {
+      if (rangeController.managedTouch) return;
       hasNativeSelectionStarted = true;
       rangeController.markNativeSelectionStarted();
       scheduleAndroidSelection(700);
@@ -446,6 +469,7 @@ const setSelectionHandler = (view, doc, index) => {
         handleSelection(view, doc, index, rangeController);
         return;
       }
+      if (rangeController.managedTouch) { e.preventDefault(); return }
 
       // If there's an active text selection, always handle it
       const selRange = getSelectionRange(doc.getSelection());
@@ -1302,6 +1326,11 @@ class Reader {
   }
 
   setView(view) {
+    view.canTapAnnotation = key => {
+      const annotation = this.annotationsByValue.get(key)
+      return supportsInlineMarkEditing(view) && annotation?.id != null &&
+        (annotation.type === 'highlight' || annotation.type?.startsWith('underline'))
+    }
     view.addEventListener('create-overlay', e => {
       const { index } = e.detail
       const list = this.annotations.get(index)
@@ -1322,6 +1351,7 @@ class Reader {
       const { draw, annotation } = e.detail
       const { color, type, note } = annotation
       const opts = { color: style.eInkMode ? '#000000' : color,
+        width: style.eInkMode ? 2.5 : 2,
         writingMode: this.view.renderer.writingMode }
       const painter = Overlayer.annotation(type, note)
       if (painter) draw(painter, opts)
@@ -1329,10 +1359,13 @@ class Reader {
 
     view.addEventListener('show-annotation', e => {
       const annotation = this.annotationsByValue.get(e.detail.value)
-      const pos = getPosition(e.detail.range)
-      if (window.getSelection()?.toString()) return
+      const { range, hitRect, touch } = e.detail
+      const inlineMarkEditing = Boolean(touch && hitRect && view.canTapAnnotation(e.detail.value))
+      const pos = getPosition(range, inlineMarkEditing ? [hitRect] : undefined)
       const contextText = buildRangeContextText(e.detail.range)
-      onAnnotationClick({ annotation, pos, contextText })
+      const thoughtProgress = inlineMarkEditing
+        ? visibleRangeProgress(view, range.endContainer.ownerDocument, range) : null
+      onAnnotationClick({ annotation, pos, contextText, inlineMarkEditing, thoughtProgress })
     })
     view.addEventListener('external-link', e => {
       e.preventDefault()
@@ -1366,7 +1399,7 @@ class Reader {
   }
 
   renderAnnotation(annotations) {
-    const annos = annotations ?? allAnnotations ?? []
+    const annos = annotations ?? []
     for (const anno of annos) {
       const { value, type, color, note, annotationKey } = anno
       const annotation = {
@@ -1385,6 +1418,7 @@ class Reader {
 
   showContextMenu() {
     const controller = selectionControllers.get(this.#doc)
+    if (controller?.managedTouch) return true
     // The native Android context-menu callback may beat pointercancel and the
     // debounced selectionchange handler. Apply the configured long-press range
     // here first so Flutter only ever sees the final word/sentence selection.
@@ -1495,6 +1529,7 @@ class Reader {
   }
 
   #onLoad({ detail: { doc, index } }) {
+    if (this.#doc && this.#doc !== doc) selectionControllers.get(this.#doc)?.resetManagedTouch()
     this.#doc = doc
     this.#index = index
     setSelectionHandler(this.view, doc, index)
@@ -1526,6 +1561,7 @@ class Reader {
     // Layout may temporarily collapse native selection. Restore its DOM range
     // without navigating or moving the reader.
     const controller = selectionControllers.get(this.#doc)
+    controller?.handles.relayout()
     if (controller && !controller.extending) controller.restoreReportedSelection()
     const loc = pageItem
       ? `Page ${pageItem.label}`
@@ -2127,11 +2163,21 @@ window.getSelection = () => reader.getSelection()
 
 window.clearSelection = () => {
   selectionControllers.forEach(controller => {
+    controller.resetManagedTouch()
     controller.lastReportedSelection = null
     controller.extensionHistory = []
     controller.revision += 1
   })
   reader.view.deselect()
+}
+
+window.promoteSelectionToMark = (sessionId, revision) => {
+  const controller = activeSelectionController
+  if (controller?.sessionId !== sessionId || controller.revision !== revision) return false
+  const doc = controller.doc
+  if (getSelectionRange(doc.getSelection())) doc.__anxPromotingMark = true
+  window.clearSelection()
+  return true
 }
 
 window.configureSelection = config => {
@@ -2774,6 +2820,7 @@ openPromise.catch(e => {
 
 window.disposeReader = () => {
   try {
+    selectionControllers.forEach(controller => controller.resetManagedTouch())
     reader && reader.view && reader.view.close && reader.view.close()
   } catch (error) {
     console.warn('Failed to dispose reader', error)

@@ -31,6 +31,14 @@ enum ReadingPracticeRecordKind {
   final String key;
 }
 
+class AnnotationConflict extends StateError {
+  AnnotationConflict() : super('Annotation is unavailable or changed');
+}
+
+class AnnotationThoughtUnverified extends StateError {
+  AnnotationThoughtUnverified() : super('The thought source is not verified');
+}
+
 class ReadingAgentRepository {
   ReadingAgentRepository({
     ReadingAgentDao? dao,
@@ -890,6 +898,7 @@ class ReadingAgentRepository {
     String? chapterHref,
     double? sourceProgress,
     double? visibleFromProgress,
+    bool styleOnly = false,
     bool updateReaderNote = false,
   }) =>
       _dao.write((txn) async {
@@ -910,7 +919,7 @@ class ReadingAgentRepository {
                 (annotation.id != null && expected == null) ||
                 (expected != null &&
                     _hash(original) != _hash(expected.toMap())))) {
-          throw StateError('Annotation changed before saving');
+          throw AnnotationConflict();
         }
         final saved = BookNote.fromDb(annotation.toMap());
         // Existing selection identity and exact source always belong to the
@@ -926,60 +935,15 @@ class ReadingAgentRepository {
         }
         saved.id = await txn.insert('tb_notes', saved.toMap(),
             conflictAlgorithm: ConflictAlgorithm.replace);
-        final documents = await _annotationDocuments(txn, saved.id!);
-        if (documents.isEmpty) {
-          final noteId = _uuid.v4();
-          await _insertDocument(
-              txn,
-              ReadingNoteDocument(
-                note: ReadingNote(
-                    id: noteId,
-                    bookId: saved.bookId,
-                    title: '',
-                    status: ReadingNoteStatus.active,
-                    captureKind: ReadingNoteCaptureKind.highlight,
-                    isFavorite: false,
-                    createdAt: now,
-                    updatedAt: now),
-                blocks: [
-                  ReadingNoteBlock(
-                      id: _uuid.v4(),
-                      noteId: noteId,
-                      type: ReadingNoteBlockType.quote,
-                      content: saved.content,
-                      sortOrder: 0,
-                      origin: ReadingNoteBlockOrigin.source,
-                      createdAt: now,
-                      updatedAt: now),
-                  ReadingNoteBlock(
-                      id: _uuid.v4(),
-                      noteId: noteId,
-                      type: ReadingNoteBlockType.text,
-                      content: saved.readerNote ?? '',
-                      sortOrder: 1,
-                      origin: ReadingNoteBlockOrigin.user,
-                      createdAt: now,
-                      updatedAt: now),
-                ],
-                sources: [
-                  ReadingNoteSource(
-                      noteId: noteId,
-                      type: ReadingNoteSourceType.annotation,
-                      sourceRef: saved.id!.toString(),
-                      chapterHref: chapterHref,
-                      chapterTitle: saved.chapter,
-                      cfi: saved.cfi,
-                      textSnapshot: saved.content,
-                      metadata: {
-                        if (sourceProgress != null)
-                          'sourceProgress': sourceProgress,
-                        if (visibleFromProgress != null)
-                          'visibleFromProgress': visibleFromProgress,
-                      },
-                      createdAt: now),
-                ],
-              ));
-        } else if (updateReaderNote) {
+        final documents = styleOnly
+            ? const <Map<String, dynamic>>[]
+            : await _annotationDocuments(txn, saved.id!);
+        if (!styleOnly && documents.isEmpty) {
+          await _insertAnnotationDocument(txn, saved, now,
+              chapterHref: chapterHref,
+              sourceProgress: sourceProgress,
+              visibleFromProgress: visibleFromProgress);
+        } else if (!styleOnly && updateReaderNote) {
           for (final document in documents) {
             final note = document['note'] as Map;
             final blocks = await txn.query('tb_reading_note_blocks',
@@ -1030,16 +994,99 @@ class ReadingAgentRepository {
         return AgentMutation(value: saved, action: action);
       });
 
+  Future<void> _insertAnnotationDocument(
+      Transaction txn, BookNote saved, int now,
+      {String? chapterHref,
+      double? sourceProgress,
+      double? visibleFromProgress}) {
+    final noteId = _uuid.v4();
+    return _insertDocument(
+        txn,
+        ReadingNoteDocument(
+          note: ReadingNote(
+              id: noteId,
+              bookId: saved.bookId,
+              title: '',
+              status: ReadingNoteStatus.active,
+              captureKind: ReadingNoteCaptureKind.highlight,
+              isFavorite: false,
+              createdAt: now,
+              updatedAt: now),
+          blocks: [
+            ReadingNoteBlock(
+                id: _uuid.v4(),
+                noteId: noteId,
+                type: ReadingNoteBlockType.quote,
+                content: saved.content,
+                sortOrder: 0,
+                origin: ReadingNoteBlockOrigin.source,
+                createdAt: now,
+                updatedAt: now),
+            ReadingNoteBlock(
+                id: _uuid.v4(),
+                noteId: noteId,
+                type: ReadingNoteBlockType.text,
+                content: saved.readerNote ?? '',
+                sortOrder: 1,
+                origin: ReadingNoteBlockOrigin.user,
+                createdAt: now,
+                updatedAt: now),
+          ],
+          sources: [
+            ReadingNoteSource(
+                noteId: noteId,
+                type: ReadingNoteSourceType.annotation,
+                sourceRef: saved.id!.toString(),
+                chapterHref: chapterHref,
+                chapterTitle: saved.chapter,
+                cfi: saved.cfi,
+                textSnapshot: saved.content,
+                metadata: {
+                  if (sourceProgress != null) 'sourceProgress': sourceProgress,
+                  if (visibleFromProgress != null)
+                    'visibleFromProgress': visibleFromProgress,
+                },
+                createdAt: now),
+          ],
+        ));
+  }
+
   Future<AgentMutation<BookNote>> deleteManualAnnotation(
     BookNote annotation, {
     required String sessionId,
+    double? thoughtProgress,
+    double? thoughtVisibilityBoundary,
   }) =>
       _dao.write((txn) async {
         final id = annotation.id;
         if (id == null) throw ArgumentError('Annotation requires an id');
         final before = await _annotationSnapshot(txn, id);
         if (_hash(before['annotation']) != _hash(annotation.toMap())) {
-          throw StateError('Annotation changed before deletion');
+          throw AnnotationConflict();
+        }
+        final now = _clock();
+        final thought = annotation.readerNote;
+        if (thought?.trim().isNotEmpty == true &&
+            !(before['documents'] as List).any((document) =>
+                document['note']['book_id'] == annotation.bookId &&
+                document['note']['status'] != ReadingNoteStatus.trashed.name &&
+                (document['blocks'] as List).any((block) =>
+                    block['origin'] == 'user' &&
+                    block['content'] == thought &&
+                    block['block_type'] != 'quote') &&
+                (thoughtVisibilityBoundary == null ||
+                    (document['sources'] as List).every((source) =>
+                        _thoughtSourceIsVisible(
+                            source['metadata'], thoughtVisibilityBoundary))))) {
+          if (thoughtVisibilityBoundary != null &&
+              (thoughtProgress == null ||
+                  !_thoughtProgressIsVisible(
+                      thoughtProgress, thoughtVisibilityBoundary))) {
+            throw AnnotationThoughtUnverified();
+          }
+          await _insertAnnotationDocument(txn, annotation, now,
+              sourceProgress: thoughtProgress,
+              visibleFromProgress: thoughtProgress);
         }
         for (final document in before['documents'] as List) {
           if (!_isOwnedHighlightProjection(
@@ -1050,7 +1097,6 @@ class ReadingAgentRepository {
           await _deleteDocument(txn, noteId);
         }
         await txn.delete('tb_notes', where: 'id = ?', whereArgs: [id]);
-        final now = _clock();
         final action = _action(
             type: AgentActionType.note,
             targetId: 'annotation:$id',
@@ -1062,6 +1108,27 @@ class ReadingAgentRepository {
         await _insertAction(txn, action, now);
         return AgentMutation(value: annotation, action: action);
       });
+
+  bool _thoughtProgressIsVisible(num progress, double boundary) =>
+      progress.isFinite &&
+      progress >= 0 &&
+      progress <= 1 &&
+      progress <= boundary + .000001;
+
+  bool _thoughtSourceIsVisible(Object? metadata, double boundary) {
+    if (metadata is! String) return false;
+    try {
+      final meta = jsonDecode(metadata);
+      if (meta is! Map) return false;
+      final values = [meta['visibleFromProgress'], meta['sourceProgress']]
+          .whereType<num>();
+      return values.isNotEmpty &&
+          values.every(
+              (progress) => _thoughtProgressIsVisible(progress, boundary));
+    } on FormatException {
+      return false;
+    }
+  }
 
   bool _isOwnedHighlightProjection(
       Map<String, dynamic> document, BookNote annotation) {

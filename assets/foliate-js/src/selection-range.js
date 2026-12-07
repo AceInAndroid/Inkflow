@@ -1,5 +1,8 @@
+import { SelectionHandles } from './selection-handles.js'
+
 const BLOCK_SELECTOR = 'p,li,blockquote,h1,h2,h3,h4,h5,h6,td,th,pre,figcaption,dd,dt'
 const SKIP_SELECTOR = 'script,style,noscript,input,textarea,button,select,[hidden],.anx-translated,.translation'
+const INTERACTIVE_SELECTOR = 'a,button,input,textarea,select,[contenteditable="true"]'
 const WORD_CHAR = /[A-Za-z0-9'\u2019\-]/
 const CJK_CHAR = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/
 const SENTENCE_END = /[.!?\u3002\uff01\uff1f]/
@@ -239,6 +242,15 @@ const readableBlocks = (doc, current) => {
 
 // Selection never turns a page by dwell time. This adapter is the only
 // cross-page path; native range changes remain local and side-effect free.
+export const visibleRangeProgress = (view, doc, range) => {
+  const visible = view.lastLocation?.range
+  const progress = view.lastLocation?.fraction
+  // A page-end fraction is safe only when it covers the exact source end.
+  return range && visible?.endContainer.ownerDocument === doc &&
+    range.compareBoundaryPoints(doc.defaultView.Range.END_TO_END, visible) <= 0 &&
+    Number.isFinite(progress) && progress >= 0 && progress <= 1 ? progress : null
+}
+
 export const createSelectionPageAdapter = (view, doc, index) => {
   const supported = () => !view.isFixedLayout && !doc.__isFootNote &&
     !doc.querySelector('.textLayer') && view.renderer?.getContents?.().some(item => item.doc === doc && item.index === index)
@@ -247,13 +259,7 @@ export const createSelectionPageAdapter = (view, doc, index) => {
   const state = () => {
     const renderer = view.renderer
     const selection = currentRange()
-    const visible = view.lastLocation?.range
-    let sourceProgress = null
-    // The visible page-end fraction is safe only when it covers the exact
-    // selected end. Never approximate evidence progress from character ratios.
-    if (selection && visible && visible.endContainer.ownerDocument === doc &&
-        selection.compareBoundaryPoints(doc.defaultView.Range.END_TO_END, visible) <= 0 &&
-        Number.isFinite(view.lastLocation.fraction) && view.lastLocation.fraction >= 0 && view.lastLocation.fraction <= 1) sourceProgress = view.lastLocation.fraction
+    const sourceProgress = visibleRangeProgress(view, doc, selection)
     const supportedLayout = supported()
     let atChapterEnd = !selection
     if (selection) {
@@ -273,7 +279,8 @@ export const createSelectionPageAdapter = (view, doc, index) => {
     }
   }
   return {
-    state,
+    state, supported, flow,
+    viewport: () => view.renderer.getBoundingClientRect(),
     capture: () => ({ cfi: view.lastLocation?.cfi, range: view.lastLocation?.range?.cloneRange() }),
     showEnd: async range => {
       if (typeof view.renderer?.scrollToAnchor !== 'function') return false
@@ -306,7 +313,8 @@ export const createSelectionPageAdapter = (view, doc, index) => {
 
 
 export class SelectionRangeController {
-  constructor({ doc, index, emitSelection, requestWordBoundary, resolveReference = null, pageAdapter = null, longPressMode = 'word' }) {
+  constructor({ doc, index, emitSelection, requestWordBoundary, onHandleDrag,
+    resolveReference = null, pageAdapter = null, longPressMode = 'word' }) {
     this.doc = doc
     this.index = index
     this.pageAdapter = pageAdapter
@@ -341,6 +349,22 @@ export class SelectionRangeController {
     this.nativeSelectionStarted = false
     this.longPressExpandedForTouch = false
     this.lastReportedSelection = null
+    this.dragSelectionActive = false
+    this.handles = new SelectionHandles({
+      doc,
+      notify: onHandleDrag || (() => {}),
+      supportsLayout: () => this.supportsManagedTouch(),
+      viewport: () => this.pageAdapter.viewport(),
+      previewRange: (drag, x, y) => this.previewEndpoint(drag, x, y),
+      previewText: (range, endpoint) => this.endpointPreviewText(range, endpoint),
+      apply: (range, baseline) => {
+        if (sameRange(range, baseline) || !range.startContainer.isConnected ||
+            !range.endContainer.isConnected || !sameRange(baseline, selectedRange(doc))) return false
+        this.extensionHistory = []
+        this.trigger = 'boundaryAdjustment'
+        return this.applyRange(range)
+      },
+    })
   }
 
   configure(config) {
@@ -354,6 +378,45 @@ export class SelectionRangeController {
     if (typeof config.offlineDictionaryMode === 'boolean') {
       this.offlineDictionaryMode = config.offlineDictionaryMode
     }
+    const enabled = config.eInkMode === true && config.platform === 'android'
+    if (this.managedTouchEnabled && !enabled) this.resetManagedTouch()
+    this.managedTouchEnabled = enabled
+  }
+
+  supportsManagedTouch() {
+    const win = this.doc.defaultView
+    if (!win?.frameElement || !this.managedTouchEnabled || !this.pageAdapter?.supported?.() ||
+        (win.parent.visualViewport?.scale ?? 1) > 1) return false
+    const style = win.getComputedStyle(this.doc.body)
+    return style.writingMode === 'horizontal-tb' && style.direction === 'ltr'
+  }
+
+  manageTouch() {
+    if (!this.managedStyle) {
+      this.managedStyle = this.doc.createElement('style')
+      this.managedStyle.textContent = `
+        html[data-anx-managed-touch] body, html[data-anx-managed-touch] body * {
+          -webkit-user-select: none !important; user-select: none !important;
+        }
+        html[data-anx-managed-touch] ::selection { background: transparent !important; color: inherit !important; }
+      `
+      this.doc.head.append(this.managedStyle)
+    }
+    this.doc.documentElement.setAttribute('data-anx-managed-touch', '')
+    this.managedTouch = true
+    this.doc.__anxSelectionPointerType = 'touch'
+  }
+
+  resetManagedTouch() {
+    this.handles.hide()
+    this.managedTouch = false
+    this.doc.documentElement?.removeAttribute('data-anx-managed-touch')
+    this.cancelHold()
+  }
+
+  cancelHold() {
+    clearTimeout(this.hold?.timer)
+    this.hold = null
   }
 
   install() {
@@ -379,8 +442,13 @@ export class SelectionRangeController {
         }
       }
     }, { passive: true, capture: true })
-    this.doc.addEventListener('selectstart', () => {
-      if (this.programmatic) return
+    this.doc.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && this.managedTouch) this.resetManagedTouch()
+    }, true)
+    this.doc.addEventListener('selectstart', event => {
+      if (this.managedTouch && !this.programmatic) event.preventDefault()
+      if (this.programmatic || this.dragSelectionActive) return
+      if (this.managedTouch) return
       if (!this.lastTouch?.hadSelection || !this.sessionId) {
         this.sessionId = ++nextSelectionSessionId
         this.referencePoint = null
@@ -390,12 +458,13 @@ export class SelectionRangeController {
       this.nativeSelectionStarted = false
       this.lastReportedSelection = null
       this.extensionHistory = []
-    })
+    }, true)
   }
 
   consumeNavigation() {
     const selection = this.doc.getSelection()
     if (!selection || selection.isCollapsed) return false
+    this.resetManagedTouch()
     this.lastReportedSelection = null
     this.extensionHistory = []
     this.pendingWordRequest = null
@@ -415,13 +484,31 @@ export class SelectionRangeController {
     // Capture the gesture which exits selection before paginator listeners,
     // including its trailing synthetic click. Native handle drags remain native.
     let selectionTouch = null
-    let sentenceSwipe = null
+    let textDrag = null
+    let interruptedHandle = false
     const stopGesture = event => {
       event.stopImmediatePropagation()
       if (event.cancelable) event.preventDefault()
     }
     doc.addEventListener('touchstart', event => {
-      sentenceSwipe = null
+      const previousHold = this.hold
+      this.cancelHold()
+      if (interruptedHandle || this.handles.active || previousHold?.completed) {
+        this.handles.finish(false)
+        interruptedHandle = true
+        textDrag = null
+        stopGesture(event)
+        return
+      }
+      if (textDrag?.blocked) {
+        // A second finger cancels an in-progress drag, not the settled range.
+        if (this.dragSelectionActive) this.consumeNavigation()
+        this.dragSelectionActive = false
+        textDrag.cancelled = true
+        stopGesture(event)
+        return
+      }
+      textDrag = null
       const range = selectedRange(doc)
       const touch = event.touches?.[0]
       if (!range || !touch) {
@@ -431,12 +518,24 @@ export class SelectionRangeController {
         doc.__anxConsumedSelectionClickUntil = 0
         doc.__anxSuppressClick = false
         doc.__anxSelectionClearedAt = 0
-        if (touch && event.touches.length === 1 && !this.swipeToTurnPage &&
-            (globalThis.visualViewport?.scale ?? 1) <= 1 &&
-            !event.target.closest?.('a,button,input,textarea,select,[contenteditable="true"]')) {
-          sentenceSwipe = { x: touch.clientX, y: touch.clientY,
-            onText: Boolean(nearestBlock(doc, event.target)), moved: false,
-            scrollMode: this.pageAdapter?.state?.().flow === 'scrolled' }
+        const managed = this.supportsManagedTouch()
+        if (touch && event.touches.length === 1 && (managed || !this.swipeToTurnPage) &&
+            (globalThis.visualViewport?.scale ?? 1) <= 1 && !event.target.closest?.(INTERACTIVE_SELECTOR)) {
+          const segments = new WeakMap()
+          const start = this.dragGlyphAt(touch.clientX, touch.clientY, segments)
+          if (start && managed) {
+            this.manageTouch()
+            const hold = { x: touch.clientX, y: touch.clientY, id: touch.identifier,
+              completed: false, startedDrag: false }
+            hold.timer = setTimeout(() => {
+              if (this.hold !== hold || !this.supportsManagedTouch()) return
+              // The exact touched glyph also resolves edge bias at line breaks.
+              hold.completed = this.selectAtPoint(hold.x, hold.y, this.longPressMode, 'longPress', start)
+            }, 500)
+            this.hold = hold
+          }
+          if (start && !this.swipeToTurnPage) textDrag = { x: touch.clientX, y: touch.clientY, start, segments,
+            scrollMode: (this.pageAdapter?.flow?.() ?? this.pageAdapter?.state?.().flow) === 'scrolled' }
         }
         return
       }
@@ -451,21 +550,58 @@ export class SelectionRangeController {
       }
     }, { capture: true, passive: false })
     doc.addEventListener('touchmove', event => {
-      if (sentenceSwipe) {
+      if (interruptedHandle) { stopGesture(event); return }
+      const hold = this.hold
+      if (hold) {
         const touch = event.touches?.[0]
+        if (hold.completed) {
+          stopGesture(event)
+          if (!touch || event.touches.length !== 1 || touch.identifier !== hold.id) {
+            this.handles.finish(false)
+            this.cancelHold()
+            interruptedHandle = true
+            textDrag = null
+            return
+          }
+          if (!hold.startedDrag && this.supportsManagedTouch() &&
+              Math.hypot(touch.clientX - hold.x, touch.clientY - hold.y) >= 5) {
+            // A late dictionary reply must not replace a manually dragged range.
+            const range = selectedRange(doc)
+            if (range && this.resolvingRange) this.applyRange(range, this.rangeType, { wordFallback: true })
+            hold.startedDrag = this.handles.startFromTouch(hold.x, hold.y)
+          }
+          if (hold.startedDrag) this.handles.moveFromTouch(touch)
+          return
+        }
         if (!touch || event.touches.length !== 1 ||
-            this.nativeSelectionStarted || selectedRange(doc)) {
-          sentenceSwipe = null
+            Math.max(Math.abs(touch.clientX - hold.x), Math.abs(touch.clientY - hold.y)) >= 5) {
+          this.cancelHold()
+        }
+      }
+      if (textDrag) {
+        const touch = event.touches?.[0]
+        if (!touch || event.touches.length !== 1) {
+          if (this.dragSelectionActive) this.consumeNavigation()
+          this.dragSelectionActive = false
+          textDrag.cancelled = true
+          if (textDrag.blocked) stopGesture(event)
+          else textDrag = null
+          return
+        }
+        if (!textDrag.blocked && (this.nativeSelectionStarted || selectedRange(doc))) {
+          textDrag = null
         } else {
-          const dx = Math.abs(touch.clientX - sentenceSwipe.x)
-          const dy = Math.abs(touch.clientY - sentenceSwipe.y)
-          if (Math.max(dx, dy) >= 5) {
-            // Continuous reading still scrolls vertically. Horizontal swipes
-            // select sentences; paginated text accepts either swipe axis.
-            if (sentenceSwipe.scrollMode && dy >= dx) sentenceSwipe = null
+          const dx = Math.abs(touch.clientX - textDrag.x)
+          const dy = Math.abs(touch.clientY - textDrag.y)
+          if (textDrag.blocked || Math.max(dx, dy) >= 5) {
+            if (!textDrag.blocked && textDrag.scrollMode && dy >= dx) textDrag = null
             else {
-              sentenceSwipe.blocked = true
-              sentenceSwipe.moved ||= Math.max(dx, dy) >= 24
+              textDrag.blocked = true
+              if (this.lastTouch) this.lastTouch.dragged = true
+              if (!textDrag.cancelled && (this.dragSelectionActive || Math.max(dx, dy) >= 12)) {
+                this.dragSelectionActive = true
+                this.updateDragSelection(textDrag, touch)
+              }
               stopGesture(event)
               return
             }
@@ -479,19 +615,56 @@ export class SelectionRangeController {
       }
     }, { capture: true, passive: false })
     doc.addEventListener('touchend', event => {
-      if (sentenceSwipe?.blocked) {
-        const swipe = sentenceSwipe
-        sentenceSwipe = null
-        if (swipe.moved && swipe.onText && !this.nativeSelectionStarted && !selectedRange(doc)) {
-          this.selectAtPoint(swipe.x, swipe.y, 'sentence', 'swipe')
-        }
-        doc.__anxConsumedSelectionClickUntil = Date.now() + 500
-        doc.__anxSuppressClick = true
+      if (interruptedHandle) {
+        interruptedHandle = Boolean(event.touches?.length)
         stopGesture(event)
         return
       }
-      sentenceSwipe = null
-      if (!selectionTouch) return
+      const hold = this.hold
+      this.cancelHold()
+      if (hold?.completed) {
+        textDrag = null
+        stopGesture(event)
+        if (hold.startedDrag) {
+          const touch = Array.from(event.changedTouches ?? []).find(t => t.identifier === hold.id)
+          this.handles.moveFromTouch(touch, true)
+          this.handles.finish(Boolean(touch))
+        }
+        doc.__anxConsumedSelectionClickUntil = Date.now() + 500
+        doc.__anxSuppressClick = true
+        return
+      }
+      if (textDrag?.blocked) {
+        stopGesture(event)
+        if (event.touches?.length) return
+        const drag = textDrag
+        textDrag = null
+        if (this.dragSelectionActive && event.changedTouches?.[0]) {
+          this.updateDragSelection(drag, event.changedTouches[0])
+        }
+        const range = this.dragSelectionActive && selectedRange(doc)
+        this.dragSelectionActive = false
+        if (range) {
+          this.sessionId = ++nextSelectionSessionId
+          this.extensionHistory = []
+          this.referenceCfi = null
+          this.referenceCfiSessionId = 0
+          this.referencePoint = drag.start.cloneRange()
+          this.referencePoint.collapse(true)
+          this.referenceSessionId = this.sessionId
+          this.trigger = 'swipe'
+          this.nativeSelectionStarted = false
+          this.applyRange(range)
+        }
+        doc.__anxConsumedSelectionClickUntil = Date.now() + 500
+        doc.__anxSuppressClick = true
+        return
+      }
+      textDrag = null
+      if (!selectionTouch) {
+        if (this.managedTouch && !selectedRange(doc)) this.resetManagedTouch()
+        return
+      }
       const current = selectedRange(doc)
       const unchanged = sameRange(current, selectionTouch.range)
       if (selectionTouch.outside || unchanged) {
@@ -501,10 +674,27 @@ export class SelectionRangeController {
       } else event.stopImmediatePropagation()
       selectionTouch = null
     }, { capture: true, passive: false })
-    doc.addEventListener('touchcancel', () => {
+    doc.addEventListener('touchcancel', event => {
+      if (interruptedHandle) {
+        interruptedHandle = Boolean(event.touches?.length)
+        stopGesture(event)
+        return
+      }
+      if (this.hold?.completed) {
+        this.handles.finish(false)
+        interruptedHandle = Boolean(event.touches?.length)
+        stopGesture(event)
+      }
+      this.cancelHold()
       selectionTouch = null
-      sentenceSwipe = null
-    }, true)
+      if (textDrag?.blocked) {
+        if (this.dragSelectionActive) this.consumeNavigation()
+        this.dragSelectionActive = false
+        stopGesture(event)
+      }
+      textDrag = null
+      if (this.managedTouch && !selectedRange(doc)) this.resetManagedTouch()
+    }, { capture: true, passive: false })
     doc.addEventListener('pointerdown', event => {
       if (event.pointerType !== 'mouse' || event.button !== 0) return
       const range = selectedRange(doc)
@@ -551,7 +741,97 @@ export class SelectionRangeController {
     }, true)
   }
 
+  dragGlyphAt(x, y, segments, exact = true) {
+    const doc = this.doc
+    const caret = caretRangeFromPoint(doc, x, y)
+    const node = caret?.startContainer
+    if (!node || node.nodeType !== domConstants(doc).Node.TEXT_NODE ||
+        !nearestBlock(doc, node) || node.parentElement?.closest(SKIP_SELECTOR)) return null
+    if (!segments.has(node)) segments.set(node, graphemeSegments(node.data))
+    const glyphs = segments.get(node)
+    const offset = caret.startOffset
+    // A caret is an insertion gap. Check both sides to pick the glyph under
+    // the finger, including the right half of a glyph and wrapped lines.
+    let lo = 0, hi = glyphs.length
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1
+      if (glyphs[mid].end <= offset) lo = mid + 1
+      else hi = mid
+    }
+    const range = doc.createRange()
+    for (const glyph of [glyphs[lo], glyphs[lo - 1]]) {
+      if (!glyph) continue
+      range.setStart(node, glyph.start)
+      range.setEnd(node, glyph.end)
+      if (Array.from(range.getClientRects()).some(rect =>
+        x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom)) return range
+    }
+    if (exact || !glyphs.length) return null
+    // Between lines or beyond a line end, use the closest caret boundary.
+    return caret
+  }
+
+  updateDragSelection(drag, touch) {
+    const end = this.dragGlyphAt(touch.clientX, touch.clientY, drag.segments, false)
+    if (!end || !drag.start.startContainer.isConnected ||
+        end.startContainer.parentElement?.closest('.textLayer') !==
+        drag.start.startContainer.parentElement?.closest('.textLayer')) return
+    const range = drag.start.cloneRange()
+    if (range.comparePoint(end.startContainer, end.startOffset) < 0) {
+      range.setStart(end.startContainer, end.startOffset)
+    } else if (range.comparePoint(end.endContainer, end.endOffset) > 0) {
+      range.setEnd(end.endContainer, end.endOffset)
+    }
+    const selection = this.doc.getSelection()
+    if (sameRange(range, selectedRange(this.doc))) return
+    selection.removeAllRanges()
+    selection.addRange(range)
+  }
+
+  previewEndpoint(drag, x, y) {
+    const glyph = this.dragGlyphAt(x, y, drag.segments)
+    if (!glyph) return null
+    const range = drag.baseline.cloneRange()
+    if (drag.followTouch) {
+      // Retain the initially selected word/sentence and extend toward the
+      // contact. Crossing the anchor switches sides without collapsing it.
+      if (range.comparePoint(glyph.startContainer, glyph.startOffset) < 0) drag.endpoint = 'start'
+      else if (range.comparePoint(glyph.endContainer, glyph.endOffset) > 0) drag.endpoint = 'end'
+      else return sameRange(range, drag.current) ? null : range
+    }
+    const movingStart = drag.endpoint === 'start'
+    const node = movingStart ? glyph.startContainer : glyph.endContainer
+    const offset = movingStart ? glyph.startOffset : glyph.endOffset
+    const fixed = range.cloneRange()
+    fixed.collapse(!movingStart)
+    const side = fixed.comparePoint(node, offset)
+    if (movingStart ? side !== -1 : side !== 1) return null
+    if (movingStart) range.setStart(node, offset)
+    else range.setEnd(node, offset)
+    return sameRange(range, drag.current) || !range.toString().trim() ? null : range
+  }
+
+  endpointPreviewText(range, endpoint) {
+    const start = endpoint === 'start'
+    const node = start ? range.startContainer : range.endContainer
+    const offset = start ? range.startOffset : range.endOffset
+    const block = nearestBlock(this.doc, node)
+    if (!block) return null
+    const map = buildTextMap(block)
+    const at = offsetForPoint(map, node, offset)
+    if (at < 0) return null
+    const characters = graphemeSegments(map.text)
+    const boundary = characters.findIndex(glyph => glyph.end > at)
+    const index = boundary < 0 ? characters.length : boundary
+    const from = Math.max(0, Math.min(index - 4, characters.length - 9))
+    const to = Math.min(from + 9, characters.length)
+    const text = (a, b) => map.text.slice(characters[a]?.start ?? map.text.length,
+      characters[b]?.start ?? map.text.length)
+    return [text(from, index), text(index, to)]
+  }
+
   markNativeSelectionStarted() {
+    if (this.lastTouch?.dragged) return
     this.nativeSelectionStarted = true
   }
 
@@ -561,13 +841,13 @@ export class SelectionRangeController {
   }
 
   markManual() {
-    if (this.programmatic) return
+    if (this.programmatic || this.dragSelectionActive) return
     this.rangeType = 'custom'
     this.trigger = 'manual'
   }
 
   expandLongPressSelection() {
-    if (this.longPressExpandedForTouch) return false
+    if (this.managedTouch || this.longPressExpandedForTouch || this.lastTouch?.dragged) return false
     if (this.lastTouch && this.lastTouch.hadSelection) return false
     const selection = this.doc.getSelection()
     if (!selection || selection.isCollapsed || !selection.rangeCount) return false
@@ -607,8 +887,8 @@ export class SelectionRangeController {
     }
   }
 
-  selectAtPoint(x, y, type, trigger) {
-    const caret = caretRangeFromPoint(this.doc, x, y)
+  selectAtPoint(x, y, type, trigger, glyph = null) {
+    const caret = glyph || caretRangeFromPoint(this.doc, x, y)
     if (!caret) return false
     if (trigger !== 'rangeButton') {
       this.sessionId = ++nextSelectionSessionId

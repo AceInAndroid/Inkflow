@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tidal",
+    "title": "潮汐银线",
+    "category": "自然"
+  },
+  {
+    "id": "snow",
+    "title": "雪径石桥",
+    "category": "自然"
+  },
+  {
+    "id": "lotus",
+    "title": "枯莲清影",
+    "category": "自然"
+  },
+  {
+    "id": "bookcat",
+    "title": "窗边书猫",
+    "category": "猫"
+  },
+  {
+    "id": "staircat",
+    "title": "石阶上的猫",
+    "category": "猫"
+  },
+  {
+    "id": "teacat",
+    "title": "茶壶后的小猫",
+    "category": "猫"
+  },
+  {
+    "id": "shell",
+    "title": "鹦鹉螺剖面",
+    "category": "极简"
+  },
+  {
+    "id": "eclipse",
+    "title": "白昼蚀影",
+    "category": "极简"
+  }
+]

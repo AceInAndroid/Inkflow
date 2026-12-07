@@ -6,6 +6,8 @@ import { Translator, TranslationMode } from './translator.js'
 const { TTS } = await import('./tts.js')
 
 const SEARCH_PREFIX = 'foliate-search:'
+const ANNOTATION_TAP_SLOP = 5
+const ANNOTATION_TAP_MS = 350
 
 class History extends EventTarget {
   #arr = []
@@ -74,7 +76,6 @@ export class View extends HTMLElement {
   isFixedLayout = false
   lastLocation
   history = new History()
-  #lastCfi = null
   #translator = new Translator()
   constructor() {
     super()
@@ -158,7 +159,6 @@ export class View extends HTMLElement {
     this.#pageProgress = null
     this.#searchResults = new Map()
     this.#index = null
-    this.#lastCfi = null
     this.lastLocation = null
     this.history.clear()
     this.tts = null
@@ -202,12 +202,15 @@ export class View extends HTMLElement {
       total: totalPages
     }
 
+    const previous = this.lastLocation
     this.lastLocation = { ...progress, tocItem, pageItem, cfi, range, chapterLocation }
     if (reason === 'snap' || reason === 'page' || reason === 'scroll')
       this.history.replaceState(cfi)
 
-    if (cfi && (!this.#lastCfi || cfi !== this.#lastCfi)) {
-      this.#lastCfi = cfi
+    // Reflow can change the visible endpoint progress without moving the CFI.
+    if (cfi && (cfi !== previous?.cfi || !Object.is(progress.fraction, previous?.fraction) ||
+        currentPage !== previous?.chapterLocation.current || totalPages !== previous?.chapterLocation.total ||
+        tocItem !== previous?.tocItem)) {
       this.#emit('relocate', this.lastLocation)
     }
   }
@@ -390,12 +393,69 @@ export class View extends HTMLElement {
   }
   #createOverlayer({ doc, index }) {
     const overlayer = new Overlayer(doc)
+    let tap, touchClick
+    const point = event => ({ x: event.clientX, y: event.clientY })
+    const isClose = (start, end) => Math.hypot(start.x - end.x, start.y - end.y) <= ANNOTATION_TAP_SLOP
+    const canHit = () => !doc.getSelection()?.toString() && !doc.__anxSuppressClick &&
+      !window.isFootNoteOpen?.()
+    const isAnnotation = key => !key.startsWith(SEARCH_PREFIX)
+    const show = ([value, range, hitRect], touch) =>
+      this.#emit('show-annotation', { value, index, range, hitRect, touch })
+
+    // Selection/handle guards run first. Only a fresh, short single-finger tap
+    // can edit a mark, even if the WebView never generates a compatibility click.
+    doc.addEventListener('touchstart', e => {
+      tap = touchClick = null
+      if (!this.canTapAnnotation || e.defaultPrevented || e.touches?.length !== 1 || !canHit() ||
+          (window.visualViewport?.scale ?? 1) > 1 ||
+          e.target.closest?.('a[href], input, button, select, textarea, [contenteditable]')) return
+      const touch = e.touches[0]
+      const start = point(touch)
+      const [key] = overlayer.hitTest(start, { includeLine: true, accept: this.canTapAnnotation })
+      if (key)
+        tap = { ...start, key, id: touch.identifier, time: e.timeStamp }
+    }, { capture: true, passive: true })
+    doc.addEventListener('touchmove', e => {
+      const touch = e.touches[0]
+      if (tap && (e.touches.length !== 1 || touch.identifier !== tap.id ||
+          !isClose(tap, point(touch)))) tap.moved = true
+    }, { capture: true, passive: true })
+    doc.addEventListener('touchcancel', () => { tap = null }, true)
+    doc.addEventListener('touchend', e => {
+      const start = tap
+      tap = null
+      const touch = e.changedTouches?.[0]
+      if (!start || !touch || touch.identifier !== start.id) return
+      const end = point(touch)
+      // A compatibility click must not retry a touch we've already accepted
+      // or rejected, including drags the browser still considers a click.
+      touchClick = { start, end, time: e.timeStamp }
+      if (start.moved || e.defaultPrevented || e.touches?.length ||
+          e.timeStamp - start.time > ANNOTATION_TAP_MS || !isClose(start, end) || !canHit() ||
+          (window.visualViewport?.scale ?? 1) > 1) return
+      const hit = overlayer.hitTest(end, { includeLine: true, accept: this.canTapAnnotation })
+      if (hit[0] !== start.key) return
+      if (e.cancelable) e.preventDefault()
+      else e.stopPropagation()
+      show(hit, true)
+    }, { capture: true, passive: false })
+
     doc.addEventListener('click', e => {
-      const [annotationKey, range] = overlayer.hitTest(e)
-      if (annotationKey && !annotationKey.startsWith(SEARCH_PREFIX)) {
+      const touch = e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents === true
+      const at = point(e)
+      if (touchClick && e.timeStamp - touchClick.time < 500 && (touch || !e.pointerType) &&
+          (isClose(touchClick.start, at) || isClose(touchClick.end, at))) {
+        touchClick = null
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        return
+      }
+      if (!canHit()) return
+      const hit = overlayer.hitTest(at, { includeLine: touch && !this.isFixedLayout, accept: isAnnotation })
+      if (hit.length) {
         e.preventDefault()
         e.stopPropagation()
-        this.#emit('show-annotation', { value: annotationKey, index, range })
+        show(hit, touch)
       }
     }, true)
 
