@@ -1295,6 +1295,9 @@ class Reader {
 
     this.view.addEventListener('load', this.#onLoad.bind(this))
     this.view.addEventListener('relocate', this.#onRelocate.bind(this))
+    this.view.addEventListener('tts-user-browsed-away', ({ detail }) => {
+      callFlutter('onTtsUserBrowsedAway', detail ?? {})
+    })
     this.view.addEventListener('click-view', this.#onClickView.bind(this))
     this.view.addEventListener('doctouchstart', this.#onTouchStart.bind(this))
     this.view.addEventListener('doctouchmove', this.#onTouchMove.bind(this))
@@ -1595,6 +1598,14 @@ class Reader {
     const lastClearedAt = this.#doc?.__anxSelectionClearedAt ?? 0
     if (lastClearedAt && Date.now() - lastClearedAt < 200) {
       return
+    }
+
+    if (window.__anxTtsTapToRead === true && this.view?.isTtsActive?.()) {
+      const tappedCfi = this.view.resolveTtsSentenceAtPoint(x, y)
+      if (tappedCfi) {
+        callFlutter('onTtsTapSentence', { cfi: tappedCfi })
+        return
+      }
     }
 
     const coordinatesX = x / window.innerWidth
@@ -2288,73 +2299,162 @@ window.prevSection = () => reader.view.renderer.prevSection()
 
 window.nextSection = () => reader.view.renderer.nextSection()
 
+window.__anxTtsTapToRead = false
+
 window.initTts = () => reader.view.initTTS()
 
 window.ttsStop = () => reader.view.initTTS(true)
 
-window.ttsHere = () => {
-  initTts()
-  return reader.view.tts.from(reader.view.lastLocation.range)
+window.ttsSetVisualOptions = (opts) => {
+  reader.view?.setTtsOptions?.(opts ?? {})
 }
 
-window.ttsFromCfi = async (cfi) => {
-  initTts()
+window.ttsSetAutoFollow = (follow) => {
+  reader.view?.setTtsAutoFollow?.(Boolean(follow))
+}
+
+window.ttsSetTapToRead = (enabled) => {
+  window.__anxTtsTapToRead = Boolean(enabled)
+}
+
+window.ttsSnapToCurrent = async () => {
+  return await reader.view?.snapToTtsCurrent?.()
+}
+
+window.ttsHighlightWord = (startOffset, endOffset) => {
+  return reader.view?.highlightTtsWord?.(startOffset, endOffset) ?? false
+}
+
+const _withChapterMeta = (detail, chapterChanged = false) => {
+  if (!detail) return null
+  return {
+    ...detail,
+    chapterChanged,
+    chapterTitle: reader.view?.lastLocation?.tocItem?.label ?? '',
+  }
+}
+
+window.ttsStartHereDetail = () => {
+  reader.view.setTtsAutoFollow(true)
+  reader.view.initTTS(false, { force: true })
+  const detail = reader.view.tts?.fromDetail(reader.view.lastLocation?.range)
+  return _withChapterMeta(detail, false)
+}
+
+window.ttsStartFromCfiDetail = async (cfi) => {
+  reader.view.setTtsAutoFollow(true)
+  reader.view.initTTS(false, { force: true })
   try {
     const resolved = await reader.view.resolveNavigation(cfi)
     if (resolved && resolved.anchor) {
-      const contents = reader.view.renderer.getContents()
-      const content = contents.find(c => c.index === resolved.index) || contents[0]
+      let contents = reader.view.renderer.getContents()
+      let content = contents.find(c => c.index === resolved.index)
+      if (!content) {
+        await reader.view.runWithTtsNav(() => reader.view.goTo(cfi))
+        reader.view.initTTS(false, { force: true })
+        contents = reader.view.renderer.getContents()
+        content = contents.find(c => c.index === resolved.index) || contents[0]
+      }
       if (content && content.doc) {
         const range = resolved.anchor(content.doc)
-        return reader.view.tts.from(range)
+        const detail = reader.view.tts?.fromDetail(range)
+        if (detail) return _withChapterMeta(detail, false)
       }
     }
   } catch (e) {
     console.error(e)
   }
-  return reader.view.tts.from(reader.view.lastLocation.range)
+  const fallback = reader.view.tts?.fromDetail(reader.view.lastLocation?.range)
+  return _withChapterMeta(fallback, false)
+}
+
+window.ttsHere = () => {
+  return window.ttsStartHereDetail()?.text ?? ''
+}
+
+window.ttsFromCfi = async (cfi) => {
+  return (await window.ttsStartFromCfiDetail(cfi))?.text ?? ''
 }
 
 window.ttsCurrentDetail = () => {
   initTts()
-  return reader.view.tts.currentDetail()
+  return _withChapterMeta(reader.view.tts?.currentDetail({ highlight: true }), false)
 }
 
 window.ttsCollectDetails = (count = 1, includeCurrent = false, offset = 1) => {
   initTts()
-  return reader.view.tts.collectDetails(count, { includeCurrent, offset })
+  return reader.view.tts?.collectDetails(count, { includeCurrent, offset }) ?? []
 }
 
 window.ttsHighlightByCfi = cfi => {
   initTts()
-  return reader.view.tts.highlightCfi(cfi)
+  return _withChapterMeta(reader.view.tts?.highlightCfi(cfi), false)
+}
+
+window.ttsNextSectionDetail = async () => {
+  // Never yank the user's viewport if they browsed into a different chapter.
+  if (!reader.view.getTtsAutoFollow() && reader.view.isTtsOnDifferentSection()) {
+    return null
+  }
+  const prevDoc = reader.view.renderer.getContents()[0]?.doc
+  await reader.view.runWithTtsNav(() => nextSection())
+  const nextDoc = reader.view.renderer.getContents()[0]?.doc
+  if (!nextDoc || nextDoc === prevDoc) {
+    return null
+  }
+  reader.view.initTTS(false, { force: true })
+  const detail = reader.view.tts?.startDetail() ?? reader.view.tts?.nextDetail()
+  return _withChapterMeta(detail, true)
+}
+
+window.ttsPrevSectionDetail = async (last = false) => {
+  if (!reader.view.getTtsAutoFollow() && reader.view.isTtsOnDifferentSection()) {
+    return null
+  }
+  const prevDoc = reader.view.renderer.getContents()[0]?.doc
+  await reader.view.runWithTtsNav(() => prevSection())
+  const nextDoc = reader.view.renderer.getContents()[0]?.doc
+  if (!nextDoc || nextDoc === prevDoc) {
+    return null
+  }
+  reader.view.initTTS(false, { force: true })
+  const detail = last
+    ? reader.view.tts?.endDetail()
+    : (reader.view.tts?.startDetail() ?? reader.view.tts?.nextDetail())
+  return _withChapterMeta(detail, true)
+}
+
+window.ttsNextDetail = async () => {
+  initTts()
+  const result = reader.view.tts?.nextDetail({ highlight: true })
+  if (result) return _withChapterMeta(result, false)
+  return await window.ttsNextSectionDetail()
+}
+
+window.ttsPrevDetail = async () => {
+  initTts()
+  const result = reader.view.tts?.prevDetail({ highlight: true })
+  if (result) return _withChapterMeta(result, false)
+  return await window.ttsPrevSectionDetail(true)
 }
 
 window.ttsNextSection = async () => {
-  await nextSection()
-  initTts()
-  return ttsNext()
+  return (await window.ttsNextSectionDetail())?.text ?? ''
 }
 
 window.ttsPrevSection = async (last) => {
-  await prevSection()
-  initTts()
-  return last ? reader.view.tts.end() : ttsNext()
+  return (await window.ttsPrevSectionDetail(last))?.text ?? ''
 }
 
 window.ttsNext = async () => {
-  const result = reader.view.tts.next(true)
-  if (result) return result
-  return await ttsNextSection()
+  return (await window.ttsNextDetail())?.text ?? ''
 }
 
-window.ttsPrev = () => {
-  const result = reader.view.tts.prev(true)
-  if (result) return result
-  return ttsPrevSection(true)
+window.ttsPrev = async () => {
+  return (await window.ttsPrevDetail())?.text ?? ''
 }
 
-window.ttsPrepare = () => reader.view.tts.prepare()
+window.ttsPrepare = () => reader.view.tts?.prepare() ?? ''
 
 window.clearSearch = () => reader.view.clearSearch()
 

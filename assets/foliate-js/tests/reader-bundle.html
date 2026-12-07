@@ -408,6 +408,34 @@ if (new URLSearchParams(location.search).get('frame') === '1') {
       } else equal(container.scrollLeft, start)
     }
   })
+  await test('TTS stays in sync during its own navigation and yields to manual browsing', async () => {
+    const step = phase => { document.querySelector('#results').dataset.phase = phase }
+    const { view } = win.reader
+    const renderer = view.renderer
+    const current = renderer.getContents()[0]
+    step('start reading')
+    const sentence = win.ttsStartHereDetail()
+    if (!sentence?.text || !sentence.cfi) throw Error('No TTS sentence or source location')
+    await wait(350)
+    step('observe TTS relocation')
+    const browseEvents = () => win.__calls.filter(call => call.name === 'onTtsUserBrowsedAway')
+    const count = browseEvents().length
+    renderer.dispatchEvent(new win.CustomEvent('relocate', {
+      detail: { reason: 'tts', range: view.lastLocation.range, index: current.index, fraction: 0, size: .5 },
+    }))
+    equal(view.getTtsAutoFollow(), true)
+    equal(browseEvents().length, count)
+    step('turn page manually')
+    await win.nextPage()
+    await until(() => browseEvents().length > count, 'Manual page turn did not pause follow mode')
+    equal(browseEvents().length, count + 1)
+    equal(view.getTtsAutoFollow(), false)
+    step('return to spoken sentence')
+    equal(await win.ttsSnapToCurrent(), true)
+    equal(view.getTtsAutoFollow(), true)
+    equal(browseEvents().length, count + 1)
+    win.ttsStop()
+  })
   await test('four saved styles paint the same multiline range and reopen after changing chapters', verifySavedStyles)
   await test('a blank-area drag is blocked while a tap still reaches page navigation', async () => {
     const renderer = win.reader.view.renderer

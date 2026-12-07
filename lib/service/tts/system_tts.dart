@@ -1,11 +1,12 @@
 import 'dart:async';
-import 'package:anx_reader/utils/platform_utils.dart';
 
 import 'package:anx_reader/config/shared_preference_provider.dart';
 import 'package:anx_reader/page/reading_page.dart';
 import 'package:anx_reader/service/tts/base_tts.dart';
+import 'package:anx_reader/service/tts/models/tts_session_state.dart';
 import 'package:anx_reader/service/tts/models/tts_voice.dart';
 import 'package:anx_reader/service/tts/tts_service.dart';
+import 'package:anx_reader/utils/platform_utils.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -21,14 +22,16 @@ class SystemTts extends BaseTts {
 
   final FlutterTts flutterTts = FlutterTts();
 
+  TtsSentenceDetail? _currentDetail;
   String? _currentVoiceText;
-  static String? _prevVoiceText;
+  int _generation = 0;
+  int _lastProgressEmitMs = 0;
+  bool _handlersConfigured = false;
+  Timer? _paramDebounce;
 
-  bool restarting = false;
-
-  late Function getHereFunction;
-  late Function getNextTextFunction;
-  late Function getPrevTextFunction;
+  Function? getHereFunction;
+  Function? getNextTextFunction;
+  Function? getPrevTextFunction;
 
   @override
   final ValueNotifier<TtsStateEnum> ttsStateNotifier =
@@ -50,7 +53,7 @@ class SystemTts extends BaseTts {
   @override
   set volume(double volume) {
     Prefs().ttsVolume = volume;
-    restart();
+    _scheduleInPlaceReplay();
   }
 
   @override
@@ -59,7 +62,7 @@ class SystemTts extends BaseTts {
   @override
   set pitch(double pitch) {
     Prefs().ttsPitch = pitch;
-    restart();
+    _scheduleInPlaceReplay();
   }
 
   @override
@@ -68,7 +71,7 @@ class SystemTts extends BaseTts {
   @override
   set rate(double rate) {
     Prefs().ttsRate = rate;
-    restart();
+    _scheduleInPlaceReplay();
   }
 
   @override
@@ -76,6 +79,16 @@ class SystemTts extends BaseTts {
 
   @override
   String? get currentVoiceText => _currentVoiceText;
+
+  void _scheduleInPlaceReplay() {
+    if (!isPlaying) return;
+    _paramDebounce?.cancel();
+    _paramDebounce = Timer(const Duration(milliseconds: 140), () {
+      if (isPlaying) {
+        unawaited(restart());
+      }
+    });
+  }
 
   @override
   Future<void> init(Function getCurrentText, Function getNextText,
@@ -85,71 +98,59 @@ class SystemTts extends BaseTts {
     getPrevTextFunction = getPrevText;
 
     await setAwaitOptions();
+    _configureProgressHandler();
 
     if (isAndroid) {
       await getDefaultEngine();
       await getDefaultVoice();
     }
+  }
 
-    flutterTts.setStartHandler(() async {
-      updateTtsState(TtsStateEnum.playing);
-      if (!isAndroid) {
-        return;
-      }
-      _prevVoiceText = _currentVoiceText;
-      _currentVoiceText = await epubPlayerKey.currentState!.ttsPrepare();
-
-      if (_currentVoiceText?.isNotEmpty ?? false) {
-        flutterTts.speak(_currentVoiceText!);
-      }
-    });
-
-    flutterTts.setCompletionHandler(() async {
-      if (!isAndroid) {
-        return;
-      }
-      updateTtsState(TtsStateEnum.playing);
-      if (_currentVoiceText?.isEmpty ?? true) {
-        _currentVoiceText = await getNextText();
-        await speak();
-      } else {
-        await getNextText();
-      }
-    });
+  void _configureProgressHandler() {
+    if (_handlersConfigured) return;
+    _handlersConfigured = true;
+    flutterTts.setProgressHandler(
+      (String text, int start, int end, String word) {
+        if (!isPlaying) return;
+        if (Prefs().isEInkMode || !Prefs().ttsWordHighlight) return;
+        if (end <= start) return;
+        final now = DateTime.now().millisecondsSinceEpoch;
+        if (now - _lastProgressEmitMs < 75) return;
+        _lastProgressEmitMs = now;
+        epubPlayerKey.currentState?.ttsHighlightWord(start, end);
+      },
+    );
   }
 
   Future<void> setAwaitOptions() async {
     await flutterTts.awaitSpeakCompletion(true);
     if (isAndroid) {
       await flutterTts.awaitSynthCompletion(true);
-      await flutterTts.setQueueMode(1);
+      // Use QUEUE_FLUSH (0) so each sentence is deterministically synchronized
+      // with its WebView highlight and page turn.
+      await flutterTts.setQueueMode(0);
     }
   }
 
   Future<void> getDefaultEngine() async {
-    var engine = await flutterTts.getDefaultEngine;
-    if (engine != null) {}
+    await flutterTts.getDefaultEngine;
   }
 
   Future<void> getDefaultVoice() async {
-    var voice = await flutterTts.getDefaultVoice;
-    if (voice != null) {}
+    await flutterTts.getDefaultVoice;
   }
 
-  /// Apply the voice by shortName
   Future<void> _applyVoice(String? voiceShortName) async {
     if (voiceShortName == null || voiceShortName.isEmpty) {
       return;
     }
 
     try {
-      // Get all voices to find the matching one
       final voices = await flutterTts.getVoices;
       if (voices is List) {
-        for (var voice in voices) {
+        for (final voice in voices) {
           final map = Map<String, dynamic>.from(voice);
           if (map['name'] == voiceShortName) {
-            // flutter_tts setVoice expects a Map with 'name' and 'locale'
             await flutterTts.setVoice({
               'name': map['name'],
               'locale': map['locale'],
@@ -158,10 +159,7 @@ class SystemTts extends BaseTts {
           }
         }
       }
-    } catch (e) {
-      // Fallback: try to set voice directly (some platforms support this)
-      // Ignore errors if voice not found
-    }
+    } catch (_) {}
   }
 
   /// For testing a specific voice in settings (matching OnlineTts API)
@@ -174,104 +172,205 @@ class SystemTts extends BaseTts {
     await flutterTts.speak(content);
   }
 
-  @override
-  Future<void> speak({String? content}) async {
+  Future<void> _runLoop(
+    int gen,
+    TtsSentenceDetail? initialDetail,
+  ) async {
     await setAwaitOptions();
-    if (content != null) {
-      _currentVoiceText = content;
+    _configureProgressHandler();
+
+    var detail = initialDetail;
+    while (gen == _generation && detail != null && !detail.isEmpty) {
+      _currentDetail = detail;
+      _currentVoiceText = detail.text;
+      _lastProgressEmitMs = 0;
+
+      if (onSentenceActive != null) {
+        final shouldContinue = await onSentenceActive!(detail);
+        if (!shouldContinue || gen != _generation) {
+          return;
+        }
+      }
+
+      updateTtsState(TtsStateEnum.playing);
+      await flutterTts.setVolume(volume);
+      await flutterTts.setSpeechRate(rate);
+      await flutterTts.setPitch(pitch);
+      final selectedVoice = SystemTtsProvider().resolveVoice(null);
+      await _applyVoice(selectedVoice);
+
+      if (gen != _generation) return;
+
+      try {
+        await flutterTts.speak(detail.text);
+      } catch (_) {
+        if (gen != _generation) return;
+      }
+
+      if (gen != _generation || !isPlaying) return;
+
+      final player = epubPlayerKey.currentState;
+      if (player == null) {
+        updateTtsState(TtsStateEnum.stopped);
+        return;
+      }
+      detail = await player.ttsNextDetail();
     }
-    if (_currentVoiceText == null) {
-      // getHereFunction() is initTts() — it initialises the JS TTS position
-      // but returns void.  Fetch the actual first sentence via getNextTextFunction.
-      await getHereFunction();
-      _currentVoiceText = await getNextTextFunction();
-    }
 
-    // Guard: if still null or empty (e.g. WebView not ready), abort.
-    if (_currentVoiceText == null || _currentVoiceText!.isEmpty) {
-      return;
-    }
-
-    await flutterTts.setVolume(volume);
-    await flutterTts.setSpeechRate(rate);
-    await flutterTts.setPitch(pitch);
-
-    // Apply the saved voice model
-    final selectedVoice = SystemTtsProvider().resolveVoice(null);
-    await _applyVoice(selectedVoice);
-
-    await flutterTts.speak(_currentVoiceText!);
-
-    if (!isAndroid && ttsStateNotifier.value == TtsStateEnum.playing) {
-      _currentVoiceText = await getNextTextFunction();
-      speak();
+    if (gen == _generation) {
+      _currentDetail = null;
+      _currentVoiceText = null;
+      updateTtsState(TtsStateEnum.stopped);
+      epubPlayerKey.currentState?.ttsStop();
     }
   }
 
   @override
+  Future<void> speak({String? content}) async {
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+
+    TtsSentenceDetail? detail;
+    if (content != null && content.trim().isNotEmpty) {
+      detail = TtsSentenceDetail(text: content);
+    } else if (_currentDetail != null && !_currentDetail!.isEmpty) {
+      final cfi = _currentDetail!.cfi;
+      if (cfi != null && cfi.isNotEmpty) {
+        detail = await epubPlayerKey.currentState?.ttsHighlightByCfi(cfi) ??
+            _currentDetail;
+      } else {
+        detail = _currentDetail;
+      }
+    } else {
+      detail = await epubPlayerKey.currentState?.ttsStartHereDetail();
+      if (detail == null && getHereFunction != null) {
+        await getHereFunction!();
+        final text = await getNextTextFunction?.call();
+        if (text is String && text.trim().isNotEmpty) {
+          detail = TtsSentenceDetail(text: text);
+        }
+      }
+    }
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
+  }
+
+  @override
+  Future<void> speakFromCfi(String cfi) async {
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail =
+        await epubPlayerKey.currentState?.ttsStartFromCfiDetail(cfi);
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
+  }
+
+  @override
+  Future<void> speakFromCurrentView() async {
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail = await epubPlayerKey.currentState?.ttsStartHereDetail();
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
+  }
+
+  @override
   Future<dynamic> stop() async {
+    _paramDebounce?.cancel();
+    _generation++;
     updateTtsState(TtsStateEnum.stopped);
     final result = await flutterTts.stop();
+    _currentDetail = null;
     _currentVoiceText = null;
     return result;
   }
 
   @override
   Future<void> pause() async {
-    final result = await flutterTts.stop();
-    if (result == 1) {
-      updateTtsState(TtsStateEnum.paused);
-    }
+    _paramDebounce?.cancel();
+    _generation++;
+    await flutterTts.stop();
+    updateTtsState(TtsStateEnum.paused);
   }
 
   @override
   Future<void> resume() async {
-    if (isAndroid) {
-      speak(content: _prevVoiceText);
-      return;
+    final gen = ++_generation;
+    TtsSentenceDetail? detail = _currentDetail;
+    final cfi = detail?.cfi;
+    if (cfi != null && cfi.isNotEmpty) {
+      detail = await epubPlayerKey.currentState?.ttsHighlightByCfi(cfi) ??
+          detail;
+    } else {
+      detail ??= await epubPlayerKey.currentState?.ttsCurrentSentenceDetail() ??
+          await epubPlayerKey.currentState?.ttsStartHereDetail();
     }
-    speak(content: _currentVoiceText);
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
   }
 
   @override
   Future<void> prev() async {
-    if (restarting) {
-      return;
-    }
-    restarting = true;
-    await stop();
-    _currentVoiceText = await getPrevTextFunction();
-    speak();
-    restarting = false;
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail = await epubPlayerKey.currentState?.ttsPrevDetail();
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
   }
 
   @override
   Future<void> next() async {
-    if (restarting) {
-      return;
-    }
-    restarting = true;
-    await stop();
-    _currentVoiceText = await getNextTextFunction();
-    speak();
-    restarting = false;
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail = await epubPlayerKey.currentState?.ttsNextDetail();
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
+  }
+
+  @override
+  Future<void> nextSection() async {
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail = await epubPlayerKey.currentState?.ttsNextSectionDetail();
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
+  }
+
+  @override
+  Future<void> prevSection() async {
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail =
+        await epubPlayerKey.currentState?.ttsPrevSectionDetail(last: false);
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
   }
 
   @override
   Future<void> restart() async {
-    if (restarting) {
-      return;
-    }
-    restarting = true;
-    await stop();
-    speak();
-    restarting = false;
+    // Re-speak the current sentence in place with updated rate/pitch/volume
+    // without skipping forward.
+    final gen = ++_generation;
+    await flutterTts.stop();
+    if (gen != _generation) return;
+    final detail = _currentDetail ??
+        await epubPlayerKey.currentState?.ttsCurrentSentenceDetail() ??
+        await epubPlayerKey.currentState?.ttsStartHereDetail();
+    if (gen != _generation) return;
+    unawaited(_runLoop(gen, detail));
   }
 
   @override
   Future<List<TtsVoice>> getVoices() async {
     try {
-      dynamic voices = await flutterTts.getVoices;
+      final dynamic voices = await flutterTts.getVoices;
       if (voices is List) {
         return voices.map((e) {
           final map = Map<String, dynamic>.from(e);
@@ -284,13 +383,15 @@ class SystemTts extends BaseTts {
         }).toList();
       }
       return [];
-    } catch (e) {
+    } catch (_) {
       return [];
     }
   }
 
   @override
   Future<void> dispose() async {
+    _paramDebounce?.cancel();
+    _generation++;
     await flutterTts.stop();
   }
 }

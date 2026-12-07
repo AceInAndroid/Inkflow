@@ -246,6 +246,121 @@ export class Overlayer {
         }
         return g
     }
+    static ttsSentence(rects, options = {}) {
+        const {
+            color = '#2F6FED',
+            style = 'background',
+            eInkMode = false,
+            isDark = false,
+            writingMode,
+        } = options
+        const g = createSVGElement('g')
+        if (!rects || rects.length === 0) return g
+
+        if (eInkMode) {
+            // Crisp monochrome print underline + whisper tint for E-INK clarity.
+            const tint = createSVGElement('g')
+            tint.setAttribute('fill', '#000000')
+            tint.style.opacity = '0.07'
+            for (const { left, top, height, width } of rects) {
+                if (width <= 0 || height <= 0) continue
+                const el = createSVGElement('rect')
+                el.setAttribute('x', left)
+                el.setAttribute('y', top)
+                el.setAttribute('width', width)
+                el.setAttribute('height', height)
+                tint.append(el)
+            }
+            g.append(tint)
+
+            const rules = createSVGElement('g')
+            rules.setAttribute('fill', '#000000')
+            const isVertical = writingMode === 'vertical-rl' || writingMode === 'vertical-lr'
+            for (const { left, top, right, bottom, width, height } of rects) {
+                if (width <= 0 || height <= 0) continue
+                const el = createSVGElement('rect')
+                if (isVertical) {
+                    el.setAttribute('x', right + 1)
+                    el.setAttribute('y', top)
+                    el.setAttribute('width', '1.8')
+                    el.setAttribute('height', height)
+                } else {
+                    el.setAttribute('x', left)
+                    el.setAttribute('y', bottom + 0.5)
+                    el.setAttribute('width', width)
+                    el.setAttribute('height', '1.8')
+                }
+                rules.append(el)
+            }
+            g.append(rules)
+            return g
+        }
+
+        if (style === 'underline') {
+            const rules = createSVGElement('g')
+            rules.setAttribute('fill', color)
+            rules.style.opacity = isDark ? '0.9' : '0.85'
+            const isVertical = writingMode === 'vertical-rl' || writingMode === 'vertical-lr'
+            for (const { left, top, right, bottom, width, height } of rects) {
+                if (width <= 0 || height <= 0) continue
+                const el = createSVGElement('rect')
+                if (isVertical) {
+                    el.setAttribute('x', right + 1)
+                    el.setAttribute('y', top)
+                    el.setAttribute('width', '2.2')
+                    el.setAttribute('height', height)
+                    el.setAttribute('rx', '1')
+                } else {
+                    el.setAttribute('x', left)
+                    el.setAttribute('y', bottom + 0.5)
+                    el.setAttribute('width', width)
+                    el.setAttribute('height', '2.2')
+                    el.setAttribute('rx', '1')
+                }
+                rules.append(el)
+            }
+            g.append(rules)
+            return g
+        }
+
+        const fills = createSVGElement('g')
+        fills.setAttribute('fill', color)
+        fills.style.opacity = isDark ? '0.24' : '0.16'
+        for (const { left, top, height, width } of rects) {
+            if (width <= 0 || height <= 0) continue
+            const el = createSVGElement('rect')
+            el.setAttribute('x', left - 2)
+            el.setAttribute('y', top - 1)
+            el.setAttribute('width', width + 4)
+            el.setAttribute('height', height + 2)
+            el.setAttribute('rx', '4')
+            el.setAttribute('ry', '4')
+            fills.append(el)
+        }
+        g.append(fills)
+        return g
+    }
+    static ttsWord(rects, options = {}) {
+        const { color = '#2F6FED', eInkMode = false, isDark = false } = options
+        const g = createSVGElement('g')
+        if (eInkMode || !rects || rects.length === 0) return g
+        const fills = createSVGElement('g')
+        fills.setAttribute('fill', color)
+        fills.style.opacity = isDark ? '0.42' : '0.32'
+        for (const { left, top, height, width } of rects) {
+            if (width <= 0 || height <= 0) continue
+            const el = createSVGElement('rect')
+            el.setAttribute('x', left - 1.5)
+            el.setAttribute('y', top - 1)
+            el.setAttribute('width', width + 3)
+            el.setAttribute('height', height + 2)
+            el.setAttribute('rx', '4')
+            el.setAttribute('ry', '4')
+            fills.append(el)
+        }
+        g.append(fills)
+        return g
+    }
     static outline(rects, options = {}) {
         const { color = 'red', width: strokeWidth = 3, padding = 0, radius = 3 } = options
         const g = createSVGElement('g')

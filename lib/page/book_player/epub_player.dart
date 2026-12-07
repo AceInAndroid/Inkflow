@@ -41,6 +41,7 @@ import 'package:anx_reader/service/translate/index.dart';
 import 'package:anx_reader/providers/toc_search.dart';
 import 'package:anx_reader/service/tts/base_tts.dart';
 import 'package:anx_reader/service/tts/models/tts_sentence.dart';
+import 'package:anx_reader/service/tts/models/tts_session_state.dart';
 import 'package:anx_reader/service/tts/tts_handler.dart';
 import 'package:anx_reader/utils/coordinates_to_part.dart';
 import 'package:anx_reader/utils/js/convert_dart_color_to_js.dart';
@@ -727,35 +728,154 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     webViewController.evaluateJavascript(source: "clearSearch()");
   }
 
+  Future<void> syncTtsVisualOptions() async {
+    if (!mounted) return;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+    final isEInk = Prefs().isEInkMode;
+    final colorValue = theme.colorScheme.primary.toARGB32() & 0xFFFFFF;
+    final hex = '#${colorValue.toRadixString(16).padLeft(6, '0')}';
+    final payload = jsonEncode({
+      'color': hex,
+      'style': Prefs().ttsHighlightStyle,
+      'eInkMode': isEInk,
+      'isDark': isDark,
+      'wordHighlight': Prefs().ttsWordHighlight && !isEInk,
+    });
+    await webViewController.evaluateJavascript(
+      source: 'window.ttsSetVisualOptions?.($payload)',
+    );
+    await webViewController.evaluateJavascript(
+      source:
+          'window.ttsSetTapToRead?.(${Prefs().ttsTapToRead ? 'true' : 'false'})',
+    );
+  }
+
   Future<void> initTts({String? fromCfi}) async {
+    await syncTtsVisualOptions();
     if (fromCfi != null && fromCfi.isNotEmpty) {
-      await webViewController.evaluateJavascript(
-          source: "window.ttsFromCfi('$fromCfi')");
+      await webViewController.callAsyncJavaScript(
+        functionBody: 'return await window.ttsStartFromCfiDetail(${jsonEncode(fromCfi)})',
+      );
     } else {
-      await webViewController.evaluateJavascript(source: "window.ttsHere()");
+      await webViewController.evaluateJavascript(
+        source: 'window.ttsStartHereDetail()',
+      );
     }
+  }
+
+  Future<TtsSentenceDetail?> ttsStartHereDetail() async {
+    await syncTtsVisualOptions();
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return window.ttsStartHereDetail()',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsStartFromCfiDetail(String cfi) async {
+    await syncTtsVisualOptions();
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody:
+          'return await window.ttsStartFromCfiDetail(${jsonEncode(cfi)})',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsCurrentSentenceDetail() async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return window.ttsCurrentDetail()',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsNextDetail() async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return await window.ttsNextDetail()',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsPrevDetail() async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return await window.ttsPrevDetail()',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsNextSectionDetail() async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return await window.ttsNextSectionDetail()',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<TtsSentenceDetail?> ttsPrevSectionDetail({bool last = false}) async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody:
+          'return await window.ttsPrevSectionDetail(${last ? 'true' : 'false'})',
+    );
+    return TtsSentenceDetail.fromDynamic(result?.value);
+  }
+
+  Future<void> ttsHighlightWord(int startOffset, int endOffset) async {
+    await webViewController.evaluateJavascript(
+      source: 'window.ttsHighlightWord?.($startOffset, $endOffset)',
+    );
+  }
+
+  Future<void> ttsSetAutoFollow(bool follow) async {
+    await webViewController.evaluateJavascript(
+      source: 'window.ttsSetAutoFollow?.(${follow ? 'true' : 'false'})',
+    );
+  }
+
+  Future<void> ttsSetTapToRead(bool enabled) async {
+    await webViewController.evaluateJavascript(
+      source: 'window.ttsSetTapToRead?.(${enabled ? 'true' : 'false'})',
+    );
+  }
+
+  Future<bool> ttsSnapToCurrent() async {
+    final result = await webViewController.callAsyncJavaScript(
+      functionBody: 'return await window.ttsSnapToCurrent?.()',
+    );
+    return result?.value == true;
   }
 
   void ttsStop() => webViewController.evaluateJavascript(source: "ttsStop()");
 
-  Future<String> ttsNext() async => (await webViewController
-          .callAsyncJavaScript(functionBody: "return await ttsNext()"))
-      ?.value;
+  Future<String> ttsNext() async =>
+      ((await webViewController.callAsyncJavaScript(
+              functionBody: "return await ttsNext()"))
+          ?.value
+          ?.toString()) ??
+      '';
 
-  Future<String> ttsPrev() async => (await webViewController
-          .callAsyncJavaScript(functionBody: "return await ttsPrev()"))
-      ?.value;
+  Future<String> ttsPrev() async =>
+      ((await webViewController.callAsyncJavaScript(
+              functionBody: "return await ttsPrev()"))
+          ?.value
+          ?.toString()) ??
+      '';
 
-  Future<String> ttsPrevSection() async => (await webViewController
-          .callAsyncJavaScript(functionBody: "return await ttsPrevSection()"))
-      ?.value;
+  Future<String> ttsPrevSection() async =>
+      ((await webViewController.callAsyncJavaScript(
+              functionBody: "return await ttsPrevSection()"))
+          ?.value
+          ?.toString()) ??
+      '';
 
-  Future<String> ttsNextSection() async => (await webViewController
-          .callAsyncJavaScript(functionBody: "return await ttsNextSection()"))
-      ?.value;
+  Future<String> ttsNextSection() async =>
+      ((await webViewController.callAsyncJavaScript(
+              functionBody: "return await ttsNextSection()"))
+          ?.value
+          ?.toString()) ??
+      '';
 
   Future<String> ttsPrepare() async =>
-      (await webViewController.evaluateJavascript(source: "ttsPrepare()"));
+      (await webViewController.evaluateJavascript(source: "ttsPrepare()"))
+          ?.toString() ??
+      '';
 
   TtsSentence? _parseTtsSentence(dynamic value) {
     if (value is Map<dynamic, dynamic>) {
@@ -800,10 +920,11 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
     return _parseTtsSentences(result?.value);
   }
 
-  Future<void> ttsHighlightByCfi(String cfi) async {
-    await webViewController.callAsyncJavaScript(
+  Future<TtsSentenceDetail?> ttsHighlightByCfi(String cfi) async {
+    final result = await webViewController.callAsyncJavaScript(
       functionBody: 'return ttsHighlightByCfi(${jsonEncode(cfi)})',
     );
+    return TtsSentenceDetail.fromDynamic(result?.value);
   }
 
   Future<bool> isFootNoteOpen() async => (await webViewController
@@ -1354,6 +1475,20 @@ class EpubPlayerState extends ConsumerState<EpubPlayer>
           _selectionMenuGeneration++;
           widget.onSelectionCleared?.call();
           removeOverlay();
+        });
+    controller.addJavaScriptHandler(
+        handlerName: 'onTtsUserBrowsedAway',
+        callback: (args) {
+          TtsHandler().notifyUserBrowsedAway();
+        });
+    controller.addJavaScriptHandler(
+        handlerName: 'onTtsTapSentence',
+        callback: (args) {
+          final payload = args.isNotEmpty ? args.first : null;
+          final cfi = payload is Map ? payload['cfi']?.toString() : null;
+          if (cfi != null && cfi.isNotEmpty) {
+            TtsHandler().startFromCfi(cfi);
+          }
         });
     controller.addJavaScriptHandler(
         handlerName: 'onAnnotationClick',

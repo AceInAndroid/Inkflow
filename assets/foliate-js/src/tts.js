@@ -39,6 +39,84 @@ const getRangeText = range => {
     return text
 }
 
+/**
+ * Builds a DOM sub-Range covering character offsets [startOffset, endOffset]
+ * inside `sentenceRange`, using the exact same text-node traversal as
+ * `getRangeText`.
+ */
+const buildSubRangeForOffsets = (doc, sentenceRange, startOffset, endOffset) => {
+    if (!doc || !sentenceRange || startOffset == null || endOffset == null) {
+        return null
+    }
+    const safeStart = Math.max(0, Number(startOffset) || 0)
+    const safeEnd = Math.max(safeStart, Number(endOffset) || safeStart)
+    if (safeEnd <= safeStart) return null
+
+    const root = sentenceRange.commonAncestorContainer
+    const textNodes = []
+    if (root.nodeType === Node.TEXT_NODE) {
+        textNodes.push(root)
+    } else {
+        const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+            if (sentenceRange.intersectsNode(node)) {
+                textNodes.push(node)
+            }
+        }
+    }
+
+    let cursor = 0
+    let startNode = null
+    let startNodeOffset = 0
+    let endNode = null
+    let endNodeOffset = 0
+
+    for (const node of textNodes) {
+        if (shouldSkipTextNode(node)) continue
+        const fullText = node.textContent ?? ''
+        const nodeStart = node === sentenceRange.startContainer
+            ? sentenceRange.startOffset : 0
+        const nodeEnd = node === sentenceRange.endContainer
+            ? sentenceRange.endOffset : fullText.length
+        const len = Math.max(0, nodeEnd - nodeStart)
+        if (len === 0) continue
+
+        const segStart = cursor
+        const segEnd = cursor + len
+
+        if (!startNode && safeStart < segEnd) {
+            startNode = node
+            startNodeOffset = nodeStart + Math.max(0, safeStart - segStart)
+        }
+        if (startNode && safeEnd <= segEnd) {
+            endNode = node
+            endNodeOffset = nodeStart + Math.max(0, safeEnd - segStart)
+            break
+        }
+        cursor = segEnd
+    }
+
+    if (!startNode) return null
+    if (!endNode) {
+        const last = textNodes[textNodes.length - 1]
+        if (!last) return null
+        endNode = last
+        endNodeOffset = last === sentenceRange.endContainer
+            ? sentenceRange.endOffset
+            : (last.textContent ?? '').length
+    }
+
+    try {
+        const sub = doc.createRange()
+        sub.setStart(startNode, startNodeOffset)
+        sub.setEnd(endNode, endNodeOffset)
+        if (rangeIsEmpty(sub)) return null
+        return sub
+    } catch (_) {
+        return null
+    }
+}
+
 const findBlockAncestor = node => {
     let el = node.parentElement
     while (el && !blockTags.has(el.tagName?.toLowerCase?.())) {
@@ -147,14 +225,24 @@ class ListIterator {
         this.#iter = iter
         this.#f = f
     }
+    get index() {
+        return this.#index
+    }
     current() {
         if (this.#arr[this.#index]) return this.#f(this.#arr[this.#index])
     }
+    peekRelative(delta) {
+        const target = this.#index + delta
+        if (target < 0) return null
+        const value = this.#arr[target] ?? this.#ensure(target)
+        return value ? this.#f(value) : null
+    }
     first() {
         const newIndex = 0
-        if (this.#arr[newIndex]) {
+        const value = this.#arr[newIndex] ?? this.#ensure(newIndex)
+        if (value) {
             this.#index = newIndex
-            return this.#f(this.#arr[newIndex])
+            return this.#f(value)
         }
     }
     last() {
@@ -235,33 +323,35 @@ class ListIterator {
             }
         }
     }
+    findNonMutating(f) {
+        const existing = this.#arr.find(x => f(x))
+        if (existing) return this.#f(existing)
+        while (true) {
+            const { done, value } = this.#iter.next()
+            if (done) break
+            this.#arr.push(value)
+            if (f(value)) return this.#f(value)
+        }
+    }
 }
 
 export class TTS {
     #list
-    #lastMark
     #getCfi
-    constructor(doc, textWalker, highlight, getCfi) {
+    #highlightWord
+    constructor(doc, textWalker, highlight, getCfi, highlightWord = null) {
         this.doc = doc
         this.highlight = highlight
         this.#getCfi = getCfi
+        this.#highlightWord = highlightWord
         this.#list = new ListIterator(getBlocks(doc), range => {
             return [getRangeText(range), range]
         })
     }
 
-    #getText(text, getNode) {
+    #getText(text) {
         if (!text) return ''
-        if (!getNode) return text
-        const tempElement = document.createElement('div')
-        tempElement.innerHTML = text
-        let node = getNode(tempElement)?.previousSibling
-        while (node) {
-            const next = node.previousSibling ?? node.parentNode?.previousSibling
-            node.parentNode.removeChild(node)
-            node = next
-        }
-        return tempElement.textContent
+        return String(text)
     }
 
     #ensureCurrentEntry() {
@@ -282,60 +372,113 @@ export class TTS {
         if (!cfi && this.#getCfi && range.cloneRange) {
             cfi = this.#getCfi(range.cloneRange())
         }
-        return { text: plainText, cfi }
+        const prevEntry = this.#list.peekRelative(-1)
+        const nextEntry = this.#list.peekRelative(1)
+        return {
+            text: plainText,
+            cfi,
+            prevText: prevEntry ? this.#getText(prevEntry[0]) : '',
+            nextText: nextEntry ? this.#getText(nextEntry[0]) : '',
+            sentenceIndex: this.#list.index,
+        }
     }
 
     start() {
-        this.#lastMark = null
+        return this.startDetail()?.text
+    }
+
+    startDetail() {
         const entry = this.#list.first()
-        if (!entry) return this.next()
-        return this.#resultFrom(entry, { highlight: true })?.text
+        if (!entry) return this.nextDetail()
+        return this.#resultFrom(entry, { highlight: true })
     }
 
     end() {
-        this.#lastMark = null
+        return this.endDetail()?.text
+    }
+
+    endDetail() {
         const entry = this.#list.last()
-        if (!entry) return this.next()
-        return this.#resultFrom(entry, { highlight: true })?.text
+        if (!entry) return this.nextDetail()
+        return this.#resultFrom(entry, { highlight: true })
     }
 
     resume() {
         const entry = this.#list.current()
-        if (!entry) return this.next()
-        return this.#resultFrom(entry)?.text
+        if (!entry) return this.next(true)
+        return this.#resultFrom(entry, { highlight: true })?.text
     }
 
     prev(paused) {
-        this.#lastMark = null
         const entry = this.#list.prev()
-        if (paused && entry?.[1]) this.highlight(entry[1].cloneRange())
-        return this.#resultFrom(entry)?.text
+        return this.#resultFrom(entry, { highlight: Boolean(paused) })?.text
+    }
+
+    prevDetail({ highlight = true } = {}) {
+        const entry = this.#list.prev()
+        return this.#resultFrom(entry, { highlight })
     }
 
     next(paused) {
-        this.#lastMark = null
         const entry = this.#list.next()
-        if (paused && entry?.[1]) this.highlight(entry[1].cloneRange())
-        return this.#resultFrom(entry)?.text
+        return this.#resultFrom(entry, { highlight: Boolean(paused) })?.text
     }
 
-    // get next text without moving the iterator
+    nextDetail({ highlight = true } = {}) {
+        const entry = this.#list.next()
+        return this.#resultFrom(entry, { highlight })
+    }
+
     prepare() {
         const entry = this.#list.prepare()
         return this.#resultFrom(entry)?.text
     }
 
     from(range) {
-        this.#lastMark = null
-        const entry = this.#list.find(range_ =>
-            range.compareBoundaryPoints(Range.END_TO_START, range_) <= 0)
-        if (entry?.[1]) this.highlight(entry[1].cloneRange())
-        return this.#resultFrom(entry)?.text
+        return this.fromDetail(range)?.text
     }
 
-    currentDetail() {
+    fromDetail(range, { highlight = true } = {}) {
+        if (!range) return this.startDetail()
+        const entry = this.#list.find(range_ =>
+            range.compareBoundaryPoints(Range.END_TO_START, range_) <= 0)
+        if (!entry) return this.startDetail()
+        return this.#resultFrom(entry, { highlight })
+    }
+
+    currentDetail({ highlight = false } = {}) {
         const entry = this.#ensureCurrentEntry()
-        return this.#resultFrom(entry)
+        return this.#resultFrom(entry, { highlight })
+    }
+
+    currentRange() {
+        const entry = this.#list.current()
+        return entry?.[1]?.cloneRange?.() ?? null
+    }
+
+    highlightWord(startOffset, endOffset) {
+        if (!this.#highlightWord) return false
+        const entry = this.#list.current()
+        const range = entry?.[1]
+        if (!range) return false
+        const subRange = buildSubRangeForOffsets(
+            this.doc,
+            range,
+            startOffset,
+            endOffset,
+        )
+        if (!subRange) return false
+        this.#highlightWord(subRange)
+        return true
+    }
+
+    findCfiAtRange(range) {
+        if (!range || !this.#getCfi) return null
+        const entry = this.#list.findNonMutating(candidate =>
+            range.compareBoundaryPoints(Range.END_TO_START, candidate) <= 0
+            && range.compareBoundaryPoints(Range.START_TO_END, candidate) >= 0)
+        if (!entry?.[1]) return null
+        return this.#getCfi(entry[1].cloneRange())
     }
 
     collectDetails(count = 1, { includeCurrent = false, offset = 1 } = {}) {

@@ -1180,6 +1180,44 @@ export class Paginator extends HTMLElement {
     const newPage = Math.round(anchor * (textPages - 1))
     await this.#scrollToPage(newPage + 1, 'anchor')
   }
+  async ensureRangeVisible(range, { smooth = true } = {}) {
+    if (!range) return false
+    const rects = uncollapse(range)?.getClientRects?.()
+    if (!rects || rects.length === 0) return false
+    const rect = Array.from(rects)
+      .find(r => r.width > 0 && r.height > 0) || rects[0]
+    if (!rect) return false
+
+    const mapper = this.#getRectMapper()
+    const mappedRect = mapper(rect)
+
+    if (this.scrolled) {
+      const topPos = mappedRect.left
+      const bandTop = this.start + this.size * 0.14
+      const bandBottom = this.start + this.size * 0.72
+      if (topPos >= bandTop && topPos <= bandBottom) {
+        return false
+      }
+      const targetOffset = Math.max(0, topPos - this.size * 0.34)
+      await this.#scrollTo(targetOffset, 'tts', { animate: smooth })
+      return true
+    }
+
+    const left = mappedRect.left
+    const pageIndex = Math.floor(left / this.size)
+    const pageStart = pageIndex * this.size
+    const pageEnd = pageStart + this.size
+    const nudgedLeft = Math.min(left + this.#margin / 2, pageEnd - 1)
+    const normalizedLeft = Math.max(pageStart, nudgedLeft)
+    const targetPage = Math.floor(normalizedLeft / this.size) + (this.#rtl ? -1 : 1)
+    const targetOffset = this.size * (this.#rtl ? -targetPage : targetPage)
+    if (Math.abs(this.#container[this.scrollProp] - targetOffset) < 2) {
+      return false
+    }
+    this.#anchor = range
+    await this.#scrollToPage(targetPage, 'tts', { animate: smooth })
+    return true
+  }
   #selectAnchor() {
     const { defaultView } = this.#view.document
     if (this.#anchor.startContainer) {
@@ -1197,8 +1235,8 @@ export class Paginator extends HTMLElement {
   }
   #afterScroll(reason) {
     const range = this.#getVisibleRange()
-    // don't set new anchor if relocation was to scroll to anchor
-    if (reason !== 'anchor') this.#anchor = range
+    // don't set new anchor if relocation was to scroll to anchor or TTS sync
+    if (reason !== 'anchor' && reason !== 'tts') this.#anchor = range
     else this.#justAnchored = true
 
     const index = this.#index

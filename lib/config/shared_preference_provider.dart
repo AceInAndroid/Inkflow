@@ -748,6 +748,33 @@ class Prefs extends ChangeNotifier {
     return prefs.getDouble('ttsRate') ?? 0.6;
   }
 
+  String get ttsHighlightStyle {
+    return prefs.getString('ttsHighlightStyle') ?? 'background';
+  }
+
+  set ttsHighlightStyle(String style) {
+    prefs.setString('ttsHighlightStyle', style);
+    notifyListeners();
+  }
+
+  bool get ttsTapToRead {
+    return prefs.getBool('ttsTapToRead') ?? false;
+  }
+
+  set ttsTapToRead(bool enabled) {
+    prefs.setBool('ttsTapToRead', enabled);
+    notifyListeners();
+  }
+
+  bool get ttsWordHighlight {
+    return prefs.getBool('ttsWordHighlight') ?? true;
+  }
+
+  set ttsWordHighlight(bool enabled) {
+    prefs.setBool('ttsWordHighlight', enabled);
+    notifyListeners();
+  }
+
   void setTtsVoiceModel(String serviceId, String shortName) {
     prefs.setString('ttsVoiceModel_$serviceId', shortName);
     notifyListeners();
