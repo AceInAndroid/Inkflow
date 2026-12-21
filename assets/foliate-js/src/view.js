@@ -77,6 +77,7 @@ export class View extends HTMLElement {
   lastLocation
   history = new History()
   #translator = new Translator()
+  #readingLinesConfig = null
   constructor() {
     super()
     this.history.addEventListener('popstate', ({ detail }) => {
@@ -403,6 +404,13 @@ export class View extends HTMLElement {
     return this.renderer.getContents()
       .find(x => x.index === index && x.overlayer)
   }
+  setReadingLines(config, { visualOnly = false } = {}) {
+    this.#readingLinesConfig = config
+    if (!this.renderer?.getContents) return
+    for (const content of this.renderer.getContents()) {
+      content?.overlayer?.setReadingLines?.(config, { visualOnly })
+    }
+  }
   #createOverlayer({ doc, index }) {
     const overlayer = new Overlayer(doc)
     let tap, touchClick
@@ -452,6 +460,9 @@ export class View extends HTMLElement {
       show(hit, true)
     }, { capture: true, passive: false })
 
+    if (this.#readingLinesConfig) {
+      overlayer.setReadingLines(this.#readingLinesConfig)
+    }
     doc.addEventListener('click', e => {
       const touch = e.pointerType === 'touch' || e.sourceCapabilities?.firesTouchEvents === true
       const at = point(e)
